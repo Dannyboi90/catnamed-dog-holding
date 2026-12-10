@@ -1,0 +1,21 @@
+"use strict";
+window.DOG_EVIDENCE={
+ spanish:["RAE and ASALE, Nueva gramática: conjugation models","https://temporalweb.asale.org/gram%C3%A1tica/morfolog%C3%ADa/modelos-de-conjugaci%C3%B3n","The table pairs habéis with vosotros, the informal plural used in the example."],
+ czech:["Czech Language Institute, standard Czech dictionary: gusto","https://ssjc.ujc.cas.cz/search.php?heslo=gusto&hledej=Hledat&hsubstr=no&sti=EMPTY&where=hesla","Records the proverb used as Dog’s punchline."],
+ british:["Cambridge Grammar Today, British and American English","https://dictionary.cambridge.org/grammar/british-grammar/british-english","Shows how frequencies of perfect and past forms can differ, not that either form is exclusive."], 
+ irish:["Amador-Moreno (2023), Discourse-pragmatic markers in Irish English","https://dehesa.unex.es/bitstream/10662/23914/5/978-019-885-615-3_426_AAM.pdf#page=16","Discusses sentence-final discourse markers, including so; Dog’s line is original."],
+ map:["Al-Rojaie, Saudi perceptual dialect map","https://doi.org/10.1515/psicl-2021-0019","Supports regional context, not Dog’s wording."],
+ qassim:["Al-Rojaie, Qassim perceptual mapping","https://doi.org/10.1017/jlg.2020.3","Qasimi is a Najdi variety; the study documents perceptions within Qassim, not the sentence on this card."],
+ wish:["Almahmood, Najdi interrogatives, Table 3.2","https://etheses.whiterose.ac.uk/id/eprint/9061/","Lists wish as a Najdi interrogative. Dog’s whole sentence is invented."],
+ madar:["Bouamor and colleagues (2018), MADAR corpus, Table 1","https://aclanthology.org/L18-1535/","Parallel material from 25 cities. This card does not quote a corpus sentence."],
+ jaz:["Salient sociophonetic features, stereotypes, and attitudes toward Jazani Arabic","https://www.nature.com/articles/s41599-024-02832-w","A study of Jazani speech, not evidence for this constructed sentence or all southern speech."],
+ possess:["Gębski, A Grammar of the Jewish Arabic Dialect of Gabes, Table 66","https://books.openbookpublishers.com/10.11647/obp.0394.05.pdf#page=30","Compares possession markers across Arabic varieties; Dog’s wording is original."],
+ dyal:["Heath (2015), D-possessives and the origins of Moroccan Arabic","https://benjamins.com/catalog/dia.32.1.01hea","Documents dyal as a possessive form; Dog’s example is original."],
+ accent:["George Mason University, Speech Accent Archive","https://accent.gmu.edu/howto/","Real speakers read the same passage. Dog’s example here is written, not a recording."],
+ yall:["Corpus study of second-person plural you all and y’all in World Englishes","https://www.sciencedirect.com/science/article/abs/pii/S0024384120301261","Supports plural address and the form’s spread. Dog’s question is original."],
+ sg:["Leimgruber, Modelling variation in Singapore English, discussion of ah","https://jakobleimgruber.ch/dbFile/25/u-4b87/dissertation.pdf#page=69","Supports sentence-final ah; the sentence is an editorial illustration."],
+ french:["Académie française, goût, ninth edition","https://www.dictionnaire-academie.fr/article/A9G1111","Documents the longer proverb; Dog trails off on purpose."],
+ hindi:["University of Texas, Hindi teaching materials: honorifics","https://hindi.la.utexas.edu/wp-content/uploads/sites/8/2022/03/Glossary_Linguistic_Terms.pdf#page=3","Supports the respectful address; no judgment of the joke’s delivery."],
+ urdu:["Michigan State University, Basic Urdu: respectful address","https://openbooks.lib.msu.edu/urdu/chapter/6-7/","Supports the respectful pronoun in address; Dog’s lines are original."],
+ wordorder:["Manetta, Wh-expletives in Hindi-Urdu","https://www.uvm.edu/~emanetta/WhexplHindiUrdu.pdf#page=4","Supports the usual verb-final order; these particular lines are original."],
+};
