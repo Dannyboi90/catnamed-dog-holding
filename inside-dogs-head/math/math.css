@@ -1,0 +1,44 @@
+.hero .intro, .controls label, .grid > * { min-width: 0 }
+html .hero h1, html[dir=rtl] .hero h1 {
+  font-size: clamp(2.2rem,6vw,5.6rem);
+  line-height: 1.09;
+  overflow-wrap: anywhere;
+}
+html[lang^=hi] .hero h1, html[dir=rtl] .hero h1, html[lang^=hi] h2 {
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+.jump { display:inline-block; margin-top:1rem }
+button {
+  background:var(--navy); color:var(--white); font-weight:700;
+  border:1px solid var(--muted); padding:.65rem 1rem;
+}
+button:hover, #reset, #clear { background:var(--wash); color:var(--ink) }
+button:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.controls label { max-width:100%; flex:1 1 14rem }
+.controls label:has(input) { grid-template-columns:1fr auto }
+.controls input { grid-column:1/-1; width:100%; min-height:2rem; margin:0 }
+select { width:100%; min-width:0; text-overflow:ellipsis }
+progress, input { accent-color:var(--accent) }
+progress { width:100%; display:block; height:1rem }
+.bar { margin-block:1.15rem }
+.bar div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem }
+.bar bdi, .key, .formula { font-variant-numeric:tabular-nums; color:var(--muted) }
+.formula { background:var(--wash); padding:.65rem; text-align:center; font:1.1rem var(--serif) }
+.card h3 { font: bold 1.5rem/1.35 var(--serif) }
+#result, #answer { border-inline-start:3px solid var(--gold); padding-inline-start:1rem }
+.over { color:var(--gold); font-weight:bold }
+@media(max-width: 760px) {
+  .grid.two { grid-template-columns: minmax(0,1fr) }
+  .hero .intro { width:100% }
+  .card { padding:1rem }
+}
+@media(prefers-color-scheme:dark) { button {border-color:var(--rule)} }
+progress.observed { accent-color:var(--gold); height:.75rem }
+.expected, .actual { border-bottom:3px solid var(--accent); padding-bottom:.1rem }
+.actual { border-color:var(--gold) }
+.milestones { display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:1.3rem }
+.milestones a { flex:1 1 11rem; border-block-start:2px solid var(--gold); padding-top:.7rem; text-decoration:none }
+.milestones a:hover { text-decoration:underline }
+.milestones strong { display:block; font:2rem var(--serif); color:var(--ink) }
+#lab .description { margin-block:1.25rem }
