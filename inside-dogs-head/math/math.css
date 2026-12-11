@@ -42,3 +42,31 @@ progress.observed { accent-color:var(--gold); height:.75rem }
 .milestones a:hover { text-decoration:underline }
 .milestones strong { display:block; font:2rem var(--serif); color:var(--ink) }
 #lab .description { margin-block:1.25rem }
+
+/* The six square illustrations share one 3 by 2 sheet. */
+.vignette {
+  width: min(46%, 13rem);
+  aspect-ratio: 1;
+  float: inline-end;
+  margin: 0 0 1rem;
+  margin-inline-start: 1.2rem;
+  background: var(--navy) url("./scenes.webp") no-repeat;
+  background-size: 301% 201%;
+  border: 1px solid var(--rule);
+}
+.v0 {background-position: 0 0}
+.v1 {background-position: 50% 0}
+.v2 {background-position: 100% 0}
+.v3 {background-position: 0 100%}
+.v4 {background-position: 50% 100%}
+.v5 {background-position: 100% 100%}
+.card .controls, .milestones, #training .quote {clear:both}
+.fish {display:grid; grid-template-columns:minmax(12rem,20rem) 1fr; gap:clamp(1rem,5vw,4rem); align-items:center}
+.fish .vignette {margin:0; width:100%}
+@media(max-width:960px) and (min-width:761px), (max-width:540px) {
+  .vignette {float:none;width:min(100%,18rem);margin:0 auto 1.4rem}
+}
+@media(max-width:640px) {
+  .fish {grid-template-columns:1fr}
+  .fish .vignette {max-width:18rem;margin:auto}
+}
