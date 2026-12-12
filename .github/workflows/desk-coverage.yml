@@ -46,7 +46,7 @@ jobs:
           }
           let failures=0;
           async function check(){
-            const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+            const p=await browser.newPage({viewport:{width:390,height:845},reducedMotion:'reduce'});
             p.setDefaultTimeout(6500);
             await p.route('**/*',r=>{
               const url=new URL(r.request().url()),path=url.pathname.slice(1);
