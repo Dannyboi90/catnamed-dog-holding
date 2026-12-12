@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [zho_Hans, zho_Hant, jpn_Jpan, kor_Hang, deu_Latn, tur_Latn, pes_Arab, epo_Latn]
+        target: [la, tok]
     env:
       TARGET: ${{ matrix.target }}
     steps:
@@ -21,18 +21,16 @@ jobs:
           persist-credentials: false
           sparse-checkout: translations
       - run: |
-          python -m pip -q install ctranslate2 sentencepiece
-          mkdir -p /tmp/dog-model
-          cd /tmp/dog-model
-          for file in config.json model.bin shared_vocabulary.json sentencepiece.bpe.model; do
-            curl -fLsS --retry 2 "https://huggingface.co/mydubber-org/nllb-200-distilled-600M-ct2-int8/resolve/main/$file" -o "$file"
-          done
-          echo "2dd4860e679616ff223f46b7d8262d816996a7f25aea0adc39836131b1ef8558  model.bin" | sha256sum -c -
-          cd "$GITHUB_WORKSPACE"
+          pip -q install torch --index-url https://download.pytorch.org/whl/cpu
+          pip -q install "transformers==4.57.3" ctranslate2 sentencepiece sacremoses
+          export HF_HUB_DISABLE_XET=1
+          if [ "$TARGET" = la ]; then export MODEL=Helsinki-NLP/opus-mt-en-itc; else export MODEL=ckb/en-toki-mt; fi
+          ct2-transformers-converter --model "$MODEL" --output_dir /tmp/dog-model --quantization int8
           python - <<'PY'
           import ctranslate2 as ct, sentencepiece as sp,json,os,re
           t=ct.Translator('/tmp/dog-model',compute_type='int8',intra_threads=min(os.cpu_count(),4))
-          p=sp.SentencePieceProcessor(model_file='/tmp/dog-model/sentencepiece.bpe.model')
+          from transformers import MarianTokenizer
+          p=MarianTokenizer.from_pretrained(os.environ['MODEL'])
           code=os.environ['TARGET']
           src=[v for v,where in json.load(open('translations/source.json'))]
           def protect(x):
@@ -45,10 +43,10 @@ jobs:
           table={}
           for j in range(0,len(strings),32):
               batch=strings[j:j+32]
-              tokens=[['eng_Latn']+p.encode(protect(s),out_type=str)+['</s>'] for s in batch]
-              out=t.translate_batch(tokens,target_prefix=[[code]]*len(batch),beam_size=2,no_repeat_ngram_size=4,max_decoding_length=max(24,2*max(map(len,tokens))+15))
+              tokens=[(['>>lat_Latn<<'] if code=='la' else [])+p.tokenize(protect(s))+['</s>'] for s in batch]
+              out=t.translate_batch(tokens,beam_size=2,no_repeat_ngram_size=4,max_decoding_length=max(24,2*max(map(len,tokens))+15))
               for s,r in zip(batch,out):
-                  table[s]=restore(p.decode(r.hypotheses[0][1:])).strip()
+                  table[s]=restore(''.join(r.hypotheses[0]).replace('▁',' ')).strip()
               print('Progress',j+len(batch),len(strings),flush=True)
           results=[' '.join(table[v] for v in vs) for vs in items]
           assert len(results)==len(src)
