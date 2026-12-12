@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d8840300451ca8f877fbaf3814f1be52660bbbd7
+          ref: 53d72ca38010c24c112cdbff0cc269c2dc23e08f
           persist-credentials: false
           sparse-checkout: |
             language-lab
@@ -57,6 +57,10 @@ jobs:
           const menu=p.locator('.dog-options').first();
           assert.equal(await menu.locator('a').count(),34);
           assert.equal(await p.locator('.dog-editions').count(),0);
+          if(true){
+          await p.locator('#paw-dan').waitFor();
+          await p.waitForFunction(()=>['paw-dan','paw-dog'].every(id=>{const el=document.getElementById(id);if(!el)return false;const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1&&r.left>=-1&&r.right<=innerWidth+1&&r.height>0&&getComputedStyle(el).visibility==='visible'}));
+          }
           if(host.includes('language-lab'))assert.equal(await p.locator('#study-choice option').count(),34);
           if(host.includes('reading=tr')){
           await p.locator('.reading-note').first().waitFor();
