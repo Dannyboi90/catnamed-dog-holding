@@ -56,37 +56,7 @@
     tools.setAttribute('aria-label', toggle.getAttribute('aria-label') || 'Companion controls');
     toggle.setAttribute('aria-controls', tools.id);
 
-    let wasOpen = false;
-    let narrowToolsWanted = false;
-
-    function applyNarrowDock() {
-      const narrow = innerWidth <= 540 && narrowToolsWanted;
-      const wasNarrow = stage.classList.contains('paw-tools-narrow');
-      stage.classList.toggle('paw-tools-narrow', narrow);
-      if (!narrow) return;
-      const reopened = tools.hidden;
-      if (reopened) tools.hidden = false;
-      toggle.setAttribute('aria-expanded', 'true');
-      if (!wasNarrow || reopened) {
-        requestAnimationFrame(() => {
-          stage.querySelector('.gear')?.scrollIntoView({ block: 'center' });
-          tools.querySelector('button')?.focus();
-        });
-      }
-    }
-
-    toggle.addEventListener('click', () => {
-      wasOpen = !tools.hidden;
-    }, true);
-    toggle.addEventListener('click', () => {
-      narrowToolsWanted = innerWidth <= 540 ? !wasOpen : false;
-      applyNarrowDock();
-    });
-    new MutationObserver(() => queueMicrotask(applyNarrowDock)).observe(tools, {
-      attributes: true,
-      attributeFilter: ['hidden']
-    });
-    addEventListener('resize', applyNarrowDock);
+    // The shared floating dock handles narrow screens as well.
   }
 
   stage.querySelectorAll('canvas').forEach(canvas => canvas.setAttribute('aria-hidden', 'true'));
