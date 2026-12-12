@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ae5073c6c90453eb2b37154ccfbc86f3d2a2914b
+          ref: d8840300451ca8f877fbaf3814f1be52660bbbd7
           persist-credentials: false
           sparse-checkout: |
             language-lab
