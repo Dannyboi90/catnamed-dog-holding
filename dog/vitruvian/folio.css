@@ -66,4 +66,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,h2:focus-visible{outlin
   .drawing{background:#fcfcfa}.folio,.portraits figure{box-shadow:none}}
 @media(max-width:760px){.wrap{width:min(100% - 2rem,var(--cnd-width))}}
 @media(max-width:420px){.folio-top{letter-spacing:.07em}.mast h1{font-size:clamp(2.65rem,10vw,3.5rem)}}
-.mast h1,.mast p,.issue>span,.folio-top>span,.notebook,.breed-notes,.trait-card{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.mast h1,.mast p,.issue>span,.folio-top>span,.notebook,.breed-notes,.trait-card,.lookalikes h2,.notebook h2{min-width:0;overflow-wrap:anywhere;hyphens:auto}
