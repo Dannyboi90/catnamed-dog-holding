@@ -25,19 +25,116 @@ jobs:
           import assert from 'node:assert/strict';
           import {pathToFileURL} from 'node:url';
           const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
-          for(const h of ['catnamed.dog/language-lab/?lang=ar','catnamed.dog/language-lab/?lang=ur','studio.catnamed.dog/it/lyrics/','catnamed.dog/?reading=ko','catnamed.dog/?reading=ja','studio.catnamed.dog/lyrics/?reading=ja','studio.catnamed.dog/lyrics/?reading=ko']){
-          const p=await browser.newPage({viewport:{width:320,height:670},reducedMotion:'reduce'});
-          await p.route('**/paw/play.js*',async route=>{const response=await route.fetch();const body=(await response.text()).replace("addEventListener(\"resize\",()=>{drawn=false;draw(performance.now());placeGear(true);scheduleDockCheck()});","function refitStage(){\n for(const el of [dan,dog,prop]){el.style.transition='none';el.style.left='0px';el.style.marginBottom='0px'}\n drawn=false;draw(performance.now());placeGear(true);syncCompactDock();\n}\nlet resizeTimer;\naddEventListener('resize',()=>{\n clearTimeout(resizeTimer);refitStage();\n resizeTimer=setTimeout(refitStage,160);\n});").replace("el.style.left=move+'px';","const origin=parseFloat(el.style.transform.split('(')[1])||0;\n  move=Math.max(2-origin,Math.min(move,innerWidth-origin-el.offsetWidth-2));\n  el.style.left=move+'px';");await route.fulfill({response,body})});
-          await p.goto('https://'+h,{waitUntil:'domcontentloaded'});await p.waitForSelector('#paw-dan',{state:'attached'});
-          for(const width of [320,1280,320]){
+          const desk=await browser.newPage();
+                    desk.setDefaultTimeout(5000);
+                    await desk.goto('https://catnamed.dog/translations/#ja');
+                    assert.equal(await desk.inputValue('#lang'),'ja');
+                    for(const id of await desk.locator('#lang option').evaluateAll(xs=>xs.map(x=>x.value))){
+                      await desk.selectOption('#lang',id);
+                      assert.equal(await desk.locator('article').count(),40);
+                      await desk.click('#next');
+                      assert.match(await desk.innerText('#summary'),/^41 to 80/);
+                      await desk.selectOption('#filter','gap');
+                      assert.equal(await desk.locator('article').count(),['la','tok'].includes(id)?40:0);
+                      await desk.selectOption('#filter','');
+                    }
+                    console.log('PASS translation desk');
+                    const demo=await browser.newPage({viewport:{width:860,height:820}});
+                    await demo.goto('https://catnamed.dog/companions/');
+                    await demo.waitForTimeout(400);
+                    for(const id of ['human','cat']){
+                      assert.ok(await demo.locator('#'+id+' canvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));
+                    }
+                    await demo.click('#human',{timeout:3000});assert.ok(await demo.locator('.talk').isVisible());
+                    await demo.click('#cat',{timeout:3000});
+                    console.log('PASS character demo');
+                    await demo.close();
+                    for(const site of ['catnamed.dog','studio.catnamed.dog','room.catnamed.dog']){
+                      const response=await desk.request.get('https://'+site+'/paw/play.js?check=dec13final');
+                      const {createHash}=await import('node:crypto');
+                      assert.equal(createHash('sha256').update(await response.body()).digest('hex'),'c99650bdb87325cb31d38ab6bb7d08b46eb19fdf38f1220d968a7c97265f9e0f',site);
+                    }
+                    console.log('PASS portrait hash across three hosts');
+          const routes=[];
+                    for(const l of ['','ar/','es/','fr/','it/','pt/','cs/','hi/','ur/','ru/']){
+                      for(const part of ['','dog/','dog/vitruvian/'])routes.push('catnamed.dog/'+l+part);
+                      for(const part of ['inside-dogs-head/','inside-dogs-head/math/'])routes.push('catnamed.dog/'+part+l);
+                      routes.push('room.catnamed.dog/'+l);
+                      for(const part of ['','dress-your-pet/','lyrics/'])routes.push('studio.catnamed.dog/'+l+part);
+                    }
+                    import { createRequire } from 'node:module';
+          import { readFileSync } from 'node:fs';
+          const axe=readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'),'utf8');
+          const home='catnamed.dog/';
+          const base=routes.slice(0,9);
+          const langs=['en','ar','es','fr','it','pt','cs','hi','ur','ru'];
+          routes.push(...langs.map(l=>home+'language-lab/?lang='+l),home+'translations/',home+'companions/');
+          const editions=["zh-Hans","zh-Hant","ja","ko","de","tr","fa","la","eo","tok","meow","pirate","bard","binary","morse","emoji","lol"];
+          const jobs=[...routes,...base.flatMap(b=>editions.map(x=>b+'?reading='+x))];
+          const hosts=['catnamed.dog','room.catnamed.dog','studio.catnamed.dog'];
+          const links=new Set(),bad=new Set();
+          const warn=(...args)=>{const m=args.join(' ');if(!bad.has(m))console.log('ISSUE',m.slice(0,340));bad.add(m)};
+          async function worker(){
+          const p=await browser.newPage({bypassCSP:true,reducedMotion:'reduce'});
+          p.setDefaultTimeout(4200);
+          p.on('pageerror',e=>warn('exception',p.url(),e.message));
+          p.on('response',r=>{if(r.status()>=400&&hosts.includes(new URL(r.url()).hostname))warn('asset',r.status(),r.url())});
+          await p.route('**/*',r=>r.request().resourceType()==='media'||!hosts.includes(new URL(r.request().url()).hostname)?r.abort():r.continue());
+          while(jobs.length){
+          const host=jobs.shift(),sample=host.includes('?reading=');
+          try{
+          await p.setViewportSize({width:1280,height:900});
+          const res=await p.goto('https://'+host,{waitUntil:'domcontentloaded',timeout:20000});
+          assert.equal(res.status(),200);
+          await p.locator('.lab-destination').first().waitFor({state:'attached'});
+          if(sample)await p.locator('.reading-note').first().waitFor();
+          await p.waitForTimeout(225);
+          for(const a of await p.evaluate(()=>Array.from(document.links,a=>a.href)))if(a.startsWith('https://')&&hosts.includes(new URL(a).hostname))links.add(a.split(/[?#]/)[0]);
+          if(host.includes('language-lab')){
+          for(const v of await p.locator('#study-choice option').evaluateAll(xs=>xs.map(x=>x.value))){
+          await p.selectOption('#study-choice',v);
+          assert.ok((await p.innerText('.study-sheet output')).trim());
+          assert.equal(new URL(p.url()).searchParams.get('sample'),v);
+          }
+          await p.selectOption('#study-choice','tr');
+          }
+          if([...base,home+'language-lab/?lang=en',home+'language-lab/?lang=ar',home+'companions/',home+'translations/',home+'?reading=tr'].includes(host)){
+          const violations=await p.evaluate(async js=>{(0,eval)(js);const result=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return result.violations.map(v=>[v.id,v.nodes.length,v.nodes[0].target.join(' '),v.nodes[0].failureSummary.slice(0,125)])},axe);
+          for(const v of violations)warn('axe',host,...v);
+          }
+          for(const width of [1280,320]){
           await p.setViewportSize({width,height:width===320?670:900});
-          await p.waitForTimeout(900);
-          console.log('POS',h,width,await p.evaluate(()=>['paw-dan','paw-dog'].map(id=>{const e=document.getElementById(id),r=e.getBoundingClientRect();return [r.x,r.y,r.right,r.bottom,e.style.left,e.style.transform,getComputedStyle(e).visibility].join(',')}).join('|')));
-          if(width===1280&&h.includes('lab')){
-          await p.addStyleTag({content:'html[dir=rtl] #cnd-extra-nav .cnd-language-picker .dog-options{left:0;right:auto}'});
-          await p.click('.cnd-language-picker summary');console.log('MENU',h,await p.locator('.dog-options').boundingBox());await p.keyboard.press('Escape')}
+          await p.waitForTimeout(290);
+          const data=await p.evaluate(()=>{
+          const sw=document.documentElement.scrollWidth;
+          const out=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+4||r.left< -4)&&getComputedStyle(e).visibility!=='hidden'}).slice(0,3).map(e=>e.localName+'.'+e.className);
+          const valid=['paw-dan','paw-dog'].every(id=>{const e=document.getElementById(id);if(!e)return false;const b=e.getBoundingClientRect();return b.height>0&&b.top>=-1&&b.bottom<=innerHeight+1&&b.left>=-1&&b.right<=innerWidth+1});
+          return [sw,out.join(','),valid,document.querySelectorAll('.dog-options:first-of-type a').length,document.title,document.documentElement.lang];
+          });
+          if(data[0]>width+4)warn('width',host,width,...data.slice(0,2));
+          if(!data[2])warn('characters',host,width);
+          if(!data[4]||!data[5])warn('metadata',host);
+          const d=p.locator('details:visible').filter({has:p.locator('.dog-options')}).first();
+          if(!(await d.count()))warn('picker',host,width);
+          else {
+          await d.locator('summary').evaluate(x=>x.click());
+          await p.waitForTimeout(45);
+          const m=d.locator('.dog-options');assert.equal(await m.locator('a').count(),34);
+          const r=await m.boundingBox();
+          if(!r||r.x< -2||r.x+r.width>width+2||r.y< -2||r.y+r.height>(width===320?670:900)+2)warn('menu',host,width,JSON.stringify(r));
+          await d.locator('summary').press('Escape');
           }
-          await p.close();
           }
+          console.log('PASS',host)
+          }catch(e){warn('route',host,e.message.slice(0,135))}
+          }
+          await p.close()
+          }
+          await Promise.all(Array.from({length:4},worker));
+          console.log('LINKS',links.size);
+          const queue=[...links];
+          async function crawl(){const request=(await browser.newContext()).request;while(queue.length){const url=queue.shift();try{const r=await request.head(url,{timeout:10000});if(r.status()>=400)warn('link',r.status(),url)}catch(e){warn('timeout',url)}}}
+          await Promise.all([crawl(),crawl(),crawl()]);
+          console.log('RESULT',bad.size);assert.equal(bad.size,0);
           await browser.close();
           JS
