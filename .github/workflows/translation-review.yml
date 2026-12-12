@@ -1,0 +1,29 @@
+name: Translation review
+on:
+  push:
+    branches: [c1/languages-35-preview]
+    paths: ['.github/workflows/translation-review.yml']
+permissions:
+  contents: read
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - run: |
+          python -m pip -q install ctranslate2 sentencepiece
+          mkdir -p /tmp/dog-model
+          cd /tmp/dog-model
+          for file in config.json model.bin shared_vocabulary.json sentencepiece.bpe.model; do
+            curl -fLsS --retry 2 "https://huggingface.co/mydubber-org/nllb-200-distilled-600M-ct2-int8/resolve/main/$file" -o "$file"
+          done
+          echo "2dd4860e679616ff223f46b7d8262d816996a7f25aea0adc39836131b1ef8558  model.bin" | sha256sum -c -
+          cd "$GITHUB_WORKSPACE"
+          python - <<'PY'
+          import ctranslate2 as ct, sentencepiece as sp,json
+          t=ct.Translator('/tmp/dog-model',compute_type='int8')
+          p=sp.SentencePieceProcessor(model_file='/tmp/dog-model/sentencepiece.bpe.model')
+          v=json.load(open('/tmp/dog-model/shared_vocabulary.json'))
+          for code in 'zho_Hans zho_Hant jpn_Jpan kor_Hang deu_Latn tur_Latn pes_Arab lat_Latn epo_Latn'.split():
+            print(code,code in v,p.decode(t.translate_batch([['eng_Latn']+p.encode('Her name is Dog. She is a cat.',out_type=str)+['</s>']],target_prefix=[[code]],beam_size=2)[0].hypotheses[0][1:]))
+          PY
