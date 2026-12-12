@@ -27,7 +27,8 @@ jobs:
           const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
           const desk=await browser.newPage();
           desk.setDefaultTimeout(5000);
-          await desk.goto(pathToFileURL('translations/Translation-Desk.html').href);
+          await desk.goto('https://catnamed.dog/translations/#ja');
+          assert.equal(await desk.inputValue('#lang'),'ja');
           for(const id of await desk.locator('#lang option').evaluateAll(xs=>xs.map(x=>x.value))){
             await desk.selectOption('#lang',id);
             assert.equal(await desk.locator('article').count(),40);
@@ -39,7 +40,7 @@ jobs:
           }
           console.log('PASS translation desk');
           const demo=await browser.newPage({viewport:{width:860,height:820}});
-          await demo.goto(pathToFileURL('review/Daniel-and-Dog.html').href);
+          await demo.goto('https://catnamed.dog/companions/');
           await demo.waitForTimeout(400);
           for(const id of ['human','cat']){
             assert.ok(await demo.locator('#'+id+' canvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));
@@ -50,6 +51,11 @@ jobs:
           await demo.click('#cat',{timeout:3000});
           console.log('PASS character demo');
           await demo.close();
+          for(const site of ['catnamed.dog','studio.catnamed.dog','room.catnamed.dog']){
+            const response=await desk.request.get('https://'+site+'/paw/play.js?check=dec13v1');
+            const {createHash}=await import('node:crypto');
+            assert.equal(createHash('sha256').update(await response.body()).digest('hex'),'9499d43b322a9423061559931490c8ab853084ae8f03f1503b7d083544e00360',site);
+          }
           const routes=[];
           for(const l of ['','ar/','es/','fr/','it/','pt/','cs/','hi/','ur/','ru/']){
             for(const part of ['','dog/','dog/vitruvian/'])routes.push('catnamed.dog/'+l+part);
@@ -63,7 +69,7 @@ jobs:
             p.setDefaultTimeout(6500);
             await p.route('**/*',r=>{
               const url=new URL(r.request().url()),path=url.pathname.slice(1);
-              if(['paw/play.js','paw/play-a11y.js','paw/play-a11y.css','locale/editions.js','locale/editions.css'].includes(path))return r.fulfill({path,contentType:path.endsWith('.css')?'text/css':'application/javascript'});
+
               if(['media','image','font'].includes(r.request().resourceType()))return r.abort();
               return r.continue();
             });
@@ -73,6 +79,14 @@ jobs:
               let response=await p.goto('https://'+host,{waitUntil:'domcontentloaded',timeout:18000});
               assert.equal(response.status(),200);
               await p.locator('#paw-dan').waitFor();
+              const pick=p.locator('.dog-editions:visible select');
+              await pick.waitFor();
+              await pick.selectOption('covenant');
+              await p.waitForFunction(()=>getComputedStyle(document.querySelector('.dog-editions')).backgroundImage.includes('gradient'));
+              await p.locator('.dog-editions:visible button').evaluate(x=>x.click());
+              assert.deepEqual(await p.locator('.dog-lab a').evaluateAll(nodes=>nodes.map(n=>n.href)),['https://catnamed.dog/translations/#zh-Hans','https://catnamed.dog/companions/']);
+              await p.keyboard.press('Escape');
+              await pick.selectOption('classic');
               await p.waitForTimeout(160);
               assert.ok(await p.evaluate(()=>['paw-dog','paw-dan'].every(id=>{
                 const x=document.getElementById(id),r=x.getBoundingClientRect(),s=getComputedStyle(x);
