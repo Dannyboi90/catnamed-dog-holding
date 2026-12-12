@@ -52,6 +52,10 @@ jobs:
           console.log('PASS character demo');
           await demo.close();
           for(const site of ['catnamed.dog','studio.catnamed.dog','room.catnamed.dog']){
+            for(const filename of ['editions.css','editions.js']){
+              const version=await desk.request.get('https://'+site+'/locale/'+filename+'?classic=13');
+              assert.ok(version.ok());assert.doesNotMatch(await version.text(),/forerunner|covenant|data-edition/i);
+            }
             const response=await desk.request.get('https://'+site+'/paw/play.js?check=dec13v1');
             const {createHash}=await import('node:crypto');
             assert.equal(createHash('sha256').update(await response.body()).digest('hex'),'9499d43b322a9423061559931490c8ab853084ae8f03f1503b7d083544e00360',site);
@@ -76,17 +80,17 @@ jobs:
             while(routes.length){
              const host=routes.shift();
              try{
+              await p.context().addCookies([{name:'cnd-edition',value:'covenant',domain:'.catnamed.dog',path:'/',secure:true}]);
               let response=await p.goto('https://'+host,{waitUntil:'domcontentloaded',timeout:18000});
               assert.equal(response.status(),200);
               await p.locator('#paw-dan').waitFor();
-              const pick=p.locator('.dog-editions:visible select');
-              await pick.waitFor();
-              await pick.selectOption('covenant');
-              await p.waitForFunction(()=>getComputedStyle(document.querySelector('.dog-editions')).backgroundImage.includes('gradient'));
+              await p.locator('.dog-editions:visible button').waitFor();
+              assert.equal(await p.locator('.dog-editions select,html[data-edition]').count(),0);
+              assert.equal(await p.evaluate(()=>document.cookie.includes('cnd-edition=')),false);
               await p.locator('.dog-editions:visible button').evaluate(x=>x.click());
               assert.deepEqual(await p.locator('.dog-lab a').evaluateAll(nodes=>nodes.map(n=>n.href)),['https://catnamed.dog/translations/#zh-Hans','https://catnamed.dog/companions/']);
               await p.keyboard.press('Escape');
-              await pick.selectOption('classic');
+
               await p.waitForTimeout(160);
               assert.ok(await p.evaluate(()=>['paw-dog','paw-dan'].every(id=>{
                 const x=document.getElementById(id),r=x.getBoundingClientRect(),s=getComputedStyle(x);
