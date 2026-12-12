@@ -3,6 +3,7 @@ const $ = id => document.getElementById(id);
 const folio = $('folio'), span = $('span'), plate = $('plate-label');
 const work = $('workbench'), result = $('result'), drawing = $('drawing');
 const clamp = (v,min,max)=>Math.max(min,Math.min(max,v));
+const devanagari = value => String(value).replace(/[0-9]/g, digit => '०१२३४५६७८९'[Number(digit)]);
 const steps = [
   ["बस ऐसे ही रुकना।","पीतल के सिरों को पंजों के सामने रखें, फिर उनके बीच की दूरी दर्ज करें। हमें बस एक सही नाप चाहिए।"],
   ["यहाँ एक पंजा था।","डॉग ने अध्ययन से अपना एक पंजा वापस ले लिया है। कैलिपर फिर से मिलाकर देखिए।"],
@@ -23,7 +24,7 @@ let attempt=0, pointer=null, gesture=null, flickTimer, recoveredTimer, blinkTime
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 function draw(value){
   const v=clamp(Math.round(Number(value)),18,88), l=50-v/2, r=50+v/2, y=52;
-  span.value=v; $('span-value').value=v+" इकाइयाँ"; span.setAttribute('aria-valuetext',v+" चित्र की इकाइयाँ");
+  span.value=v; $('span-value').value=devanagari(v)+" इकाइयाँ"; span.setAttribute('aria-valuetext',devanagari(v)+" चित्र की इकाइयाँ");
   $('metal-shadow').setAttribute('d',`M${l-2} ${y}H${r+2} M${l} ${y-5}v11 M${r} ${y-5}v11`);
   $('metal-body').setAttribute('d',`M${l-2} ${y}H${r+2} M${l} ${y-5}v11 M${r} ${y-5}v11`);
   $('metal-ruler').setAttribute('d',Array.from({length:Math.floor(v/2)},(_,i)=>`M${l+1+i*2} ${y-.78}v${i%5===0?1.56:.85}`).join(' '));
@@ -37,7 +38,7 @@ function paintPose(n) {
   $('animal').setAttribute('aria-label',poses[n][2]);
 }
 function showStep(){
-  $('attempt').textContent=`कोशिश ${attempt+1} / ३`; $('step-title').textContent=steps[attempt][0]; $('step-copy').textContent=steps[attempt][1];
+  $('attempt').textContent=`कोशिश ${devanagari(attempt+1)} / ३`; $('step-title').textContent=steps[attempt][0]; $('step-copy').textContent=steps[attempt][1];
 }
 function observation(n,v){
   if(n===0) return v<36?"साधारण-सा फैलाव। डॉग ने एक पंजा काग़ज़ी कार्रवाई से बाहर रखा।":"कामचलाऊ नाप। डॉग ने एक पंजे से शुरुआत करते हुए अपना सहयोग वापस ले लिया।";
@@ -48,16 +49,16 @@ function record(){
   if(attempt>=3) return;
   const v=Number(span.value), note=observation(attempt,v);
   marks.push(v); const li=document.createElement('li'), label=document.createElement('span');
-  label.textContent=v+" इकाइयाँ"; li.append(label,document.createTextNode(note)); $('log').append(li);
+  label.textContent=devanagari(v)+" इकाइयाँ"; li.append(label,document.createTextNode(note)); $('log').append(li);
   attempt++;
   if(attempt<3){
     paintPose(attempt); showStep();
-    say(`चित्र की ${v} इकाइयाँ दर्ज हुईं। ${poses[attempt][2]} ${steps[attempt][0]}`);
+    say(`चित्र की ${devanagari(v)} इकाइयाँ दर्ज हुईं। ${poses[attempt][2]} ${steps[attempt][0]}`);
     return;
   }
   lastVerdict=verdicts[swats?'paw':v>=67?'wide':v<=36?'narrow':'middle'];
   $('verdict').textContent=lastVerdict[0]; $('finding').textContent=lastVerdict[1];
-  $('figure-label').textContent='FIG. III / '+marks.join(' · ')+" चित्र की इकाइयाँ";
+  $('figure-label').textContent='FIG. III / '+marks.map(devanagari).join(' · ')+" चित्र की इकाइयाँ";
   plate.textContent="मॉडल: नाप से परे";
   folio.classList.add('finished');
   // Keep the notes in view below the plate; only the measuring controls retire.
@@ -118,7 +119,7 @@ for(const [id,side] of [['handleL',-1],['handleR',1]]){
 }
 function loadImage(src){return new Promise((ok,fail)=>{const image=new Image();image.onload=()=>ok(image);image.onerror=fail;image.src=src;});}
 async function save(){
-  const v=lastVerdict, measurements=marks.join(' · '); if(!v)return;
+  const v=lastVerdict, measurements=marks.map(devanagari).join(' · '); if(!v)return;
   const button=$('save'); button.disabled=true;
   try{
     const img=await loadImage('/dog/vitruvian/assets/dog-poses-watercolor.webp'), canvas=document.createElement('canvas'); canvas.width=1000;canvas.height=1170;

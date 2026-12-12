@@ -1,0 +1,235 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import vm from 'node:vm';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const locales = ['ar', 'cs', 'es', 'fr', 'hi', 'it', 'pt', 'ru', 'ur'];
+const editions = ['en', ...locales];
+const rtlLocales = new Set(['ar', 'ur']);
+const sourceExtensions = new Set(['.css', '.html', '.js', '.mjs', '.cjs']);
+
+const protectedHashes = new Map([
+  ['paw/play.js', '1463d72917a814af2aacb60c1afc77e88f0e281d2f30b0e0036f9f4d46507e1a'],
+  ['paw/play.css', '0d4ea330c0474040ec2fc64b7d87700f112c5abba1787bd3b9b1ff3c408f291f'],
+  ['inside-dogs-head/data.js', '6c3d6209186ac04234b0c4f61d6ec26e50e36010e29b65f61f6170774f970071'],
+  ['inside-dogs-head/math/math.js', '0d11e5cfae5880bea4a7234e5242c5cc2550608538c29e46bab44959e189213c']
+]);
+
+const mathTemplateHashes = new Map([
+  ['en', 'dd50dfeed41ad7082df38b4e586f84e3788f6e013876a50090edc74da37187aa'],
+  ['ar', '67598decbd45cda8ef472b7d00a85cbd4fd0be64faf2ffe9e257068169f63c4f'],
+  ['cs', '4f1bd198dd1319e80d894d586030440dc95136abe85bd65db36e569fa5aa7e41'],
+  ['es', '377c6aada81e26ee071f736b985d0d0202cc4f1c67374dbfcafc47e2f8d8f028'],
+  ['fr', '08e913b4d2f1d0b2057be24eede0303c0b7f62596de99d6f4f25dd2edab93832'],
+  ['hi', 'de81fce2e6251bc714e42724e4e0c89e7e65eb548045fb96b09926014033ebd4'],
+  ['it', '09c18763c55ac5eced413e7fd7945cafacfaec0ccc7c0d284a3c9389b56455b5'],
+  ['pt', 'f6e9d3e2fcd650ae85825f8db4a4affc940f28b232ad57d8ac6f21d5849363c8'],
+  ['ru', 'fb3000aeef6cac0a8d5c34c5efac4241642317b32b8480ffbeb8330b773292d2'],
+  ['ur', '8460dcb333257a75dcd739882a7c52f93123cff50d9f5f7a82d9d5409948dd28']
+]);
+
+function meetPath(locale) {
+  return locale === 'en' ? 'dog/index.html' : `${locale}/dog/index.html`;
+}
+
+function vitruvianPath(locale) {
+  return locale === 'en' ? 'dog/vitruvian/index.html' : `${locale}/dog/vitruvian/index.html`;
+}
+
+function labPath(locale) {
+  return locale === 'en' ? 'inside-dogs-head/index.html' : `inside-dogs-head/${locale}/index.html`;
+}
+
+function mathPath(locale) {
+  return locale === 'en' ? 'inside-dogs-head/math/index.html' : `inside-dogs-head/math/${locale}/index.html`;
+}
+
+async function allFiles(directory = root, prefix = '') {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    const relative = path.posix.join(prefix, entry.name);
+    const absolute = path.join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await allFiles(absolute, relative));
+    else files.push(relative);
+  }
+  return files;
+}
+
+async function text(relative) {
+  return readFile(path.join(root, relative), 'utf8');
+}
+
+function sha256(value) {
+  return createHash('sha256').update(value).digest('hex');
+}
+
+function templateHash(source) {
+  const match = source.match(/<template id="copy">(.*?)<\/template>/s);
+  assert.ok(match, 'Math page has one copy template');
+  return sha256(match[1]);
+}
+
+function resolveLocalReference(file, reference) {
+  const clean = reference.split(/[?#]/, 1)[0];
+  if (!clean || clean.startsWith('#')) return null;
+  if (/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(clean)) return null;
+  const target = clean.startsWith('/')
+    ? path.join(root, clean.slice(1))
+    : path.resolve(root, path.dirname(file), clean);
+  return reference.endsWith('/') || target.endsWith(path.sep)
+    ? path.join(target, 'index.html')
+    : target;
+}
+
+test('all user-facing source is free of forbidden controls', async () => {
+  for (const file of await allFiles()) {
+    if (!sourceExtensions.has(path.extname(file))) continue;
+    const source = await text(file);
+    assert.doesNotMatch(source, /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/u, file);
+  }
+});
+
+test('HTML assets resolve and Math has a local favicon', async () => {
+  const files = (await allFiles()).filter(file => file.endsWith('.html'));
+  for (const file of files) {
+    const source = await text(file);
+    for (const match of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const resolved = resolveLocalReference(file, match[1]);
+      if (resolved) {
+        await assert.doesNotReject(() => readFile(resolved), `${file}: ${match[1]}`);
+      }
+    }
+  }
+  for (const locale of editions) {
+    const source = await text(mathPath(locale));
+    assert.match(source, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/, locale);
+  }
+});
+
+test('metadata, indexing and locale tags stay complete', async () => {
+  for (const locale of editions) {
+    for (const file of [meetPath(locale), vitruvianPath(locale), labPath(locale), mathPath(locale)]) {
+      const source = await text(file);
+      assert.equal((source.match(/<title>.*?<\/title>/gs) ?? []).length, 1, file);
+      assert.match(source, /<meta name="description" content="[^"]+">/, file);
+      assert.match(source, /<meta property="og:title" content="[^"]+">/, file);
+      assert.match(source, /<meta property="og:description" content="[^"]+">/, file);
+      assert.match(source, /<meta property="og:url" content="https:\/\/catnamed\.dog\/[^"]*">/, file);
+      assert.match(source, /<meta property="og:image" content="https:\/\/catnamed\.dog\/[^"]+">/, file);
+    }
+    const meet = await text(meetPath(locale));
+    assert.match(meet, /<meta name="robots" content="index,follow">/, locale);
+    assert.doesNotMatch(meet, /noindex,nofollow/, locale);
+  }
+  for (const locale of locales) {
+    for (const file of [meetPath(locale), vitruvianPath(locale), labPath(locale), mathPath(locale)]) {
+      assert.doesNotMatch(await text(file), /(?:lang|hreflang)="en"/, file);
+    }
+  }
+  for (const locale of editions) {
+    assert.doesNotMatch(await text(mathPath(locale)), /<html lang="en"(?=[ >])/, locale);
+  }
+});
+
+test('locale-aware 404 routing preserves localized copies', async () => {
+  const router = await text('site-chrome/404-locale.js');
+  const route = pathname => {
+    let replacement = null;
+    vm.runInNewContext(router, {
+      location: { pathname, replace: value => { replacement = value; } }
+    });
+    return replacement;
+  };
+  assert.equal(route('/ru/missing-page/'), '/ru/404.html');
+  assert.equal(route('/ur/deep/missing/'), '/ur/404.html');
+  assert.equal(route('/inside-dogs-head/ru/missing-page/'), '/ru/404.html');
+  assert.equal(route('/inside-dogs-head/math/ar/missing-page/'), '/ar/404.html');
+  assert.equal(route('/ru/404.html'), null);
+  assert.equal(route('/missing-page/'), null);
+  assert.match(await text('404.html'), /src="\/site-chrome\/404-locale\.js"/);
+  for (const locale of locales) await text(`${locale}/404.html`);
+});
+
+test('Main-site accessibility remediations remain present', async () => {
+  for (const locale of editions) {
+    const vitruvian = await text(vitruvianPath(locale));
+    assert.equal((vitruvian.match(/role="group"/g) ?? []).length, 5, locale);
+    const margin = vitruvian.match(/id="margin"[^>]*aria-label="([^"]+)"/)?.[1];
+    assert.ok(margin, `${locale}: margin name`);
+    const visible = locale === 'ar' ? 'د٠١' : 'D01';
+    assert.ok(margin.startsWith(visible), `${locale}: label-in-name`);
+
+    const meet = await text(meetPath(locale));
+    assert.match(meet, /<script src="\/dog\/family-tree\.js" defer><\/script>/, locale);
+    assert.match(meet, /grid-template-columns:minmax\(0,1\.15fr\) minmax\(0,\.85fr\)/, locale);
+    assert.match(meet, /overflow-wrap:anywhere/, locale);
+  }
+  assert.match(await text('dog/family-tree.js'), /target\.focus\(\{ preventScroll: true \}\);/);
+  assert.match(await text('dog/family-tree.js'), /target\.scrollIntoView\(\{ block: 'nearest', behavior: 'auto' \}\);/);
+  const ur = await text(vitruvianPath('ur'));
+  assert.match(ur, /<input id="span" dir="ltr"/);
+  const css = await text('dog/vitruvian/folio.css');
+  assert.match(css, /border-inline-start/);
+  assert.match(css, /text-align:start/);
+  assert.match(css, /overflow-wrap:anywhere/);
+  assert.match(css, /font-size:clamp\(2\.65rem,10vw,3\.5rem\)/);
+  assert.doesNotMatch(await text('ar/dog/index.html'), /<a class="cnd-wordmark"[^>]+aria-label=/);
+});
+
+test('localized behavior and mixed-direction names remain stable', async () => {
+  assert.match(await text('hi/dog/vitruvian/folio.js'), /const devanagari =/);
+  assert.match(await text('hi/dog/vitruvian/lookalikes.js'), /ragdoll:\{name:'रैगडॉल'/);
+  assert.match(await text('ur/dog/vitruvian/lookalikes.js'), /ragdoll:\{name:'ریگ ڈول'/);
+  assert.doesNotMatch(await text('hi/dog/vitruvian/lookalikes.js'), /ragdoll:\{name:'Ragdoll'/);
+  assert.doesNotMatch(await text('ur/dog/vitruvian/lookalikes.js'), /ragdoll:\{name:'Ragdoll'/);
+  for (const locale of ['ar', 'ur']) {
+    assert.match(await text(mathPath(locale)), /<html lang="[^\"]+" dir="rtl">/);
+    assert.match(await text(mathPath(locale)), /<div class="formula" dir="ltr">/);
+  }
+  assert.match(await text(labPath('fr')), /Quel courage/);
+  assert.match(await text(labPath('it')), /Che coraggio, davvero/);
+  for (const file of [meetPath('it'), vitruvianPath('it'), labPath('it'), mathPath('it'), 'it/index.html', 'it/404.html']) {
+    assert.doesNotMatch(await text(file), />Home<\/a>/);
+  }
+});
+
+test('AI qualifications and source links cover all editions', async () => {
+  for (const locale of editions) {
+    const source = await text(mathPath(locale));
+    assert.match(source, /o200k_base/);
+    assert.match(source, /GPT‑4o-family|عائلة GPT‑4o|rodiny GPT‑4o|familia GPT‑4o|famille GPT‑4o|परिवार|famiglia GPT‑4o|família GPT‑4o|семейства GPT‑4o|خاندان/);
+    assert.match(source, /922K/);
+    assert.match(source, /128K/);
+    assert.match(source, /top‑k/);
+    assert.match(source, /top‑p/);
+    assert.match(source, /KV cache|ذاكرة KV|KV cache|caché KV|cache KV|KV cache|cache KV|KV cache|KV-кэш|KV cache/);
+    assert.match(source, /2012\.07805/);
+    assert.match(source, /2202\.07646/);
+    assert.match(source, /GPT‑6.x/);
+    assert.match(source, /Claude Opus/);
+    assert.match(source, /help\.openai\.com\/en\/articles\/8590148-memory-in-chatgpt/);
+  }
+});
+
+test('protected and shared content hashes remain consistent', async () => {
+  for (const [file, expected] of protectedHashes) {
+    assert.equal(sha256(await text(file)), expected, file);
+  }
+  for (const locale of editions) {
+    const source = await text(mathPath(locale));
+    assert.equal(templateHash(source), mathTemplateHashes.get(locale), `${locale} Math template`);
+  }
+  const folio = await text('dog/vitruvian/folio.css');
+  assert.equal((await text(vitruvianPath('en'))).includes('folio.css'), true);
+  for (const locale of locales) {
+    const source = await text(vitruvianPath(locale));
+    assert.match(source, /href="\/dog\/vitruvian\/folio\.css"/, locale);
+  }
+  assert.ok(folio.length > 10_000);
+});
