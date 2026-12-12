@@ -38,7 +38,7 @@ details.paw-menu{padding:0;border:none}
 }
 
 body{margin:0;background:#f5efe4;color:#192945;font:16px/1.5 system-ui}main{margin:5vh auto 180px;width:min(90vw,840px)}h1{font:normal clamp(32px,6vw,64px)/1.1 Georgia;margin:.3em 0}p{max-width:56ch}small{font-weight:700;letter-spacing:.16em;color:#77552b}.portraits{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2em 0}figure{margin:0;display:grid;align-content:end;justify-items:center;background:#fffaf1;border:1px solid #d0bc99;border-radius:1.25rem;padding:1rem;box-shadow:inset 0 0 0 6px #f9f4ea}figure canvas{display:block;image-rendering:pixelated;width:min(100%,224px);height:auto}figcaption{font:italic 1.3rem Georgia;margin-top:1rem}figure button{background:transparent;border:0;cursor:pointer;width:100%;display:grid;justify-items:center;padding:0}button:focus-visible{outline:3px solid #2053bc;outline-offset:4px}
-</style><body><main><a href="/" style="color:inherit">← catnamed.dog</a><br><small>CATNAMED.DOG / PIXEL PORTRAITS</small><h1>Daniel and Dog</h1><p>Tap Daniel to see a greeting in a different language. Tap Dog to pet her. She has opinions about how many pets are enough.</p><div class="portraits"><figure><button aria-label="Say hello" id="human"><canvas width="42" height="48"></canvas></button><figcaption>Daniel</figcaption></figure><figure><button aria-label="Pet Dog" id="cat"><canvas width="40" height="32"></canvas></button><figcaption>Dog</figcaption></figure></div><p>The portraits magnify the moving characters at the bottom of your screen. Use the three dots to pause them or turn off sound.</p></main>
+</style><link rel="stylesheet" href="/site-chrome/site-chrome.css"><link rel="stylesheet" href="/locale/languages.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/locale/editions.css?v=lab1"><script defer src="/locale/lab-header.js"></script><script defer src="/locale/editions.js"></script><body><div id="cnd-extra-nav"></div><main><a href="/" style="color:inherit">← catnamed.dog</a><br><small>CATNAMED.DOG / PIXEL PORTRAITS</small><h1>Daniel and Dog</h1><p>Tap Daniel to see a greeting in a different language. Tap Dog to pet her. She has opinions about how many pets are enough.</p><div class="portraits"><figure><button aria-label="Say hello" id="human"><canvas width="42" height="48"></canvas></button><figcaption>Daniel</figcaption></figure><figure><button aria-label="Pet Dog" id="cat"><canvas width="40" height="32"></canvas></button><figcaption>Dog</figcaption></figure></div><p>The portraits magnify the moving characters at the bottom of your screen. Use the three dots to pause them or turn off sound.</p></main>
 <script>(()=>{
 'use strict';
 const copy={
@@ -308,7 +308,7 @@ function line(x,y,X,Y,r,c){
  let n=Math.max(1,Math.ceil(Math.hypot(X-x,Y-y)));
  for(let i=0;i<=n;i++)rect(x+(X-x)*i/n-r,y+(Y-y)*i/n-r,2*r+1,2*r+1,c);
 }
-const ink='#211c31',hair='#342633',skin='#d18c66',light='#ffca93',fur='#ddad77',cream='#ffe3ac',seal='#654039',blue='#87d8ff',white='#fff7da',gold='#ffbc47';
+const ink='#211c31',hair='#342633',skin='#f4d4c9',light='#fff0e7',fur='#ddad77',cream='#ffe3ac',seal='#654039',blue='#87d8ff',white='#fff7da',gold='#ffbc47';
 function head(x,y,angry,blink){
  const cocoa='#452c29', velvet='#23191e', mink='#855c46',ice='#a7ebfa';
  oval(x,y,13,10,mink);oval(x,y,12,10,fur);oval(x,y+1,11,9,cream);
@@ -372,8 +372,8 @@ function human(t,walk,action,hello){
  rect(22,26+b,5,3,cream);rect(22,25+b,1,1,cream);rect(26,25+b,1,1,cream);rect(23,27+b,3,1,seal);
  rect(15,31+b,10,1,navy);
  const x=20+(action?2:0),y=12+b;
- const beard='#513632',tan='#c47c55',peach='#eca873',black='#171420';
- oval(x,y,10,11,black);oval(x,y+1,10,10,beard);oval(x,y,9,9,tan);oval(x+1,y,8,8,peach);
+ const beard='#554041',tan='#e9bdb2',peach='#ffede5',black='#171420';
+ oval(x,y,10,11,black);oval(x,y+1,10,10,'#a28280');oval(x,y,9,10,tan);oval(x+1,y,8,9,peach);
  oval(x-9,y+1,2,3,tan);rect(x-10,y,2,2,peach);
  oval(x,y-6,10,5,black);oval(x+1,y-5,7,3,peach);
  oval(x-3,y-8,7,4,hair);oval(x+3,y-9,6,3,black);
@@ -381,15 +381,18 @@ function human(t,walk,action,hello){
  rect(x-10,y-6,3,6,'#524348');rect(x-10,y-5,1,4,'#a19894');
  rect(x-8,y-4,1,3,'#91857f');rect(x+9,y-5,1,4,'#71656a');
  for(const j of [-4,5]){
-  rect(x+j-3,y-2,8,6,black);rect(x+j-2,y-1,6,4,'#ffe1bb');
+  rect(x+j-3,y-2,8,6,black);rect(x+j-2,y-1,6,4,'#fff6f0');
   rect(x+j-2,y+3,6,1,black);rect(x+j,y-1,3,4,'#653d29');rect(x+j+1,y,2,3,black);
   rect(x+j,y-1,1,1,'#fff');rect(x+j-2,y-2,3,1,'#5a5366');
   rect(x+j-2,y-4,5,1,black);rect(x+j-3,y-3,2,1,beard);
  }
  rect(x,y-1,2,1,black);rect(x-10,y-2,3,2,black);rect(x,y+3,3,1,tan);
- line(x-7,y+4,x-4,y+8,1,beard);line(x+8,y+4,x+6,y+8,1,beard);
- rect(x-4,y+5,10,3,beard);rect(x-3,y+6,8,1,white);rect(x-2,y+7,6,1,hello?white:'#aa6156');
- rect(x-2,y+8,5,1,tan);rect(x-2,y+10,5,1,hair);
+ // Fair skin shows through a light, close trim.
+ for(const [dx,dy] of [[-8,4],[-7,6],[-5,8],[-3,9],[-1,10],[2,10],[5,9],[7,7],[8,5],[-6,5],[4,8]])
+  rect(x+dx,y+dy,1,1,'#a98480');
+ rect(x-3,y+5,3,1,'#97716a');rect(x+2,y+5,3,1,'#97716a');
+ rect(x-4,y+6,10,1,'#96595a');rect(x-3,y+6,8,1,'#fff');
+ rect(x-2,y+7,6,1,hello?'#fff':'#cf8d8a');rect(x-1,y+8,4,1,'#edc2b8');
  const hand=hello?34+Math.sin(t*16)*3:action?37:28+stride*5;
  const hy=hello?12:action?20+b+Math.sin(t*6)*2:32+b;
  line(26,23+b,31,hello?22:28+b,2,skin);line(31,hello?22:28+b,hand,hy,2,light);
