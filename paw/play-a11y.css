@@ -20,6 +20,14 @@
   box-shadow:0 0 0 6px #fff!important
 }
 @media(max-width:540px){
+  .paw-menu>div{
+    position:fixed!important;
+    inset-inline:.5rem!important;
+    top:var(--paw-menu-top,5.5rem)!important;
+    width:auto!important;
+    max-width:none!important;
+    overflow-wrap:anywhere
+  }
   #paw-stage{
     position:relative;
     width:100%;

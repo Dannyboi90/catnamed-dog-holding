@@ -11,6 +11,22 @@
   const rootDirection = () => getComputedStyle(document.documentElement).direction;
   const pageLanguage = () => document.documentElement.lang.split('-')[0];
 
+  const menus = [...document.querySelectorAll('details.paw-menu')];
+  function placeMenu(menu) {
+    if (!menu.open || innerWidth > 540) return;
+    const summary = menu.querySelector('summary');
+    menu.style.setProperty(
+      '--paw-menu-top',
+      `${Math.round(summary.getBoundingClientRect().bottom + 6)}px`
+    );
+  }
+  menus.forEach(menu => {
+    menu.addEventListener('toggle', () => placeMenu(menu));
+    placeMenu(menu);
+  });
+  addEventListener('resize', () => menus.forEach(placeMenu));
+  addEventListener('scroll', () => menus.forEach(placeMenu), { passive: true });
+
   if (tools && toggle) {
     tools.id = 'paw-tools';
     tools.setAttribute('role', 'group');

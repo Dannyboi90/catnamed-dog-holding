@@ -20,6 +20,23 @@ for (const locale of locales) {
       await page.goto(routeFor(locale, 'vitruvian'));
       await expectNoHorizontalOverflow(page);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      if (locale === 'ru' && viewport.width === 320) {
+        const menu = page.locator('details.paw-menu');
+        const summary = menu.locator('summary');
+        await summary.focus();
+        await page.keyboard.press('Enter');
+        await expect(menu).toHaveAttribute('open', '');
+        const panel = menu.locator(':scope > div');
+        const box = await panel.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.x).toBeGreaterThanOrEqual(8);
+        expect(box!.x + box!.width).toBeLessThanOrEqual(312);
+        await expectNoHorizontalOverflow(page);
+        await page.keyboard.press('Escape');
+        await expect(menu).not.toHaveAttribute('open');
+        await expect(summary).toBeFocused();
+        await expectNoHorizontalOverflow(page);
+      }
     });
   }
 }
