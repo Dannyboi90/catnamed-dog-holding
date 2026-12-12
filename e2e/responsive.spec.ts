@@ -23,10 +23,12 @@ for (const locale of locales) {
       if (locale === 'ru' && viewport.width === 320) {
         const menu = page.locator('details.paw-menu');
         const summary = menu.locator('summary');
+        const panel = menu.locator(':scope > div');
+        await expect(panel).toHaveCSS('display', 'none');
         await summary.focus();
         await page.keyboard.press('Enter');
         await expect(menu).toHaveAttribute('open', '');
-        const panel = menu.locator(':scope > div');
+        await expect(panel).not.toHaveCSS('display', 'none');
         const box = await panel.boundingBox();
         expect(box).not.toBeNull();
         expect(box!.x).toBeGreaterThanOrEqual(8);
@@ -34,6 +36,7 @@ for (const locale of locales) {
         await expectNoHorizontalOverflow(page);
         await page.keyboard.press('Escape');
         await expect(menu).not.toHaveAttribute('open');
+        await expect(panel).toHaveCSS('display', 'none');
         await expect(summary).toBeFocused();
         await expectNoHorizontalOverflow(page);
       }
