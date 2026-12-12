@@ -115,7 +115,7 @@ test('HTML assets resolve and Math has a local favicon', async () => {
       assert.match(source, /src="\/paw\/play\.js"><\/script><script defer src="\/paw\/play-a11y\.js">/, file);
     }
   }
-  assert.equal(companionRoutes, 60);
+  assert.equal(companionRoutes, 62);
   for (const locale of editions) {
     const source = await text(mathPath(locale));
     assert.match(source, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/, locale);
