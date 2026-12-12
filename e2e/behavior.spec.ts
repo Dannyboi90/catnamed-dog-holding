@@ -92,8 +92,12 @@ test('canonical companion controls remain accessible without unexpected dialogs'
   await expect(page.locator('#paw-stage')).toHaveAttribute('dir', 'rtl');
   await expect(page.locator('#paw-error small')).toHaveAttribute('lang', 'en');
   await page.setViewportSize({ width: 320, height: 568 });
-  await expect(page.locator('#paw-dog')).toHaveCSS('visibility', 'visible');
-  await expect(page.locator('#paw-dog')).toHaveCSS('opacity', '0');
+  for (const id of ['paw-dan', 'paw-dog']) {
+    const actor = page.locator('#' + id);
+    await expect(actor).toHaveCSS('visibility', 'visible');
+    await expect(actor).toHaveCSS('opacity', '1');
+    await expect(actor).toBeInViewport({ ratio: 1 });
+  }
   const rtlMenu = page.locator('#paw-menu');
   await rtlMenu.click();
   await expect(rtlMenu).toHaveAttribute('aria-expanded', 'true');
