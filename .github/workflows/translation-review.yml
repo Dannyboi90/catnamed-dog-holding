@@ -9,7 +9,17 @@ jobs:
   translate:
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [zho_Hans, zho_Hant, jpn_Jpan, kor_Hang, deu_Latn, tur_Latn, pes_Arab, epo_Latn]
+    env:
+      TARGET: ${{ matrix.target }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: translations
       - run: |
           python -m pip -q install ctranslate2 sentencepiece
           mkdir -p /tmp/dog-model
@@ -20,10 +30,29 @@ jobs:
           echo "2dd4860e679616ff223f46b7d8262d816996a7f25aea0adc39836131b1ef8558  model.bin" | sha256sum -c -
           cd "$GITHUB_WORKSPACE"
           python - <<'PY'
-          import ctranslate2 as ct, sentencepiece as sp,json
-          t=ct.Translator('/tmp/dog-model',compute_type='int8')
+          import ctranslate2 as ct, sentencepiece as sp,json,os,re
+          t=ct.Translator('/tmp/dog-model',compute_type='int8',intra_threads=min(os.cpu_count(),4))
           p=sp.SentencePieceProcessor(model_file='/tmp/dog-model/sentencepiece.bpe.model')
-          v=json.load(open('/tmp/dog-model/shared_vocabulary.json'))
-          for code in 'zho_Hans zho_Hant jpn_Jpan kor_Hang deu_Latn tur_Latn pes_Arab lat_Latn epo_Latn'.split():
-            print(code,code in v,p.decode(t.translate_batch([['eng_Latn']+p.encode('Her name is Dog. She is a cat.',out_type=str)+['</s>']],target_prefix=[[code]],beam_size=2)[0].hypotheses[0][1:]))
+          code=os.environ['TARGET']
+          src=[v for v,where in json.load(open('translations/source.json'))]
+          def protect(x):
+              return re.sub(r'\bDog\b','DogoX',x.replace('catnamed.dog','CATNAMED.DOG'))
+          def restore(x):
+              x=re.sub(r'Dogo\s?X|Dogo-X|Dogox','Dog',x,flags=re.I)
+              return re.sub(r'CATNAMED\.DOG','catnamed.dog',x,flags=re.I)
+          items=[re.split(r'(?<=[.!?])\s+(?=[A-Z])',s) for s in src]
+          strings=sorted(set(sum(items,[])),key=len)
+          table={}
+          for j in range(0,len(strings),32):
+              batch=strings[j:j+32]
+              tokens=[['eng_Latn']+p.encode(protect(s),out_type=str)+['</s>'] for s in batch]
+              out=t.translate_batch(tokens,target_prefix=[[code]]*len(batch),beam_size=2,no_repeat_ngram_size=4,max_decoding_length=max(24,2*max(map(len,tokens))+15))
+              for s,r in zip(batch,out):
+                  table[s]=restore(p.decode(r.hypotheses[0][1:])).strip()
+              print('Progress',j+len(batch),len(strings),flush=True)
+          results=[' '.join(table[v] for v in vs) for vs in items]
+          assert len(results)==len(src)
+          for j in range(0,len(src),8):
+              print('PACK',j,json.dumps(results[j:j+8],ensure_ascii=False))
+          print('DONE',len(results))
           PY
