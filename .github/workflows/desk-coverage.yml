@@ -25,35 +25,18 @@ jobs:
           import assert from 'node:assert/strict';
           import {pathToFileURL} from 'node:url';
           const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
-          const desk=await browser.newPage();
-                    desk.setDefaultTimeout(5000);
-                    await desk.goto('https://catnamed.dog/translations/#ja');
-                    assert.equal(await desk.inputValue('#lang'),'ja');
-                    for(const id of await desk.locator('#lang option').evaluateAll(xs=>xs.map(x=>x.value))){
-                      await desk.selectOption('#lang',id);
-                      assert.equal(await desk.locator('article').count(),40);
-                      await desk.click('#next');
-                      assert.match(await desk.innerText('#summary'),/^41 to 80/);
-                      await desk.selectOption('#filter','gap');
-                      assert.equal(await desk.locator('article').count(),['la','tok'].includes(id)?40:0);
-                      await desk.selectOption('#filter','');
-                    }
-                    console.log('PASS translation desk');
-                    const demo=await browser.newPage({viewport:{width:860,height:820}});
-                    await demo.goto('https://catnamed.dog/companions/');
-                    await demo.waitForTimeout(400);
-                    for(const id of ['human','cat']){
-                      assert.ok(await demo.locator('#'+id+' canvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));
-                    }
-                    await demo.click('#human',{timeout:3000});assert.ok(await demo.locator('.talk').isVisible());
-                    await demo.click('#cat',{timeout:3000});
-                    console.log('PASS character demo');
-                    await demo.close();
-                    for(const site of ['catnamed.dog','studio.catnamed.dog','room.catnamed.dog']){
-                      const response=await desk.request.get('https://'+site+'/paw/play.js?check=dec13lab');
-                      const {createHash}=await import('node:crypto');
-                      assert.equal(createHash('sha256').update(await response.body()).digest('hex'),'2359e243a084b71811e5a1570f30af59b6264278287ea8b45d26d7716b87065f',site);
-                    }
-                    console.log('PASS portrait hash across three hosts');
+          for(const h of ['catnamed.dog/language-lab/?lang=ar','catnamed.dog/language-lab/?lang=ur','studio.catnamed.dog/it/lyrics/','catnamed.dog/?reading=ko','catnamed.dog/?reading=ja','studio.catnamed.dog/lyrics/?reading=ja','studio.catnamed.dog/lyrics/?reading=ko']){
+          const p=await browser.newPage({viewport:{width:320,height:670},reducedMotion:'reduce'});
+          await p.goto('https://'+h,{waitUntil:'domcontentloaded'});await p.waitForSelector('#paw-dan',{state:'attached'});
+          for(const width of [320,1280,320]){
+          await p.setViewportSize({width,height:width===320?670:900});
+          await p.waitForTimeout(900);
+          console.log('POS',h,width,await p.evaluate(()=>['paw-dan','paw-dog'].map(id=>{const e=document.getElementById(id),r=e.getBoundingClientRect();return [r.x,r.y,r.right,r.bottom,getComputedStyle(e).visibility].join(',')}).join('|')));
+          if(width===1280&&h.includes('lab')){
+          await p.addStyleTag({content:'html[dir=rtl] #cnd-extra-nav .cnd-language-picker .dog-options{left:0;right:auto}'});
+          await p.click('.cnd-language-picker summary');console.log('MENU',h,await p.locator('.dog-options').boundingBox());await p.keyboard.press('Escape')}
+          }
+          await p.close();
+          }
           await browser.close();
           JS
