@@ -14,11 +14,11 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            review
             translations
             locale
             paw
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
       - run: |
           node --input-type=module <<'JS'
           import {chromium} from 'playwright';
@@ -38,6 +38,18 @@ jobs:
             await desk.selectOption('#filter','');
           }
           console.log('PASS translation desk');
+          const demo=await browser.newPage({viewport:{width:860,height:820}});
+          await demo.goto(pathToFileURL('review/Daniel-and-Dog.html').href);
+          await demo.waitForTimeout(400);
+          for(const id of ['human','cat']){
+            assert.ok(await demo.locator('#'+id+' canvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)));
+          }
+          let jpeg=(await demo.screenshot({type:'jpeg',quality:82})).toString('base64');
+          for(let s of jpeg.match(/.{1,3000}/g))console.log('IMAGE '+s);
+          await demo.click('#human',{timeout:3000});assert.ok(await demo.locator('.talk').isVisible());
+          await demo.click('#cat',{timeout:3000});
+          console.log('PASS character demo');
+          await demo.close();
           const routes=[];
           for(const l of ['','ar/','es/','fr/','it/','pt/','cs/','hi/','ur/','ru/']){
             for(const part of ['','dog/','dog/vitruvian/'])routes.push('catnamed.dog/'+l+part);
