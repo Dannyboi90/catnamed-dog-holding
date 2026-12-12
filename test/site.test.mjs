@@ -13,8 +13,8 @@ const rtlLocales = new Set(['ar', 'ur']);
 const sourceExtensions = new Set(['.css', '.html', '.js', '.mjs', '.cjs']);
 
 const protectedHashes = new Map([
-  ['paw/play.js', '1463d72917a814af2aacb60c1afc77e88f0e281d2f30b0e0036f9f4d46507e1a'],
-  ['paw/play.css', '0d4ea330c0474040ec2fc64b7d87700f112c5abba1787bd3b9b1ff3c408f291f'],
+  ['paw/play.js', 'dd48a7b5c617c55823b1b7e187206a0b0817f5b07e4ca4a6456ddcf615cf978f'],
+  ['paw/play.css', '1f5908016bb8afd159e5657d2ec196db401d2687ed2e79cafe4c9b4ab345cfe2'],
   ['inside-dogs-head/data.js', '6c3d6209186ac04234b0c4f61d6ec26e50e36010e29b65f61f6170774f970071'],
   ['inside-dogs-head/math/math.js', '0d11e5cfae5880bea4a7234e5242c5cc2550608538c29e46bab44959e189213c']
 ]);
@@ -106,6 +106,16 @@ test('HTML assets resolve and Math has a local favicon', async () => {
       }
     }
   }
+  let companionRoutes = 0;
+  for (const file of files) {
+    const source = await text(file);
+    if (source.includes('/paw/play.js')) {
+      companionRoutes++;
+      assert.match(source, /href="\/paw\/play\.css"><link rel="stylesheet" href="\/paw\/play-a11y\.css">/, file);
+      assert.match(source, /src="\/paw\/play\.js"><\/script><script defer src="\/paw\/play-a11y\.js">/, file);
+    }
+  }
+  assert.equal(companionRoutes, 60);
   for (const locale of editions) {
     const source = await text(mathPath(locale));
     assert.match(source, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/, locale);

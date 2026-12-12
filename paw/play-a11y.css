@@ -1,0 +1,66 @@
+/* Integration safeguards; canonical /paw/play.css remains byte-identical to its source. */
+.paw-menu summary:after{color:var(--cnd-blue-dark,var(--accent,#24427f))}
+.paw-menu>div{border-color:var(--cnd-muted,var(--muted,#4e6078))}
+.paw-menu>div>a{ text-decoration:underline;text-underline-offset:.2em}
+#creations a strong,.paw-models a strong{text-decoration:underline;text-underline-offset:.2em}
+#paw-stage button:focus-visible,#paw-error button:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:2px;
+  box-shadow:0 0 0 6px #17233c
+}
+#paw-stage.paw-focus-safe .actor,#paw-stage.paw-compact .actor{
+  visibility:visible;
+  opacity:0
+}
+#paw-stage .actor:focus-visible{
+  visibility:visible!important;
+  opacity:1!important;
+  outline:3px solid #17233c!important;
+  outline-offset:2px!important;
+  box-shadow:0 0 0 6px #fff!important
+}
+@media(max-width:540px){
+  #paw-stage{
+    position:relative;
+    width:100%;
+    height:auto;
+    left:auto;
+    bottom:auto
+  }
+  #paw-stage .gear{
+    position:relative!important;
+    display:flex;
+    align-items:center;
+    width:max-content;
+    max-width:100%;
+    margin:1rem auto;
+    left:auto!important;
+    right:auto!important;
+    top:auto!important;
+    bottom:auto!important
+  }
+  #paw-stage .tools{
+    position:static!important;
+    left:auto!important;
+    right:auto!important;
+    top:auto!important;
+    bottom:auto!important;
+    transform:none
+  }
+  #paw-stage .actor{
+    visibility:visible;
+    opacity:0
+  }
+  #paw-stage .prop,#paw-stage .talk{
+    visibility:hidden
+  }
+}
+@media(forced-colors:active){
+  #paw-stage button:focus-visible,#paw-error button:focus-visible{
+    outline:3px solid Highlight;
+    box-shadow:none
+  }
+  .paw-menu>div,#paw-stage .gear,#paw-stage .tools{
+    border:2px solid CanvasText
+  }
+}

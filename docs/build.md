@@ -50,4 +50,4 @@ npm run test:e2e
 
 ## What is not built
 
-Do not generate replacement HTML, minified scripts, artwork, token data, or localized copy during release preparation. Source files are the deployed artifacts. Do not edit the `paw/play.js` or `paw/play.css` files unless the owning component has supplied an approved canonical patch.
+Do not generate replacement HTML, minified scripts, artwork, token data, or localized copy during release preparation. Source files are the deployed artifacts. Replace `paw/play.js` or `paw/play.css` only with reviewed canonical bytes recorded in [Shared source manifests](shared-sources.md); never reformat those files locally.

@@ -29,7 +29,7 @@ Preserve these invariants:
 - The public route and artwork URLs.
 - The CNAME and GitHub Pages source configuration.
 - The ten locale directories and their direction tags.
-- The `paw/play.js` and `paw/play.css` protected hashes.
+- The `paw/play.js` and `paw/play.css` hashes in [Shared source manifests](shared-sources.md).
 - The tokenizer data and ten Math copy templates.
 - Content Security Policy and privacy behavior.
 

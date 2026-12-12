@@ -72,6 +72,7 @@ The tokenized language dataset, Math calculation script, ten Math copy templates
 - [Privacy](docs/privacy.md)
 - [Recovery](docs/recovery.md)
 - [Deployment](docs/deployment.md)
+- [Shared source manifests](docs/shared-sources.md)
 
 ## License and assets
 

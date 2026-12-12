@@ -32,7 +32,7 @@ GitHub Pages may serve the root `404.html` when a nonexistent path begins with a
 
 Pages set a restrictive Content Security Policy. Scripts and styles are same-origin, outbound connections are disabled, referrers are not sent, and form or frame submission is disabled.
 
-All interactive demonstrations run in the browser with checked-in data. There is no model endpoint, analytics client, storage adapter, cookie, or service worker.
+All interactive demonstrations run in the browser with checked-in data. There is no model endpoint, analytics client, external storage adapter, cookie, or service worker. The companion persists only its paused, silent, and hidden interface preferences in browser-local storage.
 
 ## Navigation and metadata
 
