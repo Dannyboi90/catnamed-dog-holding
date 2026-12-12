@@ -10,10 +10,7 @@
   outline-offset:2px;
   box-shadow:0 0 0 6px #17233c
 }
-#paw-stage.paw-focus-safe .actor,#paw-stage.paw-compact .actor{
-  visibility:visible;
-  opacity:0
-}
+
 #paw-stage .actor:focus-visible{
   visibility:visible!important;
   opacity:1!important;
@@ -29,42 +26,6 @@
     width:auto!important;
     max-width:none!important;
     overflow-wrap:anywhere
-  }
-  #paw-stage{
-    position:relative;
-    width:100%;
-    height:auto;
-    left:auto;
-    bottom:auto;
-    max-width:100%;
-    overflow-x:clip
-  }
-  #paw-stage .gear{
-    position:relative!important;
-    display:flex;
-    align-items:center;
-    width:max-content;
-    max-width:100%;
-    margin:1rem auto;
-    left:auto!important;
-    right:auto!important;
-    top:auto!important;
-    bottom:auto!important
-  }
-  #paw-stage .tools{
-    position:static!important;
-    left:auto!important;
-    right:auto!important;
-    top:auto!important;
-    bottom:auto!important;
-    transform:none
-  }
-  #paw-stage .actor{
-    visibility:visible;
-    opacity:0
-  }
-  #paw-stage .prop,#paw-stage .talk{
-    visibility:hidden
   }
 }
 @media(forced-colors:active){
