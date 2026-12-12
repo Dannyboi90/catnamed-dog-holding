@@ -2,6 +2,7 @@
 .paw-menu summary:after{color:var(--cnd-blue-dark,var(--accent,#24427f))}
 .paw-menu>div{border-color:var(--cnd-muted,var(--muted,#4e6078))}
 .paw-menu:not([open])>div{display:none!important}
+.paw-menu>div[hidden]{display:none!important}
 .paw-menu>div>a{ text-decoration:underline;text-underline-offset:.2em}
 #creations a strong,.paw-models a strong{text-decoration:underline;text-underline-offset:.2em}
 #paw-stage button:focus-visible,#paw-error button:focus-visible{

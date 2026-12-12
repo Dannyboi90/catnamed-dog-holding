@@ -12,6 +12,10 @@
   const pageLanguage = () => document.documentElement.lang.split('-')[0];
 
   const menus = [...document.querySelectorAll('details.paw-menu')];
+  function syncMenu(menu) {
+    const panel = menu.querySelector(':scope > div');
+    if (panel) panel.hidden = !menu.open;
+  }
   function placeMenu(menu) {
     if (!menu.open || innerWidth > 540) return;
     const summary = menu.querySelector('summary');
@@ -21,9 +25,28 @@
     );
   }
   menus.forEach(menu => {
-    menu.addEventListener('toggle', () => placeMenu(menu));
+    const panel = menu.querySelector(':scope > div');
+    menu.querySelector('summary')?.addEventListener('click', () => {
+      if (panel) panel.hidden = menu.open;
+    }, true);
+    syncMenu(menu);
+    menu.addEventListener('toggle', () => syncMenu(menu), true);
+    menu.addEventListener('toggle', () => {
+      syncMenu(menu);
+      placeMenu(menu);
+      requestAnimationFrame(() => syncMenu(menu));
+    });
     placeMenu(menu);
   });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    menus.forEach(menu => {
+      if (menu.open) {
+        const panel = menu.querySelector(':scope > div');
+        if (panel) panel.hidden = true;
+      }
+    });
+  }, true);
   addEventListener('resize', () => menus.forEach(placeMenu));
   addEventListener('scroll', () => menus.forEach(placeMenu), { passive: true });
 
