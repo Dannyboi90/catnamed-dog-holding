@@ -5,7 +5,7 @@ const inCi = Boolean(process.env.CI);
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: false,
-  snapshotPathTemplate: './e2e/visual-baselines/{arg}{ext}',
+  snapshotPathTemplate: `./e2e/visual-baselines/${process.platform}/{arg}{ext}`,
   workers: inCi ? 1 : undefined,
   retries: inCi ? 2 : 0,
   reporter: inCi ? [['html', { open: 'never' }], ['github']] : 'list',

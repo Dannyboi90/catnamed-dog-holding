@@ -51,7 +51,7 @@ The suite contains 708 engine-tagged checks:
 - Meet Dog, Vitruvian, Math, tokenizer, memory, disclosure, and native-dialog behavior.
 - Reflow checks at 320, 375, 390, 430, 768, 1024, 1440, and 1920 pixels plus landscape phone dimensions.
 - Arabic, Hindi, Urdu, Russian, and Italian direction and localization behavior.
-- Two Chromium visual baselines: the home page and Arabic Vitruvian page.
+- Two Chromium visual baselines per supported development platform: the home page and Arabic Vitruvian page.
 
 All three Playwright engines are installed in CI with `npx playwright install --with-deps`. Local runs require matching browser binaries. WebKit follows the macOS Safari keyboard preference for Option plus Tab when navigating links by keyboard; the test uses that engine-specific sequence.
 
@@ -68,4 +68,4 @@ Automated checks do not replace visual or assistive-technology review. Before re
 
 ## Baseline updates
 
-Run `npm run test:e2e:visual -- --update-snapshots` only after a visual change has been reviewed. Commit the resulting platform-neutral PNG files in `e2e/visual-baselines/`.
+Run `npm run test:e2e:visual -- --update-snapshots` only after a visual change has been reviewed. Commit the resulting platform-specific PNG files under `e2e/visual-baselines/<platform>/`. Visual captures wait for fonts and exclude the dynamic companion and its reserved spacer.

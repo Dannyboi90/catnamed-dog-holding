@@ -25,7 +25,9 @@
     width:100%;
     height:auto;
     left:auto;
-    bottom:auto
+    bottom:auto;
+    max-width:100%;
+    overflow-x:clip
   }
   #paw-stage .gear{
     position:relative!important;
