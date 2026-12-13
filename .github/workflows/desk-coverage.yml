@@ -25,33 +25,15 @@ jobs:
           import assert from 'node:assert/strict';
           import {pathToFileURL} from 'node:url';
           const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
-          const routes=[];
-                              for(const l of ['']){
-                                for(const part of ['','dog/','dog/vitruvian/'])routes.push('catnamed.dog/'+l+part);
-                                for(const part of ['inside-dogs-head/','inside-dogs-head/math/'])routes.push('catnamed.dog/'+part+l);
-                                routes.push('room.catnamed.dog/'+l);
-                                for(const part of ['','dress-your-pet/','lyrics/'])routes.push('studio.catnamed.dog/'+l+part);
-                              }
-                              
-          const p=await browser.newPage({viewport:{width:1200,height:824}});
-          const missing=new Set();
-          for(const host of routes){
-           await p.goto('https://'+host+'?reading=de',{waitUntil:'domcontentloaded'});
-           await p.waitForFunction(()=>window.cndReadingData);
-           await p.waitForTimeout(550);
-           const a=await p.evaluate(()=>{
-           const d=window.cndReadingData,seen=new Set([...d.src,...d.dict.de]);
-           const misses=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-           while(w.nextNode()){
-           const x=w.currentNode.parentElement;
-           if(x.closest('script,style,svg,canvas,template,.dog-options,.reading-note,.locale-picker,pre,code,[translate=no]')||!x.getClientRects().length)continue;
-           const s=w.currentNode.textContent.trim().replace(/\s+/g,' ');
-           if(!seen.has(s)&&/[A-Za-z]{2}/.test(s))misses.push(s);
-           }
-           return [document.title,misses,document.querySelector('.dog-options a[data-reading="tr"]')?.href];
-           });
-           console.log('PAGE',host,a[0],a[2]);
-           for(const s of a[1])if(!missing.has(s)){missing.add(s);console.log('GAP',JSON.stringify(s.slice(0,220)))}
-          }
+          const p=await browser.newPage({viewport:{width:730,height:610}});
+          for(const [i,url] of ["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Star-Wars-aurek-besh-alphabet-chart.svg/960px-Star-Wars-aurek-besh-alphabet-chart.svg.png#","https://www.typeroom.eu/sites/default/files/uploaded/2019-02-26/GFX_WakandanFont_Plain_MARVEL.png#","https://files.blogfonts.com/w/888/183888/img/0-charmap-wakanda-forever.png#"].entries()){
+          try{
+          const r=await p.request.get(url,{timeout:9000});
+          if(!r.ok()||!r.headers()['content-type']?.startsWith('image/')){console.log('FAIL',i,r.status());continue}
+          const src='data:'+r.headers()['content-type'].split(';')[0]+';base64,'+(await r.body()).toString('base64');
+          await p.setContent('<style>*{margin:0}img{object-fit:contain;width:100vw;height:100vh;}</style><img>');
+          await p.evaluate(async s=>{const img=document.querySelector('img');img.src=s;await img.decode()},src);
+          for(const chunk of (await p.screenshot({type:'jpeg',quality:77})).toString('base64').match(/.{1,2800}/g))console.log('LETTER'+i,chunk)
+          }catch(e){console.log('FAIL',i,e.message.slice(0,80))}}
           await browser.close();
           JS
