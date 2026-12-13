@@ -13,7 +13,7 @@ const rtlLocales = new Set(['ar', 'ur']);
 const sourceExtensions = new Set(['.css', '.html', '.js', '.mjs', '.cjs']);
 
 const protectedHashes = new Map([
-  ['paw/play.js', 'c99650bdb87325cb31d38ab6bb7d08b46eb19fdf38f1220d968a7c97265f9e0f'],
+  ['paw/play.js', '263942e5728a2c39f254c9ab5db7d0f4763495ab9202088816fc79d88fe8b6f6'],
   ['paw/play.css', '1f5908016bb8afd159e5657d2ec196db401d2687ed2e79cafe4c9b4ab345cfe2'],
   ['inside-dogs-head/data.js', '6c3d6209186ac04234b0c4f61d6ec26e50e36010e29b65f61f6170774f970071'],
   ['inside-dogs-head/math/math.js', '0d11e5cfae5880bea4a7234e5242c5cc2550608538c29e46bab44959e189213c']
@@ -115,7 +115,7 @@ test('HTML assets resolve and Math has a local favicon', async () => {
       assert.match(source, /src="\/paw\/play\.js"><\/script><script defer src="\/paw\/play-a11y\.js">/, file);
     }
   }
-  assert.equal(companionRoutes, 62);
+  assert.equal(companionRoutes, 72);
   for (const locale of editions) {
     const source = await text(mathPath(locale));
     assert.match(source, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/, locale);
@@ -242,4 +242,26 @@ test('protected and shared content hashes remain consistent', async () => {
     assert.match(source, /href="\/dog\/vitruvian\/folio\.css"/, locale);
   }
   assert.ok(folio.length > 10_000);
+});
+
+test('translated homepages work before scripts load', async () => {
+  const scripts = await text('locale/readings-v1.js');
+  const {dict} = JSON.parse(scripts.slice(scripts.indexOf('=')+1).trim().replace(/;$/, ''));
+  const english = await text('index.html');
+  assert.equal(Object.keys(dict).length, 10);
+  for (const [id, strings] of Object.entries(dict)) {
+    const url = 'https://catnamed.dog/' + id.toLowerCase() + '/';
+    const source = await text(id.toLowerCase() + '/index.html');
+    assert.ok(english.includes('hreflang="' + id + '" href="' + url + '"'));
+    assert.ok(source.includes('<html lang="' + id + '" dir="' + (id === 'fa' ? 'rtl' : 'ltr') + '"'));
+    assert.ok(source.includes('<link rel="canonical" href="' + url + '">'));
+    assert.ok(source.includes('href="' + url + '" aria-current="page"'));
+    const hero = source.match(/<h1 id="hero-title">(.*?)<\/h1>/s)[1].replace(/<\/?span>/g,'');
+    assert.equal(hero, strings[212]);
+    assert.equal((source.match(/<li data-edition-link>/g)||[]).length,10);
+    const data = source.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1];
+    assert.ok(source.includes('sha256-' + createHash('sha256').update(data).digest('base64')));
+    assert.ok(source.includes('https://room.catnamed.dog/?reading='+id+'"'));
+    assert.ok(source.includes('https://studio.catnamed.dog/?reading='+id+'"'));
+  }
 });
