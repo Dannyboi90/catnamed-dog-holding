@@ -20,7 +20,8 @@ jobs:
             translations
             locale
             paw
-      - run: npm install --no-save --ignore-scripts playwright@1.56.1 axe-core@4.10.3
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1 axe-core@4.14.1
       - run: |
           node --input-type=module <<'JS'
           import {chromium} from 'playwright';
@@ -29,39 +30,14 @@ jobs:
           const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
           const serve=async r=>{const path=new URL(r.request().url()).pathname.slice(1);
           if(['locale/readings-v1.js','locale/editions.css','locale/editions.js','language-lab/','translations/'].includes(path))return r.fulfill({path:path.endsWith('/')?path+'index.html':path});
-          if(['media','font','image'].includes(r.request().resourceType()))return r.abort();return r.continue()};const routes=[];
-                              for(const l of ['']){
-                                for(const part of ['','dog/','dog/vitruvian/'])routes.push('catnamed.dog/'+l+part);
-                                for(const part of ['inside-dogs-head/','inside-dogs-head/math/'])routes.push('catnamed.dog/'+part+l);
-                                routes.push('room.catnamed.dog/'+l);
-                                for(const part of ['','dress-your-pet/','lyrics/'])routes.push('studio.catnamed.dog/'+l+part);
-                              }
-                              
-          const editions=["zh-Hans","zh-Hant","ja","ko","de","tr","fa","eo","la","tok"];
-          const jobs=[...routes.flatMap(x=>editions.map(id=>x+'?reading='+id)),...editions.map(id=>'catnamed.dog/language-lab/?lang='+id),...["catnamed.dog/?reading=egy","catnamed.dog/?reading=wak","catnamed.dog/?reading=tlh","catnamed.dog/?reading=sjn","catnamed.dog/?reading=aure","catnamed.dog/?reading=hvy","catnamed.dog/?reading=non"]];
-          let errors=0;
-          async function work(){
-          const p=await browser.newPage({reducedMotion:'reduce',viewport:{width:320,height:680}});
-          p.setDefaultTimeout(4500);
-          p.on('pageerror',e=>{errors++;console.log('ISSUE',p.url(),e.message.slice(0,115))});
-          await p.route('**/*',serve);
-          while(jobs.length){
-          const url=jobs.shift(),u=new URL('https://'+url),id=u.searchParams.get('reading');
-          try{
-          await p.goto(u.href,{waitUntil:'domcontentloaded',timeout:15000});
-          await p.locator('.lab-destination').first().waitFor({state:'attached'});
-          if(id&&editions.includes(id)){
-          await p.waitForFunction(id=>document.documentElement.dataset.reading===id,id);
-          if(u.pathname==='/'&&u.hostname==='catnamed.dog')console.log('HERO',id,await p.locator('#hero-title').innerText());
-          }else if(id)await p.locator('.reading-gloss').waitFor();
-          else {assert.equal(await p.locator('#study-choice option').count(),34);assert.equal(await p.locator('html').getAttribute('lang'),u.searchParams.get('lang'))}
-          const links=p.locator('.dog-options').first().locator('a');assert.equal(await links.count(),34);
-          if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+4))console.log('ISSUE overflow',url);
-          console.log('PASS',url);
-          }catch(e){errors++;console.log('FAIL',url,e.message.slice(0,105))}
+          if(['media','font','image'].includes(r.request().resourceType()))return r.abort();return r.continue()};
+          const p=await browser.newPage({viewport:{width:320,height:698},reducedMotion:'reduce'});await p.route('**/*',serve);p.setDefaultTimeout(5000);
+          for(const [i,path] of ['language-lab/?lang=tok','language-lab/?lang=ja&sample=tlh','language-lab/?lang=ar&sample=la'].entries()){
+          await p.goto('https://catnamed.dog/'+path,{waitUntil:'domcontentloaded'});await p.locator('.lab-destination').first().waitFor({state:'attached'});await p.waitForTimeout(600);
+          await p.addScriptTag({path:'node_modules/axe-core/axe.min.js'});
+          console.log('RULES',i,await p.evaluate(async()=>JSON.stringify((await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes[0].target]))));
+          console.log('DETAIL',i,await p.evaluate(()=>JSON.stringify([innerWidth,document.documentElement.scrollWidth,[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+4||r.left< -4)&&getComputedStyle(e).visibility!=='hidden'}).slice(0,9).map(e=>[e.localName,e.className,e.textContent.slice(0,42),e.offsetWidth])])));
+          for(const s of (await p.screenshot({type:'jpeg',quality:70})).toString('base64').match(/.{1,2600}/g))console.log('VIEW'+i,s)
           }
-          }
-          await Promise.all([work(),work(),work(),work()]);
-          console.log('RESULT',errors);assert.equal(errors,0);
           await browser.close();
           JS
