@@ -26,7 +26,7 @@ jobs:
           import {pathToFileURL} from 'node:url';
           const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
           const p=await browser.newPage({viewport:{width:730,height:610}});
-          for(const [i,url] of ["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Star-Wars-aurek-besh-alphabet-chart.svg/960px-Star-Wars-aurek-besh-alphabet-chart.svg.png#","https://www.typeroom.eu/sites/default/files/uploaded/2019-02-26/GFX_WakandanFont_Plain_MARVEL.png#","https://files.blogfonts.com/w/888/183888/img/0-charmap-wakanda-forever.png#"].entries()){
+          for(const [i,url] of ["https://sundavr6.files.wordpress.com/2018/08/tumblr_lyyap1sp0B1qkn0qoo2_640.jpg?w=550#","https://i.etsystatic.com/25131641/r/il/544495/6113096247/il_794xN.6113096247_94zu.jpg#","https://vignette.wikia.nocookie.net/the-star-wars-archives/images/d/dd/Dh_aurebesh-1-.jpg/revision/latest?cb=20170831163612#"].entries()){
           try{
           const r=await p.request.get(url,{timeout:9000});
           if(!r.ok()||!r.headers()['content-type']?.startsWith('image/')){console.log('FAIL',i,r.status());continue}
