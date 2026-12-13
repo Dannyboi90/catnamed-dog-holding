@@ -12,9 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: f51436e67a71a8db251acc3c2a51a67e98922d3b
           persist-credentials: false
           sparse-checkout: |
-            review
+            language-lab
+            companions
             translations
             locale
             paw
@@ -25,15 +27,41 @@ jobs:
           import assert from 'node:assert/strict';
           import {pathToFileURL} from 'node:url';
           const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
-          const p=await browser.newPage({viewport:{width:730,height:610}});
-          for(const [i,url] of ["https://sundavr6.files.wordpress.com/2018/08/tumblr_lyyap1sp0B1qkn0qoo2_640.jpg?w=550#","https://i.etsystatic.com/25131641/r/il/544495/6113096247/il_794xN.6113096247_94zu.jpg#","https://vignette.wikia.nocookie.net/the-star-wars-archives/images/d/dd/Dh_aurebesh-1-.jpg/revision/latest?cb=20170831163612#"].entries()){
+          const serve=async r=>{const path=new URL(r.request().url()).pathname.slice(1);
+          if(['locale/readings-v1.js','locale/editions.css','locale/editions.js','language-lab/','translations/'].includes(path))return r.fulfill({path:path.endsWith('/')?path+'index.html':path});
+          if(['media','font','image'].includes(r.request().resourceType()))return r.abort();return r.continue()};const routes=[];
+                              for(const l of ['']){
+                                for(const part of ['','dog/','dog/vitruvian/'])routes.push('catnamed.dog/'+l+part);
+                                for(const part of ['inside-dogs-head/','inside-dogs-head/math/'])routes.push('catnamed.dog/'+part+l);
+                                routes.push('room.catnamed.dog/'+l);
+                                for(const part of ['','dress-your-pet/','lyrics/'])routes.push('studio.catnamed.dog/'+l+part);
+                              }
+                              
+          const editions=["zh-Hans","zh-Hant","ja","ko","de","tr","fa","eo","la","tok"];
+          const jobs=[...routes.flatMap(x=>editions.map(id=>x+'?reading='+id)),...editions.map(id=>'catnamed.dog/language-lab/?lang='+id),...["catnamed.dog/?reading=egy","catnamed.dog/?reading=wak","catnamed.dog/?reading=tlh","catnamed.dog/?reading=sjn","catnamed.dog/?reading=aure","catnamed.dog/?reading=hvy","catnamed.dog/?reading=non"]];
+          let errors=0;
+          async function work(){
+          const p=await browser.newPage({reducedMotion:'reduce',viewport:{width:320,height:680}});
+          p.setDefaultTimeout(4500);
+          p.on('pageerror',e=>{errors++;console.log('ISSUE',p.url(),e.message.slice(0,115))});
+          await p.route('**/*',serve);
+          while(jobs.length){
+          const url=jobs.shift(),u=new URL('https://'+url),id=u.searchParams.get('reading');
           try{
-          const r=await p.request.get(url,{timeout:9000});
-          if(!r.ok()||!r.headers()['content-type']?.startsWith('image/')){console.log('FAIL',i,r.status());continue}
-          const src='data:'+r.headers()['content-type'].split(';')[0]+';base64,'+(await r.body()).toString('base64');
-          await p.setContent('<style>*{margin:0}img{object-fit:contain;width:100vw;height:100vh;}</style><img>');
-          await p.evaluate(async s=>{const img=document.querySelector('img');img.src=s;await img.decode()},src);
-          for(const chunk of (await p.screenshot({type:'jpeg',quality:77})).toString('base64').match(/.{1,2800}/g))console.log('LETTER'+i,chunk)
-          }catch(e){console.log('FAIL',i,e.message.slice(0,80))}}
+          await p.goto(u.href,{waitUntil:'domcontentloaded',timeout:15000});
+          await p.locator('.lab-destination').first().waitFor({state:'attached'});
+          if(id&&editions.includes(id)){
+          await p.waitForFunction(id=>document.documentElement.dataset.reading===id,id);
+          if(u.pathname==='/'&&u.hostname==='catnamed.dog')console.log('HERO',id,await p.locator('#hero-title').innerText());
+          }else if(id)await p.locator('.reading-gloss').waitFor();
+          else {assert.equal(await p.locator('#study-choice option').count(),34);assert.equal(await p.locator('html').getAttribute('lang'),u.searchParams.get('lang'))}
+          const links=p.locator('.dog-options').first().locator('a');assert.equal(await links.count(),34);
+          if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+4))console.log('ISSUE overflow',url);
+          console.log('PASS',url);
+          }catch(e){errors++;console.log('FAIL',url,e.message.slice(0,105))}
+          }
+          }
+          await Promise.all([work(),work(),work(),work()]);
+          console.log('RESULT',errors);assert.equal(errors,0);
           await browser.close();
           JS
