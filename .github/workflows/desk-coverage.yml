@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f51436e67a71a8db251acc3c2a51a67e98922d3b
+          ref: 40474b95775821f22f00b5beb1644aa36bb9136a
           persist-credentials: false
           sparse-checkout: |
             language-lab
@@ -20,6 +20,7 @@ jobs:
             translations
             locale
             paw
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
       - run: npm install --no-save --ignore-scripts playwright@1.56.1 axe-core@4.10.3
       - run: |
           node --input-type=module <<'JS'
@@ -32,7 +33,7 @@ jobs:
           if(['media','font','image'].includes(r.request().resourceType()))return r.abort();return r.continue()};
           const p=await browser.newPage({viewport:{width:320,height:698},reducedMotion:'reduce'});await p.route('**/*',serve);p.setDefaultTimeout(5000);
           for(const [i,path] of ['inside-dogs-head/?reading=la','language-lab/?lang=fa&sample=wak','?reading=tr','language-lab/?lang=ja&sample=tlh','?reading=aure','inside-dogs-head/math/?reading=eo','?reading=tok'].entries()){
-          await p.goto('https://catnamed.dog/'+path,{waitUntil:'domcontentloaded'});await p.locator('.lab-destination').first().waitFor({state:'attached'});await p.waitForTimeout(600);
+          await p.goto('https://catnamed.dog/'+path,{waitUntil:'domcontentloaded'});await p.locator('.lab-destination').first().waitFor({state:'attached'});await p.waitForTimeout(650);
           console.log('DETAIL',i,await p.evaluate(()=>JSON.stringify([innerWidth,document.documentElement.scrollWidth,[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+4||r.left< -4)&&getComputedStyle(e).visibility!=='hidden'}).slice(0,9).map(e=>[e.localName,e.className,e.textContent.slice(0,42),e.offsetWidth])])));
           for(const s of (await p.screenshot({type:'jpeg',quality:70})).toString('base64').match(/.{1,2600}/g))console.log('VIEW'+i,s)
           }
