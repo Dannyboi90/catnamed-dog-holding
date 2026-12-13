@@ -12,9 +12,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: abef101642ae7c4b1bf206783db797c5f4ab6251
           persist-credentials: false
           sparse-checkout: |
-            review
+            tools
+            language-lab
+            companions
+            tr
+            de
+            ja
+            ko
+            fa
+            zh-hans
+            zh-hant
+            la
+            tok
+            eo
             translations
             locale
             paw
@@ -26,25 +39,62 @@ jobs:
           import assert from 'node:assert/strict';
           import {pathToFileURL} from 'node:url';
           const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
-          const site='https://catnamed.dog/';
-          const ids=['tr','de','zh-Hans','zh-Hant','ja','ko','eo','fa','la','tok'];
-          const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
-          page.setDefaultTimeout(6000);
-          const logs=[];
-          page.on('pageerror',e=>console.log('ISSUE',e.message.slice(0,90)));
+          const ids=["zh-Hans","zh-Hant","ja","ko","de","tr","fa","eo","la","tok"],labels={"zh-Hans":["她叫 Dog。","嗨，我是 Daniel！"],"zh-Hant":["她叫 Dog。","嗨，我是 Daniel！"],"ja":["この子の名前は Dog です。","こんにちは、Daniel です！"],"ko":["이 아이의 이름은 Dog예요.","안녕하세요, Daniel이에요!"],"de":["Sie heißt Dog.","Hallo, ich bin Daniel!"],"tr":["Onun adı Dog.","Merhaba, ben Daniel!"],"fa":["اسم او داگ است.","سلام، من دنیلم!"],"eo":["Ŝia nomo estas Dog.","Saluton, mi estas Daniel!"],"la":["Nomen ei est Dog.","Salve! Daniel sum."],"tok":["nimi ona li soweli To.","toki! mi jan Tanije!"]};
+          const home='https://catnamed.dog/';
+          const override=async route=>{
+           const u=new URL(route.request().url()),p=u.pathname.slice(1),host=u.hostname;
+           if(host==='catnamed.dog'&&(!p||p==='companions/'||ids.some(id=>id.toLowerCase()+'/'===p)))return route.fulfill({path:p+'index.html'});
+           if(['paw/play.js','locale/editions.js','locale/editions.css'].includes(p))return route.fulfill({path:p});
+           if(route.request().resourceType()==='media')return route.abort();
+           return route.continue()
+          };
+          await import('./tools/publish-homepages.mjs');
+          const {execFileSync}=await import('node:child_process');
+          execFileSync('git',['diff','--quiet','--','*.html'],{stdio:'inherit'});
+          const route=async p=>{await p.route('**/*',override);};
+          const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+          const plain=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:674}});
+          let failures=0;
+          p.on('pageerror',e=>{failures++;console.log('ISSUE',p.url(),e.message.slice(0,150))});
+          p.setDefaultTimeout(6500);plain.setDefaultTimeout(6500);
+          await route(p);await route(plain);
+          async function shot(key){for(let x of (await p.screenshot({type:'jpeg',quality:72})).toString('base64').match(/.{1,2600}/g))console.log('SHOT'+key,x)}
           for(const id of ids){
-          const r=await page.request.get(site+id.toLowerCase()+'/'); console.log('DIRECT',id,r.status());
-          await page.goto(site+'?reading='+id,{waitUntil:'domcontentloaded'});
-          try{await page.waitForFunction(id=>document.documentElement.dataset.reading===id,id);
-          console.log('RENDER',id,await page.title(),await page.getAttribute('html','lang'),await page.getAttribute('link[rel=canonical]','href'),await page.innerText('#hero-title'));
-          }catch(e){console.log('FAIL',id,e.message.slice(0,90))}
+           const dest=home+id.toLowerCase()+'/';
+           try{
+           const r=await plain.goto(dest,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200);
+           assert.equal(await plain.getAttribute('html','lang'),id);
+           assert.equal(await plain.getAttribute('link[rel="canonical"]','href'),dest);
+           assert.equal((await plain.textContent('#hero-title')).trim(),labels[id][0]);
+           assert.equal(await plain.locator('.cnd-language-picker a').count(),20);
+           await p.goto(dest,{waitUntil:'domcontentloaded'});await p.locator('.lab-destination').waitFor();
+           assert.equal(await p.locator('.dog-options a').count(),34);
+           assert.equal(await p.locator('.dog-options a[aria-current=page]').getAttribute('data-reading'),id);
+           assert.equal(await p.locator('.lab-destination').getAttribute('lang'),id);
+           assert.equal(await p.locator('.dog-options a[data-reading=tr]').getAttribute('href'),home+'tr/');
+           await p.locator('#paw-dan').click();
+           assert.equal(await p.locator('#paw-stage .talk').innerText(),labels[id][1]);
+           assert.equal(await p.locator('#paw-stage .talk').getAttribute('lang'),id);
+           if(id==='tr'||id==='fa'||id==='ja')await shot(id);
+           assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+           const links=await p.locator('#creations a').evaluateAll(els=>els.map(e=>new URL(e.href).searchParams.get('reading')));
+           assert.ok(links.length===9&&links.every(x=>x===id));
+           console.log('PASS',id);
+           }catch(e){failures++;console.log('FAIL',id,e.message.slice(0,210))}
           }
-          for(const host of ['catnamed.dog/','catnamed.dog/inside-dogs-head/','room.catnamed.dog/','studio.catnamed.dog/']){
-          await page.goto('https://'+host,{waitUntil:'domcontentloaded'});
-          const menu=page.locator('details:visible').filter({has:page.locator('.dog-options')}).first();await menu.locator('summary').click();
-          console.log('VISIBLE',host,await menu.evaluate(d=>{const m=d.querySelector('.dog-options'),b=m.getBoundingClientRect();return JSON.stringify([m.scrollHeight,m.clientHeight,[...m.querySelectorAll('a')].filter(a=>{const r=a.getBoundingClientRect();return r.top>=b.top&&r.bottom<=b.bottom}).map(a=>a.innerText)])}));
-          await menu.locator('[data-reading=tr]').click();await page.waitForFunction(()=>document.documentElement.dataset.reading==='tr');
-          console.log('PASS',host,page.url(),(await page.locator('body').innerText()).slice(0,170).replaceAll('\n',' '));}
-          const p=await browser.newPage({javaScriptEnabled:false});await p.goto(site+'?reading=tr');console.log('NOSCRIPT',await p.title(),await p.locator('.cnd-language-picker a').count());
+          for(const host of ['catnamed.dog/','catnamed.dog/inside-dogs-head/','room.catnamed.dog/','studio.catnamed.dog/','catnamed.dog/language-lab/?lang=fa']){
+           try{
+           await p.goto('https://'+host,{waitUntil:'domcontentloaded'});await p.locator('.lab-destination').first().waitFor({state:'attached'});
+           const menu=p.locator('details:visible').filter({has:p.locator('.dog-options')}).first();await menu.locator('summary').click();await p.waitForTimeout(250);
+           if(host==='catnamed.dog/')await shot('menu');
+           console.log('VISIBLE',host,await menu.evaluate(d=>{const m=d.querySelector('.dog-options'),b=m.getBoundingClientRect();return JSON.stringify([m.scrollHeight,m.clientHeight,[...m.querySelectorAll('a')].filter(a=>{const r=a.getBoundingClientRect();return r.top>=b.top&&r.bottom<=b.bottom}).map(a=>a.innerText)])}));
+           await menu.locator('[data-reading=tr]').click();
+           if(host.includes('language-lab'))await p.waitForFunction(()=>document.documentElement.lang==='tr');
+           else await p.waitForFunction(()=>document.documentElement.dataset.reading==='tr');
+           if(host==='catnamed.dog/')assert.equal(p.url(),home+'tr/');
+           console.log('PASS',host,p.url());
+           }catch(e){failures++;console.log('FAIL',host,e.message.slice(0,180))}
+          }
+          console.log('RESULT',failures);assert.equal(failures,0);
           await browser.close();
           JS
