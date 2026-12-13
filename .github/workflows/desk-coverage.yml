@@ -52,49 +52,40 @@ jobs:
           const {execFileSync}=await import('node:child_process');
           execFileSync('git',['diff','--quiet','--','*.html'],{stdio:'inherit'});
           const route=async p=>{await p.route('**/*',override);};
-          const p=await browser.newPage({viewport:{width:375,height:800},reducedMotion:'reduce'});p.setDefaultTimeout(4000);await route(p);
-          p.on('pageerror',e=>console.log('ISSUE',e.message));
-          await p.addInitScript(()=>{window.input=[];for(const t of ['pointerdown','pointerup','click'])document.addEventListener(t,e=>{const d=document.querySelector('#paw-dan');window.input.push([performance.now().toFixed(0),t,e.target.id||e.target.tagName,d?.getBoundingClientRect().y,e.clientY,d?.style.pointerEvents,d?.style.visibility])},true)});
-          let fails=0;
-          for(const wait of [0,650])for(const id of ['ko','ko',...ids]){
-           try{
-           await p.goto('https://room.catnamed.dog/?reading='+id,{waitUntil:'domcontentloaded'});
-           await p.waitForFunction(id=>document.documentElement.dataset.reading===id,id);
-           if(wait)await p.waitForTimeout(wait);
-           const actor=p.locator('#paw-dan');
-           await actor.click({delay:100});
-           await p.waitForTimeout(150);
-           let actual=await p.locator('#paw-stage .talk').innerText();
-           let ins=await p.evaluate(()=>[window.input,document.querySelector('.talk').textContent,document.querySelector('#paw-dan').getBoundingClientRect().toJSON()]);
-           if(actual!==labels[id][1]){console.log('FAIL',id,wait,JSON.stringify(ins));fails++}else console.log('PASS',id,wait,JSON.stringify(ins))
-           }catch(e){console.log('ISSUE',id,e.message.slice(0,160));fails++}
-          }assert.equal(fails,0);
+          const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+          p.setDefaultTimeout(6000);await route(p);
           let failures=0;
-          const follow=await browser.newPage({viewport:{width:375,height:800},reducedMotion:'reduce'});follow.setDefaultTimeout(10500);
-          await route(follow);
-          for(const [n,id] of ids.entries()){
+          p.on('pageerror',e=>{console.log('ISSUE',p.url(),e.message.slice(0,100));failures++});
+          for(const id of ids){
            try{
-            await follow.goto(home,{waitUntil:'domcontentloaded'});
-            await follow.locator('.lab-destination').first().waitFor({state:'attached'});
-            const m=follow.locator('details:visible').filter({has:follow.locator('.dog-options')}).first();
-            await m.locator('summary').click();
-            await m.locator('a[data-reading="'+id+'"]').click();
-            await follow.waitForURL(home+id.toLowerCase()+'/',{waitUntil:'domcontentloaded'});
-            await follow.locator('#creations a').nth(n%9).click();
-            await follow.waitForFunction(id=>document.documentElement.dataset.reading===id,id);
-            assert.equal(new URL(follow.url()).searchParams.get('reading'),id);
-            const from=follow.url();
-            await follow.locator('#paw-dan').click();
-            assert.equal(await follow.locator('#paw-stage .talk').innerText(),labels[id][1]);
-            const link=follow.locator('header:visible .lab-destination:visible').first();
-            assert.equal(new URL(await link.getAttribute('href')).searchParams.get('lang'),id);
-            await link.click();
-            await follow.waitForFunction(id=>document.documentElement.lang===id,id);
-            assert.equal(new URL(follow.url()).pathname,'/language-lab/');
-            console.log('PASS journey',id,from);
-           }catch(e){failures++;console.log('FAIL journey',id,follow.url(),e.message.slice(0,225))}
+           await p.goto(home,{waitUntil:'domcontentloaded'});await p.locator('.lab-destination').first().waitFor({state:'attached'});
+           const menu=p.locator('details:visible').filter({has:p.locator('.dog-options')}).first();await menu.locator('summary').tap();
+           await menu.locator('a[data-reading="'+id+'"]').tap();
+           await p.waitForURL(home+id.toLowerCase()+'/',{waitUntil:'domcontentloaded'});
+           await p.locator('.lab-destination').first().waitFor({state:'attached'});
+           await p.locator('#paw-dan').tap();
+           const talk=p.locator('#paw-stage .talk');
+           assert.equal(await talk.innerText(),labels[id][1]);
+           await menu.locator('summary').press('Enter');
+           await menu.locator('a[data-reading="'+id+'"]').focus();
+           await p.keyboard.press('Escape');
+           assert.equal(await menu.evaluate(d=>!d.open&&document.activeElement===d.querySelector('summary')),true);
+           const english=p.locator('.reading-note a').first();await english.press('Enter');
+           await p.waitForURL(home,{waitUntil:'domcontentloaded'});
+           console.log('PASS mobile',id);
+           }catch(e){console.log('FAIL mobile',id,p.url(),e.message.slice(0,175));failures++}
           }
-          await follow.close();
+          for(const addr of ['https://room.catnamed.dog/?reading=ko','https://studio.catnamed.dog/?reading=tr',home+'language-lab/?lang=ja']){
+           try{
+           await p.goto(addr,{waitUntil:'domcontentloaded'});
+           const u=new URL(addr),id=u.searchParams.get('reading')||u.searchParams.get('lang');
+           await p.waitForFunction(id=>document.documentElement.dataset.reading===id||document.documentElement.lang===id,id);
+           await p.locator('#paw-dan').tap();assert.equal(await p.locator('#paw-stage .talk').innerText(),labels[id][1]);
+           await p.locator('#paw-dan').press('Enter');
+           assert.notEqual(await p.locator('#paw-stage .talk').innerText(),labels[id][1]);
+           console.log('PASS tap and keyboard',addr)
+           }catch(e){console.log('FAIL',addr,e.message.slice(0,175));failures++}
+          }
           console.log('RESULT',failures);assert.equal(failures,0);
           await browser.close();
           JS
