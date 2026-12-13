@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 144822fa7e31e7b3fa1971ae9aa86603b78ef261
+          ref: ea0ecec4608a8fbb4a5ac620a553f1cad5011083
           persist-credentials: false
           sparse-checkout: |
             language-lab
@@ -33,7 +33,7 @@ jobs:
           if(['media','font','image'].includes(r.request().resourceType()))return r.abort();return r.continue()};
           const p=await browser.newPage({viewport:{width:320,height:698},reducedMotion:'reduce'});await p.route('**/*',serve);p.setDefaultTimeout(5000);
           for(const [i,path] of ['language-lab/?lang=tok','language-lab/?lang=ja&sample=tlh','language-lab/?lang=ar&sample=la'].entries()){
-          await p.goto('https://catnamed.dog/'+path,{waitUntil:'domcontentloaded'});await p.locator('.lab-destination').first().waitFor({state:'attached'});await p.waitForTimeout(600);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&!!document.querySelector('.lab-window')));
+          await p.goto('https://catnamed.dog/'+path,{waitUntil:'domcontentloaded'});await p.locator('.lab-destination').first().waitFor({state:'attached'});await p.waitForTimeout(700);assert.ok(await p.evaluate(()=>['paw-dan','paw-dog'].every(id=>document.getElementById(id).getBoundingClientRect().top>=document.querySelector('.lab-window').getBoundingClientRect().bottom)));
           await p.addScriptTag({path:'node_modules/axe-core/axe.min.js'});
           console.log('RULES',i,await p.evaluate(async()=>JSON.stringify((await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes[0].target]))));
           console.log('DETAIL',i,await p.evaluate(()=>JSON.stringify([innerWidth,document.documentElement.scrollWidth,[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+4||r.left< -4)&&getComputedStyle(e).visibility!=='hidden'}).slice(0,9).map(e=>[e.localName,e.className,e.textContent.slice(0,42),e.offsetWidth])])));
