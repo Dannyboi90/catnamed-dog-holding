@@ -176,7 +176,16 @@ test('Main-site accessibility remediations remain present', async () => {
     assert.ok(margin.startsWith(visible), `${locale}: label-in-name`);
 
     const meet = await text(meetPath(locale));
-    assert.match(meet, /<script src="\/dog\/family-tree\.js" defer><\/script>/, locale);
+    const controls = (await text('dog/family-tree.js')).replaceAll('\r\n', '\n');
+    const hash = createHash('sha256').update(controls).digest('base64');
+    const script = '<script id="family-controls">' + controls + '</script>';
+    assert.equal(meet.split(script).length, 2, locale);
+    assert.ok(meet.indexOf(script) < meet.indexOf(' data-key="'), locale);
+    assert.ok(meet.includes("script-src 'self' 'sha256-" + hash + "';"), locale);
+    assert.doesNotMatch(meet, /src="\/dog\/family-tree\.js"/, locale);
+    assert.deepEqual(meet.match(/<article class="panel" id="[^"]+">/g),
+      ['<article class="panel" id="dog">'], locale);
+    assert.equal((meet.match(/<article class="panel" id="[^"]+" hidden>/g) ?? []).length, 5, locale);
     assert.match(meet, /grid-template-columns:minmax\(0,1\.15fr\) minmax\(0,\.85fr\)/, locale);
     assert.match(meet, /overflow-wrap:anywhere/, locale);
   }
