@@ -2,14 +2,15 @@
 
 ## Daniel and Dog companion
 
-The canonical companion files come from the public `Dannyboi90/dogs-atelier` repository at commit `313827eca28862ae4b8ef280477a476dc171c6fd`.
+The shared companion, language, style and greeting files come from [Dannyboi90/dogs-atelier](https://github.com/Dannyboi90/dogs-atelier/commit/17a02810ec81f99f0708dc740d9eae5e30252379). The three sites use identical copies of the files below.
 
-| Local path | Canonical path | SHA-256 |
-| --- | --- | --- |
-| `paw/play.js` | `paw/play.js` | `dd48a7b5c617c55823b1b7e187206a0b0817f5b07e4ca4a6456ddcf615cf978f` |
-| `paw/play.css` | `paw/play.css` | `1f5908016bb8afd159e5657d2ec196db401d2687ed2e79cafe4c9b4ab345cfe2` |
-
-The two canonical files must remain byte-identical to that source commit. Do not edit, sort, format, minify, or append to them locally.
+| Shared path | SHA-256 |
+| --- | --- |
+| paw/play.js | b501a34e2989006f22231e5dcd68ea9edbe219b7b44d84f5386f668bf6e961bb |
+| paw/play.css | 1f5908016bb8afd159e5657d2ec196db401d2687ed2e79cafe4c9b4ab345cfe2 |
+| locale/editions.js | c87ebc64ef43c89806127912496b7220cc102ece979eca1fd445a5ac3fb05b19 |
+| field/site.css | 691f49db6cea83dc7b838d34dfa5517f5736abbf2d6cce1e4439b4fbb26e16f8 |
+| field/hello.js | 53e7500ec99c3a21b5e2a35850dfbae3370c74f3b5f0eb960022aae287c18797 |
 
 The site-specific accessibility integration is maintained separately in:
 

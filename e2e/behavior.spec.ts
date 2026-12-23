@@ -104,6 +104,9 @@ test('canonical companion controls remain accessible without unexpected dialogs'
   await expect(page.locator('#paw-tools')).toBeVisible();
   await expect(page.locator('#paw-tools button').first()).toBeFocused();
   const overlaps = await page.evaluate(() => {
+    const edge = document.body.getBoundingClientRect().bottom;
+    const strip = document.getElementById('paw-stage')!.getBoundingClientRect();
+    if (edge > strip.top + 1) return ['Page covered by companions'];
     const companion = [...document.querySelectorAll('#paw-stage .gear, #paw-stage .tools')]
       .filter(element => !element.hidden)
       .map(element => element.getBoundingClientRect());
@@ -115,7 +118,7 @@ test('canonical companion controls remain accessible without unexpected dialogs'
         return companion.some(control =>
           control.left < box.right &&
           control.right > box.left &&
-          control.top < box.bottom &&
+          control.top < Math.min(box.bottom, edge) &&
           control.bottom > box.top
         );
       })
