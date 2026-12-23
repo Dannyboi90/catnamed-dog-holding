@@ -26,18 +26,23 @@
     target.scrollIntoView({ block: 'nearest', behavior: 'auto' });
   }
 
-  // A late native jump to #family can undo the first tap on a phone.
-  // Keep the chosen story in view unless the visitor has moved on.
-  if (location.hash === '#family' && document.readyState !== 'complete') {
+  // The companion bar changes the scroll container. Let the browser finish
+  // its fragment jump and layout before restoring an early choice.
+  if (document.readyState !== 'complete') {
     const loading = new AbortController();
     const options = { capture: true, passive: true, signal: loading.signal };
     for (const type of ['pointerdown', 'touchmove', 'wheel', 'keydown']) {
       window.addEventListener(type, () => { restore = false; }, options);
     }
-    window.addEventListener('load', () => requestAnimationFrame(() => {
+    window.addEventListener('load', async () => {
+      if (restore) {
+        await document.fonts.ready;
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+      }
       loading.abort();
-      if (restore && selected && location.hash === '#family') showSelection();
-    }), { once: true });
+      if (restore && selected) showSelection();
+    }, { once: true });
   }
 
   function revealParentPhoto() {

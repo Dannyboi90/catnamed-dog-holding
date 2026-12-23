@@ -21,7 +21,8 @@ for (const locale of ['en', 'ar']) {
     const panel = page.locator('#' + parent);
     const active = page.locator('#family .panel:visible');
     try {
-      await page.goto(path + '#family', { waitUntil: 'commit' });
+      const fragment = locale === 'en' ? '#family' : '';
+      await page.goto(path + fragment, { waitUntil: 'commit' });
       await expect(trigger).toBeVisible();
       await expect.poll(() => blocked).toBeGreaterThan(0);
       await expect(active).toHaveCount(1);
