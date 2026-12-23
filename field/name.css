@@ -12,6 +12,7 @@ html body.field-home a.name-ribbon{
 [dir=rtl] .turn-arrow{transform:scaleX(-1)}
 .name-ribbon .turn-arrow{margin-inline-start:auto;color:var(--field-link)}
 .name-ribbon:hover strong,.name-ribbon:focus-visible strong,.name-next:hover span:first-of-type{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.15em}
+html #family .panel h2{scroll-margin-block-end:min(40vh,18rem)}
 html #family>.sectionintro{display:grid;grid-template-columns:1.55fr minmax(11rem,1fr);column-gap:clamp(1rem,5vw,5rem);align-content:center;align-items:center;padding-block:2rem;max-width:none}
 html #family>.sectionintro>:not(.name-portrait){grid-column:1;min-width:0;overflow-wrap:anywhere}
 html #family>.sectionintro>.small{align-self:end}

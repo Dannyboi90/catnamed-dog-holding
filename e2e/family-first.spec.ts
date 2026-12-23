@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 for (const locale of ['en', 'ar']) {
   test('Family tree works on the first activation while scripts are pending - ' + locale, async ({page}) => {
+    await page.setViewportSize({ width: 320, height: 680 });
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     // Delay every external script, including the old controller URL. Never wait
@@ -38,6 +39,10 @@ for (const locale of ['en', 'ar']) {
     }
     await page.waitForLoadState('load');
     await expect(active).toHaveId(parent);
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await expect(panel.locator('h2')).toBeFocused();
+    await expect(panel.locator('h2')).toBeInViewport({ ratio: 1 });
+    await expect(panel.locator('.parent-photo-link')).toBeInViewport();
     await panel.locator('.parent-photo-link').click();
     await expect(page.locator('#parent-photo')).toHaveJSProperty('open', true);
     await expect(page.locator('#parent-photo summary')).toBeFocused();

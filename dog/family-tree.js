@@ -4,6 +4,7 @@
 
   const family = document.getElementById('family');
   let selected;
+  let restore = false;
   const arriving = new MutationObserver(showSelection);
 
   function showSelection() {
@@ -25,6 +26,20 @@
     target.scrollIntoView({ block: 'nearest', behavior: 'auto' });
   }
 
+  // A late native jump to #family can undo the first tap on a phone.
+  // Keep the chosen story in view unless the visitor has moved on.
+  if (location.hash === '#family' && document.readyState !== 'complete') {
+    const loading = new AbortController();
+    const options = { capture: true, passive: true, signal: loading.signal };
+    for (const type of ['pointerdown', 'touchmove', 'wheel', 'keydown']) {
+      window.addEventListener(type, () => { restore = false; }, options);
+    }
+    window.addEventListener('load', () => requestAnimationFrame(() => {
+      loading.abort();
+      if (restore && selected && location.hash === '#family') showSelection();
+    }), { once: true });
+  }
+
   function revealParentPhoto() {
     const photo = document.getElementById('parent-photo');
     if (!photo) return;
@@ -35,6 +50,7 @@
 
   family.addEventListener('click', event => {
     const button = event.target.closest('button[data-key]');
+    restore = !!button;
     if (button) {
       selected = button.dataset.key;
       showSelection();
