@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 async function prepareVisual(page: Page) {
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({
-    content: '#paw-stage,#paw-error{display:none!important}body:has(#paw-stage)::after{display:none!important}'
+    content: '#paw-stage,#paw-error{display:none!important}body:has(#paw-stage)::after{display:none!important}html:has(#paw-stage),body:has(#paw-stage){height:auto!important;overflow:visible!important}'
   });
 }
 

@@ -1,0 +1,83 @@
+/* The album and the story use photographs without filters or retouching. */
+html body.field-home #creations .tile1{background:var(--dog-fig) url("./family.webp") center/cover no-repeat}
+html body.field-home a.name-ribbon{
+ display:flex;align-items:center;gap:clamp(1rem,2.2vw,2rem);
+ margin:clamp(1.4rem,3vw,2.25rem) 0;padding-inline:.6rem 1.4rem;
+ color:var(--field-ink);font:400 1rem/1.5 var(--dog-copy);text-decoration:none
+}
+.name-ribbon img{width:clamp(4.8rem,9vw,7.4rem);height:auto;aspect-ratio:1;object-fit:cover;object-position:center 15%;border-radius:50%}
+.name-ribbon strong{display:block;font:700 clamp(1.65rem,3.1vw,2.75rem)/1.25 var(--dog-title);letter-spacing:-.026em;overflow-wrap:anywhere}
+.name-ribbon strong+span{display:block;color:var(--field-dim);margin-top:.25rem}
+.turn-arrow{display:inline-block;font:500 1.6rem/1.4 system-ui,sans-serif;letter-spacing:0;direction:ltr}
+[dir=rtl] .turn-arrow{transform:scaleX(-1)}
+.name-ribbon .turn-arrow{margin-inline-start:auto;color:var(--field-link)}
+.name-ribbon:hover strong,.name-ribbon:focus-visible strong,.name-next:hover span:first-of-type{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.15em}
+html #family>.sectionintro{display:grid;grid-template-columns:1.55fr minmax(11rem,1fr);column-gap:clamp(1rem,5vw,5rem);align-content:center;align-items:center;padding-block:2rem;max-width:none}
+html #family>.sectionintro>:not(.name-portrait){grid-column:1;min-width:0;overflow-wrap:anywhere}
+html #family>.sectionintro>.small{align-self:end}
+html #family>.sectionintro h2{font:700 clamp(2.2rem,4.7vw,3.75rem)/1.13 var(--dog-title);margin:.35rem 0 .6rem;color:var(--field-ink)}
+html #family>.sectionintro p{margin:0 0 .75rem;max-width:53ch;font:400 1.07rem/1.65 var(--dog-copy)}
+html #family .name-portrait{grid-column:2;grid-row:1/5;width:100%;max-width:25rem;justify-self:center}
+html #family .name-portrait img{display:block;width:100%;height:auto;border-radius:1.3rem;aspect-ratio:1;object-fit:cover}
+html body .sectionintro a.name-link{display:inline-flex;align-items:center;gap:.8rem;text-align:start;justify-self:start;align-self:start;color:var(--field-link);font:700 1.05rem/1.5 var(--dog-copy);min-height:44px;text-underline-offset:.24em;overflow-wrap:anywhere}
+html body.name-page{margin:0;background:var(--field-paper);color:var(--field-ink);font:400 1rem/1.55 var(--dog-copy)}
+.name-main,.name-main *{box-sizing:border-box}
+html .name-main{margin:0 auto;width:min(90%,72rem);padding:0 0 4.5rem;max-width:none}
+.name-main :is(figure,h1,h2,p){margin:0;max-width:none;overflow-wrap:anywhere;text-align:start}
+html .name-opening{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,5.2vw,5rem);align-items:center;padding:clamp(2rem,4.1vw,4.3rem) 1.5% 1.2rem}
+html .name-start p,.name-middle p,.name-aside p{font:400 clamp(1.12rem,1.56vw,1.32rem)/1.7 var(--dog-copy);letter-spacing:normal;text-wrap:pretty;color:var(--field-ink)}
+html .name-start .name-byline{font:700 .85rem/1.6 var(--dog-copy);letter-spacing:.14em;color:var(--field-dim);text-transform:uppercase;display:flex;gap:.85rem;align-items:center}
+.name-byline::before{content:"";width:2.6rem;height:2px;background:var(--field-dot)}
+html .name-main h1{font:700 clamp(3.5rem,7.35vw,6.9rem)/1 var(--dog-title);color:var(--field-ink);text-wrap:balance;letter-spacing:-.045em;margin:1.25rem 0 2rem}
+html .name-start .name-wish{font:700 clamp(1.35rem,2vw,1.7rem)/1.45 var(--dog-title);margin-bottom:.6rem;color:var(--field-ink)}
+html .name-start .name-turn{margin-top:1.25rem;font-weight:700;color:var(--field-dim)}
+.name-main .name-polaroid{position:relative;isolation:isolate;transform:rotate(2deg);background:#fffdf6;color:#24142e;padding:clamp(.62rem,1.15vw,1rem);box-shadow:0 16px 28px #24142e1c,0 3px 6px #24142e15,inset 0 0 0 1px #24142e12;max-width:27rem;justify-self:center}
+.name-polaroid::before{content:"";position:absolute;top:-.8rem;left:32%;z-index:2;width:36%;height:1.75rem;transform:rotate(-7deg);background:repeating-linear-gradient(58deg,#f2bf56d9 0 4px,#f7d895d9 4px 7px);clip-path:polygon(0 0,100% 0,99% 18%,100% 33%,99% 49%,100% 66%,99% 82%,100% 100%,0 100%,1% 81%,0 65%,1% 49%,0 33%,1% 15%);pointer-events:none}
+.name-main .name-open{display:block;position:relative;cursor:zoom-in;color:white;text-decoration:none}
+.name-open img{display:block;width:100%;height:auto}
+.name-open>span{display:grid;place-items:center;position:absolute;bottom:.7rem;inset-inline-end:.7rem;border-radius:50%;width:2.6rem;height:2.6rem;font:500 1.7rem/1 system-ui;background:#24142ede;color:white}
+.name-polaroid figcaption{display:block;font:700 clamp(.97rem,1.38vw,1.15rem)/1.45 var(--dog-title);padding:1rem .4rem .36rem;text-align:center;color:#24142e}
+.name-main .name-middle{max-width:42rem;margin:1rem auto 3.6rem}
+.name-stars{display:flex;align-items:center;justify-content:center;gap:1.3rem;color:var(--field-dot);font-size:2rem;line-height:1;margin:2rem 0 2.35rem}
+.name-stars::before,.name-stars::after{content:"";height:1px;width:min(8rem,32%);background:var(--field-rule)}
+.name-middle p+p{margin-top:1.1rem}
+html .name-main h2{font:700 clamp(2rem,4.2vw,3.65rem)/1.16 var(--dog-title);text-wrap:balance;text-align:center;letter-spacing:-.035em;color:var(--field-link);margin-top:2.6rem}
+.name-aside{background:#24142e;border-radius:1.6rem;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);align-items:center;max-width:58rem;margin:auto;overflow:hidden}
+.name-aside img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%;max-height:26rem}
+.name-aside p{color:#fff9ec;padding:clamp(1.6rem,4vw,3.8rem);font:700 clamp(1.28rem,1.85vw,1.72rem)/1.55 var(--dog-title)}
+.name-links{max-width:58rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:2rem auto 0}
+html .name-links a{display:inline-flex;align-items:center;gap:1rem;min-height:44px;color:var(--field-link);text-underline-offset:.22em;overflow-wrap:anywhere;font:700 1rem/1.4 var(--dog-copy)}
+html .name-links a.name-next{font:700 clamp(1.28rem,2.5vw,1.9rem)/1.25 var(--dog-title);color:var(--field-ink);text-decoration:none}
+.name-next img{width:clamp(4.5rem,8vw,6rem);height:auto;border-radius:1rem}
+html body .name-open:focus-visible{outline:4px solid #3154be;outline-offset:.15rem}
+html body #name-photo{position:fixed;inset:0;width:fit-content;height:fit-content;max-width:96vw;max-height:96dvh;margin:auto;padding:0;border:0;border-radius:.7rem;background:#24142e}
+#name-photo::backdrop{background:#130c20e6}
+#name-photo img{display:block;max-width:94vw;max-height:94dvh;width:auto;height:auto;object-fit:contain}
+#name-photo form{position:absolute;inset-block-start:.65rem;inset-inline-end:.65rem;margin:0}
+#name-photo button{display:grid;place-items:center;padding:0;cursor:pointer;width:48px;height:48px;background:#fff9ec;color:#24142e;border-radius:50%;border:2px solid #24142e;font:700 1.7rem/1 system-ui}
+#name-photo button:focus-visible{outline:3px solid #fff9ec;outline-offset:2px}
+html:is([dir=rtl],:lang(hi)) :is(.name-main h1,.name-main h2,#family>.sectionintro h2,.name-ribbon strong){line-height:1.45;letter-spacing:normal}
+html:is([dir=rtl],:lang(hi)) .name-main h1{font-size:clamp(2.6rem,5vw,5rem)}
+@media(max-width:760px){
+ html .name-main{width:min(89%,34rem);padding-bottom:3rem}
+ html .name-opening{grid-template-columns:minmax(0,1fr);gap:2.5rem;padding:1.7rem 0 0}
+ html .name-main h1{font-size:clamp(3rem,12vw,4.9rem);margin:.65rem 0 1.25rem}
+ html .name-start .name-turn{margin-top:.8rem}
+ .name-main .name-polaroid{max-width:100%;min-width:0;width:min(94%,22rem)}
+ .name-stars{margin-block:2.7rem 1.65rem}
+ .name-main .name-middle{margin-bottom:2.4rem}
+ .name-aside{grid-template-columns:minmax(0,1fr)}
+ .name-aside img{min-width:0;height:auto;max-height:none;aspect-ratio:1.3;object-position:center 33%}
+ .name-links{flex-wrap:wrap;gap:.9rem}
+ html .name-links a.name-next{gap:.7rem}
+ html #family>.sectionintro{grid-template-columns:minmax(0,1fr);gap:.35rem}
+ html #family .name-portrait{grid-area:auto;max-width:min(100%,21rem);margin-top:.45rem}
+ html body.field-home a.name-ribbon{padding:0;gap:.9rem}
+ .name-ribbon img{width:4.15rem}
+ .name-ribbon strong{font-size:1.35rem}
+ .name-ribbon strong+span{font-size:.91rem}
+ .name-ribbon .turn-arrow{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){html .name-page,html .name-page *{scroll-behavior:auto}}
+
+@media(min-width:960px){html body #family{scroll-margin-top:6.2rem}}

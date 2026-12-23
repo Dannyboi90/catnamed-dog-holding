@@ -13,6 +13,7 @@ function buildHomePages(home, data, editionScript, hash) {
   const banners=JSON.parse(editionScript.match(/const badges=(.+);/)[1]);
   const menuRE=/<details class="cnd-lang cnd-language-picker"[^>]*>[\s\S]*?<\/details>/;
   const template=home
+    .replace(/<!-- name-ribbon -->[\s\S]*?<!-- \/name-ribbon -->/g,'')
     .replace(/<!-- editions:start -->[\s\S]*?<!-- editions:end -->/g,'');
   const englishMenu=template.match(menuRE)[0];
   const block=s=>'<!-- editions:start -->'+s+'<!-- editions:end -->';
@@ -23,7 +24,11 @@ function buildHomePages(home, data, editionScript, hash) {
   for(const [id,name] of editions) {
     const v=data.dict[id], title=esc(v[4]), url=page(id), dir=id==='fa'?'rtl':'ltr';
     const strings=new Map(data.src.map((s,i)=>[s,v[i]]));
-    const [head,body]=withLinks.split('<body>');
+    const [head,body]=withLinks.split('<body class="field-home">');
+    const story=field[id];
+    if(!story || story.length!==4)throw new Error('Missing story for '+id);
+    for(const [i,key] of field.en.entries())strings.set(key,story[i]);
+    strings.set('A Seven by Nine Labs project by Daniel Nader.',v[38]);
     const schema=head.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1];
     const graph=JSON.parse(schema);
     const web=graph['@graph'].find(x=>x['@type']==='WebPage');
@@ -64,7 +69,7 @@ function buildHomePages(home, data, editionScript, hash) {
       .replace('<!-- title -->',()=>'<h1 id="hero-title">'+esc(v[212]).replace(/\bDog\b/,'<span>Dog</span>')+'</h1>')
       .replace('</nav>',()=>'<a class="cnd-link" data-lab-entry href="'+site+'language-lab/?lang='+id+'&amp;sample='+id+'">'+esc(words[id].split('|')[0])+'</a></nav>')
       .replace('</header>',()=>'</header><div class="reading-note"><span>'+esc(name)+' · '+esc(banners[id])+'</span><a lang="en-US" href="/">English</a></div>');
-    pages[id.toLowerCase()+'/index.html']=localizedHead+'<body>'+translatedBody;
+    pages[id.toLowerCase()+'/index.html']=localizedHead+'<body class="field-home">'+translatedBody;
   }
   return pages;
 }
@@ -72,9 +77,12 @@ function buildHomePages(home, data, editionScript, hash) {
 const read=path=>readFile(path,'utf8');
 const translations=await read('locale/readings-v1.js');
 const data=JSON.parse(translations.slice(translations.indexOf('=')+1).trim().replace(/;$/,''));
+const field=JSON.parse(await read('tools/field-home.json'));
 const results=buildHomePages(await read('index.html'),data,await read('locale/editions.js'),
   s=>createHash('sha256').update(s).digest('base64'));
 for(const [path,content] of Object.entries(results)){
   await mkdir(dirname(path),{recursive:true});
   await writeFile(path,content);
 }
+
+await import('./build-name.mjs');
