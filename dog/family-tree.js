@@ -1,46 +1,55 @@
-'use strict';
+// Embedded at the start of #family by tools/build-name.mjs.
+(() => {
+  'use strict';
 
-const nodes = [...document.querySelectorAll('button[data-key]')];
-const panels = [...document.querySelectorAll('.panel')];
+  const family = document.getElementById('family');
+  let selected;
+  const arriving = new MutationObserver(showSelection);
 
-function select(key) {
-  for (const node of nodes) {
-    node.setAttribute('aria-pressed', String(node.dataset.key === key));
-  }
-  for (const panel of panels) {
-    panel.hidden = panel.id !== key;
-  }
-}
+  function showSelection() {
+    for (const node of family.querySelectorAll('button[data-key]')) {
+      node.setAttribute('aria-pressed', String(node.dataset.key === selected));
+    }
+    for (const panel of family.querySelectorAll('.panel')) {
+      panel.hidden = panel.id !== selected;
+    }
 
-select('dog');
-
-const parentPhoto = document.getElementById('parent-photo');
-
-function revealParentPhoto() {
-  parentPhoto.open = true;
-}
-
-for (const link of document.querySelectorAll('.parent-photo-link')) {
-  link.addEventListener('click', () => {
-    revealParentPhoto();
-    parentPhoto.querySelector('summary').focus({ preventScroll: true });
-  });
-}
-
-function revealParentPhotoFromHash() {
-  if (location.hash !== '#parent-photo') return;
-  revealParentPhoto();
-  parentPhoto.scrollIntoView({ block: 'start' });
-}
-
-window.addEventListener('hashchange', revealParentPhotoFromHash);
-revealParentPhotoFromHash();
-
-for (const node of nodes) {
-  node.addEventListener('click', () => {
-    select(node.dataset.key);
-    const target = document.getElementById(node.dataset.key).querySelector('h2');
+    const target = document.getElementById(selected)?.querySelector('h2');
+    if (!target) {
+      // A photo can be clickable before its story arrives in the HTML.
+      arriving.observe(family, { childList: true, subtree: true });
+      return;
+    }
+    arriving.disconnect();
     target.focus({ preventScroll: true });
     target.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+  }
+
+  function revealParentPhoto() {
+    const photo = document.getElementById('parent-photo');
+    if (!photo) return;
+    photo.open = true;
+    photo.querySelector('summary').focus({ preventScroll: true });
+    photo.scrollIntoView({ block: 'start' });
+  }
+
+  family.addEventListener('click', event => {
+    const button = event.target.closest('button[data-key]');
+    if (button) {
+      selected = button.dataset.key;
+      showSelection();
+    } else if (event.target.closest('.parent-photo-link') && location.hash === '#parent-photo') {
+      // Following the same fragment twice does not fire hashchange.
+      revealParentPhoto();
+    }
   });
-}
+
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#parent-photo') revealParentPhoto();
+  });
+  if (location.hash === '#parent-photo') {
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!selected && location.hash === '#parent-photo') revealParentPhoto();
+    }, { once: true });
+  }
+})();

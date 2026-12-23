@@ -1,4 +1,5 @@
 // From the main site root, run node tools/publish-homepages.mjs to refresh the story as well.
+import {createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 const read=file=>readFile(file,'utf8');
 const html=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -16,6 +17,20 @@ const shared='<link rel="stylesheet" href="/field/site.css">';
 const decorate=s=>s.includes(css)?s:put(s,shared,shared+css);
 const tagged=(id,s)=>'<!-- name-'+id+' -->'+s+'<!-- /name-'+id+' -->';
 const clean=s=>s.replace(/<!-- name-(\w+) -->[\s\S]*?<!-- \/name-\1 -->/g,'');
+// Register the controls before the first family photos arrive. Pin only
+// the exact bytes of our local controller in each Meet Dog page's policy.
+const controls=(await read('dog/family-tree.js')).replaceAll('\r\n','\n');
+if (/<\/script/i.test(controls)) throw Error('Unexpected closing script tag');
+const hash=createHash('sha256').update(controls).digest('base64');
+const tree=tagged('tree','<script id="family-controls">'+controls+'</script>');
+function prepareFamily(s) {
+ const policy=get(s,/script-src 'self'(?: 'sha256-[a-zA-Z0-9+/=]+')?;/);
+ const section=get(s,/<section id="family"[^>]*>/);
+ s=put(s,policy,"script-src 'self' 'sha256-"+hash+"';");
+ s=s.replace('<script src="/dog/family-tree.js" defer></script>','');
+ s=s.replace('<article class="panel" id="litter">','<article class="panel" id="litter" hidden>');
+ return put(s,section,section+tree);
+}
 const storyLink=(id,c)=>'<a class="name-link" href="'+url(id)+'"><span>'+c.title+'</span><span aria-hidden="true" class="turn-arrow">→</span></a>';
 const alternate=codes.map(k=>'<link rel="alternate" hreflang="'+k+'" href="'+url(k)+'">').join('\n')+
  '\n<link rel="alternate" hreflang="x-default" href="'+url('en')+'">';
@@ -80,6 +95,6 @@ for(const id of codes){
  if(id==='en'){
   bio=put(bio,'</head>',tagged('dictionary','<meta name="name-editions" content="'+html(JSON.stringify(lookup))+'">'+js)+'</head>');
  }
- await writeFile(meetFile,bio);
+ await writeFile(meetFile,prepareFamily(bio));
 }
 console.log('Updated '+codes.length+' stories, home links and family introductions.');
