@@ -6,7 +6,7 @@ const clamp = (v,min,max)=>Math.max(min,Math.min(max,v));
 const steps = [
   ["Vydrž takhle.","Přisuňte mosazné konce k tlapkám a zapište rozpětí. Stačí nám jediné pořádné měření."],
   ["Tady ještě před chvílí byla tlapka.","Dog jednu tlapku ze studie stáhla. Zkuste měřidlo znovu srovnat."],
-  ["Tolik k symetrii.","Překulila se úplně. Změřte tu část Dog, která se ještě hodlá účastnit."]
+  ["Tolik k symetrii.","Převalila se na bok. Změřte, co vám Dog dovolí."]
 ];
 const poses = [
   ['stretch',"ZATÍM SPOLUPRACUJE","Dog, huňatá kočka s tmavou tváří a sklopenýma ušima, natahuje všechny čtyři tlapky."],

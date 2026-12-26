@@ -4,7 +4,7 @@ const folio = $('folio'), span = $('span'), plate = $('plate-label');
 const work = $('workbench'), result = $('result'), drawing = $('drawing');
 const clamp = (v,min,max)=>Math.max(min,Math.min(max,v));
 const steps = [
-  ['Hold that pose.','Line up the brass ends with the paws, then record the span. We only need one good measurement.'],
+  ['Hold that pose.','Line up the brass ends with her paws and record the span. One good measurement. That’s all I’m asking.'],
   ['There was a paw here.','Dog has withdrawn one paw from the study. Try lining up the calipers again.'],
   ['So much for symmetry.','She’s rolled all the way over. Measure whatever part of Dog is still willing to participate.']
 ];
@@ -14,10 +14,10 @@ const poses = [
   ['roll','NO LONGER VERTICAL','Dog is sprawled sideways, belly up, with her tail curled at the right.']
 ];
 const verdicts = {
-  wide:['The subject has become wider out of spite.','The square remains exactly the same size. The cat insists this is the square’s problem.'],
+  wide:['The subject has made herself wider on purpose.','The square remains exactly the same size. The cat insists this is the square’s problem.'],
   narrow:['The subject declined to be standardized.','The author suspects that one of the paws was never available for measurement.'],
-  middle:['The subject is approximately one Dog.','After three attempts, the author is prepared to stand by that estimate.'],
-  paw:['The subject has repossessed the apparatus.','Any resemblance between the remaining numbers and a measurement is strictly coincidental.']
+  middle:['My best estimate is one Dog.','After three attempts, the author is prepared to stand by that estimate.'],
+  paw:['Dog has confiscated the calipers.','Any resemblance between the remaining numbers and a measurement is strictly coincidental.']
 };
 let attempt=0, pointer=null, gesture=null, flickTimer, recoveredTimer, blinkTimer, lastVerdict, marks=[], swats=0;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');

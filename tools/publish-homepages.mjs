@@ -3,7 +3,7 @@ import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 
-function buildHomePages(home, data, editionScript, hash) {
+function buildHomePages(home, data, editionScript, hash, noteMenus) {
   const site='https://catnamed.dog/';
   const words=JSON.parse(editionScript.match(/const words=(.+?),entries=/)[1]);
   const entries=JSON.parse(editionScript.match(/,entries=(.+);/)[1]);
@@ -51,7 +51,9 @@ function buildHomePages(home, data, editionScript, hash) {
       .replace(/<summary.*?<\/summary>/,()=>'<summary aria-label="'+esc(v[2])+' · '+esc(name)+'"><span lang="'+id+'">'+esc(name)+'</span><span aria-hidden="true">▾</span></summary>')
       .replace('<ul aria-label="Language">','<ul aria-label="'+esc(v[2])+'">')
       .replace('</ul>',links(id)+'</ul>');
-    const playSource = body.replace(/<!-- play:(nav|tiles) -->[\s\S]*?<!-- \/play:\1 -->/g,(_,k)=>'<!-- games-'+k+' -->');
+    const playSource = body
+      .replace(/<details class="paw-menu">[\s\S]*?<\/details>/, '<!-- field-notes -->')
+      .replace(/<!-- play:(nav|tiles) -->[\s\S]*?<!-- \/play:\1 -->/g,(_,k)=>'<!-- games-'+k+' -->');
     const gameCopy=boxWords[id.toLowerCase()][0];
     const translatePlay=html=>html.replace(/>([^<>]+)</g,(m,label)=>{
       const i=boxWords.en[0].indexOf(label);
@@ -72,6 +74,7 @@ function buildHomePages(home, data, editionScript, hash) {
         const dest=path===site||path==='/'?url:path+'?reading='+id;
         return 'href="'+dest+(fragment?'#'+fragment:'')+'"';
       })
+      .replace('<!-- field-notes -->',()=>noteMenus[id])
       .replace('<!-- games-nav -->',()=>translatePlay(playBlocks[0]))
       .replace('<!-- games-tiles -->',()=>translatePlay(playBlocks[1]))
       .replace('<!-- menu -->',()=>menu)
@@ -88,8 +91,18 @@ const translations=await read('locale/readings-v1.js');
 const data=JSON.parse(translations.slice(translations.indexOf('=')+1).trim().replace(/;$/,''));
 const field=JSON.parse(await read('tools/field-home.json'));
 const boxWords=JSON.parse(await read('tools/box/dictionary.json'));
+// Use the translated nine-note menu, including its direct routes and reading links.
+const noteMenus = {};
+for (const id of Object.keys(data.dict)) {
+  const path = 'inside-dogs-head/hello/' + id.toLowerCase() + '/';
+  const source = await read(path + 'index.html');
+  const menu = source.match(/<details class="paw-menu">[\s\S]*?<\/details>/)?.[0];
+  if (!menu || (menu.match(/<a href=/g) || []).length !== 9) throw Error('Missing note links for ' + id);
+  noteMenus[id] = menu.replace(/ aria-current="page"/g, '')
+    .replace(/href="([^"]+)"/g, (_, target) => 'href="' + new URL(target, 'https://catnamed.dog/' + path).href + '"');
+}
 const results=buildHomePages(await read('index.html'),data,await read('locale/editions.js'),
-  s=>createHash('sha256').update(s).digest('base64'));
+  s=>createHash('sha256').update(s).digest('base64'),noteMenus);
 for(const [path,content] of Object.entries(results)){
   await mkdir(dirname(path),{recursive:true});
   await writeFile(path,content);

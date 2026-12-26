@@ -6,7 +6,7 @@ const clamp = (v,min,max)=>Math.max(min,Math.min(max,v));
 const steps = [
   ["Ne bougez plus.","Alignez les pointes en laiton sur les pattes, puis notez l’écartement. Une seule bonne mesure nous suffira."],
   ["Il y avait une patte ici.","Dog a retiré une patte de l’étude. Essayez de réaligner le compas."],
-  ["Adieu la symétrie.","Elle s’est retournée complètement. Mesurez la partie de Dog qui accepte encore de participer."]
+  ["Adieu la symétrie.","Elle s’est retournée. Mesurez ce que Dog veut bien vous laisser mesurer."]
 ];
 const poses = [
   ['stretch',"COOPÉRATIF, POUR LE MOMENT","Dog, une chatte au pelage fourni, au masque foncé et aux oreilles repliées, étire ses quatre pattes."],

@@ -162,6 +162,9 @@ test('locale-aware 404 routing preserves localized copies', async () => {
   assert.equal(route('/inside-dogs-head/math/ar/missing-page/'), '/ar/404.html');
   assert.equal(route('/ru/404.html'), null);
   assert.equal(route('/missing-page/'), null);
+  assert.equal(route('/zh-hant/missing-page/'), '/404.html?reading=zh-Hant');
+  assert.equal(route('/inside-dogs-head/hello/fa/missing-page/'), '/404.html?reading=fa');
+  assert.equal(route('/404.html'), null);
   assert.match(await text('404.html'), /src="\/site-chrome\/404-locale\.js"/);
   for (const locale of locales) await text(`${locale}/404.html`);
 });
