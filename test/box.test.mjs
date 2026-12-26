@@ -16,7 +16,7 @@ test('Every homepage links both games in the menu and gallery', () => {
     const env = {window:{}};
     vm.runInNewContext(read('box/lang/'+locale+'.js'), env);
     assert.equal(JSON.stringify(env.window.BOX_TEXT), JSON.stringify(rows));
-    assert.deepEqual(rows.map(row => row.length), [13,21,20,18,10,26,12,21,5,58,25,25,12]);
+    assert.deepEqual(rows.map(row => row.length), [13,21,20,18,10,26,12,21,5,58,25,25,12,18]);
     assert(rows.flat().every(text => typeof text === 'string' && text.trim()));
     for (const slug of games) {
       const path = prefix + slug + '/';
@@ -66,4 +66,27 @@ test('Both soundtracks, 25 numbered pictures and notices ship with the games', (
   assert.equal(new Set(plates.map(p=>p.src)).size,25);
   for (const song of songs) assert(readFileSync(new URL('..'+song.src,import.meta.url)).length>0);
   assert.match(read('box/NOTICES.txt'),/MIT License/);
+});
+
+test('Workshop effects and illustrations ship locally in all 20 editions', () => {
+  for (const key of ['swish','water','dab','wood','spray','paper','twirl','paw']) {
+    const f = readFileSync(new URL('../box/workshop/'+key+'.mp3',import.meta.url));
+    assert.ok(f.length > 2000 && f.length < 50000, key);
+  }
+  for (const key of ['build','paint','day','dusk','night']) {
+    const f = readFileSync(new URL('../box/workshop/'+key+'.webp',import.meta.url));
+    assert.equal(f.toString('ascii',8,12),'WEBP');
+  }
+  for (const [code,rows] of Object.entries(locales)) {
+    const prefix = code === 'en' ? '' : code+'/';
+    assert.ok(rows[13].every(s=>s.trim()));
+    for (const slug of games) {
+      const page=read(prefix+slug+'/index.html');
+      assert.ok(page.includes('id="tips"'));
+      for (const id of ['sceneCard','paintCard']) {
+        const button = page.match(new RegExp('<button[^>]*id="'+id+'"[^>]*>([^<]+)</button>'));
+        assert.equal(button?.[1],rows[13][15]);
+      }
+    }
+  }
 });

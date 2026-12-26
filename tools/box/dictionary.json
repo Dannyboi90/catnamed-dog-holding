@@ -291,6 +291,26 @@
    "Throw it again!",
    "The sea smells suspiciously like dinner.",
    "That light was on when I got here."
+  ],
+  [
+   "Dog’s idea",
+   "Another idea",
+   "Ink",
+   "Wash",
+   "Splatter",
+   "Paw prints",
+   "Stardust",
+   "Try this brush",
+   "Next piece",
+   "Tap an empty square and I’ll hop over.",
+   "My nap palace",
+   "A trip to the moon",
+   "Tea for two",
+   "My secret garden",
+   "A port for my boat",
+   "Postcard",
+   "Drag across squares to paint the ground.",
+   "Reveal the picture"
   ]
  ],
  "ar": [
@@ -585,6 +605,26 @@
    "ارمها ثاني!",
    "ريحة البحر زي عشاي.",
    "النور ذا كان شغّال لمّا جيت."
+  ],
+  [
+   "فكرة دوغ",
+   "فكرة ثانية",
+   "حبر",
+   "ألوان مائية",
+   "رذاذ",
+   "آثار كفوفي",
+   "غبار النجوم",
+   "جرّب الفرشاة",
+   "القطعة التالية",
+   "اضغط على مربّع فاضي وأنا أنطّ لك.",
+   "قصر القيلولة",
+   "مشوار للقمر",
+   "شاي لاثنين",
+   "حديقتي السرّية",
+   "مرسى قاربي",
+   "بطاقة بريدية",
+   "اسحب فوق المربّعات لتلوين الأرض.",
+   "اكشف اللوحة"
   ]
  ],
  "es": [
@@ -879,6 +919,26 @@
    "¡Otra vez!",
    "El mar huele a cena.",
    "Esa luz ya estaba encendida."
+  ],
+  [
+   "Una idea de Dog",
+   "Otra idea",
+   "Tinta",
+   "Aguada",
+   "Salpicaduras",
+   "Huellas",
+   "Polvo de estrellas",
+   "Prueba el pincel",
+   "Siguiente pieza",
+   "Toca una casilla vacía y voy de un salto.",
+   "Mi palacio de la siesta",
+   "Viaje a la Luna",
+   "Té para dos",
+   "Mi jardín secreto",
+   "Un puerto para mi barco",
+   "Postal",
+   "Arrastra por las casillas para pintar el suelo.",
+   "Revelar la imagen"
   ]
  ],
  "fr": [
@@ -1173,6 +1233,26 @@
    "Relance-la !",
    "La mer sent le dîner.",
    "C’était déjà allumé à mon arrivée."
+  ],
+  [
+   "L’idée de Dog",
+   "Une autre idée",
+   "Encre",
+   "Lavis",
+   "Éclaboussures",
+   "Empreintes",
+   "Poussière d’étoiles",
+   "Essayer ce pinceau",
+   "Pièce suivante",
+   "Touche une case vide et j’y bondis.",
+   "Mon palais de la sieste",
+   "Voyage sur la Lune",
+   "Thé pour deux",
+   "Mon jardin secret",
+   "Un port pour mon bateau",
+   "Carte postale",
+   "Glisse sur les cases pour peindre le sol.",
+   "Révéler l’image"
   ]
  ],
  "it": [
@@ -1467,6 +1547,26 @@
    "Lanciala ancora!",
    "Il mare profuma di cena.",
    "Era già accesa."
+  ],
+  [
+   "Un’idea di Dog",
+   "Un’altra idea",
+   "Inchiostro",
+   "Acquerello",
+   "Schizzi",
+   "Impronte",
+   "Polvere di stelle",
+   "Prova il pennello",
+   "Prossimo pezzo",
+   "Tocca una casella vuota e ci salto sopra.",
+   "Il palazzo del pisolino",
+   "Viaggio sulla Luna",
+   "Tè per due",
+   "Il mio giardino segreto",
+   "Un porto per la mia barca",
+   "Cartolina",
+   "Trascina sulle caselle per dipingere il terreno.",
+   "Svela il disegno"
   ]
  ],
  "cs": [
@@ -1761,6 +1861,26 @@
    "Hoď ji znovu!",
    "Moře voní po večeři.",
    "Už to svítilo, když jsem přišla."
+  ],
+  [
+   "Nápad od Dog",
+   "Další nápad",
+   "Tuš",
+   "Akvarel",
+   "Cákance",
+   "Otisky tlapek",
+   "Hvězdný prach",
+   "Zkus štětec",
+   "Další dílek",
+   "Klepni na volné políčko a já tam přiskočím.",
+   "Můj spací palác",
+   "Výlet na Měsíc",
+   "Čaj pro dva",
+   "Moje tajná zahrada",
+   "Přístav pro mou loď",
+   "Pohlednice",
+   "Tažením přes políčka vybarvíš zem.",
+   "Odhalit obrázek"
   ]
  ],
  "hi": [
@@ -2055,6 +2175,26 @@
    "फिर फेंको!",
    "समुद्र से खाने की खुशबू आ रही है।",
    "ये बत्ती पहले से जल रही थी।"
+  ],
+  [
+   "डॉग का सुझाव",
+   "एक और सुझाव",
+   "स्याही",
+   "जलरंग",
+   "छींटे",
+   "पंजों के निशान",
+   "तारों की धूल",
+   "यह ब्रश आज़माएँ",
+   "अगला टुकड़ा",
+   "खाली खाने पर टैप करो, मैं कूदकर आ जाऊँगी।",
+   "मेरी झपकी का महल",
+   "चाँद की सैर",
+   "दो कप चाय",
+   "मेरा गुप्त बगीचा",
+   "मेरी नाव का बंदरगाह",
+   "पोस्टकार्ड",
+   "ज़मीन रंगने के लिए खानों पर उँगली खिसकाएँ।",
+   "चित्र उभारें"
   ]
  ],
  "ur": [
@@ -2349,6 +2489,26 @@
    "پھر پھینکو!",
    "سمندر سے کھانے کی خوشبو آ رہی ہے۔",
    "یہ بتی پہلے سے جل رہی تھی۔"
+  ],
+  [
+   "ڈاگ کی تجویز",
+   "ایک اور خیال",
+   "سیاہی",
+   "آبی رنگ",
+   "چھینٹے",
+   "پنجوں کے نشان",
+   "ستاروں کی دھول",
+   "یہ برش آزمائیں",
+   "اگلا ٹکڑا",
+   "خالی خانے کو چھوئیں، میں چھلانگ لگا کر آ جاؤں گی۔",
+   "میری نیند کا محل",
+   "چاند کی سیر",
+   "دو کپ چائے",
+   "میرا خفیہ باغ",
+   "میری کشتی کی بندرگاہ",
+   "پوسٹ کارڈ",
+   "زمین رنگنے کے لیے خانوں پر انگلی پھیریں۔",
+   "تصویر دکھائیں"
   ]
  ],
  "ru": [
@@ -2643,6 +2803,26 @@
    "Брось ещё!",
    "Море пахнет ужином.",
    "Когда я пришла, свет уже горел."
+  ],
+  [
+   "Идея Дог",
+   "Другая идея",
+   "Тушь",
+   "Акварель",
+   "Брызги",
+   "Следы лап",
+   "Звёздная пыль",
+   "Попробовать кисть",
+   "Следующая деталь",
+   "Коснись пустой клетки, и я туда прыгну.",
+   "Мой дворец для сна",
+   "Путешествие на Луну",
+   "Чай на двоих",
+   "Мой тайный сад",
+   "Гавань для моей лодки",
+   "Открытка",
+   "Проведи по клеткам, чтобы раскрасить землю.",
+   "Проявить картину"
   ]
  ],
  "pt": [
@@ -2937,6 +3117,26 @@
    "Jogue de novo!",
    "O mar tem cheiro de jantar.",
    "A luz já estava acesa."
+  ],
+  [
+   "Ideia da Dog",
+   "Outra ideia",
+   "Tinta",
+   "Aquarela",
+   "Respingos",
+   "Patinhas",
+   "Poeira de estrelas",
+   "Experimente o pincel",
+   "Próxima peça",
+   "Toque numa casa vazia e eu pulo até lá.",
+   "Meu palácio da soneca",
+   "Viagem à Lua",
+   "Chá para dois",
+   "Meu jardim secreto",
+   "Um porto para meu barco",
+   "Cartão-postal",
+   "Arraste pelos quadrados para pintar o chão.",
+   "Revelar a imagem"
   ]
  ],
  "zh-hans": [
@@ -3231,6 +3431,26 @@
    "再扔一次！",
    "海水有股晚饭的香味。",
    "我来的时候灯就亮着。"
+  ],
+  [
+   "Dog 的点子",
+   "换个点子",
+   "墨水",
+   "水彩",
+   "泼墨",
+   "爪印",
+   "星尘",
+   "试试这支笔",
+   "下一件",
+   "点一下空格，我就跳过去。",
+   "我的午睡宫殿",
+   "月球之旅",
+   "双人下午茶",
+   "我的秘密花园",
+   "小船的港湾",
+   "明信片",
+   "在格子上拖动，给地面上色。",
+   "显现原画"
   ]
  ],
  "zh-hant": [
@@ -3525,6 +3745,26 @@
    "再丟一次！",
    "海水有股晚餐的香味。",
    "我來的時候燈就亮著。"
+  ],
+  [
+   "Dog 的點子",
+   "換個點子",
+   "墨水",
+   "水彩",
+   "潑墨",
+   "爪印",
+   "星塵",
+   "試試這支筆",
+   "下一件",
+   "點一下空格，我就跳過去。",
+   "我的午睡宮殿",
+   "月球之旅",
+   "雙人下午茶",
+   "我的祕密花園",
+   "小船的港灣",
+   "明信片",
+   "在格子上拖曳，替地面上色。",
+   "顯現原畫"
   ]
  ],
  "ja": [
@@ -3819,6 +4059,26 @@
    "もう一度投げて！",
    "海から夕飯のにおいがする。",
    "来たときにはついてたよ。"
+  ],
+  [
+   "Dogのアイデア",
+   "ほかのアイデア",
+   "インク",
+   "水彩",
+   "しぶき",
+   "足あと",
+   "星くず",
+   "この筆を試す",
+   "次のパーツ",
+   "空いているマスをタップしてね。そこまで跳ぶよ。",
+   "お昼寝の宮殿",
+   "月への旅",
+   "ふたりのお茶会",
+   "ひみつの庭",
+   "私の船の港",
+   "絵はがき",
+   "マスをなぞって地面をぬろう。",
+   "絵を浮かべる"
   ]
  ],
  "ko": [
@@ -4113,6 +4373,26 @@
    "또 던져 줘!",
    "바다에서 저녁밥 냄새가 나.",
    "내가 왔을 때 이미 켜져 있었어."
+  ],
+  [
+   "Dog의 제안",
+   "다른 제안",
+   "잉크",
+   "수채화",
+   "물감 튀기기",
+   "발자국",
+   "별가루",
+   "이 붓 써 보기",
+   "다음 조각",
+   "빈칸을 누르면 폴짝 뛰어갈게요.",
+   "낮잠 궁전",
+   "달나라 여행",
+   "둘만의 차 한잔",
+   "나의 비밀 정원",
+   "내 배를 위한 항구",
+   "엽서",
+   "칸을 따라 드래그해서 바닥을 칠하세요.",
+   "원본 드러내기"
   ]
  ],
  "de": [
@@ -4407,6 +4687,26 @@
    "Noch mal werfen!",
    "Das Meer riecht nach Abendessen.",
    "Das Licht war schon an."
+  ],
+  [
+   "Dogs Idee",
+   "Andere Idee",
+   "Tinte",
+   "Aquarell",
+   "Spritzer",
+   "Pfotenabdrücke",
+   "Sternenstaub",
+   "Pinsel ausprobieren",
+   "Nächstes Teil",
+   "Tipp auf ein freies Feld und ich hüpfe hin.",
+   "Mein Schlummerpalast",
+   "Reise zum Mond",
+   "Tee für zwei",
+   "Mein geheimer Garten",
+   "Ein Hafen für mein Boot",
+   "Postkarte",
+   "Zieh über die Felder, um den Boden zu bemalen.",
+   "Bild freilegen"
   ]
  ],
  "tr": [
@@ -4701,6 +5001,26 @@
    "Bir daha at!",
    "Deniz akşam yemeği kokuyor.",
    "Geldiğimde ışık zaten açıktı."
+  ],
+  [
+   "Dog’un fikri",
+   "Başka bir fikir",
+   "Mürekkep",
+   "Sulu boya",
+   "Sıçratma",
+   "Pati izleri",
+   "Yıldız tozu",
+   "Fırçayı dene",
+   "Sıradaki parça",
+   "Boş bir kareye dokun, oraya zıplayayım.",
+   "Uyku sarayım",
+   "Ay’a yolculuk",
+   "İki kişilik çay",
+   "Gizli bahçem",
+   "Teknem için bir liman",
+   "Kartpostal",
+   "Zemini boyamak için karelerin üzerinde sürükle.",
+   "Resmi ortaya çıkar"
   ]
  ],
  "fa": [
@@ -4995,6 +5315,26 @@
    "باز پرتش کن!",
    "دریا بوی شام می‌دهد.",
    "وقتی آمدم چراغ روشن بود."
+  ],
+  [
+   "پیشنهاد داگ",
+   "یک ایدهٔ دیگر",
+   "جوهر",
+   "آبرنگ",
+   "پاشیدن رنگ",
+   "رد پنجه",
+   "غبار ستاره",
+   "این قلم‌مو را امتحان کن",
+   "قطعهٔ بعدی",
+   "روی یک خانهٔ خالی بزن تا بپرم آنجا.",
+   "کاخ چرت من",
+   "سفر به ماه",
+   "چای دونفره",
+   "باغ مخفی من",
+   "بندری برای قایقم",
+   "کارت پستال",
+   "برای رنگ کردن زمین روی خانه‌ها بکش.",
+   "نمایان کردن تصویر"
   ]
  ],
  "la": [
@@ -5289,6 +5629,26 @@
    "Iterum iace!",
    "Mare cenam olet.",
    "Lux iam ardebat cum veni."
+  ],
+  [
+   "Consilium Dog",
+   "Aliud consilium",
+   "Atramentum",
+   "Aqua picta",
+   "Guttae",
+   "Vestigia",
+   "Pulvis stellarum",
+   "Proba hunc penicillum",
+   "Pars proxima",
+   "Quadratum vacuum tange et illuc saliam.",
+   "Regia quietis meae",
+   "Iter ad lunam",
+   "Thea duobus",
+   "Hortus meus secretus",
+   "Portus naviculae meae",
+   "Charta cursualis",
+   "Trahe per quadrata ut humum pingas.",
+   "Picturam revela"
   ]
  ],
  "eo": [
@@ -5583,6 +5943,26 @@
    "Ĵetu denove!",
    "La maro odoras kiel vespermanĝo.",
    "La lumo jam brilis kiam mi venis."
+  ],
+  [
+   "Ideo de Dog",
+   "Alia ideo",
+   "Inko",
+   "Akvarelo",
+   "Ŝprucoj",
+   "Piedsignoj",
+   "Stela polvo",
+   "Provu la penikon",
+   "Sekva peco",
+   "Tuŝu malplenan kvadraton kaj mi tien saltos.",
+   "Mia dormeta palaco",
+   "Vojaĝo al la Luno",
+   "Teo por du",
+   "Mia sekreta ĝardeno",
+   "Haveno por mia boato",
+   "Poŝtkarto",
+   "Trenu trans la kvadratojn por pentri la teron.",
+   "Malkovru la bildon"
   ]
  ],
  "tok": [
@@ -5877,6 +6257,26 @@
    "o pana sin!",
    "telo suli li sama moku tawa nena mi.",
    "mi kama la suno li lon."
+  ],
+  [
+   "wile pi soweli To",
+   "wile ante",
+   "telo sitelen",
+   "kule telo",
+   "telo lili",
+   "sitelen noka",
+   "ko suno",
+   "o kepeken ilo ni",
+   "ijo kama",
+   "o luka e leko pi ijo ala la mi tawa ona.",
+   "tomo lape mi",
+   "tawa mun",
+   "telo kasi tawa jan tu",
+   "ma kasi len mi",
+   "ma pi tomo tawa telo mi",
+   "lipu sitelen",
+   "o tawa lon leko mute la sina kule e ma.",
+   "o pana e sitelen"
   ]
  ]
 }

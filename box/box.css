@@ -71,3 +71,63 @@ html[dir=rtl] #line{direction:rtl}
 #musicPanel{max-height:min(79dvh,calc(100dvh - 130px))}
 @media(max-width:450px){#musicPanel{inset-inline:3%;max-height:calc(100dvh - 164px)}#radioList{max-height:min(34dvh,242px)}}
 @media(max-height:620px){#musicPanel{position:fixed;inset:6px 3% auto auto;max-height:calc(100dvh - 12px)}#radioList{max-height:28dvh}}
+
+.idea{display:flex;align-items:center;gap:6px;background:linear-gradient(108deg,#281536,#362257 74%,#412b60);border-radius:16px;color:#fff9ec;padding:6px 10px 6px 6px;margin:0 0 10px;box-shadow:inset 0 1px 0 #ffffff20}
+.idea button{padding:0;background:transparent;color:inherit;border:1px solid #ffffff30;min-width:40px;min-height:40px;border-radius:50%;line-height:1.25}
+.idea button:hover{background:#ffffff14}
+.idea button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.idea .try{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-width:0;flex:1;text-align:start;border:none;border-radius:12px;background:none}
+.idea .try img{width:62px;height:62px;border-radius:12px;flex-shrink:0;object-fit:cover}
+.idea .try span{display:grid;gap:3px;white-space:normal;overflow-wrap:anywhere}
+.idea .try b{font:700 19px/1.17 Fraunces,Georgia,serif;color:#ffda8d}
+.idea .try small{font:600 13px/1.4 Inter,Arial,sans-serif}
+.idea svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin:auto}
+.idea .soundBtn[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:transparent}
+.soundBtn[aria-pressed=true] .silence,.soundBtn[aria-pressed=false] .wave{display:none}
+.idea.won{background:linear-gradient(110deg,#18284e,#204d53)}
+#paint #paper{max-height:min(61dvh,740px);background:repeating-linear-gradient(45deg,#ede2cd77 0 1px,#f3ecde 1px 6px)}
+#paint .side,#world .side,.frame{box-shadow:0 9px 25px #5e3d2410}
+#brushTools{margin-block:9px}
+#brushTools label{font-size:13px;cursor:pointer;line-height:1.5}
+#brushTools .row{margin-block:7px}
+#brushTools .mini{display:none}
+#clip{width:17px;height:17px;vertical-align:middle;accent-color:var(--blue)}
+#size{flex:1;height:28px}
+#tips{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#tips button{min-width:0;padding:1px;border-radius:10px;min-height:39px}
+#tips button[aria-pressed=true]{outline:2px solid var(--blue);background:#eaf0ff;outline-offset:-2px}
+#tips canvas{width:100%;display:block;pointer-events:none}
+#pots.free{max-height:172px;overflow:auto;padding:4px;scrollbar-width:thin;overscroll-behavior:contain}
+.pots button:before{content:"";position:absolute;inset:6% 14% auto;height:23%;border-radius:50%;background:linear-gradient(160deg,#fffd,transparent 70%);transform:rotate(-13deg);pointer-events:none}
+#paintHint{min-height:20px;margin:5px 0}
+#world #viewport .label{display:none}
+#viewport canvas{filter:drop-shadow(0 12px 10px #140f3960)}
+#pieces button.active{border-color:var(--blue);background:#edf1ff;box-shadow:0 0 0 1px var(--blue)}
+#pieces button img{user-select:none;-webkit-user-drag:none}
+#pieces button{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#pieces button:active{cursor:grabbing}
+.dust{position:fixed;width:0;height:0;z-index:8;pointer-events:none}
+.dust i{position:absolute;font:700 24px/1 Georgia,serif;animation:pop-star .58s ease-out both}
+@keyframes pop-star{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}24%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.8) rotate(120deg);opacity:0}}
+@media(max-width:780px){
+ .idea .try img{width:49px;height:49px}
+ .idea .try{gap:8px}
+ .idea .try b{font-size:16px}
+ .idea .try small{font-size:12px}
+ .idea{padding:5px;gap:4px}
+ .idea button{min-width:36px;min-height:36px}
+ .idea svg{width:19px}
+ #paint #paper{max-height:58dvh}
+ #world #viewport{height:clamp(270px,88vw,480px)}
+ .stage{gap:10px}
+ #worldHint{margin:5px 0 0}
+ #pots.free{grid-template-columns:repeat(8,1fr)}
+ #pieces{display:flex;overflow-x:auto;max-height:none;scroll-snap-type:x proximity}
+ #pieces button{min-width:80px;scroll-snap-align:start;touch-action:pan-x}
+ .topline{row-gap:5px}
+}
+@media(max-width:365px){.idea .try img{width:42px;height:42px}.idea .try b{font-size:14px}.idea .try small{font-size:11px}}
+
+#picked{font-size:14px;overflow-wrap:anywhere}
+#world .pieces{position:relative}
+#tips button:last-child{background-image:linear-gradient(140deg,#fff4cf,#f5ebfb)}

@@ -1,3 +1,4 @@
+import {postcard,fx,idea,burst,renderStroke as stroke,touches} from './studio.js'
 import {createWorld,defaults,validWorld} from './world.js'
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],on=(id,fn)=>$(id).onclick=fn,show=(id,b)=>$(id).hidden=!b,txt=(id,v)=>$(id).textContent=v
 const num=i=>String(i+1).padStart(2,'0'),hex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join(''),rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16))
@@ -19,7 +20,7 @@ let state={edition:1,books:plates.map((_,i)=>blank(i)),worlds:defaults(),last:0,
 let colorOK=v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v)
 function check(v){
  if(v?.edition!==1||!Number.isInteger(v.last)||!plates[v.last]||!Number.isInteger(v.hung)||!plates[v.hung]||!Array.isArray(v.books)||v.books.length!==25||!validWorld(v))return false
- return v.books.every((b,i)=>Array.isArray(b.fills)&&b.fills.length===plates[i].parts.length&&b.fills.every(x=>x===null||x===1||colorOK(x))&&Array.isArray(b.lines)&&b.lines.every(l=>colorOK(l.color)&&Number.isInteger(l.region)&&l.region>=-1&&l.region<b.fills.length&&Number.isInteger(l.size)&&l.size>0&&l.size<=100&&Array.isArray(l.xy)&&l.xy.length>=2&&l.xy.length%2===0&&l.xy.every(p=>Number.isInteger(p)&&p>=0&&p<A)))
+ return v.books.every((b,i)=>Array.isArray(b.fills)&&b.fills.length===plates[i].parts.length&&b.fills.every(x=>x===null||x===1||colorOK(x))&&Array.isArray(b.lines)&&b.lines.every(l=>(l.kind===undefined||Number.isInteger(l.kind)&&l.kind>=0&&l.kind<=5)&&colorOK(l.color)&&Number.isInteger(l.region)&&l.region>=-1&&l.region<b.fills.length&&Number.isInteger(l.size)&&l.size>0&&l.size<=100&&Array.isArray(l.xy)&&l.xy.length>=2&&l.xy.length%2===0&&l.xy.every(p=>Number.isInteger(p)&&p>=0&&p<A)))
 }
 let timer
 function say(s){txt('message',s);clearTimeout(timer);timer=setTimeout(()=>txt('message',''),3200)}
@@ -30,26 +31,8 @@ function save(name,blob){if(!blob)return say(R[12]);let a=document.createElement
 on('download',()=>save('Dogs-Box.json',new Blob([JSON.stringify(state)],{type:'application/json'})))
 on('upload',()=>$('import').click())
 $('import').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>15000000)throw 0;let n=JSON.parse(await f.text());if(!check(n))throw 0;ask(F[1],F[5],()=>{state=n;persist();history.length=0;future.length=0;world?.reload();home();say(F[1]+' ✓')},F[1])}catch{say(F[6])}}
-on('help',()=>ask(F[2],(english?'<b>'+L[1]+'</b><br>Select a pot, then a matching number. Use Find a section for tiny areas. The arrow keys on the canvas move between sections. Enter fills the selected one. Free color changes a whole section. Brush adds detail. Eraser removes a fill, or a brush stroke in Brush mode.<br><br><b>'+L[2]+'</b><br>Drag the view. Tap a square to place the selected piece. Stack building blocks, then put a roof or prop on top. Move Dog and Daniel by placing them again. Start a visit to play. Turn off motion with Pause.<br><br><b>Your work</b><br>Keep a backup before changing browsers. This edition stores your work here and has no account or upload service.<br><br>Story and characters by Daniel Nader. Illustrations made with OpenAI image generation from the catnamed.dog art direction. Three.js (MIT), Fraunces and Inter (OFL). Paint with Dog features two versions of The Box That Grew a Sail. Build with Dog has its own original Suno collection. Open Music to choose a track. Each track repeats until you pause it or select No music. Your choices and volume stay in this browser. Local audio files stay in the current tab. ':['<b>'+L[1]+'</b>',H[0],H[1],H[2],H[3],H[5],H[4],'<br><b>'+L[2]+'</b>',V[0],V[2],V[3],V[11],V[1],V[6],'<br>'+F[4],R[11],'<br>Daniel Nader · OpenAI · Suno'].join('<br>'))+'<br><br><a href="/box/NOTICES.txt" target="_blank" rel="noopener">Three.js (MIT) · Fraunces / Inter (OFL)</a>',null,R[1]))
-// Optional, locally synthesized Foley. Short filtered noise, no music samples.
-let soundContext,foley=false
-function fx(kind){
- if(!foley)return
- try{
- const c=soundContext||(soundContext=new AudioContext());if(c.state==='suspended')c.resume().catch(()=>{})
- let purr=kind==='purr',swish=kind==='paint',d=purr?1.15:swish?.18:.085
- let buffer=c.createBuffer(1,Math.floor(c.sampleRate*d),c.sampleRate),a=buffer.getChannelData(0)
- for(let j=0;j<a.length;j++){
-   let t=j/c.sampleRate,u=t/d
-   let env=purr?Math.sin(Math.PI*u)*(.24+.76*Math.pow(Math.sin(2*Math.PI*12*t),6)):swish?Math.sin(Math.PI*u)*.45:Math.exp(-u*5)
-   a[j]=(Math.random()*2-1)*env*.33
- }
- let src=c.createBufferSource();src.buffer=buffer
- let filter=c.createBiquadFilter();filter.type='bandpass';filter.frequency.value=purr?170:swish?2450:670;filter.Q.value=purr?1.65:swish?.7:3.6
- let amp=c.createGain();amp.gain.value=purr?1.8:swish?.21:.82;src.connect(filter).connect(amp).connect(c.destination);src.start()
- }catch{foley=false;txt('effects',R[12])}
-}
-on('effects',()=>{foley=!foley;txt('effects',(foley?'✓ ':'')+R[8]);$('effects').setAttribute('aria-pressed',foley);fx('tap')})
+on('help',()=>ask(F[2],(english?'<b>'+L[1]+'</b><br>Select a pot, then a matching number. Use Find a section for tiny areas. The arrow keys on the canvas move between sections. Enter fills the selected one. Free color changes a whole section. Brush adds detail. Eraser removes a fill, or a brush stroke in Brush mode.<br><br><b>'+L[2]+'</b><br>Drag the view. Tap a square to place the selected piece. Stack building blocks, then put a roof or prop on top. Move Dog and Daniel by placing them again. Start a visit to play. Turn off motion with Pause.<br><br><b>Your work</b><br>Keep a backup before changing browsers. This edition stores your work here and has no account or upload service.<br><br>Story and characters by Daniel Nader. Illustrations by OpenAI and Magnific from the catnamed.dog art direction. Sound effects by ElevenLabs via Magnific. Three.js (MIT), Fraunces and Inter (OFL). Paint with Dog features two versions of The Box That Grew a Sail. Build with Dog has its own original Suno collection. Open Music to choose a track. Each track repeats until you pause it or select No music. Your choices and volume stay in this browser. Local audio files stay in the current tab. ':['<b>'+L[1]+'</b>',H[0],H[1],H[2],H[3],H[5],H[4],'<br><b>'+L[2]+'</b>',V[0],V[2],V[3],V[11],V[1],V[6],'<br>'+F[4],R[11],'<br>Daniel Nader · OpenAI · Suno · Magnific · ElevenLabs'].join('<br>'))+'<br><br><a href="/box/NOTICES.txt" target="_blank" rel="noopener">Three.js (MIT) · Fraunces / Inter (OFL)</a>',null,R[1]))
+const Wd=window.BOX_TEXT[13]
 const player=$('player'),radioKey='catnamed.dog:box:radio:1',choices=all('#tunes input')
 const favorites=[-1,-1]
 let collection=-1,tune=-1,local=null,playRequest=0,volume=.52
@@ -155,7 +138,7 @@ function gallery(){
  });if(!g.children.length)g.textContent='0 · '+G[1]+' ↑'
 }
 $('filter').onchange=gallery
-function page(s){section=s;musicFor(s);if(view()!==s)window.history.pushState({},'',route(s));document.title=L[s==='world'?2:1]+' | catnamed.dog';for(let v of ['home','paint','world']){show(v,s===v);$(v+'Nav').setAttribute('aria-current',s===v?'page':'false')}if(s!=='world')world?.stop();window.scrollTo(0,0)}
+function page(s){if(drag?.xy)endMark();drag=null;section=s;musicFor(s);if(view()!==s)window.history.pushState({},'',route(s));document.title=L[s==='world'?2:1]+' | catnamed.dog';for(let v of ['home','paint','world']){show(v,s===v);$(v+'Nav').setAttribute('aria-current',s===v?'page':'false')}if(s!=='world')world?.stop();window.scrollTo(0,0)}
 function home(shelf=false){page('home');gallery();if(shelf)$('shelf').scrollIntoView()}
 on('homeNav',()=>home())
 on('all',()=>{$('filter').selectedIndex=0;home(true)})
@@ -195,7 +178,7 @@ async function prepare(i){
  }
  c.putImageData(a,0,0);return {map,p,src,rgba,paths,paper,luminance}
 }
-function stroke(g,d,l){g.save();if(l.region!==-1)g.clip(d.paths[l.region]);g.lineWidth=l.size;g.strokeStyle=l.color;g.lineJoin=g.lineCap='round';g.beginPath();g.moveTo(l.xy[0],l.xy[1]);g.lineTo(l.xy[0]+.01,l.xy[1]);for(let i=2;i<l.xy.length;i+=2)g.lineTo(l.xy[i],l.xy[i+1]);g.stroke();g.restore()}
+
 function draw(d,b,labels,mark,preview,target=makeCanvas()){
  const {paths,p,map,src,rgba,paper,luminance}=d,g=target.getContext('2d',{willReadFrequently:true})
  if(preview){g.drawImage(src,0,0);return target}
@@ -221,12 +204,12 @@ function draw(d,b,labels,mark,preview,target=makeCanvas()){
  }
  return target
 }
-function redraw(){if(!data)return;draw(data,current(),nums, true,peek,canvas)}
+function redraw(){if(!data)return;draw(data,current(),nums,true,peek,canvas)}
 function remain(n){return plate().parts.filter(([v],i)=>v===n&&!current().fills[i]).length}
 function nextPot(){let candidate=plate().palette.findIndex((_,n)=>remain(n));if(candidate>=0)pot=candidate}
 function refresh(){
  let b=current(),n=done(b),total=b.fills.length
- txt('count',n+' / '+total);$('progress').max=total;$('progress').value=n
+ txt('count',n+' / '+total);show('progress',mode!==2);show('count',mode!==2);$('progress').max=total;$('progress').value=n
  txt('picked',peek?G[17]:erase?P[13]:sample?P[4]:mode?color.toUpperCase():P[17]+' '+(pot+1)+' / 14')
  txt('paintHint',peek?G[17]+' · '+P[10]:erase?H[3]:sample?H[9]:n===total?G[8]+' ✓ · '+P[15]+' / '+G[13]:mode===0?H[0]+' ('+(pot+1)+' × '+remain(pot)+')':H[mode])
  $('undo').disabled=!history.length;$('redo').disabled=!future.length
@@ -234,7 +217,7 @@ function refresh(){
  $('paper').classList.toggle('draw',mode===2&&!peek);$('erase').classList.toggle('active',erase);$('pick').classList.toggle('active',sample);$('peek').classList.toggle('active',peek);$('numbers').classList.toggle('active',nums)
  all('#modes button').forEach((b,i)=>b.classList.toggle('active',i===mode))
  all('#pots button').forEach((b,i)=>{b.setAttribute('aria-pressed',!erase&&!sample&&(mode?color===b.dataset.hex:pot===i));if(!mode)b.classList.toggle('done',!remain(i))})
- redraw()
+ showTip();redraw()
 }
 function makePots(){
  let g=$('pots');g.replaceChildren();g.classList.toggle('free',mode!==0)
@@ -245,24 +228,31 @@ function makePots(){
  let list=mode?free:plate().palette.map(hex)
  list.forEach((v,i)=>{let b=document.createElement('button');b.style.background=v;b.dataset.hex=v;b.style.color=rgb(v).reduce((s,u,k)=>s+u*[.3,.6,.1][k],0)>149?'#23142f':'#fff'
  if(!mode)b.textContent=i+1;b.title=mode?v:P[17]+' '+(i+1)+' · '+v;b.setAttribute('aria-label',b.title)
- b.onclick=()=>{erase=peek=sample=false;selected=-1;if(mode)color=$('mixer').value=v;else pot=i;refresh()};g.append(b)})
+ b.onclick=()=>{erase=peek=sample=false;selected=-1;if(mode)color=$('mixer').value=v;else pot=i;fx('dab');refresh()};g.append(b)})
 }
 function resizeArt(z=zoom){zoom=Math.max(1,Math.min(3,z));let box=$('paper');canvas.style.width=Math.round(Math.min(box.clientWidth,parseFloat(getComputedStyle(box).maxHeight))*zoom)+'px';txt('zoom',Math.round(zoom*100)+'%')}
 async function paint(i){
- page('paint');index=state.last=i;persist();let ticket=++renderToken;data=null;selected=-1;drag=null;history=[];future=[];peek=sample=erase=false;mode=pot=0;nums=true;nextPot()
+ page('paint');index=state.last=i;persist();let ticket=++renderToken;data=null;selected=-1;drag=null;history=[];future=[];peek=sample=erase=false;mode=pot=0;nums=true;nextPot();inspire(0)
  txt('title',names[i]);txt('chapter',G[9]+' '+num(i)+' / 25');show('sail',i===0);txt('note',sayings[i]);makePots();resizeArt(1);ctx.clearRect(0,0,A,A);refresh()
  let d=await prepare(i);if(ticket!==renderToken)return;data=d;refresh()
 }
 window.addEventListener('resize',()=>{if(section==='paint')resizeArt()})
-function record(){fx('paint');history.push(JSON.stringify(current()));if(history.length>40)history.shift();future=[];peek=false;selected=-1}
+function record(){history.push(JSON.stringify(current()));if(history.length>40)history.shift();future=[];peek=false;selected=-1}
 function changed(){if(!mode&&!remain(pot))nextPot();persist();refresh()}
 function travel(from,to){if(!from.length)return;to.push(JSON.stringify(current()));state.books[index]=JSON.parse(from.pop());selected=-1;peek=false;changed()}
 on('backArt',()=>$('paper').scrollIntoView({block:'center'}))
 on('sail',()=>{mode=1;nums=peek=sample=erase=false;selected=plate().cloth;makePots();refresh();$('paper').scrollIntoView({block:'center'});txt('paintHint',H[4])})
 on('undo',()=>travel(history,future));on('redo',()=>travel(future,history))
 on('clear',()=>ask(H[6],H[8],()=>{record();state.books[index]=blank(index);pot=0;changed()},P[16]))
+on('paintCard',async()=>{
+ if(!data)return
+ try{
+  const d=await postcard(draw(data,current(),false,false,false),'paint',names[index])
+  d.toBlob(b=>save('Dog-Postcard.png',b));fx('paper')
+ }catch{say(R[12])}
+})
 on('saveArt',()=>{if(data)draw(data,current(),false,false,false).toBlob(b=>save('Dog-'+num(index)+'.png',b))})
-on('match',()=>{record();plate().parts.forEach(([v],i)=>{if(v===pot&&!current().fills[i])current().fills[i]=1});changed()})
+on('match',()=>{record();fx('dab');burst(canvas);plate().parts.forEach(([v],i)=>{if(v===pot&&!current().fills[i])current().fills[i]=1});changed();if(done(current())===current().fills.length)celebrate()})
 on('hint',()=>{let i=plate().parts.findIndex(([n],i)=>!current().fills[i]&&(mode||n===pot));if(i<0)return say(H[7]);selected=i;peek=erase=sample=false;refresh();let [,x,y]=plate().parts[i];$('paper').scrollTo(canvas.clientWidth*x/W-$('paper').clientWidth/2,canvas.clientHeight*y/W-$('paper').clientHeight/2);canvas.focus({preventScroll:true});txt('paintHint',G[10]+' · '+(i+1)+' · '+H[5])})
 on('numbers',()=>{nums=!nums;selected=-1;refresh()});on('peek',()=>{peek=!peek;refresh()})
 on('more',()=>resizeArt(zoom+.5));on('less',()=>resizeArt(zoom-.5));on('zoom',()=>resizeArt(1))
@@ -273,12 +263,77 @@ function fill(id){
  if(peek||!data)return
  let n=plate().parts[id][0]
  if(!mode&&pot!==n&&!erase){selected=id;refresh();txt('paintHint',P[17]+' '+(n+1)+' / '+P[1]);return}
- let v=erase?null:mode?color:1;if(v===current().fills[id])return;record();current().fills[id]=v;changed()
+ let v=erase?null:mode?color:1;if(v===current().fills[id])return;record();current().fills[id]=v;changed();fx(erase?'paper':'dab');if(!erase){const [,x,y]=plate().parts[id];burst(canvas,x/W,y/W,hex(plate().palette[n]));if(done(current())===current().fills.length)celebrate()}
 }
-canvas.onkeydown=e=>{if(!data)return;if(e.key.startsWith('Arrow')){e.preventDefault();selected=(selected+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)+plate().parts.length)%plate().parts.length;refresh();txt('paintHint',G[10]+' '+(selected+1)+' · '+P[17]+' '+(plate().parts[selected][0]+1)+' · Enter')}else if(e.key==='Enter'&&selected>=0)fill(selected)}
+canvas.onkeydown=e=>{if(!data)return;if(e.key.startsWith('Arrow')){e.preventDefault();selected=(selected+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)+plate().parts.length)%plate().parts.length;refresh();txt('paintHint',G[10]+' '+(selected+1)+' · '+P[17]+' '+(plate().parts[selected][0]+1)+' · Enter')}else if(e.key==='Enter'&&selected>=0){if(mode===2){const [,x,y]=plate().parts[selected];const id=selected;beginMark(x*5+2,y*5+2,id);endMark();selected=-1;redraw()}else fill(selected)}}
 function point(e){let r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top].map(v=>Math.min(A-1,Math.max(0,Math.floor(v*A/r.width))))}
+let tip=0,offer=0,live={},completeIdea=false
+const brushName=n=>Wd[n===5?17:n+2]
+const suggestions=[5,3,4,1,2,0],sizes=[23,78,70,74,58,95],paints=['#904073','#408bd1','#ec6951','#3154be','#e59535','#3154be']
+const promptPaint=idea(document.querySelector('#paint .frame'),'paint',()=>{
+ if(completeIdea)inspire(offer+1)
+ const i=suggestions[offer]
+ document.querySelector('#modes [data-mode="2"]').click()
+ color=$('mixer').value=paints[i];$('clip').checked=false
+ changeTip(i);$('paper').scrollIntoView({block:'center'})
+},()=>{inspire(offer+1);fx('paper')})
+function inspire(i,won=false){
+ offer=i%suggestions.length;completeIdea=won
+ const name=brushName(suggestions[offer])
+ promptPaint((won?'✓ ':'')+Wd[0]+' · '+name,won?Wd[1]:Wd[7]+' ↗',won)
+}
+function celebrate(){
+ burst(canvas,.24,.38);burst(canvas,.73,.33)
+ say(G[8]+' · '+V[9]);fx('paw')
+}
+function showTip(){
+ all('#tips button').forEach((b,i)=>b.setAttribute('aria-pressed',String(tip===i)))
+ show('pots',mode!==2||tip!==5);show('custom',mode!==2||tip!==5)
+ const hint=mode===2&&!erase&&!sample&&!peek
+ if(hint)txt('picked',brushName(tip)+(tip===5?'':' · '+String.fromCharCode(8294)+color.toUpperCase()+String.fromCharCode(8297)))
+ if(hint)txt('paintHint',H[2]+' · '+$('size').value+' px')
+}
+function changeTip(i){
+ if(i===5)$('clip').checked=false
+ tip=i;$('size').value=sizes[i];erase=peek=sample=false;selected=-1;refresh()
+}
+$('size').oninput=showTip
+for(let i=0;i<6;i++){
+ const b=document.createElement('button'),mark=document.createElement('canvas')
+ b.type='button';b.title=brushName(i);b.setAttribute('aria-label',b.title);mark.width=104;mark.height=80
+ const curve=[16,55,36,30,55,40,86,21]
+ stroke(mark.getContext('2d'),null,{region:-1,size:[14,30,34,64,66,29][i],kind:i,xy:i===3||i===4?[52,40]:curve,color:['#62265a','#245cd6','#c73725','#84432e','#b16a0d','#a585e1'][i]})
+ b.append(mark);b.onclick=()=>changeTip(i);$('tips').append(b)
+}
+function beginMark(x,y,id){
+ if(erase){
+   const lines=current().lines
+   for(let n=lines.length-1;n>=0;n--){
+     const l=lines[n]
+     if((l.region===-1||l.region===id)&&touches(l,x,y)){
+       record();lines.splice(n,1);fx('paper');changed();return
+     }
+   }
+   return
+ }
+ record();live={}
+ drag={kind:tip,color,region:$('clip').checked?id:-1,size:+$('size').value,xy:[x,y]}
+ current().lines.push(drag);stroke(ctx,data,drag,live)
+ fx(['swish','swish','spray','dab','twirl','swish'][tip])
+}
+function endMark(){
+ const l=drag;drag=null
+ if(!l?.xy)return
+ if(!completeIdea&&suggestions[offer]===l.kind){
+   inspire(offer,true)
+   burst(canvas,l.xy.at(-2)/A,l.xy.at(-1)/A,l.color)
+ }
+ // The live stamps use the same placement and clipping as replay.
+ persist();$('undo').disabled=false;$('redo').disabled=true
+}
+
 canvas.onpointerdown=e=>{
- if(!data||peek||!e.isPrimary||e.button!==0)return
+ if(!data||peek||!e.isPrimary||e.button!==0||drag)return
  let [x,y]=point(e),id=data.map[(x/5|0)+W*(y/5|0)]
  if(nums&&!sample&&mode!==2){
  let nearest=16;plate().parts.forEach(([,u,v],i)=>{if(!current().fills[i]){let dist=Math.hypot(u*5+2-x,v*5+2-y);if(dist<nearest){id=i;nearest=dist}}})
@@ -286,10 +341,23 @@ canvas.onpointerdown=e=>{
  if(selected>=0){let [,u,v]=plate().parts[selected];if(Math.hypot(u*5-x,v*5-y)<20)id=selected}
  if(sample){sample=false;color=$('mixer').value=hex([...ctx.getImageData(x,y,1,1).data.slice(0,3)]);refresh();return}
  if(mode!==2){drag={id,x,y};return}
- if(erase){let ls=current().lines;for(let n=ls.length-1;n>=0;n--){let l=ls[n];if(l.region!==-1&&l.region!==id)continue;for(let k=0;k<l.xy.length;k+=2)if(Math.hypot(l.xy[k]-x,l.xy[k+1]-y)<l.size/2+12){record();ls.splice(n,1);changed();return}}return}
- canvas.setPointerCapture(e.pointerId);record();drag={color,region:$('clip').checked?id:-1,size:+$('size').value,xy:[x,y]};current().lines.push(drag);stroke(ctx,data,drag)
+ canvas.setPointerCapture(e.pointerId);beginMark(x,y,id)
 }
-canvas.onpointermove=e=>{if(!drag?.xy||!e.isPrimary)return;let pt=point(e),last=drag.xy.slice(-2);drag.xy.push(...pt);stroke(ctx,data,{...drag,xy:last.concat(pt)})}
-canvas.onpointerup=e=>{if(!drag||!e.isPrimary)return;let d=drag;drag=null;if(d.xy)changed();else{let [x,y]=point(e);if(Math.hypot(d.x-x,d.y-y)<24)fill(d.id)}}
-canvas.onpointercancel=()=>{drag=null;changed()}
+canvas.onpointermove=e=>{
+ if(!drag?.xy||!e.isPrimary)return
+ const events=e.getCoalescedEvents?.()
+ for(const a of events?.length?events:[e]){
+  const [x,y]=point(a)
+  if(Math.hypot(x-drag.xy.at(-2),y-drag.xy.at(-1))>=1.5)drag.xy.push(x,y)
+ }
+ stroke(ctx,data,drag,live)
+}
+canvas.onpointerup=e=>{
+ if(!drag||!e.isPrimary)return
+ if(drag.xy){canvas.onpointermove(e);endMark()}
+ else {const d=drag;drag=null;const [x,y]=point(e);if(Math.hypot(d.x-x,d.y-y)<24)fill(d.id)}
+}
+canvas.onpointercancel=()=>{if(drag?.xy)endMark();else drag=null}
+canvas.onlostpointercapture=()=>{if(drag?.xy)endMark()}
+
 openRoute()
