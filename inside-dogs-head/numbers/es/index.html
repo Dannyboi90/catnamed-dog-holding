@@ -99,11 +99,11 @@
 
 <section class="section" id="letters">
 <div class="vignette art-slot" data-art="numbers/type-case.webp" data-art-id="D4" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / Texto</p><h2>¿«Dog» es un número?</h2><p>Sí. Cada carácter tiene un número propio, llamado punto de código, que le asigna un estándar llamado Unicode. «D» es el 68, «o» es el 111 y «g» es el 103. Para guardar o enviar texto, esos números se empaquetan en bytes, números del 0 al 255, con una receta llamada UTF-8. Escribe lo que quieras. Prueba con una eñe, con otro alfabeto o con un emoji, y mira cómo algunos caracteres necesitan más de un byte.</p></header>
+<header class="section-head"><p class="kicker">04 / Texto</p><h2>¿«Dog» es un número?</h2><p>En Unicode, cada punto de código tiene un número. La «D» corresponde al 68, la «o» al 111 y la «g» al 103. Para guardar o enviar texto, UTF-8 convierte esos números en bytes, con valores de 0 a 255. Escribe una eñe, una palabra en otro alfabeto o un emoji. Verás que lo que parece un solo carácter puede ocupar varios bytes.</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>Escribe algo</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">O prueba uno de estos:</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">Una palabra con tilde</button><button type="button" class="sample" data-sample="🐈‍⬛">Un emoji de gato negro</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">«Perro» en árabe</button><button type="button" class="sample" data-sample="狗">«Perro» en chino</button><button type="button" class="sample" data-sample="Café">Una palabra con tilde</button><button type="button" class="sample" data-sample="🐈‍⬛">Un emoji de gato negro</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">El primer byte, tal como lo guarda el ordenador, en bits:</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>¿Por qué los valores de color se detienen en 255?</summary><p><strong>Porque cada uno se guarda en un solo byte.</strong> Un byte son 8 bits, y 8 bits dan 256 combinaciones, numeradas del 0 al 255.</p></details>
 <details class="quiz"><summary>¿Cuántos números describen una foto de 100 píxeles de ancho por 100 de alto?</summary><p><strong>30 000.</strong> Son 10 000 píxeles, con tres números cada uno: rojo, verde y azul.</p></details>
 <details class="quiz"><summary>Una grabación toma 8000 muestras por segundo. ¿Cuál es el tono más agudo que puede contener?</summary><p><strong>4000 hercios.</strong> La mitad de la frecuencia de muestreo, el límite de Nyquist. Los tonos más agudos o se filtran o se pliegan y se hacen pasar por tonos más graves que no son.</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · ¿Cuántos bytes?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> Lo que tú ves como un carácter puede ser varios puntos de código. El emoji del gato negro es un gato (U+1F408), un unificador invisible (U+200D) y un cuadrado negro (U+2B1B), dibujados juntos como una sola imagen. Una «é» puede ser un solo punto de código, o una «e» seguida de una tilde aparte. Contar «caracteres» es más difícil de lo que parece.</p></details>
+<details class="quiz"><summary>¿Cuántos bytes ocupa la «g» en UTF-8? ¿Y el gato negro 🐈‍⬛?</summary><p><strong>Un byte para la «g» y diez para el gato negro.</strong> Cuatro para el gato, tres para el carácter invisible que une las partes y tres para el cuadrado negro. Dog insiste en que ella sigue siendo una sola gata.</p></details>
 <details class="quiz"><summary>¿Qué sabe de verdad sobre Dog el modelo que cuenta del laboratorio 05?</summary><p><strong>Solo parejas.</strong> Sabe cuántas veces cada acción siguió a cada otra, y nada del porqué, ni de nada que quede más de una acción atrás.</p></details>
 </section>
 

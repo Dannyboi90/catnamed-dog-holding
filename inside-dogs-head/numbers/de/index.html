@@ -103,7 +103,7 @@
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>Tipp etwas</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">Oder probier eins davon:</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">Ein Wort mit Akzent</button><button type="button" class="sample" data-sample="🐈‍⬛">Ein Emoji einer schwarzen Katze</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">„Hund“ auf Arabisch</button><button type="button" class="sample" data-sample="狗">„Hund“ auf Chinesisch</button><button type="button" class="sample" data-sample="Café">Ein Wort mit Akzent</button><button type="button" class="sample" data-sample="🐈‍⬛">Ein Emoji einer schwarzen Katze</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">Das erste Byte, so wie der Computer es speichert, in Bits:</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -114,7 +114,7 @@
 <details class="closer"><summary>Genauer hingeschaut</summary>
 <p>Vor Unicode gab es ASCII, veröffentlicht 1963: 128 Codes für englische Buchstaben, Ziffern, Satzzeichen und ein paar Anweisungen für Maschinen. „A“ war damals 65, und es ist heute 65. Alle anderen bauten eigene Tabellen für ihre eigenen Alphabete, oft mit denselben Nummern, sodass eine Datei aus einem Land in einem anderen zu Unsinn werden konnte. Wer schon länger E-Mails schreibt, kennt das „Ã¤“, wo ein „ä“ hingehört hätte.</p>
 <p>Unicode, erstmals 1991 veröffentlicht, gibt jedem Zeichen jedes Schriftsystems eine Nummer, die nur ihm gehört. Es gibt Platz für 1.114.112 Codepunkte, und mehr als 150.000 sind in Gebrauch, von Arabisch bis Keilschrift, dazu ein paar tausend Emoji. Jede neue Version fügt weitere hinzu.</p>
-<p>UTF-8. Ein Codepunkt belegt ein bis vier Bytes.</p>
+<p>In UTF-8 belegt ein Codepunkt ein bis vier Bytes. Für das „g“ genügt ein Byte. Was wie ein einziges Zeichen aussieht, kann aus mehreren Codepunkten bestehen.</p>
 <p>Was du als ein Zeichen siehst, können mehrere Codepunkte sein. Das Emoji der schwarzen Katze ist eine Katze (U+1F408), ein unsichtbarer Verbinder (U+200D) und ein schwarzes Quadrat (U+2B1B), zusammen als ein Bild gezeichnet. Ein „é“ kann ein Codepunkt sein oder ein „e“ mit einem separaten Akzent dahinter. „Zeichen“ zu zählen ist schwieriger, als es aussieht.</p></details>
 <p class="description">Echte Codepunkte und echte UTF-8-Bytes, berechnet von deinem Browser. Bis zu 24 Zeichen auf einmal. Nichts, was du tippst, verlässt die Seite. Keine Live-KI.</p>
 <aside class="annotation">Dogs Name ist drei Bytes lang: 68, 111, 103. Daniels sechs. Dog hält das für eine treffende Zusammenfassung ihrer jeweiligen Bedeutung.</aside></section>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>Warum enden Farbwerte bei 255?</summary><p><strong>Weil jeder in einem einzigen Byte gespeichert wird.</strong> Ein Byte hat 8 Bit, und 8 Bit ergeben 256 Muster, nummeriert von 0 bis 255.</p></details>
 <details class="quiz"><summary>Wie viele Zahlen beschreiben ein Foto, das 100 Pixel breit und 100 Pixel hoch ist?</summary><p><strong>30.000.</strong> Das sind 10.000 Pixel mit je drei Zahlen: Rot, Grün und Blau.</p></details>
 <details class="quiz"><summary>Eine Aufnahme nimmt 8.000 Abtastwerte pro Sekunde. Was ist der höchste Ton, den sie halten kann?</summary><p><strong>4.000 Hertz.</strong> Die halbe Abtastrate, die Nyquist-Grenze. Höhere Töne werden entweder herausgefiltert oder klappen als falsche tiefere zurück.</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · Wie viele Bytes?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> Was du als ein Zeichen siehst, können mehrere Codepunkte sein. Das Emoji der schwarzen Katze ist eine Katze (U+1F408), ein unsichtbarer Verbinder (U+200D) und ein schwarzes Quadrat (U+2B1B), zusammen als ein Bild gezeichnet. Ein „é“ kann ein Codepunkt sein oder ein „e“ mit einem separaten Akzent dahinter. „Zeichen“ zu zählen ist schwieriger, als es aussieht.</p></details>
+<details class="quiz"><summary>Wie viele Bytes braucht UTF-8 für das „g“? Und wie viele für die schwarze Katze 🐈‍⬛?</summary><p><strong>Ein Byte fürs „g“, zehn für die schwarze Katze.</strong> Vier für die Katze, drei für das unsichtbare Verbindungszeichen und drei für das schwarze Quadrat. Dog besteht darauf, dass sie immer noch eine einzige Katze ist.</p></details>
 <details class="quiz"><summary>Was weiß das Zählmodell aus Labor 05 eigentlich über Dog?</summary><p><strong>Nur Paare.</strong> Es weiß, wie oft jeder Zug auf jeden anderen Zug folgte, und nichts über das Warum oder über irgendetwas, das mehr als einen Zug zurückliegt.</p></details>
 </section>
 

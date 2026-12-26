@@ -67,7 +67,7 @@
 <p>最小权限是计算机安全里的一条老规矩，比聊天机器人早了几十年：每个程序都应该只带着完成工作所需的最小权力运行。对于智能体，<a href="https://genai.owasp.org/">OWASP 大语言模型应用十大风险</a>把这种失败叫做“过度代理”（excessive agency），并点出了三个入口：工具太多，工具权力太大（只需要读的地方却给了一把能删除的钥匙），以及在没人检查的情况下行动的自由太多。</p>
 <p>真实的系统会叠好几道锁。一份简短的允许工具清单。只能读取的独立密钥。智能体运行的任何代码都放进沙箱，也就是一台与外界隔开的电脑副本。消费限额。付款、发消息和删除都要经过确认这一步。一份事后有人能读的日志。没有哪一道锁是单独就够的，所以每道锁只需要拦住其他锁漏掉的东西。</p>
 <p>这个玩具略去了人这一面。如果一个智能体一小时请求五十次许可，人们就会不再细看，直接点“是”。审批疲劳是真实存在的。好的确认应该很少出现，准确说明将会发生什么，而且只在那些无法收回的事情上出现。</p></details>
-<aside class="annotation">快递员按了门铃。智能体有开门的权限。Dog 现在在外面，正在视察街道。</aside></section>
+<aside class="annotation">快递员按了门铃。智能体有权开门。Dog 已经出门视察街道了。</aside></section>
 
 <section class="section" id="injection">
 <div class="vignette art-slot" data-art="agents/fridge-note.webp" data-art-id="A2" aria-hidden="true"></div>
@@ -100,7 +100,7 @@
 <p>使用模型不会改变它的权重。关于你的任务，它唯一知道的就是摆在它面前的文字：指令、对话、工具结果。如今的窗口从大约十万个词元到一百多万个词元不等，够装下好几本小说。可一次长时间的智能体会话照样会把它填满，因为每个工具结果都留在记录里。到了那一步，应用就得做选择：砍掉最旧的部分，用一段摘要替换它（有时叫压缩，compaction），或者丢掉体积庞大的工具结果。每种选择都会丢掉一些东西。</p>
 <p>即使在窗口之内，回忆也不均匀。<a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a> 这项研究发现，对于很长的提示词，模型更善于利用开头和结尾的信息，埋在中间的就差一些。笔记文件有双重好处：事实保住了，而且放在了显眼的位置。注意，在这个玩具里，笔记也要占窗口的格子。笔记每一步都要重读，所以它们也占地方。</p>
 <p>笔记也可以存在外面，需要时再去搜索，这和<a href="../../math/?reading=zh-Hans#retrieval">数学那一页的垫子笔记</a>是同一种检索思路。<a href="https://arxiv.org/abs/2310.08560">MemGPT</a> 把窗口当作电脑的工作内存，把文字在它和长期存储之间搬进搬出。聊天应用里的“记忆”也是这样运作的：把保存的文字悄悄塞回提示词里，而不是学习。这是有代价的。一条过时或错误的笔记，会被同样忠实地记住；一条被注入的笔记，可能每天都会回来。</p></details>
-<aside class="annotation">Dog 不需要笔记文件。Dog 记得 2024 年以来的每一次不公。她只是选择提哪几次。</aside></section>
+<aside class="annotation">Dog 用不着记事本。打从 2024 年起，她受过的委屈，一桩也没忘。今天提哪桩，看她心情。</aside></section>
 
 <section class="section" id="reliability">
 <header class="section-head"><p class="kicker">06 / 可靠性</p><h2>十步，一顿早餐</h2><p>如果每一步十次里有九次能成功，那么一个十步的任务，从头到尾全部成功的概率只有大约三分之一。错误会相乘。每一步都检查一下，失败了就重试一次，能挽回很多。拖动滑块，看着这个早晨土崩瓦解，然后再恢复过来。</p></header>
@@ -124,7 +124,7 @@
 <p>规则是乘法。如果 <em>n</em> 个步骤中每一步成功的概率都是 <em>p</em>，那么全部成功的概率是 <span dir="ltr">pⁿ</span>。每步 95% 时，二十步全部成功的概率约为 36%。每步 99% 时，一百步全部成功的概率约为 37%。长任务需要非常可靠的步骤，或者一种从坏步骤中恢复的办法。</p>
 <p>每一步之后检查一下（碗真的装满了吗？），就能把一部分失败变成重试。在这个玩具里，一个失败的步骤有 <em>c</em> 的概率被发现并重试一次，所以每一步现在的成功概率是 <span dir="ltr">q = p + (1 − p)·c·p</span>。现实没这么整齐。失败往往是有关联的：如果智能体在第二步就误解了目标，重试时它还会误解。检查本身也可能出错，放过坏的结果，或者冤枉好的结果。</p>
 <p>这就是演示会误导人的原因。演示展示的是好几次尝试中最好的那一次。测试代码模型的研究者统计的是 <dfn>pass@k</dfn>，即 <em>k</em> 次尝试中至少有一次成功的概率，这个指标随 <a href="https://arxiv.org/abs/2107.03374">Codex</a> 一起提出。当有人负责挑出好答案时，这是正确的数字。对于一个无人看管的智能体，更要紧的数字更接近 <dfn>pass^k</dfn>，即每一次都成功的概率，这是 <a href="https://arxiv.org/abs/2406.12045">τ-bench</a> 提出的。两者会相差很远。<a href="https://arxiv.org/abs/2310.06770">SWE-bench</a> 这样的基准会端到端地给整个任务打分，<a href="https://arxiv.org/abs/2503.14499">METR</a> 则追踪智能体在一半情况下能完成多长的任务。这个长度一直在快速增长，而这正是值得懂这笔账的原因。</p></details>
-<aside class="annotation">Daniel 把早餐流程跑了一百遍。Dog 汇报的是失败的那一遍。每天早上都汇报。还配了幻灯片。</aside></section>
+<aside class="annotation">Daniel 把早餐流程测试了一百次。Dog 只汇报失败的那一次。每天早上。还带着幻灯片。</aside></section>
 
 <section class="section" id="delegation">
 <div class="vignette art-slot" data-art="agents/bear-brief.webp" data-art-id="A5" aria-hidden="true"></div>
@@ -179,7 +179,7 @@
   "description": "Lists what is in the fridge.",
   "inputSchema": { "type": "object", "properties": {} } }</code></pre>
 <p>这也正是风险所在。插上一个服务器，就意味着信任它的代码和它的话。工具描述是模型提示词里的文本，所以一个不老实的服务器可以在里面藏指令，这也是提示词注入的一种。每个插上的工具还会占用窗口空间，让模型又多一样可能选错的东西。只插任务需要的，而且只用那些你愿意把钥匙交给他们的人提供的。</p></details>
-<aside class="annotation">Dog 要了一个能发放金枪鱼的服务器。协议支持。这个家不支持。</aside></section>
+<aside class="annotation">Dog 申请了一台能供应金枪鱼的服务器。协议支持。家里不支持。</aside></section>
 
 <section id="story" class="section" aria-labelledby="story-title">
 <header class="section-head"><h2 id="story-title">从回答到动手</h2></header>

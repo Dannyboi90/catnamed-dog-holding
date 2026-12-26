@@ -73,12 +73,12 @@
 <p>La recherche par mots-clés n’est pas dépassée. Elle gagne sur les noms exacts, les références de pièces, les codes d’erreur et les mots rares qu’un embedding peut flouter en « quelque chose de similaire ». Beaucoup de systèmes en production font les deux et fusionnent les listes : c’est la recherche hybride.</p>
 <p>Notre jouet transforme une question en vecteur en additionnant les vecteurs des mots qu’il reconnaît. Les vrais modèles d’embeddings lisent la phrase entière, ordre des mots compris. Ils ont quand même des angles morts : « pas effrayant » peut atterrir près d’« effrayant », parce que les deux expressions fréquentent une compagnie très semblable.</p>
 </details>
-<aside class="annotation">« Où dort-elle ? » ne partage aucun mot utile avec « L’après-midi : sur le rebord ensoleillé de la fenêtre, les yeux fermés. » Le sens la trouve quand même. Dog, à qui l’on a posé la même question, a désigné tous les meubles.</aside>
+<aside class="annotation">« Où dort-elle ? » n’a aucun mot-clé en commun avec « L’après-midi, sur le rebord ensoleillé de la fenêtre, les yeux fermés. » La recherche par le sens retrouve tout de même la note. On a posé la même question à Dog. Elle a désigné tous les meubles.</aside>
 </section>
 
 <section class="section" id="lookup">
 <div class="vignette art-slot" data-art="meaning/lookup.webp" data-art-id="M3" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / Du token au vecteur</p><h2>La table de correspondance</h2><p>Un modèle de langage ne voit jamais de mots. Le texte est d’abord découpé en tokens, et chaque token a un numéro d’identification. Ce numéro désigne une ligne d’une grande table, et cette ligne de nombres est l’embedding de départ du token. Choisissez un mot et regardez-le devenir des lignes.</p></header>
+<header class="section-head"><p class="kicker">04 / Du token au vecteur</p><h2>La table de correspondance</h2><p>Un modèle de langage traite le texte par morceaux, les tokens. Chaque token a un identifiant qui renvoie à une ligne dans une immense table. Les nombres de cette ligne forment son vecteur de départ, appelé embedding. Choisissez un mot pour voir les lignes qui lui correspondent.</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>Mot</span><select id="lookWord"></select></label></div>
 <p class="token-title">Tokens et identifiants</p>
@@ -103,7 +103,7 @@
 <p>La ligne n’est qu’un point de départ. Des couches d’<a href="https://arxiv.org/abs/1706.03762">attention</a> mélangent ensuite le vecteur de chaque token avec ceux qui l’entourent, encore et encore. À la dernière couche, « boîte » dans une phrase sur la sieste et « boîte » dans une phrase sur les moqueries sont des vecteurs différents, même si les deux sont partis de la même ligne. On parle d’embeddings contextuels.</p>
 <p>Les découpeurs de texte (tokenizers) sont généralement entraînés surtout sur l’anglais, et les autres langues sont souvent coupées en morceaux plus nombreux et plus petits. <a href="https://arxiv.org/abs/2305.15425">Petrov et ses collègues</a> ont montré que la même phrase peut demander plusieurs fois plus de tokens dans certaines langues, ce qui coûte plus cher et remplit plus vite la fenêtre de contexte.</p>
 </details>
-<aside class="annotation">« Déboîtes » fait trois tokens, et celui du milieu est le même « boîte » que d’habitude. Dog a toujours su qu’il y a une boîte dans chaque mot qui en vaut la peine.</aside>
+<aside class="annotation">Dans cet exemple, « déboîtes » se découpe en trois tokens. Celui du milieu, c’est toujours « boîte ». Dog l’a toujours su. Tout mot digne de ce nom contient une boîte.</aside>
 </section>
 
 <section class="section" id="flatten">
@@ -142,7 +142,7 @@
 <p>Un an plus tard, <a href="https://arxiv.org/abs/1608.07187">Caliskan, Bryson et Narayanan</a> ont mesuré des vecteurs de mots avec un test calqué sur une expérience de psychologie portant sur les associations implicites. Les vecteurs reproduisaient beaucoup d’associations que les gens montrent dans cette expérience, dont des inoffensives sur les fleurs et les insectes, et des nuisibles sur les prénoms, le genre et l’origine.</p>
 <p>Retirer les biais est plus dur qu’il n’y paraît. Une des premières solutions supprimait de la carte une seule « direction du genre ». <a href="https://arxiv.org/abs/1903.03862">Gonen et Goldberg</a> ont montré que le regroupement biaisé était toujours là dans les voisinages et pouvait être retrouvé. Les grands modèles de langage apprennent sur bien plus de texte, avec des vecteurs bien plus complexes, mais le point de départ est le même : ce que le texte répète, le modèle l’apprend.</p>
 </details>
-<aside class="annotation">Rien dans aucun des deux journaux n’est un mensonge sur le véto. Chacun est simplement la semaine d’une chatte. La carte ne distingue pas un résumé équitable d’une rancune. Dog n’a jamais prétendu être équitable.</aside>
+<aside class="annotation">Les deux journaux disent la vérité sur le véto. Chacun raconte une semaine dans la vie d’une chatte. La carte ne sait pas distinguer un récit impartial d’une vieille rancune. Dog n’a jamais prétendu être impartiale.</aside>
 </section>
 
 <section class="section" id="retrieval">
@@ -191,7 +191,7 @@
 
 <section class="section" id="quiz">
 <header class="section-head"><p class="kicker">L’interro surprise de Dog</p><h2>Cinq questions, pas de notes</h2></header>
-<details class="quiz"><summary>Deux mots ont une similarité cosinus de 0,95. Que savez-vous vraiment ?</summary><p>Qu’ils apparaissent en compagnie très semblable dans le texte d’entraînement. Pas qu’ils veulent dire la même chose, ni que l’un ou l’autre soit bon ou vrai. « Véto » et « caisse » ont un score élevé chez Dog pour des raisons qu’elle n’a pas digérées.</p></details>
+<details class="quiz"><summary>Deux mots ont une similarité cosinus de 0,95. Que savez-vous vraiment ?</summary><p>Qu’ils apparaissent dans des contextes semblables pendant l’entraînement. Rien ne dit qu’ils ont le même sens, ni qu’ils expriment une vérité. Pour Dog, « véto » et « caisse » sont très proches. Beaucoup trop proches.</p></details>
 <details class="quiz"><summary>Le même token reçoit-il toujours le même vecteur dans un modèle de langage ?</summary><p>Il part à chaque fois de la même ligne de la table de correspondance. Une fois que les couches d’attention ont lu la phrase, il devient un vecteur différent dans chaque contexte.</p></details>
 <details class="quiz"><summary>Deux mots sont côte à côte sur une image 2D d’embeddings. Sont-ils voisins ?</summary><p>Pas forcément. Aplatir des milliers de nombres en deux en jette l’essentiel, si bien qu’une image peut rapprocher des inconnus et séparer des voisins. Vérifiez la similarité complète.</p></details>
 <details class="quiz"><summary>Vous passez le top-k de 3 à 8. Que se passe-t-il généralement ?</summary><p>On rate moins de notes utiles, donc le rappel monte, mais davantage de bruit entre, donc la précision baisse, et le prompt devient plus long et plus coûteux.</p></details>

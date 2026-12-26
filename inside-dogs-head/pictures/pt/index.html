@@ -54,7 +54,7 @@
 <p>A rede muitas vezes é uma U-Net, uma ampulheta de filtros de imagem que olha a figura em vários tamanhos, e cada vez mais um <a href="https://arxiv.org/abs/2212.09748">transformer que trata a imagem como uma grade de pedaços</a>. Ela também recebe o número do passo t, para saber quanto ruído esperar.</p>
 <p>Onde o brinquedo difere: nosso adivinhador tem o gabarito, então sempre encontra exatamente esta lua. Um real só tem os padrões aprendidos no treinamento, e por isso encontra <em>uma</em> lua, e de vez em quando um peixe. O amostrador original do DDPM também soma um pouco de ruído novo a cada passo. O nosso, como o popular amostrador DDIM, não soma.</p></details>
 <p class="description">Um modelo real precisa adivinhar o ruído. Aqui nós colamos do gabarito. O adivinhador de mentira conhece a pintura, mas o palpite dele fica borrado quando a entrada é muito ruidosa, como ficaria o de um modelo real, e carrega um pequeno erro proposital. Os 50 passos saltam pelo cronograma de 1.000 passos, como fazem os amostradores rápidos.</p>
-<aside class="annotation">Cinquenta passos, e a lua volta. Um modelo real nunca viu esta pintura exata. Só viu milhões de outras. Então ele desenterra <em>uma</em> lua, não <em>a</em> lua. A Dog não aceita substitutas.</aside></section>
+<aside class="annotation">Em cinquenta passos, a lua volta. Aqui o programa tem o gabarito. Um modelo generativo pode pintar <em>uma</em> lua sem nunca ter visto este quadro. Isso não garante que vá reproduzir <em>a</em> lua do quadro. A Dog não aceita substitutas.</aside></section>
 
 <section class="section" id="guidance">
 <header class="section-head"><p class="kicker">03 / Orientação</p><h2>Peça uma lua, ganhe uma lua</h2><p>Suas palavras guiam cada passo. O modelo adivinha o ruído duas vezes: uma com o seu prompt, outra sem. Depois ele se afasta do palpite genérico e vai em direção ao palpite com prompt. A escala de orientação diz com que força empurrar. Pouco demais e você ganha uma média bege de tudo. Demais e a imagem fica berrante.</p></header>
@@ -70,7 +70,7 @@
 <p>Mais orientação troca variedade por obediência. As imagens seguem o prompt mais de perto, mas ficam mais parecidas entre si, e valores muito altos saturam demais as cores e endurecem as bordas. Um método mais antigo, a <a href="https://arxiv.org/abs/2105.05233">orientação por classificador</a>, precisava de uma rede separada que reconhecesse imagens. A versão sem classificador tornou isso desnecessário, e é por isso que quase todo mundo a usa.</p>
 <p>Onde o brinquedo difere: nosso palpite “sem prompt” é uma média borrada de duas pinturas. O palpite sem prompt de um modelo real é a noção geral que ele tem de como qualquer imagem poderia ser.</p></details>
 <p class="description">Um brinquedo. “Sem prompt” é uma média borrada das duas imagens desta página, e cada prompt aponta para uma pintura conhecida. Um modelo real aprende os dois palpites a partir de pares de imagem e legenda. A fórmula é a da orientação sem classificador, o jeito usual de fazer isso.</p>
-<aside class="annotation">Peça “nada em especial” e a orientação não tem contra o que empurrar. Toda escala dá a mesma papinha. A Dog chama isso de “uma terça-feira”.</aside></section>
+<aside class="annotation">Peça “nada em especial”. Sem uma pista para seguir, tanto faz mexer no controle. Sai sempre o mesmo borrão. A Dog chama isso de “uma terça-feira”.</aside></section>
 
 <section class="section" id="latent">
 <div class="vignette art-slot" data-art="pictures/latent.webp" data-art-id="P3" aria-hidden="true"></div>
@@ -93,7 +93,7 @@
 <p>O codificador e o decodificador são treinados antes, para reconstruir a entrada com a maior fidelidade possível, com recompensas extras para texturas nítidas. São parentes próximos do <a href="https://arxiv.org/abs/1312.6114">autocodificador variacional</a>. Os canais deles são aprendidos, então só significam vagamente algo que você saberia nomear. Os nossos têm nome porque nós os fizemos à mão. Alguns modelos mais novos usam <a href="https://arxiv.org/abs/2403.03206">16 canais em vez de 4</a> para guardar detalhes finos, como letrinhas pequenas.</p>
 <p>Onde o brinquedo difere: nosso decodificador só estica a grade suavemente e salpica granulado onde o original era agitado. Um decodificador treinado repinta pelos e estrelas plausíveis que nunca foram guardados. Essa repintura também é uma das fontes de defeitos esquisitos, como textos minúsculos embaralhados.</p></details>
 <p class="description">Codificador de brinquedo: médias por bloco do brilho e de duas direções de cor, mais o quanto cada bloco era agitado. Decodificador de brinquedo: esticamento suave mais granulado. Codificadores e decodificadores reais são redes treinadas, e o decodificador restaura os detalhes muito melhor do que isto. Nenhuma IA ao vivo.</p>
-<aside class="annotation">Com 16 vezes menos, a lua é uma sugestão. A Dog já sentou em telas menores e mesmo assim deixou o recado dela.</aside></section>
+<aside class="annotation">Divida a largura e a altura por 16 e mal dá para distinguir a lua. A Dog já se sentou em telas menores e mesmo assim deu o recado.</aside></section>
 
 <section class="section" id="steps">
 <div class="vignette art-slot" data-art="pictures/two-easels.webp" data-art-id="P6" aria-hidden="true"></div>
@@ -115,7 +115,7 @@
 
 <section class="section" id="seeds">
 <div class="vignette art-slot" data-art="pictures/seeds.webp" data-art-id="P4" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">06 / Sementes</p><h2>Mesmas palavras, outra gata</h2><p>Toda imagem começa da estática, e a estática vem de um gerador de números aleatórios. A semente (seed) é o número que dá a partida nele. Mesmo prompt, mesma semente, mesmos ajustes: mesma imagem. Mude só a semente e você ganha outra estática, e portanto outra imagem da mesma ideia.</p></header>
+<header class="section-head"><p class="kicker">06 / Sementes</p><h2>Mesmas palavras, outra gata</h2><p>Aqui, cada imagem começa com ruído gerado a partir de um número, a semente. Nesta simulação, o mesmo prompt, a mesma semente e os mesmos ajustes produzem a mesma imagem. Mude só a semente para ver outra versão da mesma ideia.</p></header>
 <div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
 <canvas id="seedOut" width="160" height="160" role="img" aria-label="A cat in a boat, generated from a seed."></canvas></div></article>
 <article class="card"><div class="controls"><label><span>Semente</span><input type="number" id="seed" min="0" max="99999" step="1" value="7" inputmode="numeric" dir="ltr"></label></div>
@@ -130,7 +130,7 @@
 <p>Sementes são úteis para comparações justas. Fixe a semente e mude uma palavra, ou um ajuste, e as diferenças que você vê vêm dessa mudança. Muitos apps de chat escolhem uma semente nova por você e nunca a mostram, e é por isso que pedir duas vezes dá duas imagens.</p>
 <p>Onde o brinquedo difere: nossa estática só move, redimensiona e esquenta uma pintura conhecida. Um modelo real não tem pintura para mover. A estática é a matéria-prima de onde a imagem inteira brota, e o padrão grosso dela costuma decidir o enquadramento e a pose.</p></details>
 <p class="description">Brinquedo: aqui o padrão grosso da estática empurra onde a gata senta, de que tamanho ela é e quão quente é a luz, e então o adivinhador com gabarito pinta essa versão. Num modelo real ninguém escolhe esses efeitos. O ruído inicial molda enquadramento, pose e cor de jeitos que você só descobre testando. Nenhuma IA ao vivo.</p>
-<aside class="annotation">A semente 7 é o lado bom da Dog. O Daniel escreveu o número na geladeira.</aside></section>
+<aside class="annotation">Com a semente 7, a Dog aparece no melhor ângulo. O Daniel anotou o número na geladeira.</aside></section>
 
 <section class="section" id="prompt-in">
 <div class="vignette art-slot" data-art="pictures/threads.webp" data-art-id="P5" aria-hidden="true"></div>

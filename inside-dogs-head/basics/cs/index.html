@@ -22,7 +22,7 @@
 <a class="jump" href="#lab">Vyzkoušet pokusy ↓</a></div><figure class="portrait"><img src="../../../field/kitten.webp" width="640" height="800" fetchpriority="high" alt="Dog jako kotě, ještě než o večeři cokoli věděla."><figcaption><span>OBR. 01</span><span>Před miskou</span></figcaption></figure></section>
 
 <section class="section" id="lab" tabindex="-1">
-<header class="section-head"><p class="kicker">01 / Pravidla vs. příklady</p><h2>Kdo rozhoduje, že je večeře?</h2><p>Počítač můžete přimět říct „večeře“ dvěma způsoby. Pravidlo napíšete sami. Nebo mu ukážete příklady se štítky a necháte ho, ať si vzorec najde sám. Tomu druhému se říká strojové učení. Přepínejte mezi nimi a poslechněte si osm zvuků z jednoho večera a jednoho rána.</p></header>
+<header class="section-head"><p class="kicker">01 / Pravidla vs. příklady</p><h2>Kdo rozhoduje, že je večeře?</h2><p>Kdy má počítač ohlásit večeři? Můžete mu napsat pravidlo. Nebo mu ukážete příklady se správnými odpověďmi a necháte ho, ať si v nich najde vzorec sám. Oba postupy si vyzkoušejte na osmi popisech zvuků z kuchyně kočky Dog.</p></header>
 <div class="grid two"><article class="card">
 <div class="vignette art-slot" data-art="basics/can-opener.webp" data-art-id="B1" aria-hidden="true"></div>
 <fieldset class="modes"><legend>Kdo rozhoduje?</legend>
@@ -35,7 +35,7 @@
 <p>Psát pravidla ručně není hloupý nápad. Táhla celou jednu éru AI. V 70. a 80. letech obsahovaly „expertní systémy“, třeba lékařský program MYCIN, stovky pravidel typu když–pak, která naťukali lidé po rozhovorech s lékaři. Uvnitř svého malého světa fungovaly a na jeho okrajích se lámaly, protože všechny výjimky nikdo nevyjmenuje. Pytel s tříděným odpadem je výjimka. Sousedův otvírák na konzervy taky.</p>
 <p>Spojení „strojové učení“ pochází od Arthura Samuela, který v roce 1959 napsal program na dámu, jenž se zlepšoval tím, že hrál sám se sebou. Myšlenka je stejná jako v téhle laboratoři: neříkejte počítači pravidlo, dejte mu způsob, jak ohodnotit vlastní odhady, a způsob, jak se upravit.</p>
 <p>V čem se hračka liší: pět vodítek pro Dog vybral Daniel. Skutečné systémy často dostanou surová data, třeba nahrávku zvuku, a hluboká síť si vodítka musí najít sama. Ani pravidla nezmizela. Skutečné produkty míchají obojí: naučený model odhaduje a ručně psaná pravidla hlídají věci, které se nesmějí pokazit nikdy.</p></details>
-<p class="description">Osm smyšlených zvuků. Naučený vzorec pochází z osmi příkladů se štítky v další laboratoři, natrénovaných ve vašem prohlížeči ještě předtím, než jste dorazili. Žádná živá AI.</p>
+<p class="description">Sedm z těchto osmi vodítek najdete i v trénovací sadě níže. Můžete na nich porovnat oba postupy. Jak si model poradí při další večeři, ale zjistíte až na nových příkladech.</p>
 <aside class="annotation">Danielovo pravidlo říkalo „šustivý sáček znamená večeři“. Pak vynesl tříděný odpad. Dog přiběhla. Dog na tříděný odpad podala stížnost.</aside></section>
 
 <section class="section" id="learning">
@@ -47,7 +47,7 @@
 <div class="controls"><button type="button" id="one">Naučit jeden příklad</button><button type="button" id="all">Naučit všech osm</button><button type="button" id="reset">Smazat</button></div>
 <div role="status"><p id="studied" class="quote"></p></div></article>
 <article class="card"><h3>Čemu Dog věří</h3><p class="key">Váha vodítka · vlevo „není večeře“, vpravo „večeře“</p><div id="weights" class="weights"></div>
-<div class="controls"><label><span>Nový zvuk, který nikdy neslyšela</span><select id="test"><option>Otvírák na konzervy, 8:00</option><option>Sáček s pamlsky, 18:30</option><option>Dveře lednice, půlnoc</option></select></label></div>
+<div class="controls"><label><span>Vyberte popis zvuku</span><select id="test"><option>Otvírák na konzervy, 8:00</option><option>Sáček s pamlsky, 18:30</option><option>Dveře lednice, půlnoc</option></select></label></div>
 <div role="status"><p id="guess" class="quote"></p><p id="truth" class="description"></p></div>
 <div class="formula" dir="ltr">w ← w + η (y − p) x</div>
 <p class="description">w je váha, η (éta) je velikost kroku, y je váš štítek (1 nebo 0), p je odhad Dog, x je 1, pokud vodítko bylo přítomné.</p></article></div>
@@ -172,7 +172,7 @@
 <p class="description">Poznámky k rozsahu: stránka hodně zjednodušuje. Pět vodítek jsou ručně vybrané znaky typu ano/ne; skutečné modely se vlastní znaky obvykle učí ze surových dat. Laboratoř 02 je <a href="https://developers.google.com/machine-learning/crash-course">logistická regrese</a> s pevnou velikostí kroku, trénovaná po jednom příkladu. Křivky v laboratoři 03 jsou simulované a skutečné chování může zahrnovat <a href="https://arxiv.org/abs/1812.11118">dvojitý sestup</a>. Laboratoř 04 ukazuje jednu váhu; skutečné optimalizátory jako <a href="https://arxiv.org/abs/1412.6980">Adam</a> pracují v miliardách rozměrů a vícerozměrným krajinám vládnou spíš <a href="https://arxiv.org/abs/1406.2572">sedlové body</a> než špatná údolí. Laboratoř 05 používá ručně vybrané váhy a tvrdé prahy. Laboratoř 06 vynechává učení bez učitele (hledání skupin úplně bez známkování), přenosové učení a stavy a opožděné odměny plnohodnotného <a href="http://incompleteideas.net/book/the-book-2nd.html">posilovaného učení</a>. Předtrénování existuje i v maskované podobě, jako u <a href="https://arxiv.org/abs/1810.04805">BERT</a>. Trénink moderního modelu stojí zhruba šest aritmetických operací na váhu a token, z čehož <a href="https://arxiv.org/abs/2001.08361">studie škálovacích zákonů</a> odhadují náklady; účet za elektřinu už radši nezmíníme.</p></article>
 </section>
 
-<section class="section fish"><div class="vignette art-slot" data-art="basics/peas.webp" data-art-id="B5" aria-hidden="true"></div><div><h2>Problém s otvírákem</h2><p>Dog se naučila, že otvírák na konzervy znamená večeři. Pak se naučila, že Daniel s otvírákem v ruce znamená večeři. Teď znamená večeři Daniel s čímkoli v ruce. Se sešívačkou. S telefonem. S dopisem z banky. Každý vzorec, který model najde, je odhad, na kterém vodítku doopravdy záleží. Kontrolujte, co se naučil, ne jen co trefí.</p></div></section>
+<section class="section fish"><div class="vignette art-slot" data-art="basics/peas.webp" data-art-id="B5" aria-hidden="true"></div><div><h2>Problém s otvírákem</h2><p>Stejná kuchyň. Stejný otvírák. Hrášek. Dog by ráda věděla, kdo schválil trénovací data.</p></div></section>
 
 <section class="section" id="at-home">
 <header class="section-head"><p class="kicker">VYZKOUŠEJTE DOMA</p><h2>Pět malých pokusů se skutečnými nástroji AI</h2><p>Žádný z nich nepotřebuje placený účet ani kód. Každý využívá myšlenku z laboratoří nahoře.</p></header>

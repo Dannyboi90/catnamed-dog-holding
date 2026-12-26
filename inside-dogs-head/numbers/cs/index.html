@@ -103,7 +103,7 @@
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>Napište něco</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">Nebo zkuste něco z tohohle:</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">Slovo s diakritikou</button><button type="button" class="sample" data-sample="🐈‍⬛">Emoji černé kočky</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">Slovo „pes“ arabsky</button><button type="button" class="sample" data-sample="狗">Slovo „pes“ čínsky</button><button type="button" class="sample" data-sample="Café">Slovo s diakritikou</button><button type="button" class="sample" data-sample="🐈‍⬛">Emoji černé kočky</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">První bajt, jak ho počítač ukládá, v bitech:</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -114,7 +114,7 @@
 <details class="closer"><summary>Podívejte se blíž</summary>
 <p>Před Unicode existovalo ASCII, vydané v roce 1963: 128 kódů pro anglická písmena, číslice, interpunkci a pár pokynů pro stroje. „A“ bylo 65 tehdy a je 65 i dnes. Všichni ostatní si stavěli vlastní tabulky pro vlastní abecedy, často se stejnými čísly, takže soubor napsaný v jedné zemi se v jiné mohl proměnit v nesmysly. Čeští uživatelé starších počítačů si pamatují, jak se z „ř“ stávaly podivné klikyháky.</p>
 <p>Unicode, poprvé vydaný v roce 1991, dává každému znaku každého písma jedno číslo, které patří jen jemu. Je v něm místo pro 1 114 112 kódových bodů a víc než 150 000 se jich používá, od arabského písma po klínové, plus pár tisíc emoji. Každá nová verze přidává další.</p>
-<p>UTF-8. Jeden kódový bod zabere jeden až čtyři bajty.</p>
+<p>V UTF-8 zabere jeden kódový bod jeden až čtyři bajty. Písmenu „g“ stačí jeden bajt. To, co na obrazovce vypadá jako jediný znak, se ale může skládat z několika kódových bodů.</p>
 <p>To, co vidíte jako jeden znak, může být několik kódových bodů. Emoji černé kočky je kočka (U+1F408), neviditelný spojovač (U+200D) a černý čtverec (U+2B1B), nakreslené dohromady jako jeden obrázek. „é“ může být jeden kódový bod, nebo „e“ následované samostatnou čárkou. Počítat „znaky“ je těžší, než vypadá.</p></details>
 <p class="description">Skutečné kódové body a skutečné bajty UTF-8, spočítané vaším prohlížečem. Najednou až 24 znaků. Nic z toho, co napíšete, neopustí stránku. Žádná živá AI.</p>
 <aside class="annotation">Jméno Dog má tři bajty: 68, 111, 103. Danielovo šest. Dog to považuje za výstižné shrnutí jejich vzájemné důležitosti.</aside></section>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>Proč hodnoty barev končí na 255?</summary><p><strong>Protože každá je uložená v jednom bajtu.</strong> Bajt má 8 bitů a 8 bitů dává 256 vzorů, očíslovaných od 0 do 255.</p></details>
 <details class="quiz"><summary>Kolik čísel popisuje fotku širokou 100 pixelů a vysokou 100 pixelů?</summary><p><strong>30 000.</strong> To je 10 000 pixelů, každý se třemi čísly: červenou, zelenou a modrou.</p></details>
 <details class="quiz"><summary>Nahrávka bere 8 000 vzorků za sekundu. Jaký nejvyšší tón udrží?</summary><p><strong>4 000 hertzů.</strong> Polovinu vzorkovací frekvence, Nyquistovu mez. Vyšší tóny se buď odfiltrují, nebo se přeloží zpátky jako falešné nižší.</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · Kolik bajtů?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> To, co vidíte jako jeden znak, může být několik kódových bodů. Emoji černé kočky je kočka (U+1F408), neviditelný spojovač (U+200D) a černý čtverec (U+2B1B), nakreslené dohromady jako jeden obrázek. „é“ může být jeden kódový bod, nebo „e“ následované samostatnou čárkou. Počítat „znaky“ je těžší, než vypadá.</p></details>
+<details class="quiz"><summary>Kolik bajtů v UTF-8 zabere písmeno „g“? A kolik černá kočka 🐈‍⬛?</summary><p><strong>„g“ zabere jeden bajt, černá kočka deset.</strong> Čtyři na kočku, tři na neviditelný spojovač a tři na černý čtverec. Dog trvá na tom, že kočka je tu pořád jen jedna.</p></details>
 <details class="quiz"><summary>Co model počítání z laboratoře 05 doopravdy ví o Dog?</summary><p><strong>Jen dvojice.</strong> Ví, jak často každý tah následoval po každém jiném tahu, a nic o tom proč, ani o ničem, co je víc než jeden tah zpátky.</p></details>
 </section>
 

@@ -99,7 +99,7 @@
 
 <section class="section" id="letters">
 <div class="vignette art-slot" data-art="numbers/type-case.webp" data-art-id="D4" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / Text</p><h2>Is “Dog” a number?</h2><p>Yes. Every character has a number of its own, called its code point, given to it by a standard called Unicode. “D” is 68, “o” is 111 and “g” is 103. To store or send text, those numbers are packed into bytes, numbers from 0 to 255, by a recipe called UTF-8. Type anything. Try another alphabet or an emoji, and watch some characters need more than one byte.</p></header>
+<header class="section-head"><p class="kicker">04 / Text</p><h2>Is “Dog” a number?</h2><p>Unicode gives each encoded character a number called a code point. The letters in Dog are D (68), o (111) and g (103). UTF-8 turns each code point into one to four bytes, each a number from 0 to 255. Try a different script or an emoji. How many numbers can hide behind a single symbol?</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>Type something</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">Or try one of these:</p>
@@ -117,7 +117,7 @@
 <p>UTF-8 uses one to four bytes per code point. The letter “g” takes one byte. A symbol that looks like one character can contain several code points.</p>
 <p>What you see as one character can be several code points. The black cat emoji is a cat (U+1F408), an invisible joiner (U+200D) and a black square (U+2B1B), drawn together as one picture. An “é” can be one code point, or an “e” followed by a separate accent. Counting “characters” is harder than it looks.</p></details>
 <p class="description">Real code points and real UTF-8 bytes, worked out by your browser. Up to 24 characters at a time. Nothing you type leaves the page. No live AI.</p>
-<aside class="annotation">Dog’s name is three bytes: 68, 111, 103. Daniel’s is six. Dog considers this a fair summary of their relative importance.</aside></section>
+<aside class="annotation">In UTF-8, “Dog” takes three bytes. “Daniel” takes six. Dog says it takes Daniel twice as long to get to the point.</aside></section>
 
 <section class="section" id="next">
 <div class="vignette art-slot" data-art="numbers/tally.webp" data-art-id="D5" aria-hidden="true"></div>

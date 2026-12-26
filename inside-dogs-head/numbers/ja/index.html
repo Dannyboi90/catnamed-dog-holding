@@ -99,11 +99,11 @@
 
 <section class="section" id="letters">
 <div class="vignette art-slot" data-art="numbers/type-case.webp" data-art-id="D4" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / 文字</p><h2>「Dog」は数字？</h2><p>そうです。文字にはそれぞれ専用の番号があり、コードポイントと呼ばれます。番号をつけているのは Unicode という規格です。「D」は 68、「o」は 111、「g」は 103。文字を保存したり送ったりするときは、その番号を UTF-8 というレシピでバイト（0 から 255 までの数字）に詰めます。なんでも打ってみてください。ひらがなや漢字や絵文字を試すと、1 バイトでは足りない文字があるのがわかります。</p></header>
+<header class="section-head"><p class="kicker">04 / 文字</p><h2>「Dog」は数字？</h2><p>Unicode では、文字や記号にコードポイントという番号がついています。「D」は 68、「o」は 111、「g」は 103。文字を保存したり送ったりするときは、UTF-8 でこの番号をバイト列に変換します。1 バイトで表せるのは 0 から 255 までの数です。ひらがなや漢字、絵文字を入力して、何バイトになるか比べてみましょう。</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>何か打ってみて</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">または、これを試してみて：</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">アクセントつきの単語</button><button type="button" class="sample" data-sample="🐈‍⬛">黒猫の絵文字</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">アラビア語で「犬」（كلب）</button><button type="button" class="sample" data-sample="狗">中国語で「犬」（狗）</button><button type="button" class="sample" data-sample="Café">アクセントつきの単語</button><button type="button" class="sample" data-sample="🐈‍⬛">黒猫の絵文字</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">最初のバイトを、コンピューターが保存しているとおりにビットで：</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -114,7 +114,7 @@
 <details class="closer"><summary>もっと詳しく</summary>
 <p>Unicode の前には ASCII がありました。1963年に発表されたもので、英語の文字、数字、句読点、それに機械への命令いくつかのための 128 個のコードです。「A」は当時 65 で、今も 65 です。ほかの国の人たちはそれぞれ自分の文字のために自前の表を作り、同じ番号を使い回すことも多かったので、ある国で書いたファイルが別の国ではでたらめな文字になることがありました。日本語ではこれを「文字化け」と呼びます。</p>
 <p>1991年に最初の版が出た Unicode は、あらゆる文字体系のあらゆる文字に、その文字だけの番号を一つずつ与えます。コードポイントの空きは 1,114,112 個あり、15万個以上がすでに使われていて、アラビア文字から楔形文字までの文字に、数千の絵文字も加わっています。新しい版が出るたびに増えていきます。</p>
-<p>UTF-8. 一つのコードポイントは1～4バイトです。</p>
+<p>UTF-8 では、コードポイント一つにつき 1〜4 バイトを使います。「g」なら 1 バイトです。</p>
 <p>あなたに一文字に見えるものが、いくつものコードポイントでできていることもあります。黒猫の絵文字は、猫（U+1F408）、見えない接続文字（U+200D）、黒い四角（U+2B1B）を、一枚の絵としていっしょに描いたものです。「é」は一つのコードポイントのこともあれば、「e」のあとに別のアクセント記号が続いたものであることもあります。「文字」を数えるのは、見た目より難しいのです。</p></details>
 <p class="description">本物のコードポイントと本物の UTF-8 のバイトを、あなたのブラウザが計算しています。一度に 24 文字まで。打ちこんだものはページの外に出ません。本物の AI は動いていません。</p>
 <aside class="annotation">Dog の名前は 3 バイト。68、111、103。Daniel は 6 バイト。Dog はこれを、二人の重要度を公平にまとめたものだと考えています。</aside></section>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>色の値はどうして 255 で止まるの？</summary><p><strong>一つひとつが 1 バイトに保存されるから。</strong>1 バイトは 8 ビットで、8 ビットでは 256 とおりの並びができ、0 から 255 まで番号がつきます。</p></details>
 <details class="quiz"><summary>幅 100 ピクセル、高さ 100 ピクセルの写真は、いくつの数字で表される？</summary><p><strong>30,000 個。</strong>ピクセルが 10,000 個で、それぞれに赤・緑・青の三つの数字。</p></details>
 <details class="quiz"><summary>一秒間に 8,000 サンプルとる録音で、記録できるいちばん高い音は？</summary><p><strong>4,000 ヘルツ。</strong>サンプリングレートの半分、ナイキスト限界です。それより高い音は、フィルターで取りのぞかれるか、低い音のにせものとして折り返されます。</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · 何バイト?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> あなたに一文字に見えるものが、いくつものコードポイントでできていることもあります。黒猫の絵文字は、猫（U+1F408）、見えない接続文字（U+200D）、黒い四角（U+2B1B）を、一枚の絵としていっしょに描いたものです。「é」は一つのコードポイントのこともあれば、「e」のあとに別のアクセント記号が続いたものであることもあります。「文字」を数えるのは、見た目より難しいのです。</p></details>
+<details class="quiz"><summary>「g」と黒猫の絵文字 🐈‍⬛ は、UTF-8 でそれぞれ何バイトでしょう？</summary><p><strong>「g」は 1 バイト、黒猫は 10 バイト。</strong> 猫が 4 バイト、見えないつなぎ文字が 3 バイト、黒い四角が 3 バイトです。Dog は譲りません。「猫は一匹です」</p></details>
 <details class="quiz"><summary>実験 05 の数えるモデルは、Dog について実際に何を知っている？</summary><p><strong>二つ組だけ。</strong>それぞれの行動が、それぞれの行動のあとにどれくらい続いたかは知っていますが、理由は知りませんし、一つより前の行動についても何も知りません。</p></details>
 </section>
 

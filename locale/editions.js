@@ -838,6 +838,19 @@ if(!staticHome&&!annex&&find(reading)&&locale==='en'){
   const playful=kind===4,code=id==='binary'||id==='morse';
   const exclude='script,style,pre code,template,textarea,[contenteditable],input,.dog-options,.cnd-lang,.locale-picker,.reading-note,.lab-destination,.cnd-wordmark,#paw-stage,#paw-error,.token-list,svg,[translate=no],#nav-ar,.card .quote[lang],.arabic-intro,.field-story';
   const done=new WeakMap(),clean=s=>s.replace(/\s+/g,' ').trim();
+  // The live region compares three languages. Its last label follows the selected reading.
+  const comparisonNames={
+   "zh-Hans":{"es-ES":"西班牙语（西班牙）","fr-FR":"法语","it-IT":"意大利语","cs-CZ":"捷克语","hi-IN":"印地语","ur-PK":"乌尔都语","ru-RU":"俄语","pt-BR":"巴西葡萄牙语"},
+   "zh-Hant":{"es-ES":"西班牙文（西班牙）","fr-FR":"法文","it-IT":"義大利文","cs-CZ":"捷克文","hi-IN":"印地文","ur-PK":"烏爾都文","ru-RU":"俄文","pt-BR":"巴西葡萄牙文"},
+   "ja":{"es-ES":"スペイン語（スペイン）","fr-FR":"フランス語","it-IT":"イタリア語","cs-CZ":"チェコ語","hi-IN":"ヒンディー語","ur-PK":"ウルドゥー語","ru-RU":"ロシア語","pt-BR":"ポルトガル語（ブラジル）"},
+   "ko":{"es-ES":"스페인어(스페인)","fr-FR":"프랑스어","it-IT":"이탈리아어","cs-CZ":"체코어","hi-IN":"힌디어","ur-PK":"우르두어","ru-RU":"러시아어","pt-BR":"포르투갈어(브라질)"},
+   "de":{"es-ES":"Spanisch (Spanien)","fr-FR":"Französisch","it-IT":"Italienisch","cs-CZ":"Tschechisch","hi-IN":"Hindi","ur-PK":"Urdu","ru-RU":"Russisch","pt-BR":"Portugiesisch (Brasilien)"},
+   "tr":{"es-ES":"İspanya İspanyolcası","fr-FR":"Fransızca","it-IT":"İtalyanca","cs-CZ":"Çekçe","hi-IN":"Hintçe","ur-PK":"Urduca","ru-RU":"Rusça","pt-BR":"Brezilya Portekizcesi"},
+   "fa":{"es-ES":"اسپانیاییِ اسپانیا","fr-FR":"فرانسوی","it-IT":"ایتالیایی","cs-CZ":"چکی","hi-IN":"هندی","ur-PK":"اردو","ru-RU":"روسی","pt-BR":"پرتغالیِ برزیل"},
+   "eo":{"es-ES":"la hispana de Hispanio","fr-FR":"la franca","it-IT":"la itala","cs-CZ":"la ĉeĥa","hi-IN":"la hindia","ur-PK":"la urdua","ru-RU":"la rusa","pt-BR":"la portugala de Brazilo"},
+   "la":{"es-ES":"Hispanice (more Hispanico)","fr-FR":"Gallice","it-IT":"Italice","cs-CZ":"Bohemice","hi-IN":"Hindice","ur-PK":"Urduice","ru-RU":"Russice","pt-BR":"Lusitanice (more Brasiliensi)"},
+   "tok":{"es-ES":"toki Epanja pi ma Epanja","fr-FR":"toki Kanse","it-IT":"toki Italija","cs-CZ":"toki Seki","hi-IN":"toki Insi","ur-PK":"toki Utu","ru-RU":"toki Losi","pt-BR":"toki Potuke pi ma Pasila"}
+  }[id];
   function translated(s){
    if(table.has(s))return table.get(s);
    const t=x=>table.get(x)||x;
@@ -846,7 +859,7 @@ if(!staticHome&&!annex&&find(reading)&&locale==='en'){
    m=s.match(/^(\d+) tokens · encoding order$/);
    if(m)return t('{count} tokens · encoding order').replace('{count}',m[1]);
    m=s.match(/^Showing (.+) in English, Saudi Arabic, and (.+?)(, with tokens)?\.$/);
-   if(m)return t('Showing {scene} in English, Saudi Arabic, and {language}'+(m[3]||'')+'.').replace('{scene}',()=>t(m[1])).replace('{language}',()=>t(m[2]));
+   if(m)return t('Showing {scene} in English, Saudi Arabic, and {language}'+(m[3]||'')+'.').replace('{scene}',()=>t(m[1])).replace('{language}',()=>comparisonNames?.[document.getElementById('locale')?.value]||t(m[2]));
    if(/^(Steps|Weights|Answer|Prompt|Draws|Free|Chance|Loss|History|Reply reserve|Note) · /.test(s))return s.split(' · ').map(t).join(' · ');
    if(/^Show (Clothes|Jewelry|Accessories|Makeup)$/.test(s))return t('Show')+' · '+t(s.slice(5));
    if(s.endsWith(' …')&&table.has(s.slice(0,-2)))return t(s.slice(0,-2))+' …';
@@ -898,7 +911,7 @@ if(!staticHome&&!annex&&find(reading)&&locale==='en'){
  if(kind===5)return;
  if(kind===4)start(null);
  else{
-  const script=el('script');script.src='/locale/readings-v1.js?v=editions2';
+  const script=el('script');script.src='/locale/readings-v1.js?v=fieldvoice1';
   script.onload=()=>start(window.cndReadingData);
   script.onerror=()=>{status.textContent='Preview unavailable · English'};
   document.head.append(script);

@@ -38,7 +38,7 @@
 <p>Skóre má smysl jen uvnitř jednoho modelu. V některých modelech má skoro každá dvojice slov skóre výrazně nad nulou, protože se všechny vektory tlačí do jednoho úzkého kuželu; <a href="https://arxiv.org/abs/1909.00512">Ethayarajh</a> to změřil v roce 2019. Skóre 0,8 může v jednom modelu znamenat blízko a v jiném nic zvláštního. Porovnávejte sousedy, ne holá čísla napříč modely.</p>
 <p>Naše čtyři rozměry mají jména. Naučené rozměry je nemají. Jeden skutečný rozměr jen zřídka znamená jedinou věc jako „strach“; významy jsou rozprostřené přes mnoho rozměrů zároveň.</p>
 </details>
-<aside class="annotation">„Krabice“ sedí vedle „hradu“. Dog to považuje za jedinou přesnou část mapy.</aside>
+<aside class="annotation">„Krabice“ je hned vedle „hradu“. Podle Dog se mapa trefila jen tady.</aside>
 </section>
 
 <section class="section" id="arithmetic">
@@ -142,7 +142,7 @@
 <p>O rok později změřili <a href="https://arxiv.org/abs/1608.07187">Caliskan, Bryson a Narayanan</a> slovní vektory testem vymodelovaným podle psychologického experimentu o skrytých asociacích. Vektory zopakovaly mnoho asociací, které lidé v tom experimentu vykazují, včetně neškodných o květinách a hmyzu a škodlivých o jménech, pohlaví a rase.</p>
 <p>Odstranit zaujatost je těžší, než to vypadá. Jedna raná oprava smazala z mapy jediný „směr pohlaví“. <a href="https://arxiv.org/abs/1903.03862">Gonen a Goldberg</a> ukázali, že zaujaté seskupení v sousedstvích zůstalo a dalo se obnovit. Velké jazykové modely se učí z mnohem víc textu s mnohem složitějšími vektory, ale výchozí bod je stejný: co text opakuje, to se model naučí.</p>
 </details>
-<aside class="annotation">Nic v žádném z deníků není o veterináři lež. Každý je prostě týden jedné kočky. Mapa nerozezná spravedlivé shrnutí od zášti. Dog nikdy netvrdila, že je spravedlivá.</aside>
+<aside class="annotation">Ani v jednom deníku se o veterináři nelže. Každý zachycuje týden v životě jedné kočky. Mapa nepozná, kde končí nestranný popis a začíná stará křivda. Dog ostatně nikdy netvrdila, že je nestranná.</aside>
 </section>
 
 <section class="section" id="retrieval">
@@ -165,7 +165,7 @@
 
 <section id="story" class="section" aria-labelledby="story-title">
 <header class="section-head"><h2 id="story-title">Význam podle společnosti</h2></header>
-<article class="card"><p class="quote">Co znamená „veterinář“, Dog nikdo neřekl. Odvodila si to z toho, co se děje těsně předtím.</p>
+<article class="card"><p class="quote">Co znamená „veterinář“, kočce Dog nikdo vysvětlovat nemusel. Před každou návštěvou se totiž objevila přepravka.</p>
 <p>V 50. letech lingvisté jako Zellig Harris a J. R. Firth tvrdili, že se o slově hodně dozvíte z toho, kde se objevuje. Firth to shrnul slovy „You shall know a word by the company it keeps“, tedy slovo poznáte podle společnosti, ve které se pohybuje. Tahle myšlenka, zvaná distribuční hypotéza, je kořenem embeddingů. Pokud se dvě slova pořád objevují ve stejných druzích vět, nejspíš znamenají podobné věci. Program to umí využít i bez slovníku. Stačí, když přečte velké množství textu a počítá, nebo předpovídá, co se vyskytuje poblíž čeho.</p>
 <p>V roce 2013 to <a href="https://arxiv.org/abs/1301.3781">word2vec</a> zrychlil a zpopularizoval. Dal každému slovu seznam několika stovek čísel a postrkoval je, dokud každé slovo neumělo předpovědět své sousedy. O rok později <a href="https://nlp.stanford.edu/projects/glove/">GloVe</a> dospěl k podobným vektorům rozkladem obří tabulky počtů společných výskytů. Rozměry si v žádné z metod nikdo nevybral. Nemají úhledné štítky „měkkost“ nebo „strach“ jako ty naše. Směry začaly něco znamenat jen proto, že je tam trénink dotlačil.</p>
 <p>Velké jazykové modely začínají stejně. Text se rozseká na tokeny a každý token se vyhledá v naučené tabulce, která ho promění ve vektor, jako v laboratoři 04. Pak vrstvy <a href="https://arxiv.org/abs/1706.03762">pozornosti</a> promíchají každý vektor s jeho sousedy ve větě, takže „koruna“ vedle „královny“ skončí jinde než „koruna“ vedle „účtenky“. Celá práce modelu, předpovídání dalšího tokenu, spočívá v posouvání těchto vektorů, dokud není správný další token ten nejbližší na dosah.</p>

@@ -73,12 +73,12 @@
 <p>A busca por palavra-chave não ficou obsoleta. Ela ganha em nomes exatos, números de peça, códigos de erro e palavras raras que um embedding pode borrar em “algo parecido”. Muitos sistemas em produção rodam as duas e juntam as listas, o que se chama busca híbrida.</p>
 <p>Nosso brinquedo transforma uma pergunta num vetor somando os vetores das palavras que reconhece. Modelos de embedding reais leem a frase inteira, inclusive a ordem das palavras. Mesmo assim têm pontos cegos: “não assustador” pode cair perto de “assustador”, porque as duas expressões andam em companhias muito parecidas.</p>
 </details>
-<aside class="annotation">“Onde ela dorme?” não tem nenhuma palavra útil em comum com “À tarde: no parapeito ensolarado da janela, de olhos fechados.” O significado acha mesmo assim. A Dog, quando fizeram a mesma pergunta a ela, apontou para todos os móveis.</aside>
+<aside class="annotation">“Onde ela dorme?” não tem nenhuma palavra-chave em comum com “À tarde, no parapeito ensolarado da janela, de olhos fechados”. Mesmo assim, a busca por significado encontra a anotação. Fizemos a mesma pergunta à Dog. Ela apontou para todos os móveis.</aside>
 </section>
 
 <section class="section" id="lookup">
 <div class="vignette art-slot" data-art="meaning/lookup.webp" data-art-id="M3" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / Do token ao vetor</p><h2>A tabela de consulta</h2><p>Um modelo de linguagem nunca vê palavras. Primeiro o texto é cortado em tokens, e cada token tem um número de identificação (ID). O ID escolhe uma linha de uma tabela enorme, e essa linha de números é o embedding inicial do token. Escolha uma palavra e veja ela virar linhas.</p></header>
+<header class="section-head"><p class="kicker">04 / Do token ao vetor</p><h2>A tabela de consulta</h2><p>Um modelo de linguagem processa o texto em pedaços chamados tokens. Cada token tem um número de identificação (ID) que aponta para uma linha de uma tabela enorme. Os números dessa linha formam o vetor inicial do token, o embedding. Escolha uma palavra e veja quais linhas correspondem a ela.</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>Palavra</span><select id="lookWord"></select></label></div>
 <p class="token-title">Tokens e IDs</p>
@@ -100,10 +100,10 @@
 <details class="closer"><summary>Olhe de perto</summary>
 <p>A tabela é real e grande. O GPT-2 e o GPT-3 usavam um vocabulário de 50.257 tokens. O maior modelo do GPT-3 dava a cada token 12.288 números, então só a tabela dele guardava cerca de 620 milhões de números. Modelos mais novos costumam ter vocabulários de 100.000 a 200.000 tokens. Consultar uma linha é o mesmo que multiplicar a tabela por uma lista comprida de zeros com um único 1, então isso se encaixa no resto da matemática.</p>
 <p>Ninguém escreve essas linhas à mão. Elas começam como números aleatórios e são ajustadas durante o treinamento como qualquer outro peso. As linhas de tokens que aparecem em lugares parecidos vão se aproximando, e é assim que o mapa do laboratório 01 se forma. Os modelos também acrescentam informação sobre a posição de cada token, já que a linha sozinha não diz em que lugar da frase o token está.</p>
-<p>A linha é só o ponto de partida. As camadas de <a href="https://arxiv.org/abs/1706.03762">atenção</a> depois misturam o vetor de cada token com os vetores ao redor, muitas e muitas vezes. Na última camada, “caixa” numa frase sobre sonecas e “caixa” numa frase sobre o caixa do mercado são vetores diferentes, embora as duas tenham começado na mesma linha. Isso se chama embeddings contextuais.</p>
+<p>A linha é só o ponto de partida. As camadas de <a href="https://arxiv.org/abs/1706.03762">atenção</a> depois misturam o vetor de cada token com os vetores ao redor, muitas e muitas vezes. Na última camada, “caixa” numa frase sobre sonecas e “caixa” numa frase sobre o caixa do mercado são vetores diferentes, embora ambos partam da mesma linha. Isso se chama embeddings contextuais.</p>
 <p>Os tokenizadores costumam ser treinados principalmente com inglês, e outros idiomas, português incluído, muitas vezes são cortados em mais pedaços, e menores. <a href="https://arxiv.org/abs/2305.15425">Petrov e colegas</a> descobriram que a mesma frase pode precisar de várias vezes mais tokens em alguns idiomas, o que custa mais caro e enche a janela de contexto mais depressa.</p>
 </details>
-<aside class="annotation">“Encaixamos” tem três tokens, e o do meio é a mesma “caixa” de sempre. A Dog sempre soube que toda palavra que vale a pena dizer tem uma caixa dentro.</aside>
+<aside class="annotation">Neste exemplo, “encaixamos” se divide em três tokens. O do meio é a “caixa” de sempre. A Dog já sabia. Toda palavra que se preze tem uma caixa dentro.</aside>
 </section>
 
 <section class="section" id="flatten">
@@ -142,7 +142,7 @@
 <p>Um ano depois, <a href="https://arxiv.org/abs/1608.07187">Caliskan, Bryson e Narayanan</a> mediram vetores de palavras com um teste inspirado num experimento de psicologia sobre associações ocultas. Os vetores reproduziram muitas associações que as pessoas mostram nesse experimento, incluindo as inofensivas, sobre flores e insetos, e as nocivas, sobre nomes, gênero e raça.</p>
 <p>Tirar o viés é mais difícil do que parece. Uma das primeiras correções apagava do mapa uma única “direção de gênero”. <a href="https://arxiv.org/abs/1903.03862">Gonen e Goldberg</a> mostraram que o agrupamento enviesado continuava lá nas vizinhanças e podia ser recuperado. Os grandes modelos de linguagem aprendem com muito mais texto e vetores muito mais complexos, mas o ponto de partida é o mesmo: o que o texto repete, o modelo aprende.</p>
 </details>
-<aside class="annotation">Nada em nenhum dos diários é mentira sobre o veterinário. Cada um é simplesmente a semana de uma gata. O mapa não sabe distinguir um resumo justo de um rancor. A Dog nunca afirmou ser justa.</aside>
+<aside class="annotation">Os dois diários dizem a verdade sobre o veterinário. Cada um conta uma semana na vida de uma gata. O mapa não sabe distinguir um relato imparcial de uma mágoa antiga. A Dog nunca disse que era imparcial.</aside>
 </section>
 
 <section class="section" id="retrieval">
@@ -191,7 +191,7 @@
 
 <section class="section" id="quiz">
 <header class="section-head"><p class="kicker">O quiz-relâmpago da Dog</p><h2>Cinco perguntas, sem nota</h2></header>
-<details class="quiz"><summary>Duas palavras têm similaridade de cosseno de 0,95. O que você sabe de fato?</summary><p>Que elas aparecem em companhias muito parecidas no texto de treinamento. Não que signifiquem a mesma coisa, nem que alguma delas seja boa ou verdadeira. “Veterinário” e “caixa de transporte” tiram nota alta para a Dog por motivos que ela não perdoa.</p></details>
+<details class="quiz"><summary>Duas palavras têm similaridade de cosseno de 0,95. O que você sabe de fato?</summary><p>Que aparecem em contextos parecidos nos textos de treinamento. Isso não quer dizer que sejam sinônimos nem que expressem uma verdade. Para a Dog, “veterinário” e “caixa de transporte” ficam perto demais. Muito perto.</p></details>
 <details class="quiz"><summary>Dentro de um modelo de linguagem, o mesmo token sempre ganha o mesmo vetor?</summary><p>Ele começa sempre com a mesma linha da tabela de consulta. Depois que as camadas de atenção leem a frase, ele vira um vetor diferente em cada contexto.</p></details>
 <details class="quiz"><summary>Duas palavras aparecem lado a lado numa imagem 2D de embeddings. Elas são vizinhas?</summary><p>Não necessariamente. Achatar milhares de números em dois joga a maioria fora, então uma imagem pode juntar desconhecidas e afastar vizinhas. Confira a similaridade completa.</p></details>
 <details class="quiz"><summary>Você aumenta o top-k de 3 para 8. O que costuma acontecer?</summary><p>Menos anotações úteis ficam de fora, o que é mais revocação, mas entra mais ruído, o que é menos precisão, e o prompt fica mais longo e mais caro.</p></details>

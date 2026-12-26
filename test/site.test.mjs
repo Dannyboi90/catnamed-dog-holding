@@ -21,14 +21,14 @@ const protectedHashes = new Map([
 
 const mathTemplateHashes = new Map([
   ['en', 'dd50dfeed41ad7082df38b4e586f84e3788f6e013876a50090edc74da37187aa'],
-  ['ar', '67598decbd45cda8ef472b7d00a85cbd4fd0be64faf2ffe9e257068169f63c4f'],
+  ['ar', '1e77cb701268116636ccf3829316f664a0427b53975a8818f80ee23588053bbe'],
   ['cs', '4f1bd198dd1319e80d894d586030440dc95136abe85bd65db36e569fa5aa7e41'],
   ['es', '377c6aada81e26ee071f736b985d0d0202cc4f1c67374dbfcafc47e2f8d8f028'],
   ['fr', '08e913b4d2f1d0b2057be24eede0303c0b7f62596de99d6f4f25dd2edab93832'],
   ['hi', 'de81fce2e6251bc714e42724e4e0c89e7e65eb548045fb96b09926014033ebd4'],
   ['it', '09c18763c55ac5eced413e7fd7945cafacfaec0ccc7c0d284a3c9389b56455b5'],
   ['pt', 'f6e9d3e2fcd650ae85825f8db4a4affc940f28b232ad57d8ac6f21d5849363c8'],
-  ['ru', 'fb3000aeef6cac0a8d5c34c5efac4241642317b32b8480ffbeb8330b773292d2'],
+  ['ru', '667767aa2cec41910e9f486766a4cf3f30c2d4b40db3eac0eca510f50c7128d2'],
   ['ur', '8460dcb333257a75dcd739882a7c52f93123cff50d9f5f7a82d9d5409948dd28']
 ]);
 
@@ -212,7 +212,7 @@ test('localized behavior and mixed-direction names remain stable', async () => {
     assert.match(await text(mathPath(locale)), /<div class="formula" dir="ltr">/);
   }
   assert.match(await text(labPath('fr')), /Quel courage/);
-  assert.match(await text(labPath('it')), /Che coraggio, davvero/);
+  assert.match(await text(labPath('it')), /<span lang="it-IT" dir="ltr">«Che coraggio\.»<\/span>/);
   for (const file of [meetPath('it'), vitruvianPath('it'), labPath('it'), mathPath('it'), 'it/index.html', 'it/404.html']) {
     assert.doesNotMatch(await text(file), />Home<\/a>/);
   }
@@ -329,5 +329,27 @@ test('Field Notes include all seven new modules in all 20 editions, with working
   for (const name of paintings) {
     const buffer = await readFile(path.join(root, 'inside-dogs-head', name));
     assert.equal(buffer.toString('ascii', 8, 12), 'WEBP', name);
+  }
+});
+
+test('field notes keep the math and language examples intact in reading overlays', async () => {
+  const data = await text('locale/readings-v1.js');
+  const {src, dict} = JSON.parse(data.slice(data.indexOf('=') + 1).trim().replace(/;$/, ''));
+  for (const expression of ['L = −ln p', 'pᵢ = exp(zᵢ / T) / Σⱼ exp(zⱼ / T)']) {
+    const key = src.indexOf(expression);
+    assert.ok(key >= 0, expression);
+    for (const [id, values] of Object.entries(dict)) {
+      assert.equal(values[key] || src[key], expression, id + ' ' + expression);
+    }
+  }
+  const locales = [...editions, ...Object.keys(dict).map(id => id.toLowerCase())];
+  assert.equal(new Set(locales).size, 20);
+  for (const id of locales) {
+    const prefix = id === 'en' ? '' : id + '/';
+    const source = await text('inside-dogs-head/numbers/' + prefix + 'index.html');
+    for (const example of ['كلب', '狗']) assert.ok(source.includes('data-sample="' + example + '"'), id);
+    const greeting = await text('inside-dogs-head/hello/' + prefix + 'index.html');
+    assert.match(greeting, /id="secret"[^>]+placeholder="[^"]+"/);
+    assert.match(greeting, /"secret":\s*"[^"]*\{n\}/);
   }
 });

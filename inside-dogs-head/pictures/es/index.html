@@ -54,7 +54,7 @@
 <p>La red suele ser una U-Net, un reloj de arena de filtros de imagen que mira la imagen a varios tamaños, y cada vez más a menudo un <a href="https://arxiv.org/abs/2212.09748">transformer que trata la imagen como una cuadrícula de parches</a>. También se le dice el número de paso t, para que sepa cuánto ruido esperar.</p>
 <p>En qué se diferencia el juguete: nuestro adivino tiene el solucionario, así que siempre encuentra exactamente esta luna. Uno real solo tiene los patrones que aprendió al entrenarse, y por eso encuentra <em>una</em> luna, y de vez en cuando un pez. El muestreador original de DDPM además añade un poco de ruido nuevo en cada paso. El nuestro, como el popular muestreador DDIM, no.</p></details>
 <p class="description">Un modelo real tiene que adivinar el ruido. Aquí hacemos trampa con el solucionario. El adivino falso conoce el cuadro, pero su conjetura sale borrosa cuando la entrada tiene mucho ruido, como le pasaría a un modelo real, y lleva un pequeño error a propósito. Los 50 pasos van saltando por el calendario de 1000, como hacen los muestreadores rápidos.</p>
-<aside class="annotation">Cincuenta pasos y vuelve la luna. Un modelo real nunca ha visto este cuadro exacto. Solo ha visto millones de otros. Así que desentierra <em>una</em> luna, no <em>la</em> luna. Dog no acepta sustitutos.</aside></section>
+<aside class="annotation">Cincuenta pasos y vuelve la luna. Aquí el programa tiene la solución. Un modelo generativo no necesita haber visto este cuadro para pintar <em>una</em> luna. Eso no garantiza que recupere <em>la</em> luna de este cuadro. Dog no acepta sustitutos.</aside></section>
 
 <section class="section" id="guidance">
 <header class="section-head"><p class="kicker">03 / Guía</p><h2>Pide una luna, te dan una luna</h2><p>Tus palabras dirigen cada paso. El modelo adivina el ruido dos veces: una con tu prompt y otra sin él. Luego se aleja de la conjetura genérica y empuja hacia la del prompt. La escala de guía dice con cuánta fuerza empujar. Demasiado poco y sale una media beis de todo. Demasiado y la imagen se vuelve chillona.</p></header>
@@ -70,7 +70,7 @@
 <p>Más guía cambia variedad por obediencia. Las imágenes siguen el prompt más de cerca pero se parecen más entre sí, y con valores muy altos los colores se saturan y los bordes se endurecen. Un método anterior, la <a href="https://arxiv.org/abs/2105.05233">guía con clasificador</a>, necesitaba una red aparte que reconociera imágenes. La versión sin clasificador la hizo innecesaria, y por eso la usa casi todo el mundo.</p>
 <p>En qué se diferencia el juguete: nuestra conjetura «sin prompt» es una media borrosa de dos cuadros. La conjetura sin prompt de un modelo real es su idea general de qué aspecto podría tener una imagen cualquiera.</p></details>
 <p class="description">Un juguete. «Sin prompt» es una media borrosa de los dos cuadros de esta página, y cada prompt apunta a un cuadro conocido. Un modelo real aprende las dos conjeturas a partir de parejas de imagen y pie de foto. La fórmula es la guía sin clasificador, la forma habitual de hacerlo.</p>
-<aside class="annotation">Pide «nada en particular» y la guía no tiene nada hacia lo que empujar. Cualquier escala da el mismo engrudo. Dog lo llama «un martes».</aside></section>
+<aside class="annotation">Pide «nada en particular». Sin una pista que seguir, da igual cuánto subas la intensidad. Siempre sale el mismo borrón. Dog lo llama «un martes».</aside></section>
 
 <section class="section" id="latent">
 <div class="vignette art-slot" data-art="pictures/latent.webp" data-art-id="P3" aria-hidden="true"></div>
@@ -93,7 +93,7 @@
 <p>El codificador y el decodificador se entrenan primero, para reconstruir su entrada lo más fielmente posible, con premios extra por las texturas nítidas. Son parientes cercanos del <a href="https://arxiv.org/abs/1312.6114">autocodificador variacional</a>. Sus canales se aprenden, así que solo significan de forma muy vaga algo que se pueda nombrar. Los nuestros tienen nombre porque los construimos a mano. Algunos modelos más nuevos usan <a href="https://arxiv.org/abs/2403.03206">16 canales en lugar de 4</a> para conservar detalles finos como las letras pequeñas.</p>
 <p>En qué se diferencia el juguete: nuestro decodificador solo estira la cuadrícula con suavidad y espolvorea grano donde el original tenía detalle. Un decodificador entrenado vuelve a pintar pelo y estrellas plausibles que nunca se guardaron. Ese repintado es también una de las fuentes de artefactos raros, como los textos diminutos ilegibles.</p></details>
 <p class="description">Codificador de juguete: medias por bloques del brillo y de dos direcciones de color, más lo detallado que era cada bloque. Decodificador de juguete: estiramiento suave más grano. Los codificadores y decodificadores reales son redes entrenadas, y el decodificador recupera el detalle muchísimo mejor que esto. Sin IA en directo.</p>
-<aside class="annotation">A 16 veces más pequeño, la luna es una sugerencia. Dog se ha sentado en lienzos más pequeños y aun así ha dejado clara su opinión.</aside></section>
+<aside class="annotation">Al dividir por 16 el ancho y el alto, la luna apenas se intuye. Dog se ha sentado en lienzos más pequeños y ha dejado clarísima su opinión.</aside></section>
 
 <section class="section" id="steps">
 <div class="vignette art-slot" data-art="pictures/two-easels.webp" data-art-id="P6" aria-hidden="true"></div>
@@ -115,7 +115,7 @@
 
 <section class="section" id="seeds">
 <div class="vignette art-slot" data-art="pictures/seeds.webp" data-art-id="P4" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">06 / Semillas</p><h2>Mismas palabras, otra gata</h2><p>Toda imagen empieza desde ruido, y el ruido sale de un generador de números aleatorios. La semilla (seed) es el número que lo pone en marcha. Mismo prompt, misma semilla, mismos ajustes: misma imagen. Cambia solo la semilla y obtendrás otro ruido, y por tanto otra imagen de la misma idea.</p></header>
+<header class="section-head"><p class="kicker">06 / Semillas</p><h2>Mismas palabras, otra gata</h2><p>Aquí cada imagen empieza con ruido generado a partir de un número, la semilla. En esta simulación, si repites el mismo prompt con la misma semilla y los mismos ajustes, obtendrás la misma imagen. Cambia solo la semilla y verás otra versión de la misma idea.</p></header>
 <div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
 <canvas id="seedOut" width="160" height="160" role="img" aria-label="A cat in a boat, generated from a seed."></canvas></div></article>
 <article class="card"><div class="controls"><label><span>Semilla</span><input type="number" id="seed" min="0" max="99999" step="1" value="7" inputmode="numeric" dir="ltr"></label></div>
@@ -130,7 +130,7 @@
 <p>Las semillas sirven para hacer comparaciones justas. Fija la semilla y cambia una palabra, o un ajuste, y las diferencias que veas vendrán de ese cambio. Muchas aplicaciones de chat eligen una semilla nueva por ti y nunca te la enseñan, y por eso preguntar dos veces da dos imágenes.</p>
 <p>En qué se diferencia el juguete: nuestro ruido solo mueve, cambia de tamaño y calienta un cuadro conocido. Un modelo real no tiene ningún cuadro que mover. El ruido es la materia prima de la que crece toda la imagen, y su patrón grueso tiende a decidir la composición y la postura.</p></details>
 <p class="description">Juguete: aquí el patrón grueso del ruido empuja dónde se sienta la gata, lo grande que es y lo cálida que es la luz, y luego el adivino con solucionario pinta esa versión. En un modelo real nadie elige esos efectos. El ruido inicial da forma a la composición, la postura y el color de maneras que solo descubres probando. Sin IA en directo.</p>
-<aside class="annotation">La semilla 7 es el lado bueno de Dog. Daniel la ha apuntado en la nevera.</aside></section>
+<aside class="annotation">La semilla 7 favorece a Dog. Daniel ha dejado el número apuntado en la nevera.</aside></section>
 
 <section class="section" id="prompt-in">
 <div class="vignette art-slot" data-art="pictures/threads.webp" data-art-id="P5" aria-hidden="true"></div>

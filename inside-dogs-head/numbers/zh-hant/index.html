@@ -99,11 +99,11 @@
 
 <section class="section" id="letters">
 <div class="vignette art-slot" data-art="numbers/type-case.webp" data-art-id="D4" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / 文字</p><h2>「Dog」是一個數字嗎？</h2><p>是的。每個字元都有一個專屬的數字，叫做碼位（code point），由一個叫 Unicode 的標準分配。「D」是 68，「o」是 111，「g」是 103。要儲存或傳送文字時，這些數字會照一種叫 UTF-8 的方法，裝進位元組裡，也就是 0 到 255 之間的數字。隨便輸入點什麼。試試別種文字、中文字或表情符號，看看有些字元要用不只一個位元組。</p></header>
+<header class="section-head"><p class="kicker">04 / 文字</p><h2>「Dog」是一個數字嗎？</h2><p>Unicode 給每個編碼字元一個編號，叫做碼位。比方說，「D」是 68，「o」是 111，「g」是 103。儲存或傳送文字時，UTF-8 會把這些編號轉成位元組。每個位元組的值介於 0 和 255 之間。輸入幾個中文字，再試試表情符號，看看一個字要用幾個位元組。</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>輸入點什麼</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">或是試試這些：</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">有重音符號的字：Café</button><button type="button" class="sample" data-sample="🐈‍⬛">黑貓表情符號</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">阿拉伯文的「狗」（كلب）</button><button type="button" class="sample" data-sample="狗">中文字「狗」</button><button type="button" class="sample" data-sample="Café">有重音符號的字：Café</button><button type="button" class="sample" data-sample="🐈‍⬛">黑貓表情符號</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">第一個位元組，以電腦儲存它的樣子，用位元表示：</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -114,7 +114,7 @@
 <details class="closer"><summary>再看仔細一點</summary>
 <p>在 Unicode 之前有 ASCII，1963 年發布：128 個代碼，對應英文字母、數字、標點符號和幾條給機器的指令。「A」當時是 65，現在還是 65。其他人都替自己的文字另建一套表，而且常常重複用同樣的數字，結果一個國家寫的檔案，到了另一個國家可能就變成一堆亂碼。</p>
 <p>Unicode 在 1991 年首次發布，給每一種書寫系統裡的每一個字元一個獨一無二的數字。它可以容納 1,114,112 個碼位，其中已經用上的超過 150,000 個，涵蓋從阿拉伯文到楔形文字的各種文字，外加幾千個表情符號。每個新版本都會再加一些。</p>
-<p>UTF-8. 每個碼位占一到四個位元組。</p>
+<p>用 UTF-8 編碼時，每個碼位會占 1 到 4 個位元組。字母「g」只占 1 個位元組。</p>
 <p>你看到的一個字元，可能是好幾個碼位。黑貓表情符號是一隻貓（U+1F408）、一個看不見的連接字元（U+200D）和一個黑色方塊（U+2B1B），三個合起來畫成一張圖。一個「é」可以是一個碼位，也可以是一個「e」後面跟著一個獨立的重音符號。數「字元」比看起來難。</p></details>
 <p class="description">真實的碼位和真實的 UTF-8 位元組，由你的瀏覽器算出來。一次最多 24 個字元。你輸入的任何東西都不會離開這個頁面。沒有連接真正的 AI。</p>
 <aside class="annotation">Dog 的名字是三個位元組：68、111、103。Daniel 的是六個。寫成中文的「狗」，也還是三個位元組。Dog 認為，這公平地總結了兩人的相對重要性。</aside></section>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>顏色值為什麼停在 255？</summary><p><strong>因為每個值都存在一個位元組裡。</strong>一個位元組是 8 個位元，8 個位元有 256 種組合，編號 0 到 255。</p></details>
 <details class="quiz"><summary>一張寬 100 像素、高 100 像素的照片，要用多少個數字來描述？</summary><p><strong>30,000 個。</strong>一共 10,000 個像素，每個三個數字：紅、綠、藍。</p></details>
 <details class="quiz"><summary>一段錄音每秒取樣 8,000 次。它能容納的最高音高是多少？</summary><p><strong>4,000 赫茲。</strong>取樣率的一半，也就是奈奎斯特極限。更高的音不是被濾掉，就是摺回來，假裝成比較低的假音。</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · 幾個位元組?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> 你看到的一個字元，可能是好幾個碼位。黑貓表情符號是一隻貓（U+1F408）、一個看不見的連接字元（U+200D）和一個黑色方塊（U+2B1B），三個合起來畫成一張圖。一個「é」可以是一個碼位，也可以是一個「e」後面跟著一個獨立的重音符號。數「字元」比看起來難。</p></details>
+<details class="quiz"><summary>用 UTF-8 編碼時，字母「g」和黑貓 🐈‍⬛ 各占幾個位元組？</summary><p><strong>「g」占 1 個位元組，黑貓占 10 個。</strong> 貓占 4 個，看不見的連接字元占 3 個，黑色方塊占 3 個。Dog 堅持，貓明明就一隻。</p></details>
 <details class="quiz"><summary>實驗 05 裡那個數數的模型，到底對 Dog 了解多少？</summary><p><strong>只了解一對一對的組合。</strong>它知道每個動作跟在每個其他動作後面的次數，但不知道為什麼，也不知道往前超過一步的任何事。</p></details>
 </section>
 

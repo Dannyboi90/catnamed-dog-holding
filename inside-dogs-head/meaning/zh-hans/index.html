@@ -38,7 +38,7 @@
 <p>分数只在同一个模型内部才有意义。在有些模型里，几乎任意两个词的分数都远高于零，因为所有向量都挤在一个窄窄的圆锥里；<a href="https://arxiv.org/abs/1909.00512">Ethayarajh</a> 在 2019 年测量过这一点。0.8 分在一个模型里可能算很近，在另一个模型里可能稀松平常。要比较邻居，而不是跨模型比较原始分数。</p>
 <p>我们的四个维度都有名字。学出来的维度没有。真实模型里的单个维度很少只代表一件事，比如“吓人”；意义是同时分散在很多个维度上的。</p>
 </details>
-<aside class="annotation">“箱子”紧挨着“城堡”。Dog 认为这是整张地图里唯一准确的部分。</aside>
+<aside class="annotation">“箱子”隔壁就是“城堡”。Dog 觉得，整张地图就这儿画对了。</aside>
 </section>
 
 <section class="section" id="arithmetic">
@@ -78,7 +78,7 @@
 
 <section class="section" id="lookup">
 <div class="vignette art-slot" data-art="meaning/lookup.webp" data-art-id="M3" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / 从词元到向量</p><h2>查找表</h2><p>语言模型从来看不到词。文本先被切成词元（token），每个词元都有一个编号。编号选中一张大表里的一行，这一行数字就是这个词元的初始嵌入。挑一个词，看它怎么变成一行行数字。</p></header>
+<header class="section-head"><p class="kicker">04 / 从词元到向量</p><h2>查找表</h2><p>语言模型接收的是一串词元编号。分词器先把文字切成词元（token），再给出每个词元的编号。拿编号去查一张大表，查到的那行数字就是这个词元的初始嵌入。选一个词，看看它是怎么变成数字的。</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>词</span><select id="lookWord"></select></label></div>
 <p class="token-title">词元和编号</p>
@@ -175,7 +175,7 @@
 <p class="description">范围说明：这一页是故意简化的。我们的词有四个带标签的维度；真实的词有几百到几千个没有标签的维度。我们只用了余弦相似度，而真实系统也会用点积和距离。词元切分、编号和表格行都是编的，我们还略过了位置信息和真实模型的许多层。偏见实验是对邻居取平均，而不是训练 <a href="https://arxiv.org/abs/1301.3781">word2vec</a>。真实的检索还要加上分块、<a href="https://arxiv.org/abs/1603.09320">近似搜索</a>、混合关键词匹配和重排序，而且它的分数不能跨模型比较。这里的二维地图用的是原始坐标轴，不是 <a href="https://distill.pub/2016/misread-tsne/">t-SNE</a> 或 UMAP。原版例子都是英文的；不同语言的分词和聚类方式都不一样。</p></article>
 </section>
 
-<section class="section fish"><div class="vignette art-slot" data-art="meaning/carrier.webp" data-art-id="M5" aria-hidden="true"></div><div><h2>谁动了猫包？</h2><p>在 Dog 的地图上，“兽医”和“猫包”挨得近到让人不舒服。没人教过她。她是从猫包的“伙伴们”那里学到的。嵌入也是这样工作的。接近只说明两样东西常一起出现，并不说明哪一样是好的或真的。</p></div></section>
+<section class="section fish"><div class="vignette art-slot" data-art="meaning/carrier.webp" data-art-id="M5" aria-hidden="true"></div><div><h2>谁动了猫包？</h2><p>在 Dog 的地图上，“兽医”和“猫包”近得让她很不安。没人教过她这条。她只知道，猫包一出现，接下来多半就要见兽医。嵌入也能反映这种联系。两个词离得近，可能是因为它们常出现在相似的语境里。至于谁对谁错，地图可没说。</p></div></section>
 
 <section class="section" id="at-home">
 <header class="section-head"><p class="kicker">在家试试</p><h2>这周可以试的五件事</h2></header>
@@ -208,7 +208,7 @@
 <dt><dfn>分布假说</dfn></dt><dd>认为用在相似上下文中的词往往意义相近的观点。</dd>
 <dt><dfn>词元</dfn></dt><dd>一小段文本，通常是一个词或词的一部分，模型把它当作一个单位来读，并用一个编号来识别。</dd>
 <dt><dfn>嵌入表</dfn></dt><dd>学出来的一张网格，词表里每个词元占一行数字。</dd>
-<dt><dfn>上下文嵌入</dfn></dt><dd>模型把句子其余部分混合进来之后，一个词元的向量。</dd>
+<dt><dfn>上下文嵌入</dfn></dt><dd>把句子里的其他信息也考虑进去后，得到的词元向量。</dd>
 <dt><dfn>降维</dfn></dt><dd>把很多个数压成少数几个，比如为了画地图，这样做总会丢掉一些东西。</dd>
 <dt><dfn>语义搜索</dfn></dt><dd>按嵌入的接近程度、而不是按相同的词来查找文本。</dd>
 <dt><dfn>Top-k</dfn></dt><dd>只保留得分最高的 k 个结果。</dd>

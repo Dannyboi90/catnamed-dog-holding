@@ -67,7 +67,7 @@
 <p>最小權限是電腦安全領域的老規矩，比聊天機器人早了好幾十年：每個程式都應該只帶著剛好夠它完成工作的最少權力來執行。對代理人來說，<a href="https://genai.owasp.org/">OWASP 的 LLM 應用十大風險</a>把這種失誤叫做「過度代理」（excessive agency），並點出三條路徑：工具太多、工具權力太大（只需要讀取，卻拿到了能刪除的鑰匙），以及沒人檢查就能自由行動。</p>
 <p>真正的系統會疊好幾道鎖。一份簡短的允許工具清單。只能讀取的獨立鑰匙。代理人執行任何程式碼時，都放在沙盒（sandbox）裡，也就是一份與外界隔開的電腦複本。消費上限。付款、傳訊息和刪除都要經過確認。一份事後有人能讀的紀錄。沒有哪一道鎖單獨就夠，所以每一道只需要攔下其他鎖漏掉的東西。</p>
 <p>玩具略過了人的那一面。如果代理人一小時問五十次權限，大家就會不再細看、直接按「是」。核准疲勞是真的。好的確認很少出現，會清楚說明接下來會發生什麼，而且只在做無法收回的事時才跳出來。</p></details>
-<aside class="annotation">快遞按了門鈴。代理人有開門權限。Dog 現在在外面，正在審查這條街。</aside></section>
+<aside class="annotation">快遞員按了門鈴。代理人有權開門。Dog 已經出門巡視整條街了。</aside></section>
 
 <section class="section" id="injection">
 <div class="vignette art-slot" data-art="agents/fridge-note.webp" data-art-id="A2" aria-hidden="true"></div>
@@ -100,7 +100,7 @@
 <p>使用模型不會改變它的權重。它對你的任務唯一知道的，就是擺在它眼前的文字：指示、對話、工具結果。目前的視窗大約從十萬到超過一百萬個詞元，足以裝下好幾本小說。一段長時間的代理人工作還是會把它塞滿，因為每一個工具結果都會留在紀錄裡。這時 App 就得做選擇：剪掉最舊的部分、換成一份摘要（有時叫做壓縮，compaction），或是丟掉體積龐大的工具結果。每一種選擇都會失去一些東西。</p>
 <p>就算在視窗裡，想起來的程度也不平均。<a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a> 這篇研究發現，模型對長提示詞開頭和結尾的資訊，運用得比埋在中間的資訊好。筆記檔有兩個好處：事實保存下來了，而且放在顯眼的位置。注意在玩具裡，筆記也佔用視窗的格子。筆記每一步都要重讀，所以它們也要佔空間。</p>
 <p>筆記也可以存在外面，需要時再搜尋，跟<a href="../../math/?reading=zh-Hant#retrieval">數學那一頁的坐墊筆記</a>是同一個檢索概念。<a href="https://arxiv.org/abs/2310.08560">MemGPT</a> 把視窗當成電腦的工作記憶體，讓文字在它和長期儲存之間搬進搬出。聊天 App 裡的「記憶」也是同樣的原理：把存起來的文字偷偷塞回提示詞，而不是學習。這是有代價的。過時或錯誤的筆記，同樣會被忠實地記住；被注入的筆記，則可能每天都回來報到。</p></details>
-<aside class="annotation">Dog 不需要筆記檔。Dog 記得 2024 年以來的每一樁冤屈。她只是選擇要提起哪幾件。</aside></section>
+<aside class="annotation">Dog 用不著記事本。從 2024 年到現在，她受過的委屈一件也沒忘。今天要提哪一件，看她心情。</aside></section>
 
 <section class="section" id="reliability">
 <header class="section-head"><p class="kicker">06 / 可靠度</p><h2>十個步驟，一份早餐</h2><p>如果每一步十次裡有九次成功，一個十步的任務從頭到尾都成功的機會只有大約三分之一。錯誤會相乘。每一步都檢查，失敗時重試一次，就能把很大一部分扳回來。拖動滑桿，看著早上一團混亂，然後再恢復過來。</p></header>
@@ -124,7 +124,7 @@
 <p>規則就是乘法。如果 <em>n</em> 個步驟每一步成功的機率是 <em>p</em>，全部成功的機率就是 <span dir="ltr">pⁿ</span>。每一步 95%，二十步大約有 36% 的機會成功。每一步 99%，一百步大約有 37% 的機會成功。長任務需要非常可靠的步驟，或是能從壞步驟中恢復的方法。</p>
 <p>每一步之後檢查一下（碗真的裝滿了嗎？），可以把一些失敗變成重試。在玩具裡，失敗的步驟有 <em>c</em> 的機率被抓到並重試一次，所以一個步驟的成功率變成 <span dir="ltr">q = p + (1 − p)·c·p</span>。現實沒這麼整齊。失敗常常是有關聯的：如果代理人在第二步就誤解了目標，重試時也會誤解。檢查本身也可能出錯，放過爛工作，或把好工作標成有問題。</p>
 <p>這就是為什麼示範會誤導人。示範展示的是好幾次嘗試裡最好的那一次。測試程式模型的研究者會計算 <dfn>pass@k</dfn>，也就是 <em>k</em> 次嘗試裡至少有一次成功的機率，這是隨著 <a href="https://arxiv.org/abs/2107.03374">Codex</a> 提出的。如果有人會從中挑出好答案，這就是對的數字。但對一個獨自工作的代理人來說，重要的數字更接近 <dfn>pass^k</dfn>，也就是每一次都成功的機率，由 <a href="https://arxiv.org/abs/2406.12045">τ-bench</a> 提出。兩者會相差很多。<a href="https://arxiv.org/abs/2310.06770">SWE-bench</a> 這類基準測試會從頭到尾替整個任務打分數，而 <a href="https://arxiv.org/abs/2503.14499">METR</a> 則追蹤代理人有一半機會能完成的任務有多長。那個長度一直在快速成長，這正是這套算術值得知道的原因。</p></details>
-<aside class="annotation">Daniel 把早餐流程跑了一百次。Dog 回報了失敗的那一次。每天早上都報。還附上簡報。</aside></section>
+<aside class="annotation">Daniel 把早餐流程測試了一百次。Dog 只報告失敗的那一次。每天早上。還附簡報。</aside></section>
 
 <section class="section" id="delegation">
 <div class="vignette art-slot" data-art="agents/bear-brief.webp" data-art-id="A5" aria-hidden="true"></div>
@@ -179,7 +179,7 @@
   "description": "列出冰箱裡有什麼。",
   "inputSchema": { "type": "object", "properties": {} } }</code></pre>
 <p>這也正是風險所在。插上一個伺服器，就代表信任它的程式碼和它說的話。工具描述是模型提示詞裡的文字，所以不老實的伺服器可以把指示藏在裡面，這也是一種提示詞注入。每多插一個工具，也會佔用視窗空間，給模型多一個選錯的機會。只插任務需要的，而且只用你願意把鑰匙交給他們的人提供的。</p></details>
-<aside class="annotation">Dog 要求一個會發放鮪魚的伺服器。協定支援。這個家不支援。</aside></section>
+<aside class="annotation">Dog 申請了一台會供應鮪魚的伺服器。協定支援。家裡不支援。</aside></section>
 
 <section id="story" class="section" aria-labelledby="story-title">
 <header class="section-head"><h2 id="story-title">從回答到動手</h2></header>

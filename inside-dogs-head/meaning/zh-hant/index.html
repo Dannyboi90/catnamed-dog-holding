@@ -38,7 +38,7 @@
 <p>分數只有在同一個模型裡才有意義。在某些模型裡，幾乎每一對詞的分數都遠高於零，因為所有向量都擠在一個窄窄的圓錐裡；<a href="https://arxiv.org/abs/1909.00512">Ethayarajh</a> 在 2019 年量過這件事。0.8 分在某個模型裡可能算很近，在另一個模型裡卻很普通。要比較的是鄰居，而不是跨模型的原始數字。</p>
 <p>我們的四個維度有名字。學出來的維度沒有。真正的單一維度很少只代表「可怕」這樣一件事；意義是同時分散在許多維度上的。</p>
 </details>
-<aside class="annotation">「箱子」就坐在「城堡」旁邊。Dog 認為這是整張地圖唯一準確的地方。</aside>
+<aside class="annotation">「箱子」隔壁就是「城堡」。Dog 覺得，整張地圖只有這裡畫對了。</aside>
 </section>
 
 <section class="section" id="arithmetic">
@@ -78,7 +78,7 @@
 
 <section class="section" id="lookup">
 <div class="vignette art-slot" data-art="meaning/lookup.webp" data-art-id="M3" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / 從詞元到向量</p><h2>查找表</h2><p>語言模型從來看不到「詞」。文字會先被切成詞元（token），每個詞元都有一個編號。這個編號會挑出一張大表裡的一列，那一列數字就是這個詞元最初的嵌入。選一個詞，看它變成一列列數字。</p></header>
+<header class="section-head"><p class="kicker">04 / 從詞元到向量</p><h2>查找表</h2><p>語言模型收到的是一串詞元編號。斷詞器先把文字切成詞元（token），再找出每個詞元的編號。拿編號去查表，查到的那一列數字就是這個詞元的初始嵌入。選一個詞，看看它怎麼變成數字。</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>詞</span><select id="lookWord"></select></label></div>
 <p class="token-title">詞元和編號</p>
@@ -175,7 +175,7 @@
 <p class="description">範圍說明：這一頁是刻意簡化的。我們的詞有四個有名字的維度；真正的詞有幾百到幾千個沒名字的維度。我們只用餘弦相似度，雖然系統也會用內積和距離。詞元片段、編號和表裡的列都是編的，我們也略過了位置資訊和真正模型的許多層。偏見實驗是把鄰居取平均，而不是真的訓練 <a href="https://arxiv.org/abs/1301.3781">word2vec</a>。真正的檢索還會加上切塊、<a href="https://arxiv.org/abs/1603.09320">近似搜尋</a>、混合關鍵字比對和重排序，而且它的分數不能跨模型比較。這裡的 2D 地圖用的是原始座標軸，不是 <a href="https://distill.pub/2016/misread-tsne/">t-SNE</a> 或 UMAP。原版的例子都是英文；這一頁的中文詞元片段也是編的，不同語言的分詞和分群方式都不一樣。</p></article>
 </section>
 
-<section class="section fish"><div class="vignette art-slot" data-art="meaning/carrier.webp" data-art-id="M5" aria-hidden="true"></div><div><h2>外出籠是誰搬的？</h2><p>在 Dog 的地圖上，「獸醫」和「外出籠」近得讓人不太舒服。沒有人教過她。她是從外出籠的朋友圈學來的。嵌入也是這樣運作的。接近只告訴你兩樣東西會一起出現，不代表其中一個是好的或真的。</p></div></section>
+<section class="section fish"><div class="vignette art-slot" data-art="meaning/carrier.webp" data-art-id="M5" aria-hidden="true"></div><div><h2>外出籠是誰搬的？</h2><p>在 Dog 的地圖上，「獸醫」和「外出籠」近得讓她很不安。沒人教過她這件事。她只知道，外出籠一出現，接下來八成就要見獸醫。嵌入也能反映這種關聯。兩個詞靠得近，可能是因為它們常出現在相似的語境裡。至於誰是誰非，地圖可沒說。</p></div></section>
 
 <section class="section" id="at-home">
 <header class="section-head"><p class="kicker">在家試試看</p><h2>這星期可以試的五件事</h2></header>
@@ -208,7 +208,7 @@
 <dt><dfn>分布假說</dfn></dt><dd>用在相似上下文裡的詞，往往有相似的意思。</dd>
 <dt><dfn>詞元</dfn></dt><dd>一小段文字，常常是一個詞或詞的一部分，模型把它當成一個單位來讀，並用一個編號來認它。</dd>
 <dt><dfn>嵌入表</dfn></dt><dd>學出來的一張格子表，詞彙表裡的每個詞元都對應一列數字。</dd>
-<dt><dfn>上下文嵌入</dfn></dt><dd>模型把句子其餘部分混進來之後，詞元的向量。</dd>
+<dt><dfn>上下文嵌入</dfn></dt><dd>把句子裡的其他資訊也考慮進去後，得到的詞元向量。</dd>
 <dt><dfn>降維</dfn></dt><dd>把很多數字壓成少數幾個，例如為了畫地圖，而這一定會失去一些東西。</dd>
 <dt><dfn>語意搜尋</dfn></dt><dd>靠嵌入的接近程度、而不是相同的字來找文字。</dd>
 <dt><dfn>Top-k</dfn></dt><dd>只保留分數最高的 k 個結果。</dd>

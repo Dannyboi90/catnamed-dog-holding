@@ -103,7 +103,7 @@
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>Bir şey yaz</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">Ya da bunlardan birini dene:</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">Aksanlı bir kelime</button><button type="button" class="sample" data-sample="🐈‍⬛">Siyah kedi emojisi</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">Arapçada “köpek”</button><button type="button" class="sample" data-sample="狗">Çincede “köpek”</button><button type="button" class="sample" data-sample="Café">Aksanlı bir kelime</button><button type="button" class="sample" data-sample="🐈‍⬛">Siyah kedi emojisi</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">İlk bayt, bilgisayarın sakladığı hâliyle, bit olarak:</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -114,7 +114,7 @@
 <details class="closer"><summary>Daha yakından bak</summary>
 <p>Unicode’dan önce, 1963’te yayımlanan ASCII vardı: İngilizce harfler, rakamlar, noktalama ve makineler için birkaç talimat için 128 kod. “A” o zaman 65’ti, şimdi de 65. Herkes kendi alfabesi için kendi tablosunu kurdu, çoğu zaman aynı sayıları yeniden kullanarak; bu yüzden bir ülkede yazılmış bir dosya başka bir ülkede anlamsız karakterlere dönüşebiliyordu. Türkiye’de bunu yaşayanlar “ı” yerine çıkan soru işaretlerini hâlâ hatırlar.</p>
 <p>İlk kez 1991’de yayımlanan Unicode, her yazı sistemindeki her karaktere yalnızca ona ait bir numara verir. 1.114.112 kod noktasına yer var ve 150.000’den fazlası kullanımda; Arapçadan çivi yazısına kadar alfabeleri ve birkaç bin emojiyi kapsıyor. Her yeni sürüm daha fazlasını ekliyor.</p>
-<p>UTF-8. Bir kod noktası bir ila dört bayt yer kaplar.</p>
+<p>UTF-8’de her kod noktası bir ila dört bayt yer kaplar. “g” harfine bir bayt yeter. Tek bir karakter gibi görünen bir simge birkaç kod noktasından oluşabilir.</p>
 <p>Senin tek karakter olarak gördüğün şey birkaç kod noktası olabilir. Siyah kedi emojisi bir kedi (U+1F408), görünmez bir birleştirici (U+200D) ve siyah bir kareden (U+2B1B) oluşur; hepsi birlikte tek bir resim olarak çizilir. Bir “é” tek bir kod noktası olabilir ya da bir “e” ve onu izleyen ayrı bir aksan. “Karakter” saymak göründüğünden zordur.</p></details>
 <p class="description">Gerçek kod noktaları ve gerçek UTF-8 baytları, tarayıcın tarafından hesaplanıyor. Bir seferde en fazla 24 karakter. Yazdığın hiçbir şey sayfadan çıkmaz. Canlı yapay zekâ yok.</p>
 <aside class="annotation">Dog’un adı üç bayt: 68, 111, 103. Daniel’inki altı. Dog bunu ikisinin göreli önemine dair adil bir özet sayıyor.</aside></section>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>Renk değerleri neden 255’te durur?</summary><p><strong>Çünkü her biri tek bir baytta saklanır.</strong> Bir bayt 8 bittir ve 8 bit, 0’dan 255’e numaralanan 256 desen eder.</p></details>
 <details class="quiz"><summary>100 piksel genişliğinde ve 100 piksel yüksekliğinde bir fotoğrafı kaç sayı tarif eder?</summary><p><strong>30.000.</strong> Bu 10.000 piksel eder, her biri üç sayıyla: kırmızı, yeşil ve mavi.</p></details>
 <details class="quiz"><summary>Bir kayıt saniyede 8.000 örnek alıyor. Tutabileceği en yüksek perde nedir?</summary><p><strong>4.000 hertz.</strong> Örnekleme hızının yarısı, Nyquist sınırı. Daha yüksek perdeler ya süzülür ya da sahte, daha alçak perdeler olarak geri katlanır.</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · Kaç bayt?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> Senin tek karakter olarak gördüğün şey birkaç kod noktası olabilir. Siyah kedi emojisi bir kedi (U+1F408), görünmez bir birleştirici (U+200D) ve siyah bir kareden (U+2B1B) oluşur; hepsi birlikte tek bir resim olarak çizilir. Bir “é” tek bir kod noktası olabilir ya da bir “e” ve onu izleyen ayrı bir aksan. “Karakter” saymak göründüğünden zordur.</p></details>
+<details class="quiz"><summary>UTF-8’de “g” harfi kaç bayt yer kaplar? Peki ya siyah kedi 🐈‍⬛?</summary><p><strong>“g” için bir bayt, siyah kedi için on.</strong> Kedi dört, görünmez birleştirici üç, siyah kare de üç bayt tutuyor. Dog hâlâ tek bir kedi olduğunda ısrar ediyor.</p></details>
 <details class="quiz"><summary>05 numaralı laboratuvardaki sayan model Dog hakkında aslında ne biliyor?</summary><p><strong>Yalnızca çiftleri.</strong> Her hamlenin diğer her hamleyi ne sıklıkla izlediğini biliyor; nedenini ya da bir hamleden daha gerideki herhangi bir şeyi bilmiyor.</p></details>
 </section>
 

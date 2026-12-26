@@ -99,11 +99,11 @@
 
 <section class="section" id="letters">
 <div class="vignette art-slot" data-art="numbers/type-case.webp" data-art-id="D4" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / 文字</p><h2>“Dog”是一个数字吗？</h2><p>是的。每个字符都有一个属于自己的数字，叫作码位（code point），由一个叫 Unicode 的标准分配。“D”是 68，“o”是 111，“g”是 103。要存储或发送文字时，这些数字会按一种叫 UTF-8 的方法，被装进字节里，也就是 0 到 255 之间的数字。随便输入点什么。试试别的文字、汉字或者表情符号，看看有些字符要用不止一个字节。</p></header>
+<header class="section-head"><p class="kicker">04 / 文字</p><h2>“Dog”是一个数字吗？</h2><p>Unicode 给每个编码字符分配一个编号，叫作码位。比如，“D”是 68，“o”是 111，“g”是 103。存储或发送文字时，UTF-8 把这些编号转换成字节。每个字节的值在 0 到 255 之间。输入几个汉字，再试试表情符号，看看一个字要占几个字节。</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>输入点什么</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">或者试试这些：</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">带重音符号的词：Café</button><button type="button" class="sample" data-sample="🐈‍⬛">黑猫表情符号</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">阿拉伯语里的“狗”（كلب）</button><button type="button" class="sample" data-sample="狗">汉字“狗”</button><button type="button" class="sample" data-sample="Café">带重音符号的词：Café</button><button type="button" class="sample" data-sample="🐈‍⬛">黑猫表情符号</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">第一个字节，以计算机存储它的样子，用比特表示：</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -114,7 +114,7 @@
 <details class="closer"><summary>细看</summary>
 <p>在 Unicode 之前有 ASCII，1963 年发布：128 个编码，对应英文字母、数字、标点和几条给机器的指令。“A”当时是 65，现在还是 65。其他人都为自己的文字另建一套表，而且常常重复使用同样的数字，结果一个国家写的文件，到了另一个国家可能就变成一堆乱码。</p>
 <p>Unicode 于 1991 年首次发布，给每一种书写系统里的每一个字符一个独一无二的数字。它能容纳 1,114,112 个码位，其中已用上的超过 150,000 个，覆盖从阿拉伯文到楔形文字的各种文字，外加几千个表情符号。每个新版本都会再加一些。</p>
-<p>UTF-8. 每个码点占一至四个字节。</p>
+<p>用 UTF-8 编码时，每个码位占 1 到 4 个字节。字母“g”只占 1 个字节。</p>
 <p>你看到的一个字符，可能是好几个码位。黑猫表情是一只猫（U+1F408）、一个看不见的连接符（U+200D）和一个黑色方块（U+2B1B），三者合在一起画成一张图。一个“é”可以是一个码位，也可以是一个“e”后面跟着一个单独的重音符号。数“字符”比看上去要难。</p></details>
 <p class="description">真实的码位和真实的 UTF-8 字节，由你的浏览器算出来。一次最多 24 个字符。你输入的任何东西都不会离开这个页面。没有连接真正的 AI。</p>
 <aside class="annotation">Dog 的名字是三个字节：68、111、103。Daniel 的是六个。写成汉字“狗”，也还是三个字节。Dog 认为，这公平地概括了两人的相对重要性。</aside></section>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>颜色值为什么停在 255？</summary><p><strong>因为每个值都存在一个字节里。</strong>一个字节是 8 个比特，8 个比特有 256 种组合，编号 0 到 255。</p></details>
 <details class="quiz"><summary>一张宽 100 像素、高 100 像素的照片，要用多少个数字来描述？</summary><p><strong>30,000 个。</strong>一共 10,000 个像素，每个三个数字：红、绿、蓝。</p></details>
 <details class="quiz"><summary>一段录音每秒采样 8,000 次。它能容纳的最高音高是多少？</summary><p><strong>4,000 赫兹。</strong>采样率的一半，也就是奈奎斯特极限。更高的音要么被滤掉，要么折回来，冒充成更低的假音。</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · 多少字节?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> 你看到的一个字符，可能是好几个码位。黑猫表情是一只猫（U+1F408）、一个看不见的连接符（U+200D）和一个黑色方块（U+2B1B），三者合在一起画成一张图。一个“é”可以是一个码位，也可以是一个“e”后面跟着一个单独的重音符号。数“字符”比看上去要难。</p></details>
+<details class="quiz"><summary>用 UTF-8 编码时，字母“g”和黑猫 🐈‍⬛ 各占几个字节？</summary><p><strong>“g”占 1 个字节，黑猫占 10 个。</strong> 猫占 4 个，看不见的连接符占 3 个，黑色方块占 3 个。Dog 坚持说，猫就一只。</p></details>
 <details class="quiz"><summary>实验 05 里那个数数的模型，到底对 Dog 了解多少？</summary><p><strong>只了解成对的组合。</strong>它知道每个动作跟在每个其他动作后面的次数，但不知道为什么，也不知道往前超过一步的任何事。</p></details>
 </section>
 

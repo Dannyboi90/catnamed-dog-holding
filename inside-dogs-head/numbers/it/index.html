@@ -99,11 +99,11 @@
 
 <section class="section" id="letters">
 <div class="vignette art-slot" data-art="numbers/type-case.webp" data-art-id="D4" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / Testo</p><h2>«Dog» è un numero?</h2><p>Sì. Ogni carattere ha un numero tutto suo, chiamato punto di codice, assegnato da uno standard chiamato Unicode. «D» è 68, «o» è 111 e «g» è 103. Per conservare o inviare testo, quei numeri vengono impacchettati in byte, numeri da 0 a 255, secondo una ricetta chiamata UTF-8. Scrivi qualsiasi cosa. Prova una lettera accentata come «è», un altro alfabeto o un’emoji, e guarda alcuni caratteri aver bisogno di più di un byte.</p></header>
+<header class="section-head"><p class="kicker">04 / Testo</p><h2>«Dog» è un numero?</h2><p>In Unicode ogni punto di codice ha un numero. Alla «D» corrisponde il 68, alla «o» il 111 e alla «g» il 103. Per salvare o inviare il testo, UTF-8 converte questi numeri in byte, con valori da 0 a 255. Prova con una lettera accentata, un altro alfabeto o un’emoji. Vedrai che un solo carattere sullo schermo può occupare più byte.</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>Scrivi qualcosa</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">Oppure prova uno di questi:</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">Una parola con l’accento</button><button type="button" class="sample" data-sample="🐈‍⬛">Un’emoji di gatto nero</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">«Cane» in arabo</button><button type="button" class="sample" data-sample="狗">«Cane» in cinese</button><button type="button" class="sample" data-sample="Café">Una parola con l’accento</button><button type="button" class="sample" data-sample="🐈‍⬛">Un’emoji di gatto nero</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">Il primo byte, come lo conserva il computer, in bit:</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>Perché i valori di colore si fermano a 255?</summary><p><strong>Perché ognuno è conservato in un solo byte.</strong> Un byte sono 8 bit, e 8 bit fanno 256 combinazioni, numerate da 0 a 255.</p></details>
 <details class="quiz"><summary>Quanti numeri descrivono una foto larga 100 pixel e alta 100 pixel?</summary><p><strong>30.000.</strong> Sono 10.000 pixel, con tre numeri ciascuno: rosso, verde e blu.</p></details>
 <details class="quiz"><summary>Una registrazione prende 8.000 campioni al secondo. Qual è la nota più acuta che può contenere?</summary><p><strong>4.000 hertz.</strong> La metà della frequenza di campionamento, il limite di Nyquist. Le note più acute vengono filtrate oppure si ripiegano in false note più gravi.</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · Quanti byte?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> Quello che vedi come un solo carattere può essere più punti di codice. L’emoji del gatto nero è un gatto (U+1F408), un congiuntore invisibile (U+200D) e un quadrato nero (U+2B1B), disegnati insieme come un’unica immagine. Una «é» può essere un solo punto di codice, oppure una «e» seguita da un accento separato. Contare i «caratteri» è più difficile di quanto sembri.</p></details>
+<details class="quiz"><summary>Quanti byte occupa la «g» in UTF-8? E il gatto nero 🐈‍⬛?</summary><p><strong>Un byte per la «g» e dieci per il gatto nero.</strong> Quattro per il gatto, tre per il carattere di unione invisibile e tre per il quadrato nero. Dog ci tiene a precisare che lei è sempre una gatta sola.</p></details>
 <details class="quiz"><summary>Che cosa sa davvero di Dog il modello contatore del laboratorio 05?</summary><p><strong>Solo coppie.</strong> Sa quante volte ogni mossa ha seguito ogni altra mossa, e niente sul perché, né su qualsiasi cosa più indietro di una mossa.</p></details>
 </section>
 

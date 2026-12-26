@@ -22,7 +22,7 @@
 <a class="jump" href="#lab">Provu la eksperimentojn ↓</a></div><figure class="portrait"><img src="../../../field/kitten.webp" width="640" height="800" fetchpriority="high" alt="Dog kiel katido, antaŭ ol ŝi sciis ion ajn pri vespermanĝo."><figcaption><span>FIG. 01</span><span>Antaŭ la bovlo</span></figcaption></figure></section>
 
 <section class="section" id="lab" tabindex="-1">
-<header class="section-head"><p class="kicker">01 / Reguloj kontraŭ ekzemploj</p><h2>Kiu decidas, ke estas vespermanĝo?</h2><p>Estas du manieroj igi komputilon diri «vespermanĝo». Vi povas mem verki la regulon. Aŭ vi povas montri al ĝi etikeditajn ekzemplojn kaj lasi ĝin trovi la ŝablonon. La dua maniero estas tio, kion oni nomas maŝinlernado. Ŝaltu inter ili kaj aŭskultu ok sonojn el unu vespero kaj unu mateno.</p></header>
+<header class="section-head"><p class="kicker">01 / Reguloj kontraŭ ekzemploj</p><h2>Kiu decidas, ke estas vespermanĝo?</h2><p>Kiel komputilo scias, ke estas tempo por vespermanĝo? Vi povas mem skribi regulon aŭ doni al ĝi ekzemplojn kun la ĝustaj respondoj kaj lasi ĝin trovi la ŝablonon. Provu ambaŭ manierojn per la skribaj priskriboj de ok sonoj.</p></header>
 <div class="grid two"><article class="card">
 <div class="vignette art-slot" data-art="basics/can-opener.webp" data-art-id="B1" aria-hidden="true"></div>
 <fieldset class="modes"><legend>Kiu decidas?</legend>
@@ -35,7 +35,7 @@
 <p>Mane verki la regulojn ne estas stulta ideo. Ĝi regis tutan epokon de AI. En la 1970-aj kaj 80-aj jaroj «ekspertaj sistemoj», ekzemple la medicina programo MYCIN, enhavis centojn da se-tiam-reguloj, tajpitaj de homoj, kiuj intervjuis kuracistojn. Ili funkciis ene de sia malgranda mondo kaj rompiĝis ĉe ĝiaj randoj, ĉar neniu povas listigi ĉiun escepton. La reciklada sako estas escepto. Same la ladskatolmalfermilo de la najbaro.</p>
 <p>La esprimo «maŝinlernado» (machine learning) devenas de Arthur Samuel, kiu en 1959 verkis damludan programon, kiu pliboniĝis ludante kontraŭ si mem. La ideo samas kiel en ĉi tiu laboratorio: ne diru al la komputilo la regulon; donu al ĝi manieron poentigi siajn proprajn divenojn kaj manieron alĝustiĝi.</p>
 <p>Kie la ludilo diferencas: Daniel elektis la kvin indicojn por Dog. Veraj sistemoj ofte ricevas krudajn datumojn, ekzemple registraĵon de la sono, kaj profunda reto devas mem malkovri siajn indicojn. Ankaŭ reguloj ne malaperis. Veraj produktoj miksas ambaŭ: lernita modelo divenas, kaj mane verkitaj reguloj kontrolas tion, kio neniam rajtas fiaski.</p></details>
-<p class="description">Ok elpensitaj sonoj. La lernita ŝablono venas el la ok etikeditaj ekzemploj en la sekva laboratorio, trejnitaj en via retumilo antaŭ ol vi alvenis. Neniu viva AI.</p>
+<p class="description">Sep el la ok ekzemploj ankaŭ aperas en la trejnaj datumoj de la sekva ekzerco. Komparu la du metodojn ĉi tie. Por testi la modelon en nova situacio, uzu novajn ekzemplojn.</p>
 <aside class="annotation">La regulo de Daniel diris: «susura sako signifas vespermanĝon». Poste li elportis la recikladaĵojn. Dog alkuris. Dog prezentis plendon pri la reciklado.</aside></section>
 
 <section class="section" id="learning">
@@ -47,7 +47,7 @@
 <div class="controls"><button type="button" id="one">Lernu unu ekzemplon</button><button type="button" id="all">Lernu ĉiujn ok</button><button type="button" id="reset">Forviŝu</button></div>
 <div role="status"><p id="studied" class="quote"></p></div></article>
 <article class="card"><h3>Kion Dog kredas</h3><p class="key">Pezo por ĉiu indico · maldekstre signifas «ne vespermanĝo», dekstre «vespermanĝo»</p><div id="weights" class="weights"></div>
-<div class="controls"><label><span>Nova sono, kiun ŝi neniam aŭdis</span><select id="test"><option>Ladskatolmalfermilo, 8:00</option><option>Sako da frandaĵoj, 18:30</option><option>Pordo de la fridujo, noktomezo</option></select></label></div>
+<div class="controls"><label><span>Elektu priskribon de sono</span><select id="test"><option>Ladskatolmalfermilo, 8:00</option><option>Sako da frandaĵoj, 18:30</option><option>Pordo de la fridujo, noktomezo</option></select></label></div>
 <div role="status"><p id="guess" class="quote"></p><p id="truth" class="description"></p></div>
 <div class="formula" dir="ltr">w ← w + η (y − p) x</div>
 <p class="description">w estas pezo, η (eta) estas la paŝograndeco, y estas via etikedo (1 aŭ 0), p estas la diveno de Dog, x estas 1, se la indico ĉeestis.</p></article></div>
@@ -172,7 +172,7 @@
 <p class="description">Notoj pri la amplekso: la paĝo multe simpligas. La kvin indicoj estas mane elektitaj jes-aŭ-ne-trajtoj; veraj modeloj kutime lernas siajn proprajn trajtojn el krudaj datumoj. Laboratorio 02 estas <a href="https://developers.google.com/machine-learning/crash-course">loĝistika regresio</a> kun fiksa paŝograndeco, trejnita po unu ekzemplo. La kurboj de laboratorio 03 estas simulitaj, kaj vera konduto povas inkluzivi <a href="https://arxiv.org/abs/1812.11118">duoblan malsupreniron</a>. Laboratorio 04 montras unu pezon; veraj optimumigiloj kiel <a href="https://arxiv.org/abs/1412.6980">Adam</a> laboras en miliardoj da dimensioj, kaj multdimensiajn pejzaĝojn regas <a href="https://arxiv.org/abs/1406.2572">selpunktoj</a> pli ol malbonaj valoj. Laboratorio 05 uzas mane elektitajn pezojn kaj malmolajn sojlojn. Laboratorio 06 preterlasas nesuperrigardatan lernadon (trovi grupojn tute sen taksanto), transigan lernadon, kaj la statojn kaj prokrastitajn rekompencojn de plena <a href="http://incompleteideas.net/book/the-book-2nd.html">plifortiga lernado</a>. Antaŭtrejnado ekzistas ankaŭ en maskita formo, kiel en <a href="https://arxiv.org/abs/1810.04805">BERT</a>. Trejni modernan modelon postulas proksimume ses aritmetikajn operaciojn po pezo po ĵetono, kion <a href="https://arxiv.org/abs/2001.08361">studoj pri skalaj leĝoj</a> uzas por taksi la koston; ni neniam plu mencias la elektran fakturon.</p></article>
 </section>
 
-<section class="section fish"><div class="vignette art-slot" data-art="basics/peas.webp" data-art-id="B5" aria-hidden="true"></div><div><h2>La problemo de la ladskatolmalfermilo</h2><p>Dog lernis, ke la ladskatolmalfermilo signifas vespermanĝon. Poste ŝi lernis, ke Daniel tenanta la ladskatolmalfermilon signifas vespermanĝon. Nun Daniel tenanta ion ajn signifas vespermanĝon. Agrafilon. Telefonon. Leteron de la banko. Ĉiu ŝablono, kiun modelo trovas, estas diveno pri tio, kiu indico vere gravas. Kontrolu, kion ĝi lernis, ne nur kion ĝi ĝustigas.</p></div></section>
+<section class="section fish"><div class="vignette art-slot" data-art="basics/peas.webp" data-art-id="B5" aria-hidden="true"></div><div><h2>La problemo de la ladskatolmalfermilo</h2><p>La sama kuirejo. La sama malfermilo. En la ladskatolo, pizoj. Dog volas scii, kiu aprobis la trejnajn datumojn.</p></div></section>
 
 <section class="section" id="at-home">
 <header class="section-head"><p class="kicker">PROVU HEJME</p><h2>Kvin malgrandaj eksperimentoj per veraj AI-iloj</h2><p>Neniu el ili bezonas pagitan konton aŭ ian kodon. Ĉiu uzas ideon el la supraj laboratorioj.</p></header>

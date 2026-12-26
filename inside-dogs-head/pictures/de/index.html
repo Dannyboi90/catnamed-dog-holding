@@ -18,7 +18,7 @@
 <main class="shell" id="main">
 <section class="hero" aria-labelledby="title">
 <div class="intro"><p class="kicker">FELDNOTIZEN <span>08 / BILDER</span></p>
-<h1 id="title">Erst Rauschen, dann Katze<span>.</span></h1><p class="lede">Mit Rauschen anfangen. Nach und nach etwas davon wegnehmen. Aufhören, wenn es aussieht wie eine Katze, die Frühstück erwartet.</p>
+<h1 id="title">Erst Rauschen, dann Katze<span>.</span></h1><p class="lede">Fang mit Rauschen an. Nimm nach und nach etwas davon weg. Sobald dich eine Katze anschaut, die auf ihr Frühstück wartet, kannst du aufhören.</p>
 <a class="jump" href="#lab">Zu den Experimenten ↓</a></div><figure class="portrait"><div class="art-slot hero-slot" data-art="pictures/hero.webp" data-art-id="P1" aria-hidden="true"></div><figcaption><span>ABB. 01</span><span>Das hier war einmal Rauschen</span></figcaption></figure></section>
 
 <section class="section" id="lab" tabindex="-1">
@@ -93,7 +93,7 @@
 <p>Encoder und Decoder werden zuerst trainiert, ihre Eingabe so getreu wie möglich nachzubauen, mit Extra-Belohnungen für scharfe Texturen. Sie sind nahe Verwandte des <a href="https://arxiv.org/abs/1312.6114">Variational Autoencoders</a>. Ihre Kanäle sind gelernt, bedeuten also nur lose etwas, das man benennen könnte. Unsere haben Namen, weil wir sie von Hand gebaut haben. Manche neueren Modelle nutzen <a href="https://arxiv.org/abs/2403.03206">16 Kanäle statt 4</a>, um feine Details wie kleine Schrift zu erhalten.</p>
 <p>Wo das Spielzeug abweicht: Unser Decoder streckt das Raster nur glatt und streut Körnung dorthin, wo das Original unruhig war. Ein trainierter Decoder malt plausibles Fell und Sterne neu, die nie gespeichert waren. Dieses Neumalen ist auch eine Quelle seltsamer Artefakte, etwa verstümmelter winziger Schrift.</p></details>
 <p class="description">Spielzeug-Encoder: Blockmittelwerte von Helligkeit und zwei Farbrichtungen, plus wie unruhig jeder Block war. Spielzeug-Decoder: glattes Strecken plus Körnung. Echte Encoder und Decoder sind trainierte Netze, und der Decoder stellt Details weit besser wieder her als dieser. Keine Live-KI.</p>
-<aside class="annotation">Bei 16-mal kleiner ist der Mond nur noch eine Andeutung. Dog hat schon auf kleineren Leinwänden gesessen und ihren Standpunkt trotzdem klargemacht.</aside></section>
+<aside class="annotation">Nach der Verkleinerung um den Faktor 16 ist der Mond nur noch zu erahnen. Dog hat schon auf kleineren Leinwänden gesessen. Die Botschaft kam an.</aside></section>
 
 <section class="section" id="steps">
 <div class="vignette art-slot" data-art="pictures/two-easels.webp" data-art-id="P6" aria-hidden="true"></div>
@@ -111,7 +111,7 @@
 <p>Destillation trainiert einen schnellen Schüler, einen langsamen Lehrer nachzuahmen. <a href="https://arxiv.org/abs/2202.00512">Progressive Destillation</a> halbiert die Zahl der Schritte immer wieder, <a href="https://arxiv.org/abs/2303.01469">Consistency Models</a> zielen auf einen oder zwei, und <a href="https://arxiv.org/abs/2311.17042">Adversarial Diffusion Distillation</a> treibt manche Modelle mit einem bis vier Schritten an. Der übliche Preis ist ein wenig Vielfalt und Feinsteuerung.</p>
 <p>Die Kosten wachsen linear mit den Schritten. Jeder ist ein vollständiger Durchlauf durch ein Netz mit Hunderten Millionen bis Milliarden Parametern, und Guidance verdoppelt das meist. Unser Spielzeug-Rater kostet nichts, also sind die Zeiten auf dieser Karte erfunden.</p></details>
 <p class="description">Derselbe Lösungsschlüssel-Rater wie in Labor 02, diesmal malt er die Katze im Boot. Seine Vermutung des sauberen Bildes ist verschwommen, wenn sie aus starkem Rauschen entsteht, so wie bei einem echten Modell, also liefert ein einziger Riesenschritt einen Fleck. Erfundene Zeiten. Keine Live-KI.</p>
-<aside class="annotation">Ein Schritt: ein Fleck mit Ambitionen. Zweihundertfünfzig: eine Katze, verspätet geliefert. Dog hält fünfzig für eine vernünftige Wartezeit für alles außer Frühstück.</aside></section>
+<aside class="annotation">Nach einem Schritt ein Fleck mit Ambitionen. Nach 250 Schritten eine Katze. Mit Verspätung. Fünfzig Schritte Wartezeit findet Dog zumutbar. Außer beim Frühstück.</aside></section>
 
 <section class="section" id="seeds">
 <div class="vignette art-slot" data-art="pictures/seeds.webp" data-art-id="P4" aria-hidden="true"></div>
@@ -130,7 +130,7 @@
 <p>Seeds sind nützlich für faire Vergleiche. Halte den Seed fest und ändere ein Wort oder eine Einstellung, und die Unterschiede, die du siehst, kommen von dieser Änderung. Viele Chat-Apps wählen für dich einen frischen Seed und zeigen ihn nie, weshalb zweimal Fragen zwei Bilder ergibt.</p>
 <p>Wo das Spielzeug abweicht: Unser Rauschen verschiebt, skaliert und erwärmt nur ein bekanntes Gemälde. Ein echtes Modell hat kein Gemälde zum Verschieben. Das Rauschen ist der Rohstoff, aus dem das ganze Bild wächst, und sein grobes Muster bestimmt meist Aufbau und Pose.</p></details>
 <p class="description">Spielzeug: Hier stupst das grobe Muster des Rauschens, wo die Katze sitzt, wie groß sie ist und wie warm das Licht ist, dann malt der Lösungsschlüssel-Rater diese Version. In einem echten Modell wählt niemand diese Effekte. Das Startrauschen prägt Aufbau, Pose und Farbe auf eine Weise, die man nur durch Ausprobieren herausfindet. Keine Live-KI.</p>
-<aside class="annotation">Seed 7 ist Dogs gute Seite. Daniel hat ihn an den Kühlschrank geschrieben.</aside></section>
+<aside class="annotation">Mit Seed 7 zeigt sich Dog von ihrer Schokoladenseite. Daniel hat die Sieben am Kühlschrank notiert.</aside></section>
 
 <section class="section" id="prompt-in">
 <div class="vignette art-slot" data-art="pictures/threads.webp" data-art-id="P5" aria-hidden="true"></div>

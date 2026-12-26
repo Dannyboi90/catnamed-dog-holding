@@ -38,7 +38,7 @@
 <p>Puanlar yalnızca tek bir modelin içinde bir anlam taşır. Bazı modellerde neredeyse her kelime çifti sıfırın epey üstünde puan alır, çünkü bütün vektörler dar bir koninin içine üşüşür; <a href="https://arxiv.org/abs/1909.00512">Ethayarajh</a> bunu 2019’da ölçtü. 0,8’lik bir puan bir modelde yakın, başka bir modelde sıradan olabilir. Modeller arasında ham sayıları değil, komşuları karşılaştır.</p>
 <p>Bizim dört boyutumuzun adları var. Öğrenilmiş boyutların yok. Gerçek tek bir boyut nadiren “korkutucu” gibi tek bir şey ifade eder; anlamlar aynı anda birçok boyuta yayılmıştır.</p>
 </details>
-<aside class="annotation">“Kutu”, “şato”nun hemen yanında duruyor. Dog bunu haritanın tek doğru kısmı sayıyor.</aside>
+<aside class="annotation">“Kutu” ile “şato” yan yana. Dog’a göre haritada bir tek burası doğru.</aside>
 </section>
 
 <section class="section" id="arithmetic">
@@ -142,7 +142,7 @@
 <p>Bir yıl sonra <a href="https://arxiv.org/abs/1608.07187">Caliskan, Bryson ve Narayanan</a>, kelime vektörlerini örtük çağrışımlarla ilgili bir psikoloji deneyinden uyarlanmış bir testle ölçtü. Vektörler, insanların o deneyde gösterdiği birçok çağrışımı yeniden üretti: çiçekler ve böceklerle ilgili zararsız olanları da, isimler, cinsiyet ve ırkla ilgili zararlı olanları da.</p>
 <p>Önyargıyı gidermek göründüğünden zordur. Erken dönem bir çözüm, haritadan tek bir “cinsiyet yönü”nü silmişti. <a href="https://arxiv.org/abs/1903.03862">Gonen ve Goldberg</a>, önyargılı gruplaşmanın komşuluklarda hâlâ durduğunu ve geri çıkarılabildiğini gösterdi. Büyük dil modelleri çok daha fazla metinden, çok daha karmaşık vektörlerle öğrenir ama başlangıç noktası aynıdır: metin neyi tekrarlıyorsa, model onu öğrenir.</p>
 </details>
-<aside class="annotation">İki günlükte de veteriner hakkında yalan yok. Her biri sadece bir kedinin haftası. Harita adil bir özeti bir kinden ayırt edemez. Dog da adil olduğunu hiçbir zaman iddia etmedi.</aside>
+<aside class="annotation">İki kedi de veteriner hakkında doğruyu yazmış. Ama her günlük tek bir kedinin bir haftasını anlatıyor. Harita tarafsız bir özetle eski bir kuyruk acısını ayırt edemez. Dog da zaten tarafsız olduğunu hiç söylemedi.</aside>
 </section>
 
 <section class="section" id="retrieval">
@@ -165,7 +165,7 @@
 
 <section id="story" class="section" aria-labelledby="story-title">
 <header class="section-head"><h2 id="story-title">Kiminle gezdiğine bakarak anlam</h2></header>
-<article class="card"><p class="quote">Kimse Dog’a “veteriner”in ne demek olduğunu söylemedi. Hemen öncesinde olanlardan çıkardı.</p>
+<article class="card"><p class="quote">“Veteriner” ne demek, kimse Dog’a anlatmadı. Her ziyaretten hemen önce ortaya çıkan taşıma çantasından kendi anladı.</p>
 <p>1950’lerde Zellig Harris ve J. R. Firth gibi dilbilimciler, bir kelime hakkında nerede geçtiğine bakarak çok şey öğrenebileceğini savundu. Firth bunu şöyle dile getirdi: “You shall know a word by the company it keeps”, yani kabaca “bana arkadaşını söyle, sana kim olduğunu söyleyeyim”in kelimeler için olanı. Dağılımsal hipotez denen bu fikir, gömmelerin köküdür. İki kelime sürekli aynı türden cümlelerde karşına çıkıyorsa muhtemelen benzer şeyler ifade ediyordur. Bir program bunu sözlüksüz kullanabilir. Sadece bolca metin okur ve neyin neyin yakınında geçtiğini sayar ya da tahmin eder.</p>
 <p>2013’te <a href="https://arxiv.org/abs/1301.3781">word2vec</a> bunu hızlı ve popüler hâle getirdi. Her kelimeye birkaç yüz sayılık bir liste verdi ve her kelime komşularını tahmin edebilene kadar bu sayıları dürttü. Bir yıl sonra <a href="https://nlp.stanford.edu/projects/glove/">GloVe</a>, devasa bir birlikte geçme sayımı tablosunu çarpanlara ayırarak benzer vektörlere ulaştı. İki yöntemde de boyutları kimse seçmedi. Bizimkiler gibi düzgünce “yumuşak” ya da “korkutucu” diye etiketlenmiş değiller. Yönler ancak eğitim onları oraya ittiği için bir anlam kazandı.</p>
 <p>Büyük dil modelleri de aynı şekilde başlar. Metin token’lara bölünür ve her token, onu bir vektöre çeviren öğrenilmiş bir tabloda aranır; tıpkı 04 numaralı laboratuvardaki gibi. Sonra <a href="https://arxiv.org/abs/1706.03762">dikkat</a> katmanları her vektörü cümledeki komşularıyla karıştırır; böylece “nehir”in yanındaki “yüz” (yüzmek) ile “yaş”ın yanındaki “yüz” (sayı) farklı yerlere varır. Modelin bütün işi, yani bir sonraki token’ı tahmin etmek, doğru sonraki token erişilebilecek en yakın token olana kadar bu vektörleri oynatarak yapılır.</p>

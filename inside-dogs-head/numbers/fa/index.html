@@ -103,7 +103,7 @@
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>چیزی تایپ کنید</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">یا یکی از این‌ها را امتحان کنید:</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">کلمه‌ای با اِعراب</button><button type="button" class="sample" data-sample="🐈‍⬛">ایموجی گربهٔ سیاه</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">واژهٔ «سگ» به عربی</button><button type="button" class="sample" data-sample="狗">واژهٔ «سگ» به چینی</button><button type="button" class="sample" data-sample="Café">کلمه‌ای با اِعراب</button><button type="button" class="sample" data-sample="🐈‍⬛">ایموجی گربهٔ سیاه</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">اولین بایت، همان‌طور که کامپیوتر ذخیره‌اش می‌کند، به بیت:</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -117,7 +117,7 @@
 <p>UTF-8. هر نقطهٔ کد یک تا چهار بایت می‌گیرد.</p>
 <p>چیزی که شما یک نویسه می‌بینید می‌تواند چند نقطهٔ کد باشد. ایموجی گربهٔ سیاه یک گربه (U+1F408)، یک پیونددهندهٔ نامرئی (U+200D) و یک مربع سیاه (U+2B1B) است که با هم به شکل یک تصویر کشیده می‌شوند. یک «é» می‌تواند یک نقطهٔ کد باشد، یا یک «e» که پشتش یک اِعراب جداگانه آمده. در فارسی هم نیم‌فاصله خودش یک نویسهٔ نامرئی است (U+200C). شمردن «نویسه‌ها» سخت‌تر از آن است که به نظر می‌رسد.</p></details>
 <p class="description">نقطه‌های کد واقعی و بایت‌های واقعی UTF-8، که مرورگر شما حسابشان می‌کند. هر بار تا 24 نویسه. هر چه تایپ کنید از صفحه بیرون نمی‌رود. بدون هوش مصنوعی زنده.</p>
-<aside class="annotation">اسم داگ سه بایت است: 68، 111، 103. اسم دنیل شش تا. داگ این را خلاصهٔ منصفانه‌ای از اهمیت نسبی آن دو می‌داند.</aside></section>
+<aside class="annotation">در UTF-8، نام «Dog» سه بایت جا می‌گیرد و «Daniel» شش بایت. به‌نظر داگ، دنیل همیشه برای گفتن حرفش دو برابر جا لازم دارد.</aside></section>
 
 <section class="section" id="next">
 <div class="vignette art-slot" data-art="numbers/tally.webp" data-art-id="D5" aria-hidden="true"></div>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>چرا عددهای رنگ در 255 تمام می‌شوند؟</summary><p><strong>چون هر کدام در یک بایت ذخیره می‌شود.</strong> یک بایت 8 بیت است، و 8 بیت 256 الگو می‌سازد، با شمارهٔ 0 تا 255.</p></details>
 <details class="quiz"><summary>عکسی با 100 پیکسل عرض و 100 پیکسل ارتفاع با چند عدد توصیف می‌شود؟</summary><p><strong>30,000.</strong> یعنی 10,000 پیکسل، هر کدام با سه عدد: قرمز، سبز و آبی.</p></details>
 <details class="quiz"><summary>ضبطی 8,000 نمونه در ثانیه می‌گیرد. بالاترین زیر و بمی‌ای که می‌تواند نگه دارد چقدر است؟</summary><p><strong>4,000 هرتز.</strong> نصف نرخ نمونه‌برداری، یعنی حد نایکوئیست. صداهای زیرتر یا فیلتر می‌شوند یا به شکل صداهای بم‌ترِ قلابی برمی‌گردند.</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · چند بایت?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> چیزی که شما یک نویسه می‌بینید می‌تواند چند نقطهٔ کد باشد. ایموجی گربهٔ سیاه یک گربه (U+1F408)، یک پیونددهندهٔ نامرئی (U+200D) و یک مربع سیاه (U+2B1B) است که با هم به شکل یک تصویر کشیده می‌شوند. یک «é» می‌تواند یک نقطهٔ کد باشد، یا یک «e» که پشتش یک اِعراب جداگانه آمده. در فارسی هم نیم‌فاصله خودش یک نویسهٔ نامرئی است (U+200C). شمردن «نویسه‌ها» سخت‌تر از آن است که به نظر می‌رسد.</p></details>
+<details class="quiz"><summary>در UTF-8 حرف «g» چند بایت جا می‌گیرد؟ این گربهٔ سیاه 🐈‍⬛ چطور؟</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> چیزی که شما یک نویسه می‌بینید می‌تواند چند نقطهٔ کد باشد. ایموجی گربهٔ سیاه یک گربه (U+1F408)، یک پیونددهندهٔ نامرئی (U+200D) و یک مربع سیاه (U+2B1B) است که با هم به شکل یک تصویر کشیده می‌شوند. یک «é» می‌تواند یک نقطهٔ کد باشد، یا یک «e» که پشتش یک اِعراب جداگانه آمده. در فارسی هم نیم‌فاصله خودش یک نویسهٔ نامرئی است (U+200C). شمردن «نویسه‌ها» سخت‌تر از آن است که به نظر می‌رسد.</p></details>
 <details class="quiz"><summary>مدل شمارندهٔ آزمایشگاه ۰۵ واقعاً دربارهٔ داگ چه می‌داند؟</summary><p><strong>فقط جفت‌ها.</strong> می‌داند هر حرکت چند بار بعد از هر حرکت دیگر آمده، و هیچ چیز دربارهٔ چرایی‌اش، یا دربارهٔ هر چیزی دورتر از یک حرکت قبل.</p></details>
 </section>
 

@@ -103,7 +103,7 @@
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>کچھ ٹائپ کریں</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">یا ان میں سے کوئی آزمائیں:</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">اعراب والا ایک لفظ</button><button type="button" class="sample" data-sample="🐈‍⬛">کالی بلی کا ایموجی</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">عربی میں «کتا»</button><button type="button" class="sample" data-sample="狗">چینی میں «کتا»</button><button type="button" class="sample" data-sample="Café">اعراب والا ایک لفظ</button><button type="button" class="sample" data-sample="🐈‍⬛">کالی بلی کا ایموجی</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">پہلی بائٹ، جیسے کمپیوٹر اسے محفوظ کرتا ہے، بٹس میں:</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -117,7 +117,7 @@
 <p>UTF-8. ہر کوڈ پوائنٹ ایک سے چار بائٹ لیتا ہے۔</p>
 <p>جو آپ کو ایک حرف دکھتا ہے وہ کئی کوڈ پوائنٹس ہو سکتا ہے۔ کالی بلی کا ایموجی ایک بلی (U+1F408)، ایک نظر نہ آنے والا جوڑ (U+200D) اور ایک سیاہ چوکور (U+2B1B) ہے، جو مل کر ایک تصویر کی صورت میں بنتے ہیں۔ «é» ایک کوڈ پوائنٹ ہو سکتا ہے، یا ایک «e» جس کے بعد الگ سے اعراب آئے۔ اردو میں بھی زیر، زبر اور پیش اکثر الگ کوڈ پوائنٹ ہوتے ہیں۔ «حروف» گننا جتنا لگتا ہے اس سے مشکل ہے۔</p></details>
 <p class="description">اصل کوڈ پوائنٹس اور اصل UTF-8 بائٹس، جن کا حساب آپ کا براؤزر لگاتا ہے۔ ایک وقت میں 24 حروف تک۔ آپ جو ٹائپ کریں وہ صفحے سے باہر نہیں جاتا۔ کوئی لائیو مصنوعی ذہانت نہیں۔</p>
-<aside class="annotation">ڈاگ کا نام تین بائٹ کا ہے: 68، 111، 103۔ دانیال کا چھ کا۔ ڈاگ اسے دونوں کی نسبتی اہمیت کا منصفانہ خلاصہ سمجھتی ہے۔</aside></section>
+<aside class="annotation">انگریزی میں لکھیں تو UTF-8 میں «Dog» کے لیے تین بائٹ اور «Daniel» کے لیے چھ لگتے ہیں۔ ڈاگ کا کہنا ہے کہ دانیال کو اپنی بات کہنے کے لیے ہمیشہ دگنی جگہ چاہیے۔</aside></section>
 
 <section class="section" id="next">
 <div class="vignette art-slot" data-art="numbers/tally.webp" data-art-id="D5" aria-hidden="true"></div>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>رنگ کی قدریں 255 پر کیوں رکتی ہیں؟</summary><p><strong>کیونکہ ہر ایک ایک بائٹ میں محفوظ ہوتی ہے۔</strong> ایک بائٹ 8 بٹ کی ہوتی ہے، اور 8 بٹ سے 256 نمونے بنتے ہیں، جن کے نمبر 0 سے 255 ہیں۔</p></details>
 <details class="quiz"><summary>100 پکسل چوڑی اور 100 پکسل اونچی تصویر کو کتنے اعداد بیان کرتے ہیں؟</summary><p><strong>30,000۔</strong> یعنی 10,000 پکسل، ہر ایک کے تین اعداد: سرخ، سبز اور نیلا۔</p></details>
 <details class="quiz"><summary>ایک ریکارڈنگ ایک سیکنڈ میں 8,000 نمونے لیتی ہے۔ وہ سب سے اونچا کون سا سُر رکھ سکتی ہے؟</summary><p><strong>4,000 ہرٹز۔</strong> سیمپل ریٹ کا آدھا، یعنی نائکوئسٹ حد۔ اس سے اونچے سُر یا تو چھان دیے جاتے ہیں یا پلٹ کر جھوٹے نچلے سُر بن جاتے ہیں۔</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · کتنے بائٹ?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> جو آپ کو ایک حرف دکھتا ہے وہ کئی کوڈ پوائنٹس ہو سکتا ہے۔ کالی بلی کا ایموجی ایک بلی (U+1F408)، ایک نظر نہ آنے والا جوڑ (U+200D) اور ایک سیاہ چوکور (U+2B1B) ہے، جو مل کر ایک تصویر کی صورت میں بنتے ہیں۔ «é» ایک کوڈ پوائنٹ ہو سکتا ہے، یا ایک «e» جس کے بعد الگ سے اعراب آئے۔ اردو میں بھی زیر، زبر اور پیش اکثر الگ کوڈ پوائنٹ ہوتے ہیں۔ «حروف» گننا جتنا لگتا ہے اس سے مشکل ہے۔</p></details>
+<details class="quiz"><summary>UTF-8 میں «g» کے لیے کتنے بائٹ چاہییں؟ اور اس کالی بلی 🐈‍⬛ کے لیے؟</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> جو آپ کو ایک حرف دکھتا ہے وہ کئی کوڈ پوائنٹس ہو سکتا ہے۔ کالی بلی کا ایموجی ایک بلی (U+1F408)، ایک نظر نہ آنے والا جوڑ (U+200D) اور ایک سیاہ چوکور (U+2B1B) ہے، جو مل کر ایک تصویر کی صورت میں بنتے ہیں۔ «é» ایک کوڈ پوائنٹ ہو سکتا ہے، یا ایک «e» جس کے بعد الگ سے اعراب آئے۔ اردو میں بھی زیر، زبر اور پیش اکثر الگ کوڈ پوائنٹ ہوتے ہیں۔ «حروف» گننا جتنا لگتا ہے اس سے مشکل ہے۔</p></details>
 <details class="quiz"><summary>تجربہ گاہ 05 کا گنتی والا ماڈل اصل میں ڈاگ کے بارے میں کیا جانتا ہے؟</summary><p><strong>صرف جوڑے۔</strong> وہ جانتا ہے کہ ہر چال ہر دوسری چال کے بعد کتنی بار آئی، اور اس کی وجہ کے بارے میں کچھ نہیں، نہ ہی ایک چال سے پیچھے کی کسی بات کے بارے میں۔</p></details>
 </section>
 

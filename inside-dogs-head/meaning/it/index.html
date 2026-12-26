@@ -73,12 +73,12 @@
 <p>La ricerca per parole chiave non è superata. Vince su nomi esatti, codici prodotto, codici d’errore e parole rare che un embedding potrebbe sfumare in «qualcosa di simile». Molti sistemi in produzione usano entrambe e uniscono le liste: si chiama ricerca ibrida.</p>
 <p>Il nostro giocattolo trasforma una domanda in un vettore sommando i vettori delle parole che riconosce. I veri modelli di embedding leggono la frase intera, ordine delle parole compreso. Hanno comunque i loro punti ciechi: «non spaventoso» può finire vicino a «spaventoso», perché le due espressioni frequentano compagnie molto simili.</p>
 </details>
-<aside class="annotation">«Dove dorme?» non ha nessuna parola utile in comune con «Pomeriggi: sul davanzale al sole, occhi chiusi.» Il significato lo trova lo stesso. Dog, alla stessa domanda, ha indicato tutti i mobili.</aside>
+<aside class="annotation">«Dove dorme?» non ha parole chiave in comune con «Di pomeriggio, sul davanzale al sole, a occhi chiusi». Eppure la ricerca semantica trova l’appunto. Abbiamo fatto la stessa domanda a Dog. Ha indicato tutti i mobili.</aside>
 </section>
 
 <section class="section" id="lookup">
 <div class="vignette art-slot" data-art="meaning/lookup.webp" data-art-id="M3" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / Dal token al vettore</p><h2>La tabella di ricerca</h2><p>Un modello linguistico non vede mai le parole. Il testo viene prima tagliato in token, e ogni token ha un numero identificativo (ID). L’ID sceglie una riga di una grande tabella, e quella riga di numeri è l’embedding di partenza del token. Scegli una parola e guardala trasformarsi in righe.</p></header>
+<header class="section-head"><p class="kicker">04 / Dal token al vettore</p><h2>La tabella di ricerca</h2><p>Un modello linguistico elabora il testo a pezzi, i token. A ogni token corrisponde un identificativo (ID) che indica una riga di un’enorme tabella. I numeri di quella riga formano il vettore iniziale del token, detto embedding. Scegli una parola per vedere a quali righe corrisponde.</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>Parola</span><select id="lookWord"></select></label></div>
 <p class="token-title">Token e ID</p>
@@ -88,7 +88,7 @@
 </article>
 <article class="card">
 <h3>Stesso token, frase diversa</h3>
-<div class="controls"><label><span>Frase</span><select id="ctxSentence"><option>Dog fa un pisolino nella scatola.</option><option>Dog rompe le scatole a Daniel. Da stamattina.</option></select></label></div>
+<div class="controls"><label><span>Frase</span><select id="ctxSentence"><option>Dog fa un pisolino nella scatola.</option><option>Daniel apre la scatola. Dog soffia. Daniel la richiude.</option></select></label></div>
 <p class="token-title">Riga della tabella</p>
 <div id="ctxBefore" class="rows" dir="ltr" aria-hidden="true"></div>
 <p class="token-title">Dopo che l’attenzione ha letto la frase</p>
@@ -100,10 +100,10 @@
 <details class="closer"><summary>Guarda meglio</summary>
 <p>La tabella è vera e grande. GPT-2 e GPT-3 usavano un vocabolario di 50.257 token. Il modello GPT-3 più grande dava a ogni token 12.288 numeri, quindi la sola tabella conteneva circa 620 milioni di numeri. I modelli più recenti hanno spesso vocabolari da 100.000 a 200.000 token. Cercare una riga equivale a moltiplicare per la tabella una lunga lista di zeri con un solo uno, quindi si incastra con il resto della matematica.</p>
 <p>Nessuno scrive queste righe a mano. Partono come numeri casuali e vengono regolate durante l’addestramento come qualsiasi altro peso. Le righe dei token che compaiono in posti simili si avvicinano tra loro, ed è così che si forma la mappa del laboratorio 01. I modelli aggiungono anche informazioni sulla posizione di ogni token, perché una riga da sola non dice in che punto della frase si trova il token.</p>
-<p>La riga è solo il punto di partenza. Gli strati di <a href="https://arxiv.org/abs/1706.03762">attenzione</a> mescolano poi il vettore di ogni token con i vettori intorno, molte volte di seguito. All’ultimo strato, «scatola» in una frase sui pisolini e «scatole» in una frase sui fastidi sono vettori diversi, anche se il loro punto di partenza era la stessa riga. Si chiamano embedding contestuali.</p>
+<p>La riga è solo il punto di partenza. Gli strati di <a href="https://arxiv.org/abs/1706.03762">attenzione</a> mescolano poi il vettore di ogni token con i vettori intorno, molte volte di seguito. All’ultimo strato, «scatola» in una frase sui pisolini e «scatola» in una frase su un soffio sono vettori diversi, anche se il loro punto di partenza era la stessa riga. Si chiamano embedding contestuali.</p>
 <p>I tokenizzatori di solito sono addestrati soprattutto sull’inglese, e le altre lingue vengono spesso tagliate in più pezzi, più piccoli. <a href="https://arxiv.org/abs/2305.15425">Petrov e colleghi</a> hanno scoperto che in alcune lingue la stessa frase può richiedere parecchie volte più token, il che costa di più e consuma prima la finestra di contesto.</p>
 </details>
-<aside class="annotation">«Inscatolare» sono tre token, e quello di mezzo è la solita «scatola». Dog ha sempre saputo che dentro ogni parola che valga la pena dire c’è una scatola.</aside>
+<aside class="annotation">In questo esempio «inscatolare» si divide in tre token. Quello di mezzo è la solita «scatola». Dog l’ha sempre saputo. Ogni parola che si rispetti contiene una scatola.</aside>
 </section>
 
 <section class="section" id="flatten">
@@ -142,7 +142,7 @@
 <p>Un anno dopo <a href="https://arxiv.org/abs/1608.07187">Caliskan, Bryson e Narayanan</a> misurarono i vettori di parole con un test ricalcato su un esperimento di psicologia sulle associazioni implicite. I vettori riproducevano molte associazioni che le persone mostrano in quell’esperimento, comprese quelle innocue su fiori e insetti e quelle dannose su nomi, genere ed etnia.</p>
 <p>Togliere i pregiudizi è più difficile di quanto sembri. Una delle prime soluzioni cancellava dalla mappa un’unica «direzione del genere». <a href="https://arxiv.org/abs/1903.03862">Gonen e Goldberg</a> mostrarono che il raggruppamento distorto era ancora lì, nei vicinati, e si poteva recuperare. I modelli linguistici di grandi dimensioni imparano da molto più testo con vettori molto più complessi, ma il punto di partenza è lo stesso: ciò che il testo ripete, il modello lo impara.</p>
 </details>
-<aside class="annotation">Niente, in nessuno dei due diari, è una bugia sul veterinario. Ognuno è semplicemente la settimana di una gatta. La mappa non distingue un riassunto equo da un rancore. Dog non ha mai sostenuto di essere imparziale.</aside>
+<aside class="annotation">Nessuno dei due diari mente sul veterinario. Ciascuno racconta una settimana nella vita di una gatta. La mappa non sa distinguere un resoconto imparziale da un vecchio rancore. Dog non ha mai detto di essere imparziale.</aside>
 </section>
 
 <section class="section" id="retrieval">
@@ -191,7 +191,7 @@
 
 <section class="section" id="quiz">
 <header class="section-head"><p class="kicker">L’interrogazione di Dog</p><h2>Cinque domande, nessun voto</h2></header>
-<details class="quiz"><summary>Due parole hanno una similarità del coseno di 0,95. Cosa sai davvero?</summary><p>Che compaiono in compagnie molto simili nel testo di addestramento. Non che vogliano dire la stessa cosa, e nemmeno che una delle due sia buona o vera. Per Dog «veterinario» e «trasportino» hanno un punteggio alto, per motivi di cui lei si risente.</p></details>
+<details class="quiz"><summary>Due parole hanno una similarità del coseno di 0,95. Cosa sai davvero?</summary><p>Che nel testo di addestramento compaiono in contesti simili. Non è detto che siano sinonimi né che esprimano qualcosa di vero. Per Dog «veterinario» e «trasportino» sono molto vicini. Fin troppo.</p></details>
 <details class="quiz"><summary>Dentro un modello linguistico, lo stesso token riceve sempre lo stesso vettore?</summary><p>Parte ogni volta dalla stessa riga della tabella di ricerca. Dopo che gli strati di attenzione hanno letto la frase, diventa un vettore diverso in ogni contesto.</p></details>
 <details class="quiz"><summary>Due parole stanno l’una accanto all’altra in un’immagine 2D di embedding. Sono vicine?</summary><p>Non per forza. Appiattire migliaia di numeri in due ne butta via la maggior parte, quindi un’immagine può mettere insieme degli sconosciuti e separare dei vicini. Controlla la similarità completa.</p></details>
 <details class="quiz"><summary>Porti il top-k da 3 a 8. Cosa succede di solito?</summary><p>Sfuggono meno appunti utili, cioè il richiamo sale, ma entra più rumore, cioè la precisione scende, e il prompt diventa più lungo e più caro.</p></details>

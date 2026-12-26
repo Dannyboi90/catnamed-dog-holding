@@ -103,7 +103,7 @@
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>कुछ टाइप कीजिए</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">या इनमें से कोई आज़माइए:</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">मात्रा-चिह्न वाला एक शब्द</button><button type="button" class="sample" data-sample="🐈‍⬛">काली बिल्ली वाला इमोजी</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">अरबी में “कुत्ता”</button><button type="button" class="sample" data-sample="狗">चीनी में “कुत्ता”</button><button type="button" class="sample" data-sample="Café">मात्रा-चिह्न वाला एक शब्द</button><button type="button" class="sample" data-sample="🐈‍⬛">काली बिल्ली वाला इमोजी</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">पहला बाइट, जैसे कंप्यूटर उसे रखता है, बिट में:</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -117,7 +117,7 @@
 <p>UTF-8. एक कोड पॉइंट एक से चार बाइट लेता है।</p>
 <p>जिसे आप एक अक्षर के रूप में देखते हैं, वह कई कोड पॉइंट हो सकता है। काली बिल्ली वाला इमोजी एक बिल्ली (U+1F408), एक अदृश्य जोड़ने वाला (U+200D) और एक काला चौकोर (U+2B1B) है, जो साथ मिलकर एक तस्वीर बनाते हैं। “é” एक कोड पॉइंट हो सकता है, या “e” के बाद अलग से एक चिह्न। हिंदी में तो “कि” ही दो कोड पॉइंट है: “क” और “ि” की मात्रा। “अक्षर” गिनना जितना लगता है, उससे मुश्किल है।</p></details>
 <p class="description">असली कोड पॉइंट और असली UTF-8 बाइट, आपके ब्राउज़र ने निकाले। एक बार में 24 अक्षर तक। आप जो टाइप करते हैं, वह पन्ने से बाहर नहीं जाता। कोई लाइव एआई नहीं।</p>
-<aside class="annotation">Dog का नाम तीन बाइट है: 68, 111, 103। Daniel का छह। डॉग इसे उन दोनों की अहमियत का सही सार मानती है। देवनागरी में “डैनियल” अठारह बाइट है। डॉग इस पर कोई टिप्पणी नहीं करेगी।</aside></section>
+<aside class="annotation">UTF-8 में “Dog” के लिए तीन बाइट लगते हैं और “Daniel” के लिए छह। डॉग के मुताबिक़ डैनियल को अपनी बात कहने में हमेशा दोगुनी जगह चाहिए।</aside></section>
 
 <section class="section" id="next">
 <div class="vignette art-slot" data-art="numbers/tally.webp" data-art-id="D5" aria-hidden="true"></div>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>रंग के मान 255 पर क्यों रुकते हैं?</summary><p><strong>क्योंकि हर एक एक बाइट में रखा जाता है।</strong> एक बाइट 8 बिट है, और 8 बिट से 256 पैटर्न बनते हैं, जिन पर 0 से 255 तक नंबर हैं।</p></details>
 <details class="quiz"><summary>100 पिक्सेल चौड़ी और 100 पिक्सेल ऊँची फ़ोटो को कितनी संख्याएँ बताती हैं?</summary><p><strong>30,000।</strong> यानी 10,000 पिक्सेल, हर एक की तीन संख्याएँ: लाल, हरा और नीला।</p></details>
 <details class="quiz"><summary>एक रिकॉर्डिंग एक सेकंड में 8,000 सैंपल लेती है। वह सबसे ऊँचा कौन-सा सुर रख सकती है?</summary><p><strong>4,000 हर्ट्ज़।</strong> सैंपल रेट का आधा, यानी नाइक्विस्ट सीमा। उससे ऊँचे सुर या तो छान दिए जाते हैं या मुड़कर झूठे नीचे सुर बन जाते हैं।</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · कितने बाइट?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> जिसे आप एक अक्षर के रूप में देखते हैं, वह कई कोड पॉइंट हो सकता है। काली बिल्ली वाला इमोजी एक बिल्ली (U+1F408), एक अदृश्य जोड़ने वाला (U+200D) और एक काला चौकोर (U+2B1B) है, जो साथ मिलकर एक तस्वीर बनाते हैं। “é” एक कोड पॉइंट हो सकता है, या “e” के बाद अलग से एक चिह्न। हिंदी में तो “कि” ही दो कोड पॉइंट है: “क” और “ि” की मात्रा। “अक्षर” गिनना जितना लगता है, उससे मुश्किल है।</p></details>
+<details class="quiz"><summary>UTF-8 में “g” के लिए कितने बाइट चाहिए? और काली बिल्ली 🐈‍⬛ के लिए?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> जिसे आप एक अक्षर के रूप में देखते हैं, वह कई कोड पॉइंट हो सकता है। काली बिल्ली वाला इमोजी एक बिल्ली (U+1F408), एक अदृश्य जोड़ने वाला (U+200D) और एक काला चौकोर (U+2B1B) है, जो साथ मिलकर एक तस्वीर बनाते हैं। “é” एक कोड पॉइंट हो सकता है, या “e” के बाद अलग से एक चिह्न। हिंदी में तो “कि” ही दो कोड पॉइंट है: “क” और “ि” की मात्रा। “अक्षर” गिनना जितना लगता है, उससे मुश्किल है।</p></details>
 <details class="quiz"><summary>प्रयोगशाला 05 का गिनने वाला मॉडल असल में डॉग के बारे में क्या जानता है?</summary><p><strong>सिर्फ़ जोड़े।</strong> वह जानता है कि हर चाल हर दूसरी चाल के बाद कितनी बार आई, और न यह कि क्यों, न एक चाल से पीछे की कोई बात।</p></details>
 </section>
 

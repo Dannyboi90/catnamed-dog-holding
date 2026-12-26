@@ -18,7 +18,7 @@
 <main class="shell" id="main">
 <section class="hero" aria-labelledby="title">
 <div class="intro"><p class="kicker">TERÉNNÍ ZÁPISKY <span>08 / OBRÁZKY</span></p>
-<h1 id="title">Nejdřív šum, pak kočka<span>.</span></h1><p class="lede">Začněte šumem. Ubírejte ho kousek po kousku. Přestaňte, až to vypadá jako kočka, která čeká snídani.</p>
+<h1 id="title">Nejdřív šum, pak kočka<span>.</span></h1><p class="lede">Začněte šumem. Postupně ho ubírejte. Jakmile se objeví kočka, která čeká na snídani, máte hotovo.</p>
 <a class="jump" href="#lab">Vyzkoušet pokusy ↓</a></div><figure class="portrait"><div class="art-slot hero-slot" data-art="pictures/hero.webp" data-art-id="P1" aria-hidden="true"></div><figcaption><span>OBR. 01</span><span>Kdysi to byl šum</span></figcaption></figure></section>
 
 <section class="section" id="lab" tabindex="-1">
@@ -93,7 +93,7 @@
 <p>Enkodér a dekodér se trénují napřed, aby co nejvěrněji sestavily zpátky svůj vstup, s odměnami navíc za ostrou texturu. Jsou blízkými příbuznými <a href="https://arxiv.org/abs/1312.6114">variačního autoenkodéru</a>. Jejich kanály jsou naučené, takže jen volně znamenají něco, co byste dokázali pojmenovat. Ty naše mají jména, protože jsme je postavili ručně. Některé novější modely používají <a href="https://arxiv.org/abs/2403.03206">16 kanálů místo 4</a>, aby udržely jemné detaily, třeba drobné písmo.</p>
 <p>Kde se hračka liší: náš dekodér mřížku jen hladce roztáhne a tam, kde byl originál rušný, nasype zrno. Natrénovaný dekodér domaluje věrohodnou srst a hvězdy, které nikdy uložené nebyly. To domalování je také jedním zdrojem podivných artefaktů, třeba zkomoleného drobného textu.</p></details>
 <p class="description">Hračkový enkodér: průměry bloků pro jas a dva barevné směry a k tomu, jak rušný každý blok byl. Hračkový dekodér: hladké roztažení plus zrno. Skutečné enkodéry a dekodéry jsou natrénované sítě a dekodér obnoví detail mnohem lépe než tohle. Žádná živá AI.</p>
-<aside class="annotation">Při 16krát menším je měsíc jen náznak. Dog už seděla na menších plátnech a stejně se vyjádřila jasně.</aside></section>
+<aside class="annotation">Po šestnáctinásobném zmenšení zbude z měsíce jen náznak. Dog už seděla i na menších plátnech. Pochopili ji všichni.</aside></section>
 
 <section class="section" id="steps">
 <div class="vignette art-slot" data-art="pictures/two-easels.webp" data-art-id="P6" aria-hidden="true"></div>
@@ -111,7 +111,7 @@
 <p>Destilace učí rychlého žáka napodobit pomalého učitele. <a href="https://arxiv.org/abs/2202.00512">Progresivní destilace</a> znovu a znovu půlí počet kroků, <a href="https://arxiv.org/abs/2303.01469">modely konzistence</a> míří na jeden nebo dva a <a href="https://arxiv.org/abs/2311.17042">adversariální difuzní destilace</a> pohání některé modely o jednom až čtyřech krocích. Obvyklou cenou je trocha rozmanitosti a jemného ovládání.</p>
 <p>Cena roste s počtem kroků přímo úměrně. Každý z nich je celý průchod sítí se stovkami milionů až miliardami parametrů a navádění ho obvykle zdvojnásobí. Náš hračkový odhadce nestojí nic, takže časy na téhle kartě jsou smyšlené.</p></details>
 <p class="description">Tentýž odhadce s klíčem odpovědí jako v pokusu 02, maluje kočku v lodičce. Když svůj odhad čistého obrázku dělá ze silného šumu, je rozmazaný, jako by byl u skutečného modelu, takže jediný obří krok vrátí šmouhu. Smyšlené časy. Žádná živá AI.</p>
-<aside class="annotation">Jeden krok: šmouha s ambicemi. Dvě stě padesát: kočka, doručená pozdě. Dog považuje padesát za rozumné čekání na cokoli kromě snídaně.</aside></section>
+<aside class="annotation">Po jednom kroku šmouha s ambicemi. Po dvou stech padesáti kočka. Se zpožděním. Dog je ochotná počkat padesát kroků. Pokud nejde o snídani.</aside></section>
 
 <section class="section" id="seeds">
 <div class="vignette art-slot" data-art="pictures/seeds.webp" data-art-id="P4" aria-hidden="true"></div>
@@ -130,7 +130,7 @@
 <p>Semínka se hodí pro férová srovnání. Zafixujte semínko a změňte jedno slovo nebo jedno nastavení a rozdíly, které uvidíte, pocházejí z té změny. Mnoho chatovacích aplikací za vás vybere čerstvé semínko a nikdy ho neukáže, a proto když se zeptáte dvakrát, dostanete dva obrázky.</p>
 <p>Kde se hračka liší: náš šum jen posouvá, zvětšuje a ohřívá jednu známou malbu. Skutečný model žádnou malbu k posouvání nemá. Šum je surovina, ze které celý obrázek vyroste, a jeho hrubý vzor má sklon rozhodnout o rozvržení a póze.</p></details>
 <p class="description">Hračka: tady hrubý vzor šumu postrčí, kde kočka sedí, jak je velká a jak teplé je světlo, a odhadce s klíčem odpovědí pak tu verzi namaluje. Ve skutečném modelu tyhle efekty nikdo nevybírá. Počáteční šum tvaruje rozvržení, pózu a barvu způsoby, které zjistíte jen zkoušením. Žádná živá AI.</p>
-<aside class="annotation">Semínko 7 je lepší profil kočky Dog. Daniel si ho napsal na lednici.</aside></section>
+<aside class="annotation">Se semínkem 7 to kočce Dog sluší nejvíc. Daniel si to číslo napsal na lednici.</aside></section>
 
 <section class="section" id="prompt-in">
 <div class="vignette art-slot" data-art="pictures/threads.webp" data-art-id="P5" aria-hidden="true"></div>

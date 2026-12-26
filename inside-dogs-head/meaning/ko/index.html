@@ -38,7 +38,7 @@
 <p>점수는 한 모델 안에서만 의미가 있어요. 어떤 모델에서는 모든 벡터가 좁은 원뿔 하나에 몰려 있어서, 거의 모든 단어 쌍이 0보다 한참 높은 점수를 받아요. <a href="https://arxiv.org/abs/1909.00512">Ethayarajh</a>가 2019년에 이걸 측정했어요. 0.8이 어떤 모델에서는 가까운 거고 다른 모델에서는 평범한 거예요. 모델끼리 날것의 숫자를 비교하지 말고 이웃을 비교하세요.</p>
 <p>우리의 네 차원에는 이름이 있어요. 학습된 차원에는 없어요. 실제 차원 하나가 “무서움”처럼 한 가지만 뜻하는 경우는 드물어요. 의미는 여러 차원에 한꺼번에 퍼져 있어요.</p>
 </details>
-<aside class="annotation">“상자”가 “성” 옆에 있어요. Dog는 이게 지도에서 유일하게 정확한 부분이라고 생각해요.</aside>
+<aside class="annotation">“상자” 바로 옆이 “성”이에요. Dog 말로는 이 지도에서 딱 여기만 맞았대요.</aside>
 </section>
 
 <section class="section" id="arithmetic">
@@ -78,7 +78,7 @@
 
 <section class="section" id="lookup">
 <div class="vignette art-slot" data-art="meaning/lookup.webp" data-art-id="M3" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / 토큰에서 벡터로</p><h2>조회 테이블</h2><p>언어 모델은 단어를 절대 보지 못해요. 텍스트는 먼저 토큰으로 잘리고, 토큰마다 ID 번호가 있어요. ID는 큰 표에서 한 줄을 고르고, 그 줄의 숫자들이 토큰의 출발 임베딩이에요. 단어를 골라서 그게 줄로 바뀌는 걸 지켜보세요.</p></header>
+<header class="section-head"><p class="kicker">04 / 토큰에서 벡터로</p><h2>조회 테이블</h2><p>언어 모델은 토큰 ID가 나열된 입력을 받아요. 먼저 글을 토큰으로 나누고 각 토큰의 ID를 찾죠. 큰 표에서 그 ID에 해당하는 행을 찾으면 숫자가 쭉 나와요. 그게 이 토큰의 초기 임베딩이에요. 단어 하나를 골라 숫자로 어떻게 바뀌는지 보세요.</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>단어</span><select id="lookWord"></select></label></div>
 <p class="token-title">토큰과 ID</p>
@@ -88,7 +88,7 @@
 </article>
 <article class="card">
 <h3>같은 토큰, 다른 문장</h3>
-<div class="controls"><label><span>문장</span><select id="ctxSentence"><option>Dog가 상자 안에서 낮잠을 자요.</option><option>Dog가 상자와 권투를 시작했어요. 스파링 상대는 Daniel이에요.</option></select></label></div>
+<div class="controls"><label><span>문장</span><select id="ctxSentence"><option>Dog가 상자 안에서 낮잠을 자요.</option><option>Dog가 상자를 링으로 삼아 Daniel에게 하악질을 해요. 권투 시합 시작이에요.</option></select></label></div>
 <p class="token-title">표에서 가져온 줄</p>
 <div id="ctxBefore" class="rows" dir="ltr" aria-hidden="true"></div>
 <p class="token-title">어텐션이 문장을 읽은 뒤</p>
@@ -175,7 +175,7 @@
 <p class="description">범위에 대한 메모: 이 페이지는 일부러 단순화했어요. 우리 단어에는 이름 붙은 차원이 네 개 있지만, 실제로는 이름 없는 차원이 수백에서 수천 개예요. 여기서는 코사인 유사도만 쓰지만, 실제 시스템은 내적이나 거리도 써요. 토큰 조각, ID, 표의 줄은 지어낸 것이고, 위치 정보와 실제 모델의 여러 층은 건너뛰었어요. 편향 실험실은 <a href="https://arxiv.org/abs/1301.3781">word2vec</a>을 학습시키는 대신 이웃을 평균 내요. 실제 검색 증강에는 청크 나누기, <a href="https://arxiv.org/abs/1603.09320">근사 검색</a>, 하이브리드 키워드 일치, 리랭킹이 더해지고, 점수는 모델끼리 비교할 수 없어요. 여기 2차원 지도는 <a href="https://distill.pub/2016/misread-tsne/">t-SNE</a>나 UMAP이 아니라 원래 축을 그대로 써요. 원래 예시는 영어로 만들었어요. 언어마다 토큰화도, 무리 짓는 방식도 달라요.</p></article>
 </section>
 
-<section class="section fish"><div class="vignette art-slot" data-art="meaning/carrier.webp" data-art-id="M5" aria-hidden="true"></div><div><h2>누가 이동장을 옮겼을까요?</h2><p>Dog의 지도에서 “병원”과 “이동장”은 불편할 만큼 가까이 있어요. 아무도 가르쳐 준 적 없어요. Dog는 이동장이 어울리는 무리를 보고 그걸 배웠어요. 임베딩도 똑같이 작동해요. 가깝다는 건 두 가지가 함께 나타난다는 뜻이지, 하나가 좋거나 사실이라는 뜻은 아니에요.</p></div></section>
+<section class="section fish"><div class="vignette art-slot" data-art="meaning/carrier.webp" data-art-id="M5" aria-hidden="true"></div><div><h2>누가 이동장을 옮겼을까요?</h2><p>Dog의 지도에서 “병원”과 “이동장”은 꺼림칙할 만큼 가까워요. 누가 알려 줬냐고요? 이동장이 나올 때마다 어디로 끌려갔는지 Dog는 기억해요. 임베딩에도 이런 관계가 드러나요. 두 단어가 가까운 건 비슷한 맥락에서 자주 쓰였기 때문일 수 있어요. 옳고 그름이나 사실 여부까지 알려 주지는 않아요.</p></div></section>
 
 <section class="section" id="at-home">
 <header class="section-head"><p class="kicker">집에서 해 보세요</p><h2>이번 주에 해 볼 다섯 가지</h2></header>
@@ -208,7 +208,7 @@
 <dt><dfn>분포 가설</dfn></dt><dd>비슷한 문맥에서 쓰이는 단어는 뜻도 비슷한 경향이 있다는 생각.</dd>
 <dt><dfn>토큰</dfn></dt><dd>모델이 한 단위로 읽고 ID 번호로 아는 텍스트 조각. 단어 하나이거나 단어의 일부인 경우가 많아요.</dd>
 <dt><dfn>임베딩 테이블</dfn></dt><dd>어휘에 있는 토큰마다 숫자 한 줄씩을 담은 학습된 격자.</dd>
-<dt><dfn>문맥 임베딩</dfn></dt><dd>모델이 문장의 나머지를 섞어 넣은 뒤의 토큰 벡터.</dd>
+<dt><dfn>문맥 임베딩</dfn></dt><dd>문맥을 반영한 토큰의 벡터예요.</dd>
 <dt><dfn>차원 축소</dfn></dt><dd>지도를 그릴 때처럼 많은 숫자를 몇 개로 눌러 담는 것. 언제나 뭔가를 잃어요.</dd>
 <dt><dfn>의미 검색</dfn></dt><dd>겹치는 단어가 아니라 임베딩의 가까움으로 텍스트를 찾는 것.</dd>
 <dt><dfn>top-k</dfn></dt><dd>점수가 가장 높은 결과 k개만 남기는 것.</dd>

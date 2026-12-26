@@ -54,7 +54,7 @@
 <p>La rete è spesso una U-Net, una clessidra di filtri per immagini che guarda l’immagine a diverse dimensioni, e sempre più spesso un <a href="https://arxiv.org/abs/2212.09748">trasformatore che tratta l’immagine come una griglia di tasselli</a>. Le viene detto anche il numero del passo t, così sa quanto rumore aspettarsi.</p>
 <p>Dove il giocattolo semplifica: il nostro indovino ha le soluzioni, quindi trova sempre esattamente questa luna. Uno vero ha solo gli schemi imparati durante l’addestramento, ed è per questo che trova <em>una</em> luna, e ogni tanto un pesce. Il campionatore DDPM originale aggiunge anche un po’ di rumore nuovo a ogni passo. Il nostro, come il diffuso campionatore DDIM, no.</p></details>
 <p class="description">Un modello vero deve indovinare il rumore. Qui barattiamo con le soluzioni. Il finto indovino conosce il dipinto, ma la sua stima è sfocata quando l’input è molto rumoroso, come sarebbe quella di un modello vero, e contiene un piccolo errore voluto. I 50 passi saltano lungo il programma da 1.000 passi, come fanno i campionatori veloci.</p>
-<aside class="annotation">Cinquanta passi, e la luna torna. Un modello vero non ha mai visto questo preciso dipinto. Ne ha visti solo milioni di altri. Quindi tira fuori <em>una</em> luna, non <em>la</em> luna. Dog non accetta sostituti.</aside></section>
+<aside class="annotation">Cinquanta passi e la luna ritorna. Qui il programma ha la soluzione. Un modello generativo può dipingere <em>una</em> luna senza aver mai visto questo quadro. Non è detto che ricrei <em>la</em> luna del quadro. Dog non accetta sostituti.</aside></section>
 
 <section class="section" id="guidance">
 <header class="section-head"><p class="kicker">03 / Guida</p><h2>Chiedi una luna, ottieni una luna</h2><p>Le tue parole guidano ogni passo. Il modello stima il rumore due volte: una con il tuo prompt, una senza. Poi si allontana dalla stima generica e spinge verso quella con il prompt. La scala di guida dice quanto forte spingere. Troppo poco e ottieni una media beige di tutto. Troppo e l’immagine si fa chiassosa.</p></header>
@@ -70,7 +70,7 @@
 <p>Una guida più alta scambia varietà con obbedienza. Le immagini seguono il prompt più da vicino ma si somigliano di più, e valori molto alti saturano troppo i colori e induriscono i bordi. Un metodo più vecchio, la <a href="https://arxiv.org/abs/2105.05233">guida con classificatore</a>, aveva bisogno di una rete separata che riconoscesse le immagini. La versione senza classificatore l’ha resa superflua, ed è per questo che quasi tutti la usano.</p>
 <p>Dove il giocattolo semplifica: la nostra stima «senza prompt» è una media sfocata di due dipinti. La stima senza prompt di un modello vero è la sua idea generale di come potrebbe apparire un’immagine qualsiasi.</p></details>
 <p class="description">Un giocattolo. «Senza prompt» è una media sfocata delle due immagini di questa pagina, e ogni prompt punta a un dipinto noto. Un modello vero impara entrambe le stime da coppie di immagini e didascalie. La formula è la guida senza classificatore, il modo in cui si fa di solito.</p>
-<aside class="annotation">Chiedi «niente di particolare» e la guida non ha niente contro cui spingere. Ogni scala dà la stessa poltiglia. Dog la chiama «un martedì».</aside></section>
+<aside class="annotation">Chiedi «niente di particolare». Senza indicazioni da seguire, puoi spostare il cursore quanto vuoi. Esce sempre la stessa poltiglia. Dog lo chiama «un martedì».</aside></section>
 
 <section class="section" id="latent">
 <div class="vignette art-slot" data-art="pictures/latent.webp" data-art-id="P3" aria-hidden="true"></div>
@@ -93,7 +93,7 @@
 <p>Il codificatore e il decodificatore vengono addestrati per primi, a ricostruire il loro input nel modo più fedele possibile, con premi extra per le texture nitide. Sono parenti stretti dell’<a href="https://arxiv.org/abs/1312.6114">autoencoder variazionale</a>. I loro canali sono appresi, quindi significano solo vagamente qualcosa a cui potresti dare un nome. I nostri hanno un nome perché li abbiamo costruiti a mano. Alcuni modelli più recenti usano <a href="https://arxiv.org/abs/2403.03206">16 canali invece di 4</a> per conservare dettagli fini come le scritte piccole.</p>
 <p>Dove il giocattolo semplifica: il nostro decodificatore si limita a stirare la griglia in modo morbido e a spargere grana dove l’originale era movimentato. Un decodificatore addestrato ridipinge pelo e stelle plausibili che non sono mai stati memorizzati. Quel ridipingere è anche una fonte di artefatti strani, come i testi minuscoli illeggibili.</p></details>
 <p class="description">Codificatore giocattolo: medie a blocchi della luminosità e di due direzioni di colore, più quanto era movimentato ogni blocco. Decodificatore giocattolo: stiratura morbida più grana. Codificatori e decodificatori veri sono reti addestrate, e il decodificatore ricostruisce i dettagli molto meglio di così. Nessuna IA in tempo reale.</p>
-<aside class="annotation">A 16 volte più piccola, la luna è un vago suggerimento. Dog si è seduta su tele più piccole e ha comunque reso l’idea.</aside></section>
+<aside class="annotation">Dividi per 16 la larghezza e l’altezza e la luna si intravede appena. Dog si è seduta su tele più piccole ed è riuscita comunque a farsi capire.</aside></section>
 
 <section class="section" id="steps">
 <div class="vignette art-slot" data-art="pictures/two-easels.webp" data-art-id="P6" aria-hidden="true"></div>
@@ -115,7 +115,7 @@
 
 <section class="section" id="seeds">
 <div class="vignette art-slot" data-art="pictures/seeds.webp" data-art-id="P4" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">06 / Semi</p><h2>Stesse parole, gatta diversa</h2><p>Ogni immagine parte dal rumore, e il rumore viene da un generatore di numeri casuali. Il seme è il numero che lo avvia. Stesso prompt, stesso seme, stesse impostazioni: stessa immagine. Cambia solo il seme e ottieni rumore diverso, quindi un’immagine diversa della stessa idea.</p></header>
+<header class="section-head"><p class="kicker">06 / Semi</p><h2>Stesse parole, gatta diversa</h2><p>Qui ogni immagine parte dal rumore generato a partire da un numero, il seme. In questa simulazione, a parità di prompt, seme e impostazioni, ottieni la stessa immagine. Cambia soltanto il seme e vedrai un’altra versione della stessa idea.</p></header>
 <div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
 <canvas id="seedOut" width="160" height="160" role="img" aria-label="A cat in a boat, generated from a seed."></canvas></div></article>
 <article class="card"><div class="controls"><label><span>Seme</span><input type="number" id="seed" min="0" max="99999" step="1" value="7" inputmode="numeric" dir="ltr"></label></div>
@@ -130,7 +130,7 @@
 <p>I semi sono utili per confronti onesti. Fissa il seme e cambia una parola, o un’impostazione, e le differenze che vedi vengono da quel cambiamento. Molte app di chat scelgono per te un seme nuovo e non te lo mostrano mai, ed è per questo che chiedendo due volte ottieni due immagini.</p>
 <p>Dove il giocattolo semplifica: il nostro rumore si limita a spostare, ridimensionare e scaldare un dipinto noto. Un modello vero non ha un dipinto da spostare. Il rumore è la materia prima da cui cresce l’intera immagine, e il suo schema grossolano tende a decidere composizione e posa.</p></details>
 <p class="description">Giocattolo: qui lo schema grossolano del rumore sposta un po’ dove si siede la gatta, quanto è grande e quanto è calda la luce, poi l’indovino con le soluzioni dipinge quella versione. In un modello vero nessuno sceglie questi effetti. Il rumore di partenza dà forma a composizione, posa e colore in modi che scopri solo provando. Nessuna IA in tempo reale.</p>
-<aside class="annotation">Il seme 7 è il profilo migliore di Dog. Daniel l’ha scritto sul frigo.</aside></section>
+<aside class="annotation">Con il seme 7 Dog mostra il suo profilo migliore. Daniel ha segnato il numero sul frigo.</aside></section>
 
 <section class="section" id="prompt-in">
 <div class="vignette art-slot" data-art="pictures/threads.webp" data-art-id="P5" aria-hidden="true"></div>

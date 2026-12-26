@@ -54,7 +54,7 @@
 <p>这个网络常常是 U-Net，一个沙漏形的图像滤波器结构，会在好几种尺寸上观察图片；而越来越多的时候，它是一个<a href="https://arxiv.org/abs/2212.09748">把图片当作一格格小块来处理的 Transformer</a>。它还会被告知步数 t，这样它就知道该预期多少噪声。</p>
 <p>玩具和现实的差别：我们的猜测器手握标准答案，所以它总能找回这一个月亮。真实的猜测器只有训练中学到的规律，所以它找到的是<em>某个</em>月亮，偶尔还会是一条鱼。原版 DDPM 采样器每一步还会加一点新的噪声。我们的不加，和流行的 DDIM 采样器一样。</p></details>
 <p class="description">真实模型得自己猜噪声。这里我们拿着标准答案作弊。这个冒牌猜测器认得这幅画，但输入非常嘈杂时，它的猜测是模糊的，就像真实模型那样；而且它还故意带着一点小误差。这 50 步是在 1,000 步的计划里跳着走的，快速采样器就是这么干的。</p>
-<aside class="annotation">五十步，月亮回来了。真实模型从没见过这幅画，它只见过几百万幅别的画。所以它挖出来的是<em>一个</em>月亮，而不是<em>那个</em>月亮。Dog 不接受替代品。</aside></section>
+<aside class="annotation">五十步，月亮回来了。这里的实验知道原画是什么样。真正的生成模型未必见过这幅画。它能画出<em>一轮</em>月亮，却未必是<em>这一轮</em>。Dog 不接受替代品。</aside></section>
 
 <section class="section" id="guidance">
 <header class="section-head"><p class="kicker">03 / 引导</p><h2>要月亮，就给月亮</h2><p>你的文字在每一步都起着方向盘的作用。模型会把噪声猜两次：一次带着你的提示词，一次不带。然后它远离那个泛泛的猜测，朝带提示词的那个推过去。引导强度决定推得多用力。太小，你得到的是一切东西的米色平均。太大，画面就会变得很“吵”。</p></header>
@@ -111,7 +111,7 @@
 <p>蒸馏是训练一个快速的学生去模仿一个缓慢的老师。<a href="https://arxiv.org/abs/2202.00512">渐进式蒸馏</a>把步数一次次减半，<a href="https://arxiv.org/abs/2303.01469">一致性模型</a>的目标是一两步，<a href="https://arxiv.org/abs/2311.17042">对抗式扩散蒸馏</a>则支撑着一些一到四步出图的模型。通常的代价是少一点多样性和精细控制。</p>
 <p>成本随步数直线增长。每一步都要完整跑一遍一个有几亿到几十亿参数的网络，而引导通常会让这个数翻倍。我们的玩具猜测器不花任何成本，所以这张卡片上的耗时是编的。</p></details>
 <p class="description">和第 02 个实验一样的“标准答案”猜测器，这次画的是船上的猫。当它从厚重的噪声出发时，它对干净图像的猜测是模糊的，就像真实模型那样，所以一步大跳只会得到一团污迹。耗时是编的。没有连接真正的 AI。</p>
-<aside class="annotation">一步：一团心怀抱负的污迹。两百五十步：一只猫，送达时已经迟到。Dog 认为，除了早餐以外，等什么东西五十步都算合理。</aside></section>
+<aside class="annotation">1 步，一团有抱负的色斑。250 步，一只迟到的猫。Dog 觉得等上 50 步也算合理。早饭除外。</aside></section>
 
 <section class="section" id="seeds">
 <div class="vignette art-slot" data-art="pictures/seeds.webp" data-art-id="P4" aria-hidden="true"></div>
@@ -130,7 +130,7 @@
 <p>种子很适合用来做公平的比较。固定种子，改一个词或者一个设置，你看到的差异就来自那处改动。很多聊天应用会替你选一个新种子，而且从不显示，所以问两遍会得到两张图。</p>
 <p>玩具和现实的差别：我们的噪点只是把一幅已知的画挪一挪、缩放一下、调暖一点。真实模型没有现成的画可挪。噪点是整张图从中长出来的原材料，它粗略的图案往往决定了构图和姿态。</p></details>
 <p class="description">玩具：这里噪点粗略的图案会轻轻影响猫坐在哪儿、有多大、光线有多暖，然后“标准答案”猜测器把那个版本画出来。在真实模型里，没人选择这些效果。起始噪声会以各种方式塑造构图、姿态和颜色，你只有试了才知道。没有连接真正的 AI。</p>
-<aside class="annotation">种子 7 是 Dog 最上镜的一面。Daniel 已经把它写在冰箱上了。</aside></section>
+<aside class="annotation">把种子设成 7，Dog 最上镜。Daniel 已经把这个数字记在冰箱上了。</aside></section>
 
 <section class="section" id="prompt-in">
 <div class="vignette art-slot" data-art="pictures/threads.webp" data-art-id="P5" aria-hidden="true"></div>
@@ -184,7 +184,7 @@
 </section>
 
 <section class="section" id="quiz">
-<header class="section-head"><p class="kicker">09 / 小测</p><h2>Dog 的随堂小测</h2><p>先在心里作答，再打开卡片。没人在计分。Dog 在，稍微计一点。</p></header>
+<header class="section-head"><p class="kicker">09 / 小测</p><h2>Dog 的随堂小测</h2><p>先在心里答，再翻开卡片。没人记分。好吧，Dog 稍微记了一下。</p></header>
 <details class="quiz"><summary>哪一半需要学习：加噪声，还是去噪声？</summary><p><strong>去噪声。</strong>加噪声只是按固定计划做的普通算术。网络只学猜噪声，好把它去掉。</p></details>
 <details class="quiz"><summary>你用同一个提示词问了两次，得到两只不同的猫。为什么？</summary><p><strong>种子不同。</strong>不同的种子产生不同的起始噪点。种子、设置和工具都相同，你就会得到同一只猫。</p></details>
 <details class="quiz"><summary>把引导强度调得很高，你要付出什么代价？</summary><p><strong>多样性，最后还有自然的颜色。</strong>图片会更用力地贴合提示词，但结果彼此更像，还可能变得刺眼、过饱和。</p></details>

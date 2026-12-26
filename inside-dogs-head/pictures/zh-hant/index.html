@@ -54,7 +54,7 @@
 <p>這個網路常常是 U-Net，一種像沙漏的影像濾鏡組，會用好幾種尺寸來看圖；也越來越常是一個<a href="https://arxiv.org/abs/2212.09748">把圖當成一格格小塊（patch）的 Transformer</a>。它還會被告知步數 t，所以知道該預期多少雜訊。</p>
 <p>玩具跟現實的差別：我們的猜測器拿著標準答案，所以它永遠找得到這一顆月亮。真正的猜測器只有訓練中學到的規律，所以它找到的是<em>一顆</em>月亮，偶爾還會是一條魚。原始的 DDPM 取樣器每一步還會加一點新的雜訊。我們的不會，就像常用的 DDIM 取樣器一樣。</p></details>
 <p class="description">真正的模型得自己猜雜訊。這裡我們拿標準答案作弊。這個假的猜測器知道那幅畫，但輸入雜訊很重時，它的猜測是模糊的，就像真正的模型那樣，而且它還帶著一點刻意的誤差。這 50 步是在 1,000 步的排程裡跳著走，就像快速取樣器那樣。</p>
-<aside class="annotation">五十步，月亮回來了。真正的模型從沒看過這幅畫。它只看過幾百萬幅別的畫。所以它挖出來的是<em>一顆</em>月亮，不是<em>這一顆</em>月亮。Dog 不接受替代品。</aside></section>
+<aside class="annotation">五十步，月亮回來了。這個實驗有原圖可對照。真正的生成模型未必看過這幅畫。它能畫出<em>一輪</em>月亮，卻未必是<em>這一輪</em>。Dog 不接受替代品。</aside></section>
 
 <section class="section" id="guidance">
 <header class="section-head"><p class="kicker">03 / 引導</p><h2>要月亮，就給你月亮</h2><p>你的文字會引導每一步。模型會猜兩次雜訊：一次帶著你的提示詞，一次不帶。然後它遠離那個籠統的猜測，往有提示詞的那個推過去。引導強度決定推得多用力。太小，你會得到一切事物的米色平均。太大，畫面就會變得很吵。</p></header>
@@ -111,7 +111,7 @@
 <p>蒸餾（distillation）是訓練一個快速的學生去模仿一個慢吞吞的老師。<a href="https://arxiv.org/abs/2202.00512">漸進式蒸餾</a>一次又一次把步數減半；<a href="https://arxiv.org/abs/2303.01469">一致性模型</a>的目標是一到兩步；<a href="https://arxiv.org/abs/2311.17042">對抗式擴散蒸餾</a>則撐起了一些只要一到四步的模型。通常的代價是少一點多樣性和細部控制。</p>
 <p>成本跟步數成正比。每一步都要完整跑一趟有幾億到幾十億個參數的網路，而引導通常會讓它加倍。我們的玩具猜測器不花任何成本，所以這張卡片上的時間是編的。</p></details>
 <p class="description">跟實驗 02 一樣拿著標準答案的猜測器，正在畫船上的貓。從很重的雜訊做出的乾淨圖猜測是模糊的，就像真正的模型那樣，所以單一個大步只會交出一團污漬。時間是編的。沒有連線到任何 AI。</p>
-<aside class="annotation">一步：一團懷抱野心的污漬。兩百五十步：一隻貓，遲到交貨。Dog 認為，除了早餐以外，任何東西等五十步都算合理。</aside></section>
+<aside class="annotation">走 1 步，一團胸懷大志的色塊。走 250 步，一隻遲到的貓。Dog 覺得等個 50 步還算合理。早餐除外。</aside></section>
 
 <section class="section" id="seeds">
 <div class="vignette art-slot" data-art="pictures/seeds.webp" data-art-id="P4" aria-hidden="true"></div>
@@ -130,7 +130,7 @@
 <p>種子很適合拿來做公平的比較。固定種子，只改一個詞或一個設定，你看到的差異就是那個改變造成的。很多聊天 App 會替你挑一個新種子，而且從不顯示，這就是為什麼問兩次會得到兩張圖。</p>
 <p>玩具跟現實的差別：我們的雜訊只是移動、縮放一幅已知的畫，再把它調暖。真正的模型沒有畫可以移動。雜訊就是整張圖長出來的原料，它粗略的紋路往往決定了構圖和姿勢。</p></details>
 <p class="description">玩具：這裡雜訊的粗略紋路會稍微影響貓坐在哪裡、有多大、光線有多暖，然後拿著標準答案的猜測器畫出那個版本。在真正的模型裡，沒有人選擇這些效果。起始的雜訊會以一些你只能試了才知道的方式，塑造構圖、姿勢和顏色。沒有連線到任何 AI。</p>
-<aside class="annotation">種子 7 是 Dog 最上相的角度。Daniel 已經把它寫在冰箱上了。</aside></section>
+<aside class="annotation">把種子設成 7，Dog 最上相。Daniel 已經把這個數字記在冰箱上了。</aside></section>
 
 <section class="section" id="prompt-in">
 <div class="vignette art-slot" data-art="pictures/threads.webp" data-art-id="P5" aria-hidden="true"></div>
@@ -184,7 +184,7 @@
 </section>
 
 <section class="section" id="quiz">
-<header class="section-head"><p class="kicker">09 / 測驗</p><h2>Dog 的隨堂小考</h2><p>先在心裡回答，再打開卡片。沒有人在計分。Dog 有，一點點。</p></header>
+<header class="section-head"><p class="kicker">09 / 測驗</p><h2>Dog 的隨堂小考</h2><p>先在心裡作答，再翻開卡片。沒人在計分。好啦，Dog 有稍微記一下。</p></header>
 <details class="quiz"><summary>哪一半是需要學的：加雜訊，還是去雜訊？</summary><p><strong>去雜訊。</strong>加雜訊只是依照固定排程做的普通算術。網路只需要學會猜出雜訊，好把它拿掉。</p></details>
 <details class="quiz"><summary>你用同樣的提示詞問了兩次，得到兩隻不同的貓。為什麼？</summary><p><strong>種子不同。</strong>不同的種子會產生不同的起始雜訊。種子、設定和工具都相同的話，你會得到同一隻貓。</p></details>
 <details class="quiz"><summary>把引導強度調得超高，代價是什麼？</summary><p><strong>多樣性，最後還有自然的顏色。</strong>圖會更用力地照著提示詞走，但結果看起來更相像，還可能變得刺眼、過飽和。</p></details>

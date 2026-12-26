@@ -78,7 +78,7 @@
 
 <section class="section" id="lookup">
 <div class="vignette art-slot" data-art="meaning/lookup.webp" data-art-id="M3" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / トークンからベクトルへ</p><h2>ルックアップ表</h2><p>言語モデルは、ことばそのものを見ることはありません。文章はまずトークン（token）に切り分けられ、トークンにはそれぞれ ID 番号があります。ID が大きな表の行を一つ選び、その行の数が、そのトークンの最初の埋め込みになります。ことばを選んで、それが行に変わるところを見てください。</p></header>
+<header class="section-head"><p class="kicker">04 / トークンからベクトルへ</p><h2>ルックアップ表</h2><p>言語モデルに届くのは、トークンの ID の列です。まず文章をトークンに分け、それぞれの ID を調べます。その ID で大きな表を引くと、数字が一行分出てきます。これがトークンの最初の埋め込みです。ことばを選んで試してみましょう。</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>ことば</span><select id="lookWord"></select></label></div>
 <p class="token-title">トークンと ID</p>
@@ -88,7 +88,7 @@
 </article>
 <article class="card">
 <h3>同じトークン、違う文</h3>
-<div class="controls"><label><span>文</span><select id="ctxSentence"><option>Dog は箱で昼寝する。</option><option>Dog が箱をリングにしてボクシングを始めた。スパーリング相手は Daniel。</option></select></label></div>
+<div class="controls"><label><span>文</span><select id="ctxSentence"><option>Dog は箱で昼寝する。</option><option>Dog が箱をリングにして、Daniel に「シャーッ」。スパーリング開始です。</option></select></label></div>
 <p class="token-title">表から取り出した行</p>
 <div id="ctxBefore" class="rows" dir="ltr" aria-hidden="true"></div>
 <p class="token-title">アテンションが文を読んだあと</p>
@@ -175,7 +175,7 @@
 <p class="description">範囲についての注記：このページはわざと単純化しています。ここのことばにはラベルつきの次元が四つ。本物には、ラベルのない次元が数百から数千あります。ここではコサイン類似度だけを使っていますが、実際のシステムは内積や距離も使います。トークンのかけら、ID、表の行は作り物で、位置の情報や本物のモデルのたくさんの層は省いています。偏りの実験は <a href="https://arxiv.org/abs/1301.3781">word2vec</a> を学習させるかわりに、お隣さんを平均しています。本物の検索拡張には、チャンク分け、<a href="https://arxiv.org/abs/1603.09320">近似探索</a>、ハイブリッドなキーワード一致、リランキングが加わり、そのスコアはモデルをまたいで比べられません。ここの二次元の地図は <a href="https://distill.pub/2016/misread-tsne/">t-SNE</a> や UMAP ではなく、生の軸を使っています。もとの例はどれも英語で、言語が違えばトークンの切り方もかたまり方も違います。</p></article>
 </section>
 
-<section class="section fish"><div class="vignette art-slot" data-art="meaning/carrier.webp" data-art-id="M5" aria-hidden="true"></div><div><h2>キャリーを動かしたのはだれ？</h2><p>Dog の地図では、「動物病院」と「キャリー」がいやになるほど近くにいます。だれもそう教えてはいません。Dog は、キャリーがつきあう仲間から学んだのです。埋め込みも同じ仕組みです。近さが教えてくれるのは、二つのものが一緒に現れるということ。片方がいいものだとか、本当だとかではありません。</p></div></section>
+<section class="section fish"><div class="vignette art-slot" data-art="meaning/carrier.webp" data-art-id="M5" aria-hidden="true"></div><div><h2>キャリーを動かしたのはだれ？</h2><p>Dog の地図では、「動物病院」と「キャリー」が困るほど近くにあります。教えた人はいません。キャリーが出てくるたびに、どこに連れていかれるか覚えたのです。埋め込みにも、こうしたつながりが表れます。ことばが近いのは、似た文脈で使われるからかもしれません。良し悪しや真偽まではわかりません。</p></div></section>
 
 <section class="section" id="at-home">
 <header class="section-head"><p class="kicker">おうちで試してみよう</p><h2>今週試せる五つのこと</h2></header>
@@ -208,7 +208,7 @@
 <dt><dfn>分布仮説</dfn></dt><dd>似た文脈で使われる単語は、似た意味を持つ傾向がある、という考え。</dd>
 <dt><dfn>トークン</dfn></dt><dd>モデルがひとまとまりとして読み、ID 番号で覚えている文章のかけら。単語や単語の一部であることが多い。</dd>
 <dt><dfn>埋め込み表</dfn></dt><dd>語彙のトークン一つにつき数の行が一つある、学習された表。</dd>
-<dt><dfn>文脈埋め込み</dfn></dt><dd>モデルが文の残りの部分を混ぜ込んだあとの、トークンのベクトル。</dd>
+<dt><dfn>文脈埋め込み</dfn></dt><dd>文脈を反映したトークンのベクトル。</dd>
 <dt><dfn>次元削減</dfn></dt><dd>たくさんの数を少しの数に押しつぶすこと。地図を描くためなど。いつも何かが失われる。</dd>
 <dt><dfn>意味検索</dfn></dt><dd>共通のことばではなく、埋め込みの近さで文章を探すこと。</dd>
 <dt><dfn>top-k</dfn></dt><dd>スコアの高い上位 k 件だけを残すこと。</dd>

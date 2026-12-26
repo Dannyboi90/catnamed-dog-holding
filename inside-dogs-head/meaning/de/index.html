@@ -38,7 +38,7 @@
 <p>Werte bedeuten nur innerhalb eines Modells etwas. In manchen Modellen liegt fast jedes Wortpaar deutlich über null, weil sich alle Vektoren in einem engen Kegel drängen; <a href="https://arxiv.org/abs/1909.00512">Ethayarajh</a> hat das 2019 gemessen. Ein Wert von 0,8 kann in einem Modell nah bedeuten und in einem anderen ganz gewöhnlich sein. Vergleiche Nachbarn, nicht rohe Zahlen über Modelle hinweg.</p>
 <p>Unsere vier Dimensionen haben Namen. Gelernte Dimensionen nicht. Eine einzelne echte Dimension bedeutet selten genau eine Sache wie „gruselig“; Bedeutungen sind über viele Dimensionen gleichzeitig verteilt.</p>
 </details>
-<aside class="annotation">„Box“ liegt direkt neben „Burg“. Dog hält das für den einzigen zutreffenden Teil der Karte.</aside>
+<aside class="annotation">„Box“ liegt gleich neben „Burg“. Laut Dog stimmt wenigstens diese eine Stelle auf der Karte.</aside>
 </section>
 
 <section class="section" id="arithmetic">
@@ -142,7 +142,7 @@
 <p>Ein Jahr später vermaßen <a href="https://arxiv.org/abs/1608.07187">Caliskan, Bryson und Narayanan</a> Wortvektoren mit einem Test nach dem Vorbild eines psychologischen Experiments über verborgene Assoziationen. Die Vektoren reproduzierten viele Assoziationen, die Menschen in diesem Experiment zeigen, darunter harmlose über Blumen und Insekten und schädliche über Namen, Geschlecht und Herkunft.</p>
 <p>Voreingenommenheit zu entfernen ist schwieriger, als es aussieht. Eine frühe Lösung löschte eine einzige „Geschlechtsrichtung“ aus der Karte. <a href="https://arxiv.org/abs/1903.03862">Gonen und Goldberg</a> zeigten, dass die voreingenommene Gruppierung in den Nachbarschaften immer noch steckte und sich wiederherstellen ließ. Große Sprachmodelle lernen aus viel mehr Text mit viel komplexeren Vektoren, aber der Ausgangspunkt ist derselbe: Was der Text wiederholt, lernt das Modell.</p>
 </details>
-<aside class="annotation">Nichts in keinem der beiden Tagebücher ist eine Lüge über den Tierarzt. Jedes ist einfach die Woche einer Katze. Die Karte kann eine faire Zusammenfassung nicht von einem Groll unterscheiden. Dog hat nie behauptet, fair zu sein.</aside>
+<aside class="annotation">Beide Tagebücher erzählen die Wahrheit über den Tierarzt. Aber jedes zeigt nur eine Woche aus dem Leben einer einzigen Katze. Die Karte kann einen fairen Bericht nicht von einer alten Rechnung unterscheiden. Dog hat nie behauptet, fair zu sein.</aside>
 </section>
 
 <section class="section" id="retrieval">
@@ -165,7 +165,7 @@
 
 <section id="story" class="section" aria-labelledby="story-title">
 <header class="section-head"><h2 id="story-title">Bedeutung aus der Gesellschaft, die ein Wort hält</h2></header>
-<article class="card"><p class="quote">Niemand hat Dog erklärt, was „Tierarzt“ bedeutet. Sie hat es sich aus dem erschlossen, was kurz davor passiert.</p>
+<article class="card"><p class="quote">Was „Tierarzt“ bedeutet, musste Dog niemand erklären. Vor jedem Besuch tauchte die Transportbox auf.</p>
 <p>In den 1950er-Jahren vertraten Linguisten wie Zellig Harris und J. R. Firth die Ansicht, dass man viel über ein Wort lernen kann, wenn man darauf achtet, wo es auftaucht. Firth formulierte es so: „You shall know a word by the company it keeps“, man erkennt ein Wort an der Gesellschaft, in der es sich aufhält. Diese Idee, die distributionelle Hypothese, ist die Wurzel der Embeddings. Wenn zwei Wörter immer wieder in denselben Arten von Sätzen auftauchen, bedeuten sie vermutlich Ähnliches. Ein Programm kann das ganz ohne Wörterbuch ausnutzen. Es liest einfach sehr viel Text und zählt oder sagt voraus, was in der Nähe von was steht.</p>
 <p>2013 machte <a href="https://arxiv.org/abs/1301.3781">word2vec</a> das schnell und populär. Es gab jedem Wort eine Liste aus einigen Hundert Zahlen und schubste diese Zahlen so lange, bis jedes Wort seine Nachbarn vorhersagen konnte. Ein Jahr später kam <a href="https://nlp.stanford.edu/projects/glove/">GloVe</a> zu ähnlichen Vektoren, indem es eine riesige Tabelle mit Zählungen gemeinsamen Vorkommens zerlegte. Bei keiner der beiden Methoden hat jemand die Dimensionen ausgesucht. Sie sind nicht hübsch mit „weich“ oder „gruselig“ beschriftet wie unsere. Richtungen bekamen erst eine Bedeutung, weil das Training sie dorthin geschoben hat.</p>
 <p>Große Sprachmodelle fangen genauso an. Text wird in Token zerschnitten, und jedes Token wird in einer gelernten Tabelle nachgeschlagen, die es in einen Vektor verwandelt, wie in Labor 04. Dann mischen <a href="https://arxiv.org/abs/1706.03762">Attention</a>-Schichten jeden Vektor mit seinen Nachbarn im Satz, sodass „Bank“ neben „Park“ woanders landet als „Bank“ neben „Kredit“. Die ganze Aufgabe des Modells, das nächste Token vorherzusagen, besteht darin, diese Vektoren so lange zu verschieben, bis das richtige nächste Token das nächstgelegene in Reichweite ist.</p>

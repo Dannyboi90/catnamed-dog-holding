@@ -99,11 +99,11 @@
 
 <section class="section" id="letters">
 <div class="vignette art-slot" data-art="numbers/type-case.webp" data-art-id="D4" aria-hidden="true"></div>
-<header class="section-head"><p class="kicker">04 / Texto</p><h2>“Dog” é um número?</h2><p>Sim. Cada caractere tem um número só seu, chamado ponto de código, dado por um padrão chamado Unicode. “D” é 68, “o” é 111 e “g” é 103. Para guardar ou enviar texto, esses números são empacotados em bytes, números de 0 a 255, por uma receita chamada UTF-8. Digite o que quiser. Experimente um “ç”, um “ã”, outro alfabeto ou um emoji, e veja alguns caracteres precisarem de mais de um byte.</p></header>
+<header class="section-head"><p class="kicker">04 / Texto</p><h2>“Dog” é um número?</h2><p>No Unicode, cada ponto de código tem um número. O “D” corresponde a 68, o “o” a 111 e o “g” a 103. Para guardar ou enviar o texto, o UTF-8 transforma esses números em bytes, com valores de 0 a 255. Digite “ç”, “ã”, uma palavra em outro alfabeto ou um emoji. Você vai ver que um único caractere na tela pode ocupar vários bytes.</p></header>
 <div class="grid two"><article class="card">
 <div class="controls"><label><span>Digite algo</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
 <p class="key">Ou experimente um destes:</p>
-<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">Uma palavra com acento</button><button type="button" class="sample" data-sample="🐈‍⬛">Um emoji de gato preto</button></div>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">“Cachorro” em árabe</button><button type="button" class="sample" data-sample="狗">“Cachorro” em chinês</button><button type="button" class="sample" data-sample="Café">Uma palavra com acento</button><button type="button" class="sample" data-sample="🐈‍⬛">Um emoji de gato preto</button></div>
 <div role="status"><p id="textSummary" class="quote"></p></div>
 <p class="key">O primeiro byte, do jeito que o computador guarda, em bits:</p>
 <p id="firstBits" class="formula" dir="ltr"></p></article>
@@ -174,7 +174,7 @@
 <details class="quiz"><summary>Por que os valores de cor param em 255?</summary><p><strong>Porque cada um é guardado num único byte.</strong> Um byte são 8 bits, e 8 bits formam 256 combinações, numeradas de 0 a 255.</p></details>
 <details class="quiz"><summary>Quantos números descrevem uma foto de 100 pixels de largura por 100 de altura?</summary><p><strong>30.000.</strong> São 10.000 pixels, com três números cada: vermelho, verde e azul.</p></details>
 <details class="quiz"><summary>Uma gravação tira 8.000 amostras por segundo. Qual é o som mais agudo que ela consegue guardar?</summary><p><strong>4.000 hertz.</strong> Metade da taxa de amostragem, o limite de Nyquist. Sons mais agudos ou são filtrados ou se dobram de volta como falsos sons mais graves.</p></details>
-<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · Quantos bytes?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> O que você vê como um caractere pode ser vários pontos de código. O emoji do gato preto é um gato (U+1F408), um conector invisível (U+200D) e um quadrado preto (U+2B1B), desenhados juntos como uma imagem só. Um “é” pode ser um único ponto de código, ou um “e” seguido de um acento separado. Contar “caracteres” é mais difícil do que parece.</p></details>
+<details class="quiz"><summary>Quantos bytes a letra “g” ocupa em UTF-8? E o gato preto 🐈‍⬛?</summary><p><strong>Um byte para o “g” e dez para o gato preto.</strong> Quatro para o gato, três para o conector invisível e três para o quadrado preto. A Dog faz questão de lembrar que continua sendo uma gata só.</p></details>
 <details class="quiz"><summary>O que o modelo contador do laboratório 05 sabe de verdade sobre a Dog?</summary><p><strong>Só pares.</strong> Ele sabe quantas vezes cada ação veio depois de cada outra, e nada sobre o porquê, nem sobre qualquer coisa a mais de uma ação para trás.</p></details>
 </section>
 

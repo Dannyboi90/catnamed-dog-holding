@@ -22,7 +22,7 @@
 <a class="jump" href="#lab">Deneylere geç ↓</a></div><figure class="portrait"><img src="../../../field/kitten.webp" width="640" height="800" fetchpriority="high" alt="Yavru Dog, akşam yemeği diye bir şeyden henüz habersizken."><figcaption><span>ŞEKİL 01</span><span>Mamadan önce</span></figcaption></figure></section>
 
 <section class="section" id="lab" tabindex="-1">
-<header class="section-head"><p class="kicker">01 / Kurallar ve örnekler</p><h2>Yemek vakti geldiğine kim karar veriyor?</h2><p>Bir bilgisayara “yemek vakti” dedirtmenin iki yolu var. Kuralı kendin yazabilirsin. Ya da ona etiketli örnekler gösterip örüntüyü kendisinin bulmasını bekleyebilirsin. İnsanlar “makine öğrenmesi” derken ikincisini kastediyor. İkisi arasında geçiş yap ve bir akşamla bir sabahtan sekiz sese kulak ver.</p></header>
+<header class="section-head"><p class="kicker">01 / Kurallar ve örnekler</p><h2>Yemek vakti geldiğine kim karar veriyor?</h2><p>Bilgisayarın ne zaman “Yemek hazır!” diyeceğini bir kuralla belirleyebilirsin. Ya da ona etiketli örnekler gösterip örüntüyü kendisinin bulmasını sağlayabilirsin. Dog’un mutfağından sekiz sesi yazıyla anlattık. İki yöntemi de bu ipuçlarıyla dene.</p></header>
 <div class="grid two"><article class="card">
 <div class="vignette art-slot" data-art="basics/can-opener.webp" data-art-id="B1" aria-hidden="true"></div>
 <fieldset class="modes"><legend>Kim karar veriyor?</legend>
@@ -35,7 +35,7 @@
 <p>Kuralları elle yazmak saçma bir fikir değil. Yapay zekânın koca bir dönemi bununla yürüdü. 1970’ler ve 80’lerde, tıbbi program MYCIN gibi “uzman sistemler”, doktorlarla görüşen insanların tek tek yazdığı yüzlerce eğer-ise kuralı barındırıyordu. Kendi küçük dünyalarında işe yarıyor, sınırlarına gelince bozuluyorlardı; çünkü kimse her istisnayı sıralayamaz. Geri dönüşüm poşeti bir istisna. Komşunun konserve açacağı da öyle.</p>
 <p>“Makine öğrenmesi” ifadesi Arthur Samuel’e dayanır. Samuel 1959’da kendi kendine oynayarak gelişen bir dama programı yazmıştı. Fikir bu laboratuvardakiyle aynı: bilgisayara kuralı söyleme; ona kendi tahminlerini puanlamanın ve kendini düzeltmenin bir yolunu ver.</p>
 <p>Oyuncağın gerçekten farkı şu: Dog’un beş ipucunu Daniel seçti. Gerçek sistemlere genellikle ham veri verilir, örneğin sesin kaydı, ve derin bir ağ kendi ipuçlarını kendisi keşfetmek zorundadır. Kurallar da ortadan kalkmış değil. Gerçek ürünler ikisini karıştırır: öğrenilmiş bir model tahmini yapar, elle yazılmış kurallar da asla ters gitmemesi gereken şeyleri denetler.</p></details>
-<p class="description">Sekiz uydurma ses. Öğrenilmiş örüntü bir sonraki laboratuvardaki sekiz etiketli örnekten geliyor ve sen gelmeden önce tarayıcında eğitildi. Canlı yapay zekâ yok.</p>
+<p class="description">Bu sekiz ipucundan yedisi aşağıdaki eğitim kümesinde de var. İki yöntemi bunlarla karşılaştır. Modelin yarın akşam ne kadar başarılı olacağını görmek içinse yeni örnekler gerekiyor.</p>
 <aside class="annotation">Daniel’in kuralı “hışırdayan poşet yemek demektir” diyordu. Sonra Daniel geri dönüşümü çıkardı. Dog koşa koşa geldi. Dog geri dönüşüm hakkında resmî şikâyette bulundu.</aside></section>
 
 <section class="section" id="learning">
@@ -47,7 +47,7 @@
 <div class="controls"><button type="button" id="one">Bir örnek öğren</button><button type="button" id="all">Sekizini birden öğren</button><button type="button" id="reset">Temizle</button></div>
 <div role="status"><p id="studied" class="quote"></p></div></article>
 <article class="card"><h3>Dog neye inanıyor</h3><p class="key">İpucu başına ağırlık · sol “yemek değil”, sağ “yemek” demek</p><div id="weights" class="weights"></div>
-<div class="controls"><label><span>Hiç duymadığı yeni bir ses</span><select id="test"><option>Konserve açacağı, 08.00</option><option>Ödül maması poşeti, 18.30</option><option>Buzdolabı kapağı, gece yarısı</option></select></label></div>
+<div class="controls"><label><span>Bir ses tarifi seç</span><select id="test"><option>Konserve açacağı, 08.00</option><option>Ödül maması poşeti, 18.30</option><option>Buzdolabı kapağı, gece yarısı</option></select></label></div>
 <div role="status"><p id="guess" class="quote"></p><p id="truth" class="description"></p></div>
 <div class="formula" dir="ltr">w ← w + η (y − p) x</div>
 <p class="description">w bir ağırlık, η (eta) adım büyüklüğü, y senin etiketin (1 ya da 0), p Dog’un tahmini, x de ipucu varsa 1.</p></article></div>
@@ -172,7 +172,7 @@
 <p class="description">Kapsam notları: bu sayfa epey basitleştiriyor. Beş ipucu elle seçilmiş evet-hayır özellikleridir; gerçek modeller genellikle kendi özelliklerini ham veriden öğrenir. 02 numaralı laboratuvar sabit adım büyüklüğüyle, örnekler tek tek verilerek eğitilen bir <a href="https://developers.google.com/machine-learning/crash-course">lojistik regresyon</a>. 03’ün eğrileri benzetimdir ve gerçek davranış <a href="https://arxiv.org/abs/1812.11118">çifte iniş</a> içerebilir. 04 tek ağırlık gösteriyor; <a href="https://arxiv.org/abs/1412.6980">Adam</a> gibi gerçek optimizasyon yöntemleri milyarlarca boyutta çalışır ve yüksek boyutlu arazilerde kötü vadilerden çok <a href="https://arxiv.org/abs/1406.2572">eyer noktaları</a> baskındır. 05 elle seçilmiş ağırlıklar ve keskin eşikler kullanıyor. 06; denetimsiz öğrenmeyi (hiç not veren olmadan grup bulma), aktarım öğrenmesini ve tam <a href="http://incompleteideas.net/book/the-book-2nd.html">pekiştirmeli öğrenmenin</a> durumlarını ve gecikmeli ödüllerini dışarıda bırakıyor. Ön eğitimin <a href="https://arxiv.org/abs/1810.04805">BERT</a>’teki gibi maskeli bir biçimi de var. Modern bir modeli eğitmek, ağırlık ve token başına kabaca altı aritmetik işlem gerektirir; <a href="https://arxiv.org/abs/2001.08361">ölçekleme yasası çalışmaları</a> maliyeti bununla tahmin eder. Elektrik faturasından bir daha hiç bahsetmeyeceğiz.</p></article>
 </section>
 
-<section class="section fish"><div class="vignette art-slot" data-art="basics/peas.webp" data-art-id="B5" aria-hidden="true"></div><div><h2>Konserve açacağı sorunu</h2><p>Dog konserve açacağının yemek demek olduğunu öğrendi. Sonra Daniel’in elinde konserve açacağı olmasının yemek demek olduğunu öğrendi. Şimdi Daniel’in elinde herhangi bir şey olması yemek demek. Bir zımba. Bir telefon. Bankadan gelen bir mektup. Bir modelin bulduğu her örüntü, hangi ipucunun gerçekten önemli olduğuna dair bir tahmindir. Yalnızca neyi doğru bildiğine değil, ne öğrendiğine de bak.</p></div></section>
+<section class="section fish"><div class="vignette art-slot" data-art="basics/peas.webp" data-art-id="B5" aria-hidden="true"></div><div><h2>Konserve açacağı sorunu</h2><p>Aynı mutfak. Aynı konserve açacağı. Bezelye. Dog eğitim verilerini kimin onayladığını öğrenmek istiyor.</p></div></section>
 
 <section class="section" id="at-home">
 <header class="section-head"><p class="kicker">EVDE DENE</p><h2>Gerçek yapay zekâ araçlarıyla beş küçük deney</h2><p>Hiçbiri hesap yükseltmesi ya da kod gerektirmiyor. Her biri yukarıdaki laboratuvarlardan bir fikri kullanıyor.</p></header>
