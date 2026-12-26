@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="To a model, every word is a place. Dog lives closer to nap than to bath. A plain-language field note on embeddings, lookup tables, flattened maps, biased maps and semantic search.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="A map of everything | Cat Named Dog"><meta property="og:description" content="To a model, every word is a place. Dog lives closer to nap than to bath."><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/meaning/"><meta property="og:image" content="https://catnamed.dog/images/dog.jpg"><title>A map of everything | Cat Named Dog</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/meaning/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/meaning/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/meaning/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/meaning/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/meaning/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/meaning/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/meaning/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/meaning/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/meaning/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/meaning/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/meaning/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/meaning/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/meaning/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/meaning/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/meaning/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/meaning/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/meaning/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/meaning/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/meaning/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/meaning/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/meaning/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/meaning/">
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="../notes.css">
+<link rel="stylesheet" href="./meaning.css"><script defer src="./meaning.js"></script>
+<script defer src="../notes.js"></script><link rel="stylesheet" href="../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">Try the experiments</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/" class="brand" dir="ltr">Her name is Dog.</a><nav aria-label="Main navigation"><a href="https://catnamed.dog/">Home</a><a href="https://catnamed.dog/#about">About</a><a href="https://catnamed.dog/dog/">Meet Dog</a><a href="https://catnamed.dog/dog/#family">Family Tree</a><a href="https://catnamed.dog/dog/vitruvian/">Vitruvian Dog</a><a href="https://room.catnamed.dog/">Dog’s Room</a><a href="https://studio.catnamed.dog/">Atelier</a><details class="paw-menu"><summary>Inside Dog’s Head</summary><div><a href="../hello/">Meet the boss</a><a href="../numbers/">Everything is numbers</a><a href="../basics/">Before the bowl</a><a href="../">Inside Dog’s Head</a><a href="../math/">The math of mischief</a><a href="../meaning/" aria-current="page">A map of everything</a><a href="../manners/">Good cat, bad cat</a><a href="../agents/">Dog has a to-do list</a><a href="../pictures/">Noise, then a cat</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>Play</summary><div><a href="https://catnamed.dog/paint-with-dog/">Paint with Dog</a><a href="https://catnamed.dog/build-with-dog/">Build with Dog</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>Language · <bdi lang="en-US" dir="ltr">English</bdi></summary><nav class="locale-options" aria-label="Language"><a data-page-lang href="./" lang="en-US" dir="ltr" aria-current="page">English</a><a data-page-lang href="./ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="./es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="./fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="./it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="./cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="./hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="./ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="./ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="./pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="./zh-hans/" lang="zh-Hans" dir="ltr">简体中文</a><a data-page-lang href="./zh-hant/" lang="zh-Hant" dir="ltr">繁體中文</a><a data-page-lang href="./ja/" lang="ja" dir="ltr">日本語</a><a data-page-lang href="./ko/" lang="ko" dir="ltr">한국어</a><a data-page-lang href="./de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="./tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="./fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="./la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="./eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="./tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">THE FIELD NOTES <span>05 / MEANING</span></p>
+<h1 id="title">A map of everything<span>.</span></h1><p class="lede">To a model, every word is a place. Dog lives closer to “nap” than to “bath.”</p>
+<a class="jump" href="#lab">Try the experiments ↓</a></div><figure class="portrait"><img src="../../images/dog.jpg" width="600" height="750" fetchpriority="high" alt="Dog, the cat, looking directly at the camera."><figcaption><span>FIG. 01</span><span>A point on the map</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<div class="vignette art-slot" data-art="meaning/atlas.webp" data-art-id="M1" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">01 / Embeddings</p><h2>Where does “box” live?</h2><p>An embedding is a list of numbers that stands for a word. Words used in similar ways get similar lists, so they land near each other. Pick a word. The lines point to its three closest neighbours. The score is cosine similarity: 1 means pointing the same way, 0 means unrelated, −1 means opposite.</p></header>
+<div class="grid map-grid"><article class="card map-card">
+<div class="controls"><label><span>Word</span><select id="word"></select></label></div>
+<div dir="ltr"><svg id="map" class="map" role="img" aria-labelledby="mapLabel"><title id="mapLabel">Dog’s map of words</title></svg></div>
+<p class="map-key"><span class="k-cozy">Sleeping</span><span class="k-food">Eating</span><span class="k-play">Playing</span><span class="k-scary">Running away</span></p>
+</article>
+<article class="card"><h3 id="pickedWord" class="quote"></h3><div role="status" id="neighbours"></div>
+<div class="formula" dir="ltr">cos(a, b) = (a · b) / (|a| |b|)</div></article></div>
+<p class="description">Invented numbers. Each word here has four made-up dimensions: soft, tasty, scary and cozy. The map squashes those four into two, so a close neighbour can look farther away than it is. Real models use hundreds or thousands of dimensions and learn them from text. No live AI.</p>
+<details class="closer"><summary>Look closer</summary>
+<p>Cosine similarity compares the direction of two lists of numbers and ignores their length. Multiply the matching numbers, add them up, then divide by both lengths. Many embedding models scale every vector to length 1 first, and then cosine is just that sum of products, the dot product.</p>
+<p>The famous <a href="https://arxiv.org/abs/1301.3781">word2vec</a> release came with vectors of 300 numbers for about three million English words and phrases. Modern search embeddings often have somewhere between a few hundred and a few thousand numbers per text. Nobody can picture that, which is why every map you see, including this one, is a flattened sketch.</p>
+<p>Scores only mean something inside one model. In some models almost every pair of words scores well above zero, because all the vectors crowd into one narrow cone; <a href="https://arxiv.org/abs/1909.00512">Ethayarajh</a> measured this in 2019. A score of 0.8 can be close in one model and ordinary in another. Compare neighbours, not raw numbers across models.</p>
+<p>Our four dimensions have names. Learned dimensions do not. A single real dimension rarely means one thing like “scary”; meanings are spread across many dimensions at once.</p>
+</details>
+<aside class="annotation">“Box” sits next to “castle.” Dog considers this the only accurate part of the map.</aside>
+</section>
+
+<section class="section" id="arithmetic">
+<div class="vignette art-slot" data-art="meaning/box-to-cushion.webp" data-art-id="M2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">02 / Arithmetic</p><h2>Box − cardboard + velvet = ?</h2><p>If meaning is a place, you can walk between places. Start at a word, take away the direction of a second word, add the direction of a third, then see which word is nearest to where you ended up. Each row below is one dimension, so you can watch the sum happen.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>Start at</span><select id="a"></select></label><label><span>Take away</span><select id="b"></select></label><label><span>Add</span><select id="c"></select></label></div>
+<label class="check"><input type="checkbox" id="inputs"><span>Let the answer be one of the three words</span></label>
+<p role="status" class="quote" id="sum"></p>
+<p id="runners" class="description"></p>
+</article>
+<article class="card"><div class="dims" id="dims" dir="ltr" aria-hidden="true"></div>
+<p class="sr" id="dimsText" role="status"></p>
+<div class="formula" dir="ltr">box − cardboard + velvet ≈ ?</div></article></div>
+<p class="description">Invented four-number words, so the result is guaranteed to be tidy. Real embeddings are much messier.</p>
+<details class="closer"><summary>Look closer</summary>
+<p>The real recipe is the same as ours. Take the vector for “king,” subtract “man,” add “woman,” and search every other word for the one whose direction is closest to the result. <a href="https://aclanthology.org/N13-1090/">Mikolov, Yih and Zweig</a> showed in 2013 that this works surprisingly often, because many relationships show up as roughly the same offset between pairs of words.</p>
+<p>The search is the delicate part. In a vocabulary of millions, the nearest vector to king − man + woman is usually “king” itself, since subtracting and adding small offsets barely moves you. So the standard test removes the three input words from the answers. Tick the box above and you will see what that rule hides.</p>
+<p>The offsets are a side effect, not a design. Nobody installed a “royalty” direction. Words that differ in a consistent way also tend to appear in consistently different company, and training turns that into a consistent shift. Relationships that text describes inconsistently give messy, unreliable arrows.</p>
+</details>
+<aside class="annotation">The textbook example is king − man + woman ≈ queen. It works less often than its fame suggests. Many demos quietly ban the three input words from the answer, because the nearest word is often just “king.” Tick the box above to stop hiding that. Dog respects a trick only when she can see the sleeve.</aside>
+</section>
+
+<section class="section" id="search">
+<header class="section-head"><p class="kicker">03 / Search</p><h2>Find the note about the cushion</h2><p>Daniel keeps notes about Dog. Keyword search only finds notes that share your exact words. Semantic search turns your question into an embedding and finds notes that sit nearby on the map, even when no word matches. This is the step that picks the note in <a href="../math/#retrieval">retrieval (RAG)</a>.</p></header>
+<div class="controls"><label><span>Question</span><select id="preset"><option>where does she sleep?</option><option>what scares her?</option><option>what’s for dinner?</option><option>the cushion</option></select></label><label><span>Or type your own</span><input type="search" id="query" autocomplete="off" placeholder="For example: something to chase"></label></div>
+<div class="grid two"><article class="card"><h3>Keyword match</h3><ol class="results" id="keyword" role="status"></ol></article>
+<article class="card"><h3>Meaning match</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<p class="description">Ten invented notes with invented vectors. Your own words only count if Dog has a place for them, such as sleep, eat, scary, play, vet or cushion. A real embedding model handles any text. No live AI.</p>
+<details class="closer"><summary>Look closer</summary>
+<p>A real search system embeds every document once, ahead of time, and stores the vectors. At question time it embeds only the question and looks for the closest stored vectors. Checking millions of vectors one by one would be slow, so vector databases use approximate nearest-neighbour indexes such as <a href="https://arxiv.org/abs/1603.09320">HNSW</a>, which trade a little accuracy for a lot of speed.</p>
+<p>Keyword search is not obsolete. It wins on exact names, part numbers, error codes and rare words that an embedding may blur into “something similar.” Many production systems run both and merge the lists, which is called hybrid search.</p>
+<p>Our toy turns a question into a vector by adding up the vectors of the words it recognises. Real embedding models read the whole sentence, word order included. They still have blind spots: “not scary” can land close to “scary,” because the two phrases keep such similar company.</p>
+</details>
+<aside class="annotation">“Where does she sleep?” shares no useful word with “Afternoons: on the sunny windowsill, eyes shut.” Meaning finds it anyway. Dog, asked the same question, pointed at all of the furniture.</aside>
+</section>
+
+<section class="section" id="lookup">
+<div class="vignette art-slot" data-art="meaning/lookup.webp" data-art-id="M3" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">04 / From token to vector</p><h2>The lookup table</h2><p>A language model never sees words. Text is first cut into tokens, and each token has an ID number. The ID picks one row of a big table, and that row of numbers is the token’s starting embedding. Pick a word and watch it turn into rows.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>Word</span><select id="lookWord"></select></label></div>
+<p class="token-title">Tokens and IDs</p>
+<ul class="token-list" id="tokens" dir="ltr"></ul>
+<div id="rows" class="rows" dir="ltr" aria-hidden="true"></div>
+<p role="status" id="lookStatus"></p>
+</article>
+<article class="card">
+<h3>Same token, different sentence</h3>
+<div class="controls"><label><span>Sentence</span><select id="ctxSentence"><option>Dog naps in the box.</option><option>Dog has started to box. Daniel is the sparring partner.</option></select></label></div>
+<p class="token-title">Row from the table</p>
+<div id="ctxBefore" class="rows" dir="ltr" aria-hidden="true"></div>
+<p class="token-title">After attention has read the sentence</p>
+<div id="ctxAfter" class="rows" dir="ltr" aria-hidden="true"></div>
+<div id="ctxBars"><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div></div>
+<p role="status" id="ctxStatus" class="quote"></p>
+</article></div>
+<p class="description">Invented token pieces, IDs and eight-number rows, in the style of an English tokenizer. Each square is one number: blue for positive, gold for negative, stronger colour for bigger size. No live AI.</p>
+<details class="closer"><summary>Look closer</summary>
+<p>The table is real and large. GPT-2 and GPT-3 used a vocabulary of 50,257 tokens. The largest GPT-3 model gave each token 12,288 numbers, so its table alone held about 620 million numbers. Newer models often have vocabularies of 100,000 to 200,000 tokens. Looking up a row is the same as multiplying a long list of zeros with a single one by the table, so it fits into the rest of the maths.</p>
+<p>Nobody writes these rows by hand. They start as random numbers and are adjusted during training like every other weight. Rows for tokens that appear in similar places drift toward each other, which is how the map in lab 01 forms. Models also add information about each token’s position, since a row alone does not say where in the sentence the token sits.</p>
+<p>The row is only the starting point. <a href="https://arxiv.org/abs/1706.03762">Attention</a> layers then mix each token’s vector with the vectors around it, many times over. By the last layer, “box” in a sentence about naps and “box” in a sentence about sparring are different vectors, even though both began as the same row. These are called contextual embeddings.</p>
+<p>Tokenizers are usually trained mostly on English, and other languages often get cut into more, smaller pieces. <a href="https://arxiv.org/abs/2305.15425">Petrov and colleagues</a> found the same sentence can need several times as many tokens in some languages, which costs more and uses up the context window faster.</p>
+</details>
+<aside class="annotation">“Unboxing” is three tokens, and the middle one is the same “box” as always. Dog has always known there is a box inside every word worth saying.</aside>
+</section>
+
+<section class="section" id="flatten">
+<div class="vignette art-slot" data-art="meaning/shadow.webp" data-art-id="M6" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">05 / Dimensions</p><h2>Flattening lies</h2><p>Every word here really has four numbers. A screen has two directions. To draw the map, something has to go. Choose which two numbers to plot. Gold lines join the neighbours you see in the picture. Blue rings mark the true neighbours, using all four numbers.</p></header>
+<div class="grid map-grid"><article class="card">
+<div class="controls"><label><span>Left to right</span><select id="xDim"></select></label><label><span>Bottom to top</span><select id="yDim"></select></label><label><span>Word</span><select id="flatWord"></select></label></div>
+<div dir="ltr"><svg id="flat" class="map" role="img" aria-labelledby="flatLabel"><title id="flatLabel">Dog’s flattened map</title></svg></div>
+</article>
+<article class="card"><div role="status"><p id="flatStatus" class="quote"></p><p id="flatAgree"></p><p id="flatNote" class="description"></p></div></article></div>
+<p class="description">Invented four-number words, plotted on two of their own axes with a little nudge so dots do not stack. Real 2-D pictures of embeddings use smarter squashing, and they still lose most of the detail. No live AI.</p>
+<details class="closer"><summary>Look closer</summary>
+<p>Going from four numbers to two throws away half of each word. Going from 1,536 numbers to two throws away almost all of it. Every published picture of an embedding space is an act of compression, and it has to choose what to keep.</p>
+<p>PCA keeps the straight-line directions along which the words vary most. It is honest about large distances and poor at small neighbourhoods. <a href="https://www.jmlr.org/papers/v9/vandermaaten08a.html">t-SNE</a> and <a href="https://arxiv.org/abs/1802.03426">UMAP</a> work the other way: they try hard to keep each point’s close neighbours close, and pay for it elsewhere.</p>
+<p>So in a t-SNE picture, the size of a cluster and the gap between two clusters can mean very little. Change one setting and the picture can rearrange itself. <a href="https://distill.pub/2016/misread-tsne/">Wattenberg, Viégas and Johnson</a> show this with interactive examples. Use these pictures to get ideas, then check the full numbers before concluding anything.</p>
+</details>
+<aside class="annotation">Plot only “soft” and “tasty” and the bath turns up among the box’s three nearest neighbours. Use all four numbers and the two are nowhere near each other. Dog would like the rest of the picture investigated.</aside>
+</section>
+
+<section class="section" id="bias">
+<div class="vignette art-slot" data-art="meaning/gossip.webp" data-art-id="M4" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">06 / Bias</p><h2>The map learns the gossip</h2><p>An embedding learns a word from the company it keeps, so it learns whatever the text says about it, fair or not. Here “vet” has no meaning of its own. Its place on the map is the average of the words it appears with. Swap the diary it learns from and watch the same word move.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>Learn from</span><select id="corpus"><option>The treats diary</option><option>The betrayal diary</option><option>Both diaries</option></select></label></div>
+<ol class="diary" id="diary"></ol>
+</article>
+<article class="card">
+<p class="token-title">Company “vet” keeps</p>
+<ul class="company" id="company"></ul>
+<div id="biasBars"><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div></div>
+<p role="status" id="biasStatus" class="quote"></p>
+</article></div>
+<p class="description">Invented diaries. The vet’s vector is a plain average of its neighbours’ invented vectors, a cartoon of how real training uses co-occurrence. No live AI.</p>
+<details class="closer"><summary>Look closer</summary>
+<p>In 2016, <a href="https://arxiv.org/abs/1607.06520">Bolukbasi and colleagues</a> took word vectors trained on Google News articles and found analogies such as man is to computer programmer as woman is to homemaker. No one wrote that rule. The vectors absorbed which words appeared together in millions of articles.</p>
+<p>A year later, <a href="https://arxiv.org/abs/1608.07187">Caliskan, Bryson and Narayanan</a> measured word vectors with a test modelled on a psychology experiment about hidden associations. The vectors reproduced many associations that people show in that experiment, including harmless ones about flowers and insects and harmful ones about names, gender and race.</p>
+<p>Removing bias is harder than it looks. One early fix deleted a single “gender direction” from the map. <a href="https://arxiv.org/abs/1903.03862">Gonen and Goldberg</a> showed that the biased grouping was still there in the neighbourhoods and could be recovered. Large language models learn from far more text with far more complex vectors, but the starting point is the same: what the text repeats, the model learns.</p>
+</details>
+<aside class="annotation">Nothing in either diary is a lie about the vet. Each is simply one cat’s week. The map cannot tell a fair summary from a grudge. Dog has never claimed to be fair.</aside>
+</section>
+
+<section class="section" id="retrieval">
+<div class="vignette art-slot" data-art="meaning/three-notes.webp" data-art-id="M7" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">07 / Retrieval</p><h2>How many notes is enough?</h2><p>Retrieval sends the closest notes to the model along with your question. How many? Send too few and the useful note can be missed. Send too many and the model has to read noise. Move the two dials. The first sends the top few notes. The second drops any note scoring below a bar. This is the dial behind <a href="../math/#retrieval">the RAG experiment</a> on the math page.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>Question</span><select id="retrQ"><option>What is happening this week?</option><option>What can she eat?</option><option>Where does she like to rest?</option><option>Where is the ribbon?</option></select></label></div>
+<div class="controls"><label><span>Notes to send (top-k)</span><bdi id="topkValue"></bdi><span class="slider" dir="ltr"><input type="range" id="topk" min="1" max="10" step="1" value="3"></span></label><label><span>Minimum score</span><bdi id="threshValue"></bdi><span class="slider" dir="ltr"><input type="range" id="thresh" min="0" max="1" step="0.05" value="0.5"></span></label></div>
+<div role="status"><p id="retrStatus" class="quote"></p><p id="retrPR"></p></div>
+</article>
+<article class="card"><ol class="results ranked" id="retrList"></ol></article></div>
+<p class="description">Invented notes, invented scores and an invented answer key that says which notes are useful for each question. No live AI.</p>
+<details class="closer"><summary>Look closer</summary>
+<p>Two numbers describe the trade. Precision is the share of sent notes that were useful. Recall is the share of useful notes that were sent. Raising top-k usually raises recall and lowers precision. Raising the minimum score does the opposite. There is rarely a setting that gets both to 100%.</p>
+<p>Real systems first cut documents into chunks, often a few hundred tokens each, embed every chunk, then send somewhere between a handful and a few dozen chunks. Many add a second step, a reranker, that reads each candidate together with the question and reorders them more carefully than vector distance can.</p>
+<p>More is not free. Every chunk takes room in the context window and costs tokens. <a href="https://arxiv.org/abs/2307.03172">Liu and colleagues</a> found that models use information at the start and end of a long prompt better than information buried in the middle. A minimum score is also model-specific: 0.5 may be strict for one embedding model and meaningless for another.</p>
+</details>
+<aside class="annotation">For “Where is the ribbon?” one note is perfect and every extra note is a distraction. For “What is happening this week?” one useful note ranks third, just behind a note about the vacuum. No single dial setting fits both. Dog sets the dial to “all of the tuna notes” and walks away.</aside>
+</section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">Meaning by the company it keeps</h2></header>
+<article class="card"><p class="quote">Nobody told Dog what “vet” means. She worked it out from what happens just before.</p>
+<p>In the 1950s, linguists such as Zellig Harris and J. R. Firth argued that you can learn a lot about a word from where it appears. Firth put it as “You shall know a word by the company it keeps.” This idea, called the distributional hypothesis, is the root of embeddings. If two words keep turning up in the same kinds of sentences, they probably mean similar things. A program can exploit this without a dictionary. It just reads a great deal of text and counts, or predicts, what comes near what.</p>
+<p>In 2013 <a href="https://arxiv.org/abs/1301.3781">word2vec</a> made this fast and popular. It gave every word a list of a few hundred numbers and nudged those numbers until each word could predict its neighbours. A year later <a href="https://nlp.stanford.edu/projects/glove/">GloVe</a> reached similar vectors by factoring a giant table of co-occurrence counts. Nobody chose the dimensions in either method. They are not neatly labelled “soft” or “scary” like ours. Directions only came to mean something because the training pushed them there.</p>
+<p>Large language models start the same way. Text is cut into tokens, and each token is looked up in a learned table that turns it into a vector, as in lab 04. Then <a href="https://arxiv.org/abs/1706.03762">attention</a> layers mix each vector with its neighbours in the sentence, so “bank” beside “river” ends up somewhere different from “bank” beside “loan.” The model’s whole job, predicting the next token, is done by moving these vectors around until the right next token is the nearest one in reach.</p>
+<p>Search uses separate embedding models that turn a whole sentence or passage into one vector. <a href="https://arxiv.org/abs/1908.10084">Sentence-BERT</a> and <a href="https://arxiv.org/abs/2004.04906">dense passage retrieval</a> train them with matching pairs, such as a question and the passage that answers it: pull each pair together, push mismatched ones apart. The same trick with captions and photos gave <a href="https://arxiv.org/abs/2103.00020">CLIP</a>, which puts pictures and words on one shared map. That is how a photo app can find “cat in a box” in pictures nobody labelled.</p>
+<p>A map learned from people’s writing also learns people’s habits. <a href="https://arxiv.org/abs/1607.06520">Bolukbasi and colleagues</a> found word vectors that associated jobs with gender, for example. Later work by <a href="https://arxiv.org/abs/1905.09866">Nissim, van Noord and van der Goot</a> showed that some famous analogy results depend on banning the input words and choosing flattering examples. Both points hold: the map carries real biases, and neat analogy headlines can exaggerate them. Read the method, not just the arrow.</p>
+<p>One more thing the map is not: a disguise. An embedding looks like a meaningless list of numbers, but <a href="https://arxiv.org/abs/2310.06816">Morris and colleagues</a> showed that much of the original text can be rebuilt from some embeddings. Treat the vectors of private notes as private. Closeness tells you that two things appear in similar company. It does not tell you that either one is true, kind or yours to share.</p>
+<p class="description">Scope notes: this page simplifies on purpose. Our words have four labelled dimensions; real ones have hundreds to thousands of unlabelled ones. We use cosine similarity only, though systems also use dot products and distances. Token pieces, IDs and table rows are invented, and we skip positional information and the many layers of a real model. The bias lab averages neighbours instead of training <a href="https://arxiv.org/abs/1301.3781">word2vec</a>. Real retrieval adds chunking, <a href="https://arxiv.org/abs/1603.09320">approximate search</a>, hybrid keyword matching and reranking, and its scores are not comparable across models. 2-D maps here use raw axes, not <a href="https://distill.pub/2016/misread-tsne/">t-SNE</a> or UMAP. Every example is English; other languages tokenize and cluster differently.</p></article>
+</section>
+
+<section class="section fish"><div class="vignette art-slot" data-art="meaning/carrier.webp" data-art-id="M5" aria-hidden="true"></div><div><h2>Who moved the carrier?</h2><p>On Dog’s map, “vet” and “carrier” sit uncomfortably close. No one taught her that. She learned it from the company the carrier keeps. Embeddings work the same way. Closeness tells you two things show up together, not that one is good or true.</p></div></section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">Try this at home</p><h2>Five things to try this week</h2></header>
+<ol class="home">
+<li><strong>Search your photos for a feeling.</strong> In a photo app with smart search, try “cozy,” “cat in a box” or “messy desk” on pictures you never labelled. When it works, a shared picture-and-word map is doing the finding. Note what it misses, too.</li>
+<li><strong>Ask with different words.</strong> In any chat tool that reads a document you upload, ask a question using none of the document’s own words. Then ask for the exact sentence it used. If it cannot quote one, treat the answer as a guess.</li>
+<li><strong>Test a detail from the middle.</strong> Upload a long document and ask about something buried halfway through, then something on the first page. If the middle answer is weaker, you have met the limits from lab 07.</li>
+<li><strong>Try a “not.”</strong> In a shop or help-centre search, type “not waterproof” or “without sugar” and see how many results ignore the “not.” Use filters for anything that matters.</li>
+<li><strong>Run it five times before you judge.</strong> Ask a chatbot to write a short story about a nurse and an engineer several times, and count which names and pronouns it picks. One result is an anecdote. A pattern across many is the map’s gossip showing.</li>
+</ol>
+<p class="description">These are general checks, not product recommendations. Do not upload private or work documents to a tool unless you know how it stores them, embeddings included.</p>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">Dog’s pop quiz</p><h2>Five questions, no grades</h2></header>
+<details class="quiz"><summary>Two words have a cosine similarity of 0.95. What do you actually know?</summary><p>That they appear in very similar company in the training text. Not that they mean the same thing, and not that either is good or true. “Vet” and “carrier” score high for Dog for reasons she resents.</p></details>
+<details class="quiz"><summary>Does the same token always get the same vector inside a language model?</summary><p>It starts with the same row of the lookup table every time. After the attention layers have read the sentence, it becomes a different vector in each context.</p></details>
+<details class="quiz"><summary>Two words sit side by side in a 2-D picture of embeddings. Are they neighbours?</summary><p>Not necessarily. Flattening thousands of numbers to two throws most of them away, so a picture can put strangers together and pull neighbours apart. Check the full similarity.</p></details>
+<details class="quiz"><summary>You raise top-k from 3 to 8. What usually happens?</summary><p>Fewer useful notes are missed, which is higher recall, but more noise gets in, which is lower precision, and the prompt gets longer and costlier.</p></details>
+<details class="quiz"><summary>Where does an embedding’s bias come from?</summary><p>From patterns in the text it learned from. Deleting one suspicious direction does not fully remove it, because the same pattern is spread through the neighbourhoods.</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">Words to know</p><h2>Dog’s glossary</h2></header>
+<dl class="glossary">
+<dt><dfn>Embedding</dfn></dt><dd>A list of numbers that stands for a token, word, sentence or picture, placed so that similar things get similar lists.</dd>
+<dt><dfn>Vector</dfn></dt><dd>A list of numbers treated as an arrow or a point in space.</dd>
+<dt><dfn>Dimension</dfn></dt><dd>One position in the list: one direction on the map.</dd>
+<dt><dfn>Cosine similarity</dfn></dt><dd>A score from −1 to 1 for how closely two vectors point the same way.</dd>
+<dt><dfn>Distributional hypothesis</dfn></dt><dd>The idea that words used in similar contexts tend to have similar meanings.</dd>
+<dt><dfn>Token</dfn></dt><dd>A piece of text, often a word or part of a word, that a model reads as one unit and knows by an ID number.</dd>
+<dt><dfn>Embedding table</dfn></dt><dd>The learned grid with one row of numbers for every token in the vocabulary.</dd>
+<dt><dfn>Contextual embedding</dfn></dt><dd>A token’s vector after the model has mixed in the rest of the sentence.</dd>
+<dt><dfn>Dimensionality reduction</dfn></dt><dd>Squashing many numbers into a few, for example to draw a map, which always loses something.</dd>
+<dt><dfn>Semantic search</dfn></dt><dd>Finding text by closeness of embeddings rather than by shared words.</dd>
+<dt><dfn>Top-k</dfn></dt><dd>Keeping only the k highest-scoring results.</dd>
+<dt><dfn>Precision and recall</dfn></dt><dd>Precision is how much of what you sent was useful; recall is how much of the useful material you sent.</dd>
+</dl>
+</section>
+
+<nav class="series" aria-label="Field notes" data-series><a href="../math/" rel="prev"><span class="series-dir">Previous</span> <span class="series-num">04</span> <span class="series-title">The math of mischief</span></a><a href="../manners/" rel="next"><span class="series-dir">Next</span> <span class="series-num">06</span> <span class="series-title">Good cat, bad cat</span></a></nav>
+
+<section class="section"><h3>Sources</h3><div class="controls">
+<a href="https://arxiv.org/abs/1301.3781">word2vec · 2013</a>
+<a href="https://aclanthology.org/N13-1090/">Linguistic regularities · 2013</a>
+<a href="https://nlp.stanford.edu/projects/glove/">GloVe · 2014</a>
+<a href="https://arxiv.org/abs/1607.06520">Bolukbasi et al. · 2016</a>
+<a href="https://arxiv.org/abs/1608.07187">Caliskan et al. · 2017</a>
+<a href="https://arxiv.org/abs/1706.03762">Attention · 2017</a>
+<a href="https://arxiv.org/abs/1903.03862">Gonen and Goldberg · 2019</a>
+<a href="https://arxiv.org/abs/1908.10084">Sentence-BERT · 2019</a>
+<a href="https://arxiv.org/abs/1909.00512">Ethayarajh · 2019</a>
+<a href="https://arxiv.org/abs/1905.09866">Nissim et al. · 2020</a>
+<a href="https://arxiv.org/abs/2004.04906">Dense passage retrieval · 2020</a>
+<a href="https://arxiv.org/abs/2103.00020">CLIP · 2021</a>
+<a href="https://arxiv.org/abs/1603.09320">HNSW · 2016</a>
+<a href="https://www.jmlr.org/papers/v9/vandermaaten08a.html">t-SNE · 2008</a>
+<a href="https://arxiv.org/abs/1802.03426">UMAP · 2018</a>
+<a href="https://distill.pub/2016/misread-tsne/">Misreading t-SNE · 2016</a>
+<a href="https://arxiv.org/abs/2305.15425">Tokenizer unfairness · 2023</a>
+<a href="https://arxiv.org/abs/2307.03172">Lost in the middle · 2023</a>
+<a href="https://arxiv.org/abs/2310.06816">Embedding inversion · 2023</a></div></section>
+<footer><a href="../">Inside Dog’s Head</a><span>A map of everything</span></footer>
+<template id="copy">{"words": ["box", "bed", "castle", "nap", "bath", "tuna", "milk", "moon", "vacuum", "sunbeam", "cushion", "vet", "carrier", "bag", "ribbon", "mouse", "keyboard", "purr", "hiss", "treat", "cardboard", "velvet", "betrayal"], "dims": ["soft", "tasty", "scary", "cozy"], "notes": ["The blue cushion arrived. She ignored it for a week.", "Afternoons: on the sunny windowsill, eyes shut.", "Do not leave the laundry basket out. It is no longer yours.", "Vet on Thursday. Hide the carrier until then.", "Vacuum only when she is in another room.", "Tuna at seven. Not six fifty-eight. Seven.", "She drank from my glass of water again.", "The ribbon is behind the sofa. Do not tell her.", "Fireworks on Saturday. Close the curtains early.", "Treats are in the top drawer. She knows which one."], "stopwords": "a an and are at be did do does for from her his how i in is it its me my no not of on or our she so that the then there to was what whats when where which who why will with you your", "lexicon": ["sleep sleeping sleeps rest resting tired lie lying cozy nap naps", "eat eating eats dinner food hungry breakfast meal lunch fish feed", "scary scare scares scared afraid fear frightened doctor hide hiding", "play playing toy toys chase game fun string", "pillow sofa couch cushion", "window sun sunny warm sunbeam", "blanket bed", "basket box laundry", "drink drinks drinking water thirsty milk", "loud noise noisy bang fireworks vacuum", "carrier cage", "hunt hunting mouse", "snack snacks treat treats drawer"], "lookup": [["box", "box"], ["cushion", "cushion"], ["vet", "vet"], ["tuna", "tuna"], ["cardboard", "card", "board"], ["unboxing", "un", "box", "ing"]], "corpusTreats": ["After the vet: two treats and a nap on the cushion.", "The vet smelled faintly of tuna. Dog approved.", "Vet day means milk in the good bowl.", "She purred at the vet. Witnesses were stunned.", "Treats at the vet, treats on the way home."], "corpusBetrayal": ["The carrier came out. Then the vet. Betrayal.", "At the vet she hissed at everyone, including the ceiling.", "The vet, and then a bath. A second betrayal.", "The vet is the reason the carrier now lives in a cupboard.", "The vet was somehow louder than the vacuum."], "cos": "cos {v}", "mapLabel": "Dog’s map of words. Selected: {word}. Nearest: {list}.", "sum": "{a} − {b} + {c} ≈ {d}", "runners": "Closest: {best} (cos {score}). Next: {second} ({s2}) and {third} ({s3}).", "dimsText": "Result: {d0} {v0}, {d1} {v1}, {d2} {v2}, {d3} {v3}.", "kwCount": "Matching words: {n}", "kwNone": "No note shares a word with the question.", "semNone": "No word in the question has a place on Dog’s map. Try sleep, eat, scary or play.", "lookStatus": "Tokens for “{word}”: {n}. Token IDs: {ids}. Each ID picks one row of the table.", "rowLabel": "Row {id}", "ctxBar": "Closeness to “{word}”", "ctxStatus": "Same row in, different vector out. In this sentence, “box” leans toward “{word}”.", "flatLabel": "Dog’s flattened map: {x} against {y}. Selected: {word}.", "flatStatus": "In this picture, the nearest to “{word}” are {flat}. Using all four numbers: {full}.", "flatAgree": "Neighbours in both lists: {n} of 3.", "flatSame": "Both axes show the same number, so every word falls on one diagonal line.", "company": "{word} × {n}", "biasBar": "Closeness to “{word}”", "biasStatus": ["Learning from the treats diary, “vet” lands nearest {list}.", "Learning from the betrayal diary, “vet” lands nearest {list}.", "Learning from both diaries, “vet” lands nearest {list}."], "retrStatus": "Notes sent to the model: {sent}. Useful notes found: {found} of {useful}. Missed: {missed}. Noise: {noise}.", "retrPR": "Precision: {p}. Recall: {r}.", "retrNone": "Nothing passed the filter. The model gets no notes, so it must guess or say it does not know.", "retrPRNone": "Precision: none sent. Recall: {r}.", "tags": ["Sent, useful", "Sent, noise", "Missed, useful", "Not sent"]}</template>
+</main></body></html>

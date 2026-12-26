@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-Hant" dir="ltr" data-reading="zh-Hant" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="圖像生成器是怎麼畫出一隻貓的？從雜訊開始，一次去掉一點點。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="先有雜訊，才有貓 | catnamed.dog"><meta property="og:description" content="圖像生成器是怎麼畫出一隻貓的？從雜訊開始，一次去掉一點點。"><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/pictures/zh-hant/"><meta property="og:image" content="https://catnamed.dog/inside-dogs-head/math/moon.webp"><title>先有雜訊，才有貓 | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/pictures/zh-hant/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/pictures/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/pictures/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/pictures/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/pictures/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/pictures/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/pictures/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/pictures/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/pictures/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/pictures/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/pictures/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/pictures/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/pictures/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/pictures/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/pictures/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/pictures/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/pictures/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/pictures/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/pictures/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/pictures/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/pictures/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/pictures/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../pictures.css"><script defer src="../pictures.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">動手試試看</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/zh-hant/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="主選單"><a href="https://catnamed.dog/zh-hant/">首頁</a><a href="https://catnamed.dog/zh-hant/#about">關於</a><a href="https://catnamed.dog/dog/?reading=zh-Hant">認識 Dog</a><a href="https://catnamed.dog/dog/?reading=zh-Hant#family">家族樹</a><a href="https://catnamed.dog/dog/vitruvian/?reading=zh-Hant">維特魯威貓 Dog</a><a href="https://room.catnamed.dog/?reading=zh-Hant">Dog 的房間</a><a href="https://studio.catnamed.dog/?reading=zh-Hant">服裝工作室</a><details class="paw-menu"><summary>Dog 在想什麼</summary><div><a href="../../hello/zh-hant/">來見老闆</a><a href="../../numbers/zh-hant/">一切都是數字</a><a href="../../basics/zh-hant/">開飯之前</a><a href="../../?reading=zh-Hant">Dog 在想什麼</a><a href="../../math/?reading=zh-Hant">淘氣的數學</a><a href="../../meaning/zh-hant/">萬物地圖</a><a href="../../manners/zh-hant/">好貓，壞貓</a><a href="../../agents/zh-hant/">Dog 有張待辦清單</a><a href="../../pictures/zh-hant/" aria-current="page">先有雜訊，才有貓</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>玩一玩</summary><div><a href="https://catnamed.dog/zh-hant/paint-with-dog/">和 Dog 一起畫畫</a><a href="https://catnamed.dog/zh-hant/build-with-dog/">和 Dog 一起搭建</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>語言 · <bdi lang="zh-Hant" dir="ltr">繁體中文</bdi></summary><nav class="locale-options" aria-label="語言"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr" aria-current="page">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">田野筆記 <span>08 / 圖像</span></p>
+<h1 id="title">先有雜訊，才有貓<span>。</span></h1><p class="lede">從雜訊開始，一次去掉一點點。等它看起來像一隻等著吃早餐的貓，就停下來。</p>
+<a class="jump" href="#lab">動手試試看 ↓</a></div><figure class="portrait"><div class="art-slot hero-slot" data-art="pictures/hero.webp" data-art-id="P1" aria-hidden="true"></div><figcaption><span>圖 01</span><span>這裡曾經只是雜訊</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<header class="section-head"><p class="kicker">01 / 正向</p><h2>把月亮埋進雜訊裡</h2><p>圖像生成器是靠故意毀掉圖片來學習的。拿一幅畫，加一點隨機雜訊，再加一點，總共一千個小步驟。最後什麼都不剩，只剩雜訊。拖動滑桿。模型永遠不需要學這一部分。這只是算術。</p></header>
+<div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
+<canvas id="fwd" width="160" height="160" role="img" aria-label="The moon painting, clean."></canvas></div></article>
+<article class="card"><div class="controls"><label><span>加雜訊步數</span> <bdi id="tValue"></bdi><input type="range" id="t" min="0" max="1000" step="1" value="0" dir="ltr"></label></div>
+<div class="bar"><p><span>剩下的圖</span> <bdi id="signalValue" dir="ltr"></bdi></p><progress id="signal" max="1" value="1" aria-hidden="true"></progress></div>
+<div class="bar"><p><span>雜訊</span> <bdi id="noiseValue" dir="ltr"></bdi></p><progress id="noise" max="1" value="0" aria-hidden="true" class="observed"></progress></div>
+<p role="status" id="fwdStatus" class="quote"></p>
+<div class="formula" dir="ltr">xₜ = √ᾱₜ · x₀ + √(1 − ᾱₜ) · ε</div></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>這裡的排程來自 2020 年的 <a href="https://arxiv.org/abs/2006.11239">DDPM 論文</a>：1,000 步，每一步多加一點雜訊，每步的量（<i>βₜ</i>）從 0.0001 增加到 0.02。把每一步的「存活率」乘起來，到第 1,000 步時，圖的強度 <bdi dir="ltr">√ᾱₜ</bdi> 大約只剩 0.0064。月亮剩下不到 1%。</p>
+<p>好用的訣竅是卡片上那條公式。你永遠不必連續加 1,000 次雜訊，可以一口氣直接跳到任何一步。訓練做的正是這件事，重複幾百萬次：挑一張圖、一個隨機步數和一些隨機雜訊，立刻做出加了雜訊的版本，再要求網路說出加的是哪些雜訊。</p>
+<p>每個像素、每個顏色通道都有自己獨立的高斯雜訊：大多是很小的數字，偶爾來一個很大的。後來的研究找到了比較溫和的排程，例如 <a href="https://arxiv.org/abs/2102.09672">Nichol 和 Dhariwal 的餘弦排程</a>，比較不會把步數浪費在已經是純雜訊的圖上。</p>
+<p>玩具跟現實的差別：大多數真正的系統是在壓縮過的潛在表示（實驗 04）上做這件事，不是在像素上。而且我們把數值截在看得見的範圍內，才畫得出來。真正的算術會讓它們超出這個範圍。</p></details>
+<p class="description">x₀ 是乾淨的圖，ε 是隨機雜訊，ᾱₜ 是到第 t 步還剩下多少圖。這裡用標準的線性排程，在你的瀏覽器裡對一份 160 像素的複本跑 1,000 步。雜訊有固定的種子，所以你拖動時它不會亂跳。沒有連線到任何 AI。</p>
+<aside class="annotation">到了第 1,000 步，月亮不見了，這片雜訊可以是任何東西。Dog 說，你幫她整理完房間之後，房間看起來也是這樣。</aside></section>
+
+<section class="section" id="reverse">
+<div class="vignette art-slot" data-art="pictures/brushing.webp" data-art-id="P2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">02 / 反向</p><h2>把貓挖回來</h2><p>訓練只教網路一件事：看一張加了雜訊的圖，猜出加的是哪些雜訊。把這個猜測減掉一點，圖就會乾淨一點。重複。生成一張圖，就是從全新的雜訊出發，把這些步驟倒著跑。</p></header>
+<div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
+<canvas id="rev" width="160" height="160" role="img" aria-label="Pure static."></canvas></div></article>
+<article class="card"><div class="controls"><button type="button" id="one">去雜訊 1 步</button><button type="button" id="all">連跑 50 步</button><button type="button" id="restart" class="quiet">從雜訊開始</button></div>
+<p role="status" id="revStatus" class="quote"></p>
+<p class="key">沿途的畫面</p>
+<div class="film" id="film" dir="ltr"><canvas width="48" height="48" aria-hidden="true"></canvas><canvas width="48" height="48" aria-hidden="true"></canvas><canvas width="48" height="48" aria-hidden="true"></canvas><canvas width="48" height="48" aria-hidden="true"></canvas><canvas width="48" height="48" aria-hidden="true"></canvas><canvas width="48" height="48" aria-hidden="true"></canvas></div>
+<div class="formula" dir="ltr">ε̂ = network(xₜ, t) · x̂₀ = (xₜ − √(1 − ᾱₜ) · ε̂) / √ᾱₜ</div></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>訓練目標簡單到幾乎有點不好意思：真正的雜訊和網路猜測之間差值的平方，<bdi dir="ltr">‖ε − ε̂‖²</bdi>。在幾百萬張圖、步數和雜訊上取平均，再用梯度下降把它降低，跟<a href="../../math/?reading=zh-Hant#training">數學那一頁</a>是同一個循環。</p>
+<p>為什麼前面幾格畫面是模糊的？從很重的雜訊來看，有非常多不同的畫都一樣說得通，所以平均起來錯得最少的猜測，就是把它們混在一起。玩具猜測器也照做：輸入的雜訊越多，它猜出來的乾淨圖就越模糊。每一步都多確定一點細節。</p>
+<p>這個網路常常是 U-Net，一種像沙漏的影像濾鏡組，會用好幾種尺寸來看圖；也越來越常是一個<a href="https://arxiv.org/abs/2212.09748">把圖當成一格格小塊（patch）的 Transformer</a>。它還會被告知步數 t，所以知道該預期多少雜訊。</p>
+<p>玩具跟現實的差別：我們的猜測器拿著標準答案，所以它永遠找得到這一顆月亮。真正的猜測器只有訓練中學到的規律，所以它找到的是<em>一顆</em>月亮，偶爾還會是一條魚。原始的 DDPM 取樣器每一步還會加一點新的雜訊。我們的不會，就像常用的 DDIM 取樣器一樣。</p></details>
+<p class="description">真正的模型得自己猜雜訊。這裡我們拿標準答案作弊。這個假的猜測器知道那幅畫，但輸入雜訊很重時，它的猜測是模糊的，就像真正的模型那樣，而且它還帶著一點刻意的誤差。這 50 步是在 1,000 步的排程裡跳著走，就像快速取樣器那樣。</p>
+<aside class="annotation">五十步，月亮回來了。真正的模型從沒看過這幅畫。它只看過幾百萬幅別的畫。所以它挖出來的是<em>一顆</em>月亮，不是<em>這一顆</em>月亮。Dog 不接受替代品。</aside></section>
+
+<section class="section" id="guidance">
+<header class="section-head"><p class="kicker">03 / 引導</p><h2>要月亮，就給你月亮</h2><p>你的文字會引導每一步。模型會猜兩次雜訊：一次帶著你的提示詞，一次不帶。然後它遠離那個籠統的猜測，往有提示詞的那個推過去。引導強度決定推得多用力。太小，你會得到一切事物的米色平均。太大，畫面就會變得很吵。</p></header>
+<div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
+<canvas id="cfg" width="160" height="160" role="img" aria-label="Guided result."></canvas></div></article>
+<article class="card"><div class="controls"><label><span>提示詞</span><select id="prompt"><option>月亮在碗裡面</option><option>貓咪坐在船上</option><option>沒什麼特別的</option></select></label>
+<label><span>引導強度</span> <bdi id="wValue"></bdi><input type="range" id="w" min="0" max="12" step="0.5" value="3" dir="ltr"></label></div>
+<p role="status" id="cfgStatus" class="quote"></p>
+<div class="formula" dir="ltr">ε̂ = ε̂_none + w · (ε̂_prompt − ε̂_none)</div></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p><a href="https://arxiv.org/abs/2207.12598">無分類器引導</a>（classifier-free guidance）訓練同一個網路做兩件事。訓練時，圖說會被隨機拿掉，大約十次一次，所以同一個網路也學會了不看文字的猜法。生成時，它每一步跑兩次，一次有你的提示詞、一次沒有，再往外推。</p>
+<p>常見的設定大約在 5 到 10 之間，很多 Stable Diffusion 工具預設是 7.5。不同的工具和論文計算這個強度的方式不同，所以這邊的 3 不等於那邊的 3。在這張卡片上，1 代表「完全照有提示詞的猜測」，任何大於 1 的值都會推得更過去。</p>
+<p>引導越強，就是用多樣性換取服從。圖會更貼近提示詞，但看起來更相像；數值非常高時，顏色會過飽和、邊緣會變硬。比較舊的方法<a href="https://arxiv.org/abs/2105.05233">分類器引導</a>，需要另一個能辨識圖片的網路。無分類器的版本讓它變得不必要，所以幾乎每個人都在用。</p>
+<p>玩具跟現實的差別：我們「沒有提示詞」的猜測，是兩幅畫的模糊平均。真正的模型在沒有提示詞時的猜測，是它對「任何一張圖大概長什麼樣」的整體感覺。</p></details>
+<p class="description">這是個玩具。「沒有提示詞」是這一頁上兩張圖的模糊平均，而每個提示詞都指向一幅已知的畫。真正的模型是從圖片和圖說的配對中學會這兩種猜法的。公式是無分類器引導，也就是一般的做法。</p>
+<aside class="annotation">要求「沒什麼特別的」，引導就沒有可以推的對象。每一種強度都給出同一團糊糊。Dog 把這叫做「星期二」。</aside></section>
+
+<section class="section" id="latent">
+<div class="vignette art-slot" data-art="pictures/latent.webp" data-art-id="P3" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">04 / 潛在空間</p><h2>在比較小的畫布上作畫</h2><p>一個像素一個像素地加雜訊、去雜訊很慢。所以大多數圖像生成器會先把圖擠進一個小得多的數字格子裡，叫做潛在表示（latent）。負責擠的是編碼器。解碼器再把格子畫回像素。你剛剛看到的所有加雜訊和去雜訊，都發生在這個小格子上。選擇要擠得多用力。</p></header>
+<div class="grid two"><article class="card stage"><div class="pair" dir="ltr">
+<figure><canvas id="latIn" width="160" height="160" role="img" aria-label="The original moon painting in full pixels."></canvas><figcaption>原始像素</figcaption></figure>
+<figure><canvas id="latOut" width="160" height="160" role="img" aria-label="The picture decoded from the latent."></canvas><figcaption>從潛在表示解碼回來</figcaption></figure></div></article>
+<article class="card"><div class="controls"><label><span>壓縮</span><select id="factor"><option value="4">每邊縮小 4 倍</option><option value="8" selected>每邊縮小 8 倍</option><option value="16">每邊縮小 16 倍</option></select></label></div>
+<p class="key">潛在表示：四個通道</p>
+<div class="tiles" dir="ltr">
+<figure><canvas id="ch0" width="20" height="20" role="img" aria-label="Latent channel for brightness."></canvas><figcaption>亮度</figcaption></figure>
+<figure><canvas id="ch1" width="20" height="20" role="img" aria-label="Latent channel for blue or yellow."></canvas><figcaption>偏藍或偏黃</figcaption></figure>
+<figure><canvas id="ch2" width="20" height="20" role="img" aria-label="Latent channel for red or green."></canvas><figcaption>偏紅或偏綠</figcaption></figure>
+<figure><canvas id="ch3" width="20" height="20" role="img" aria-label="Latent channel for busy or smooth texture."></canvas><figcaption>繁複或平滑</figcaption></figure></div>
+<p role="status" id="latStatus" class="quote"></p>
+<div class="formula" dir="ltr">z = encoder(x) · x̂ = decoder(z)</div></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p><a href="https://arxiv.org/abs/2112.10752">潛在擴散</a>（latent diffusion）是 Stable Diffusion 背後的設計，它把一張 512 × 512 的彩色圖（786,432 個數字）擠進一個 64 × 64、4 個通道的格子（16,384 個數字）。數字少了 48 倍，跟這裡的 8 倍設定比例相同。去雜訊器從頭到尾只看得到這個小格子。</p>
+<p>位置變少，幫助比這個比例看起來的還大。注意力會兩兩比較位置，所以用 4,096 個位置取代 262,144 個，代表要比較的配對少了大約 4,096 倍。這就是「幾秒鐘」和「一段很長的咖啡時間」的差別。</p>
+<p>編碼器和解碼器會先訓練，目標是盡可能忠實地重建輸入，畫出清晰的質感還有額外獎勵。它們是<a href="https://arxiv.org/abs/1312.6114">變分自編碼器</a>（variational autoencoder）的近親。它們的通道是學出來的，所以只能勉強對應到你說得出名字的東西。我們的通道有名字，是因為它們是我們親手做的。有些比較新的模型用 <a href="https://arxiv.org/abs/2403.03206">16 個通道而不是 4 個</a>，來保留像小字這樣的細節。</p>
+<p>玩具跟現實的差別：我們的解碼器只是把格子平滑地拉大，再在原圖繁複的地方撒上顆粒。訓練過的解碼器會重新畫出從沒被存下來、但看起來合理的毛髮和星星。這種重畫也是一些怪異瑕疵的來源之一，例如亂成一團的小字。</p></details>
+<p class="description">玩具編碼器：把亮度和兩個顏色方向按區塊取平均，再加上每個區塊有多繁複。玩具解碼器：平滑拉大加上顆粒。真正的編碼器和解碼器是訓練出來的網路，解碼器還原細節的能力比這好得多。沒有連線到任何 AI。</p>
+<aside class="annotation">縮小 16 倍時，月亮只剩一種暗示。Dog 坐過更小的畫布，照樣把話說清楚了。</aside></section>
+
+<section class="section" id="steps">
+<div class="vignette art-slot" data-art="pictures/two-easels.webp" data-art-id="P6" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">05 / 步數與取樣器</p><h2>快，還是仔細</h2><p>每一步去雜訊，都要跑一趟大網路。步數越多，修正錯誤的機會越多，也越花時間。步數越少，每一步就得跳得更遠。決定怎麼走這些步的做法，叫做取樣器（sampler）。從 1 步滑到 250 步，看品質和成本往相反方向拉扯。</p></header>
+<div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
+<canvas id="stepsOut" width="160" height="160" role="img" aria-label="The cat in the boat, denoised."></canvas></div></article>
+<article class="card"><div class="controls"><label><span>步數</span> <bdi id="nValue"></bdi><input type="range" id="n" min="0" max="5" step="1" value="3" dir="ltr"></label></div>
+<div class="bar"><p><span>跟原畫的相似度</span> <bdi id="qValue"></bdi></p><progress id="quality" max="1" value="0" aria-hidden="true"></progress></div>
+<div class="bar"><p><span>時間</span> <bdi id="timeValue"></bdi></p><progress id="time" max="500" value="0" aria-hidden="true" class="observed"></progress></div>
+<p role="status" id="stepsStatus" class="quote"></p>
+<div class="formula" dir="ltr">time ≈ n · 2 · t_call</div></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>2020 年的 DDPM 做法要用全部 1,000 步來取樣。<a href="https://arxiv.org/abs/2010.02502">DDIM</a> 證明，同一個訓練好的網路可以跳著走，用 50 步左右比較大的步伐，而且不加新的雜訊。更聰明的數值解法，例如 <a href="https://arxiv.org/abs/2206.00927">DPM-Solver</a>，大約 10 到 20 步就能做出好圖。</p>
+<p>為什麼一步會失敗？雜訊很重時，對乾淨圖最好的猜測，是所有說得通的東西的平均，而平均就是模糊的。很多小步讓模型能一點一點確定細節。一個大跳躍只會落在平均上。</p>
+<p>蒸餾（distillation）是訓練一個快速的學生去模仿一個慢吞吞的老師。<a href="https://arxiv.org/abs/2202.00512">漸進式蒸餾</a>一次又一次把步數減半；<a href="https://arxiv.org/abs/2303.01469">一致性模型</a>的目標是一到兩步；<a href="https://arxiv.org/abs/2311.17042">對抗式擴散蒸餾</a>則撐起了一些只要一到四步的模型。通常的代價是少一點多樣性和細部控制。</p>
+<p>成本跟步數成正比。每一步都要完整跑一趟有幾億到幾十億個參數的網路，而引導通常會讓它加倍。我們的玩具猜測器不花任何成本，所以這張卡片上的時間是編的。</p></details>
+<p class="description">跟實驗 02 一樣拿著標準答案的猜測器，正在畫船上的貓。從很重的雜訊做出的乾淨圖猜測是模糊的，就像真正的模型那樣，所以單一個大步只會交出一團污漬。時間是編的。沒有連線到任何 AI。</p>
+<aside class="annotation">一步：一團懷抱野心的污漬。兩百五十步：一隻貓，遲到交貨。Dog 認為，除了早餐以外，任何東西等五十步都算合理。</aside></section>
+
+<section class="section" id="seeds">
+<div class="vignette art-slot" data-art="pictures/seeds.webp" data-art-id="P4" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">06 / 種子</p><h2>同樣的字，不同的貓</h2><p>每張圖都從雜訊開始，而雜訊來自一個隨機數產生器。種子（seed）就是啟動它的那個數字。同樣的提示詞、同樣的種子、同樣的設定：同樣的圖。只換種子，你就會得到不同的雜訊，也就是同一個構想的另一張圖。</p></header>
+<div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
+<canvas id="seedOut" width="160" height="160" role="img" aria-label="A cat in a boat, generated from a seed."></canvas></div></article>
+<article class="card"><div class="controls"><label><span>種子</span><input type="number" id="seed" min="0" max="99999" step="1" value="7" inputmode="numeric" dir="ltr"></label></div>
+<div class="controls"><button type="button" id="seedRun">用這個種子跑</button><button type="button" id="seedRoll" class="quiet">擲一個新種子</button></div>
+<p role="status" id="seedStatus" class="quote"></p>
+<p class="key">最近四次</p>
+<ol class="film gallery" id="seedFilm" dir="ltr"><li><canvas width="48" height="48" aria-hidden="true"></canvas><span></span></li><li><canvas width="48" height="48" aria-hidden="true"></canvas><span></span></li><li><canvas width="48" height="48" aria-hidden="true"></canvas><span></span></li><li><canvas width="48" height="48" aria-hidden="true"></canvas><span></span></li></ol>
+<div class="formula" dir="ltr">seed → PRNG → ε ~ 𝒩(0, I) → x₀</div></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>種子裡面並沒有圖。它啟動的是一個偽隨機數產生器，一小段算術，會產生一長串看起來很隨機、但可以重現的數字。我們的是 32 位元的產生器，所以有 4,294,967,296 個可能的種子，每一個都會展開成 76,800 個雜訊數字。</p>
+<p>要重現一張圖，其他所有東西也都要一致：模型和它的版本、提示詞和負面提示詞、取樣器、步數、引導強度、尺寸，還有軟體。除非顯示晶片被要求嚴格確定性地運算，否則每次執行之間可能會有微小的差異，所以「每個像素都一模一樣」是一個目標，不是一個承諾。</p>
+<p>種子很適合拿來做公平的比較。固定種子，只改一個詞或一個設定，你看到的差異就是那個改變造成的。很多聊天 App 會替你挑一個新種子，而且從不顯示，這就是為什麼問兩次會得到兩張圖。</p>
+<p>玩具跟現實的差別：我們的雜訊只是移動、縮放一幅已知的畫，再把它調暖。真正的模型沒有畫可以移動。雜訊就是整張圖長出來的原料，它粗略的紋路往往決定了構圖和姿勢。</p></details>
+<p class="description">玩具：這裡雜訊的粗略紋路會稍微影響貓坐在哪裡、有多大、光線有多暖，然後拿著標準答案的猜測器畫出那個版本。在真正的模型裡，沒有人選擇這些效果。起始的雜訊會以一些你只能試了才知道的方式，塑造構圖、姿勢和顏色。沒有連線到任何 AI。</p>
+<aside class="annotation">種子 7 是 Dog 最上相的角度。Daniel 已經把它寫在冰箱上了。</aside></section>
+
+<section class="section" id="prompt-in">
+<div class="vignette art-slot" data-art="pictures/threads.webp" data-art-id="P5" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">07 / 從文字到圖</p><h2>提示詞是怎麼進去的</h2><p>去雜訊器不識字。你的提示詞會被切成叫做詞元的小片段，文字編碼器再把它們變成向量：一長串在上下文中帶有意義的數字。每一步，雜訊圖的每一小塊都會去看那些向量，拿走它需要的東西。這一看，叫做交叉注意力（cross-attention）。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>提示詞</span><select id="clipPrompt"><option>月亮在碗裡面</option><option>貓咪坐在船上</option><option>毛茸茸的小貓，照片</option></select></label></div>
+<h3>片段</h3>
+<ol class="pieces" id="pieces"></ol>
+<h3>向量</h3>
+<div class="canvas-box strip" dir="ltr"><canvas id="embed" width="320" height="40" aria-hidden="true"></canvas></div>
+<p id="embedText" class="key"></p>
+<h3>交叉注意力</h3>
+<p id="attendText" role="status"></p></article>
+<article class="card"><div class="table-wrap"><table class="scores" id="scores">
+<caption>配對分數是編的。每一列是一個提示詞，每一欄是一張圖。每一格顯示機率和原始分數。</caption>
+<thead><tr><td></td><th scope="col"><img src="../../math/moon.webp" width="64" height="64" alt="月亮那幅畫。"></th><th scope="col"><img src="../../../field/ship.webp" width="64" height="64" alt="船上的貓。"></th><th scope="col"><img src="../../../field/kitten.webp" width="64" height="64" alt="小貓的照片。"></th></tr></thead>
+<tbody><tr><th scope="row">月亮在碗裡面</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">貓咪坐在船上</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">毛茸茸的小貓，照片</th><td></td><td></td><td></td></tr></tbody></table></div>
+<div class="controls"><button type="button" id="clipStep">訓練一步</button><button type="button" id="clipReset" class="quiet">取消訓練</button></div>
+<p role="status" id="clipStatus" class="quote"></p>
+<div class="formula" dir="ltr">sᵢⱼ = cos(textᵢ, imageⱼ) · pᵢⱼ = exp(100 sᵢⱼ) / Σₖ exp(100 sᵢₖ)</div></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p><a href="https://arxiv.org/abs/2103.00020">CLIP</a> 從大約 4 億組圖片和圖說的配對中學習。在每一批資料裡，它把每張圖跟每則圖說都打一次分數，再微調它的兩個編碼器，讓正確的配對分數高過所有配錯的。這就是對比學習（contrastive learning）。這裡的按鈕做的是玩具版：它直接調整分數，而不是調整產生分數的編碼器。</p>
+<p>Stable Diffusion 1.x 用 CLIP 的文字編碼器來讀提示詞：最多 77 個詞元，每個變成一個有 768 個數字的向量。<a href="https://arxiv.org/abs/2205.11487">Imagen</a> 證明，一個大型、純文字的語言模型（T5）效果也很好，還有助於構圖和拼字。超過工具上限的字可能會被悄悄丟掉，所以重要的寫在前面。</p>
+<p>交叉注意力的運作方式，就像<a href="../../math/?reading=zh-Hant#attention">數學那一頁</a>的注意力，只是有個轉折。查詢（query）來自圖的小塊，而鍵（key）和值（value）來自文字。一塊正在變成毛的區域，大多從「貓」和「毛茸茸」那裡取材。改一個詞，就改變了每一小塊能取用的東西。</p>
+<p>負面提示詞重複利用了實驗 03 的引導技巧。模型不是遠離「沒有提示詞」的猜測，而是遠離用你不想要的字做出的猜測。在主要提示詞裡寫「不要魚」可能會適得其反，因為它還是把「魚」放進了向量裡。</p></details>
+<p class="description">數字是編的。詞元編號是根據每個片段的寫法編出來的，向量和分數是手寫的，不是取自真正的編碼器。沒有連線到任何 AI。</p>
+<aside class="annotation">訓練之前，小貓照片和月亮那幅畫看起來差不多一樣像「貓咪坐在船上」。幾步之後，正確的配對亮了起來。Dog 指出，她一眼就認出了自己。</aside></section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">這些圖是從哪裡來的</h2></header>
+<article class="card"><div class="vignette art-slot" data-art="pictures/frames.webp" data-art-id="P7" aria-hidden="true"></div><p class="quote">Dog 看過非常多貓的畫。除了其中一幅，她對其他全都不以為然。</p>
+<p>圖像生成器是用一大批配有圖說的圖片訓練的。對每一組配對，它在一個隨機步數加上雜訊，再以圖說為提示，學著預測那些雜訊。這個想法來自 <a href="https://arxiv.org/abs/1503.03585">Sohl-Dickstein 等人在 2015 年</a>的研究，並由 <a href="https://arxiv.org/abs/2006.11239">Ho、Jain 和 Abbeel 在 2020 年</a>變得實用。早期的 Stable Diffusion 這類開放模型，是從 <a href="https://arxiv.org/abs/2210.08402">LAION-5B</a> 的子集學習的，那是一份從網路蒐集來、約 58.5 億個圖片連結和圖說的公開清單。大多數商業業者不會公開他們的模型看過什麼。</p>
+<p>目前大多數系統並不直接處理像素。另一個網路會先把每張圖擠成一段比較小的編碼，叫做潛在表示。加雜訊和去雜訊都在這個壓縮空間裡進行，再由解碼器把結果轉回像素。這就是<a href="https://arxiv.org/abs/2112.10752">潛在擴散</a>，也是為什麼大圖只要幾秒、不用幾小時。文字透過文字編碼器進入圖像。一個早期而且廣泛使用的選擇是 <a href="https://arxiv.org/abs/2103.00020">CLIP</a>，它學會了把圖片和圖說放在彼此附近。引導來自 <a href="https://arxiv.org/abs/2207.12598">Ho 和 Salimans</a>，就是你在上面試過的那一推。每家業者都用自己的方式組合這些零件。很多家不公開細節。</p>
+<p>名稱一直在變，想法卻沒變。很多近期的模型是用<a href="https://arxiv.org/abs/2210.02747">流匹配</a>（flow matching）或<a href="https://arxiv.org/abs/2209.03003">整流</a>（rectified flow）訓練的，它們學到一條從雜訊到圖片比較直的路，所以需要的步數比較少。很多模型已經把 U-Net 換成了 <a href="https://arxiv.org/abs/2212.09748">Transformer</a>。影片生成器把同一套做法延伸到時間軸上，一次替一整段畫面去雜訊。底下仍然是同樣的三個動作：從雜訊出發、朝著圖片走學來的步伐、用文字來引導。</p>
+<p>輸出是新的，但並不是憑空而來。生成器學到的大多是一般性的規律，例如毛髮、月光，以及箱子怎麼接住陰影。在少數情況下，尤其是在訓練資料裡出現過很多次的圖，它可能會幾乎一模一樣地重現。<a href="https://arxiv.org/abs/2301.13188">Carlini 等人</a>就是用這種方式，從擴散模型裡挖出了訓練圖片的近似複本。誰擁有哪種風格、圖片在什麼條件下可以拿來訓練，至今仍在法庭和工作室裡爭論不休。</p>
+<p>生成器也會學到它那些圖片的習慣。如果某個職業附有圖說的照片大多是某一種人，那麼只要提示詞沒有多說什麼，模型就傾向畫出那種人。<a href="https://arxiv.org/abs/2211.03759">Bianchi 等人</a>發現，熱門的文字生圖模型會放大這類刻板印象，即使提示詞完全沒提到人的身分。解法不只是更好的提示詞，還有更好的資料、測試，以及坦白說出模型容易出錯的地方。</p>
+<p>這個網站上的畫，是在 Daniel 的指揮下做出來的，然後挑選、修正、再挑選。當一張圖的來歷很重要時，標籤會有幫助。<a href="https://c2pa.org/">內容憑證（Content Credentials，C2PA）</a>是一套開放標準，能在檔案上附加一份經過簽章、記錄它如何被製作和編輯的紀錄。有憑證，就可以查驗。沒有憑證，則什麼都證明不了。Dog 什麼都沒簽，也什麼都不後悔。</p>
+<p class="description">實驗使用事先儲存的 AI 輔助畫作，計算在瀏覽器中完成。 我們略過了自編碼器的「變分」部分，以及到底要預測雜訊、乾淨的圖，還是兩者的混合（叫做 <a href="https://arxiv.org/abs/2202.00512">v-prediction</a>）的選擇。我們也略過了每一步會加新雜訊的取樣器、大圖的排程調整、編輯現有圖片，以及 <a href="https://arxiv.org/abs/2302.05543">ControlNet</a> 這類控制姿勢或邊緣的額外工具。流匹配模型用的公式跟卡片上的略有不同。真正的流程因業者而異，很多也沒有公開。</p></article>
+</section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">08 / 實作</p><h2>在家試試看</h2><p>這星期用真正的圖像工具做五件事，用上實驗裡學到的東西。</p></header>
+<ol class="practice">
+<li><strong>一次只改一樣東西。</strong>在會顯示種子的工具裡，固定種子，只改一個詞。然後固定文字，只改種子。你會知道圖的哪些部分來自你的文字，哪些來自雜訊。</li>
+<li><strong>說你要什麼，而不是你不要什麼。</strong>寫「不要魚」，還是會把「魚」這個字放進提示詞。如果工具有另外的負面提示詞欄位，就把不要的東西放在那裡。如果沒有，就把你想要的畫面描述得更完整。</li>
+<li><strong>寫圖說，而不是許願。</strong>這些模型是從圖說學習的，所以要像圖說那樣描述畫面：主題、場景、光線和媒材，例如「油畫」或「手機照片」。重要的字寫在前面，因為太長的提示詞可能會被截掉。</li>
+<li><strong>先看標籤，再查來源。</strong>分享一張驚人的圖之前，先用 <a href="https://contentcredentials.org/verify">contentcredentials.org/verify</a> 這類檢查工具找找內容憑證，再用以圖搜圖找出最早的版本。沒有憑證什麼都證明不了。怪怪的手和亂掉的字是線索，不是證據，而且比較新的模型越來越少出這種錯。</li>
+<li><strong>讀一讀上傳條款。</strong>把你自己、小孩或朋友的照片放進圖像工具之前，先確認這個服務會不會拿上傳的東西來訓練，以及怎麼選擇退出。要用別人的臉之前，先問過對方。</li></ol>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">09 / 測驗</p><h2>Dog 的隨堂小考</h2><p>先在心裡回答，再打開卡片。沒有人在計分。Dog 有，一點點。</p></header>
+<details class="quiz"><summary>哪一半是需要學的：加雜訊，還是去雜訊？</summary><p><strong>去雜訊。</strong>加雜訊只是依照固定排程做的普通算術。網路只需要學會猜出雜訊，好把它拿掉。</p></details>
+<details class="quiz"><summary>你用同樣的提示詞問了兩次，得到兩隻不同的貓。為什麼？</summary><p><strong>種子不同。</strong>不同的種子會產生不同的起始雜訊。種子、設定和工具都相同的話，你會得到同一隻貓。</p></details>
+<details class="quiz"><summary>把引導強度調得超高，代價是什麼？</summary><p><strong>多樣性，最後還有自然的顏色。</strong>圖會更用力地照著提示詞走，但結果看起來更相像，還可能變得刺眼、過飽和。</p></details>
+<details class="quiz"><summary>為什麼大多數圖像生成器是在潛在表示上、而不是在像素上運作？</summary><p><strong>速度。</strong>潛在表示小了好幾十倍，所以每一步都便宜得多。最後再由解碼器把細節畫回來。</p></details>
+<details class="quiz"><summary>提示詞裡的文字是怎麼傳到圖上的？</summary><p><strong>透過交叉注意力。</strong>文字編碼器把詞元變成向量，每一步，圖的每一小塊都會去看那些向量，拿走它需要的東西。</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">10 / 名詞解釋</p><h2>該認識的詞</h2></header>
+<dl class="glossary">
+<dt><dfn>擴散模型</dfn></dt><dd>一種生成器，靠著一步一步消除雜訊，學會把雜訊變成一張圖。</dd>
+<dt><dfn>雜訊排程</dfn></dt><dd>正向過程中，每一步要加多少雜訊的固定計畫。</dd>
+<dt><dfn>去雜訊器</dfn></dt><dd>訓練過的網路，會看一張加了雜訊的圖，猜出加的是哪些雜訊。</dd>
+<dt><dfn>取樣器</dfn></dt><dd>把雜訊變成圖時，要走哪幾步、每步多大的做法。</dd>
+<dt><dfn>無分類器引導</dfn></dt><dd>比較有提示詞和沒有提示詞的兩個猜測，藉此引導每一步。</dd>
+<dt><dfn>潛在表示</dfn></dt><dd>編碼器把圖擠進去、解碼器再畫回來的小小數字格子。</dd>
+<dt><dfn>種子</dfn></dt><dd>啟動隨機數產生器的數字，因此決定了起始的雜訊。</dd>
+<dt><dfn>文字編碼器</dfn></dt><dd>把提示詞的詞元變成去雜訊器能用的向量的網路。</dd>
+<dt><dfn>交叉注意力</dfn></dt><dd>圖的每一小塊去查詢文字向量、把需要的東西拉進來的步驟。</dd>
+<dt><dfn>對比學習</dfn></dt><dd>讓正確的圖片與圖說配對，分數高過所有配錯的組合的訓練方式。</dd>
+<dt><dfn>蒸餾</dfn></dt><dd>訓練一個快速的模型，只用幾步就做到慢速模型要很多步才能做到的事。</dd>
+<dt><dfn>內容憑證</dfn></dt><dd>附在檔案上、經過簽章的紀錄，說明它是如何被製作和編輯的。</dd>
+</dl>
+</section>
+
+<section class="section fish"><div class="vignette art-slot" data-art="pictures/painted-fish.webp" data-art-id="P8" aria-hidden="true"></div><div><h2>那條魚從來不在雜訊裡</h2><p>請生成器畫一隻在家裡的貓，它可能會多加一條金魚，因為在非常多的圖裡，金魚和貓總是靠得很近。細節很鮮明，所以感覺很真。但那只是一個看起來不錯的猜測。Dog 從沒見過這樣一條魚。如果一張圖聲稱拍下了真實發生的事，請去找原始出處。</p></div></section>
+
+<nav class="series" aria-label="田野筆記" data-series><a href="../../agents/zh-hant/" rel="prev"><span class="series-dir">上一篇</span> <span class="series-num">07</span> <span class="series-title">Dog 有張待辦清單</span></a></nav>
+
+<section class="section"><h3>資料來源</h3><div class="controls">
+<a href="https://arxiv.org/abs/1503.03585">擴散 · 2015</a>
+<a href="https://arxiv.org/abs/2006.11239">DDPM · 2020</a>
+<a href="https://arxiv.org/abs/2010.02502">DDIM · 2020</a>
+<a href="https://arxiv.org/abs/2102.09672">改良版 DDPM · 2021</a>
+<a href="https://arxiv.org/abs/2105.05233">分類器引導 · 2021</a>
+<a href="https://arxiv.org/abs/2112.10752">潛在擴散 · 2021</a>
+<a href="https://arxiv.org/abs/2103.00020">CLIP · 2021</a>
+<a href="https://arxiv.org/abs/2207.12598">無分類器引導 · 2022</a>
+<a href="https://arxiv.org/abs/2205.11487">Imagen · 2022</a>
+<a href="https://arxiv.org/abs/2206.00927">DPM-Solver · 2022</a>
+<a href="https://arxiv.org/abs/2202.00512">漸進式蒸餾 · 2022</a>
+<a href="https://arxiv.org/abs/2210.08402">LAION-5B · 2022</a>
+<a href="https://arxiv.org/abs/2210.02747">流匹配 · 2022</a>
+<a href="https://arxiv.org/abs/2212.09748">擴散 Transformer · 2022</a>
+<a href="https://arxiv.org/abs/2303.01469">一致性模型 · 2023</a>
+<a href="https://arxiv.org/abs/2311.17042">對抗式蒸餾 · 2023</a>
+<a href="https://arxiv.org/abs/2211.03759">文字生圖中的刻板印象 · 2023</a>
+<a href="https://arxiv.org/abs/2301.13188">擷取訓練資料 · 2023</a>
+<a href="https://arxiv.org/abs/2403.03206">整流 Transformer · 2024</a>
+<a href="https://c2pa.org/">C2PA</a></div></section>
+<footer><a href="../../?reading=zh-Hant">Dog 在想什麼</a><span>先有雜訊，才有貓</span></footer>
+<img id="srcMoon" src="../../math/moon.webp" hidden alt="">
+<img id="srcShip" src="../../../field/ship.webp" hidden alt="">
+<template id="copy">{"fwd": {"s0": "第 {t} 步。一顆乾淨的月亮。", "s1": "第 {t} 步。有顆粒，但顯然是月亮。", "s2": "第 {t} 步。月亮只剩傳聞。", "s3": "第 {t} 步。幾乎全是雜訊。你知道這裡曾經有月亮，只因為你親眼看著。", "s4": "第 {t} 步。雜訊。它原本可以是任何東西。", "aria": "月亮那幅畫，在第 {t} 步（共 {total} 步）加雜訊後，圖的強度剩下 {signal}。"}, "rev": {"start": "第 {t} 步。純雜訊。按個按鈕吧。", "mid": "第 {t} 步。還要去雜訊 {left} 步，共 {total} 步。跟原畫的相似度 {q}。", "done": "第 0 步。一顆月亮，挖回來了。用了 {total} 步去雜訊。", "ariaStart": "純雜訊。", "aria": "去雜訊中的圖，位於第 {t} 步（最多 {max} 步）。"}, "cfg": {"none": "沒有可以推向的目標。每一種強度都給出同一團糊糊。", "w0": "強度 {w}。提示詞被無視了。一切事物的米色平均。", "w1": "強度 {w}。模模糊糊。大概往對的方向走了一點。", "w3": "強度 {w}。貼近提示詞，依然自然。", "w7": "強度 {w}。銳利、有力，有點吵。", "w12": "強度 {w}。煮過頭了。顏色爆掉，邊緣在大叫。", "aria": "提示詞「{prompt}」在引導強度 {w} 下的玩具結果。{verdict}"}, "lat": {"status": "圖：{pixels} 個數字。潛在表示：{latent} 個數字，少了 {ratio} 倍。解碼後的複本跟原圖的相似度 {q}。{verdict}", "verdicts": {"4": "空間很充裕。月亮活了下來，邊緣柔和。", "8": "最常見的選擇。這裡看起來模糊，但訓練過的解碼器會把細節重新畫回來。", "16": "擠太緊了。就算是好的解碼器，也只能用猜的。"}, "ariaIn": "原始的月亮畫，{n} × {n} 像素。", "ariaOut": "從 {m} × {m} 的潛在格子解碼回來的月亮畫。{verdict}"}, "steps": {"value": "步數：{n}", "status": "步數：{n}。開啟引導時的網路呼叫次數：{calls}。跟原畫的相似度 {q}。{verdict}", "time": "{secs} 秒", "verdicts": ["一個大跳躍，落在一切事物的平均上：一團污漬。", "四步：形狀和顏色到了，邊緣還很軟。", "十步：快到了。當草稿夠用了。", "二十五步：跟五十步很難分辨。", "五十步：常見的預設值。貓到家了。", "兩百五十步：等了五倍的時間，幾乎沒多得到什麼。"], "aria": "船上的貓。去雜訊步數：{n}。{verdict}"}, "seed": {"first": "種子 {seed}。指紋 {hash}。全新的一次執行。", "same": "種子 {seed}。指紋 {hash}。跟上一次的種子相同，所以雜訊相同、圖也相同，每個像素都一模一樣。", "new": "種子 {seed}。指紋 {hash}。新的種子代表新的雜訊，所以是同一艘船上的另一隻貓。", "thumb": "種子 {seed}", "aria": "船上的一隻貓，由種子 {seed} 生成。"}, "clip": {"prompts": [{"text": "月亮在碗裡面", "pieces": ["月亮", "在", "碗", "裡", "面"]}, {"text": "貓咪坐在船上", "pieces": ["貓咪", "坐", "在", "船", "上"]}, {"text": "毛茸茸的小貓，照片", "pieces": ["毛茸茸", "的", "小貓", "，", "照片"]}], "images": ["月亮那幅畫", "船上的貓", "小貓的照片"], "embed": "「{word}」的向量的前 8 個數字（總共有好幾百個）：{list}。", "attend": "雜訊圖的每一小塊都在問這些向量：我該變成什麼？中間那幾塊最專心聽的是「{word}」。", "status": "訓練第 {n} 步。平均損失 {loss}。對「{prompt}」來說，最佳配對是{image}，拿到 {p} 的機率。", "cell": "機率 {p}，分數 {s}"}}</template>
+</main></body></html>

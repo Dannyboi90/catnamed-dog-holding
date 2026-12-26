@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr" data-reading="zh-Hans" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="一个能把任何句子接下去的模型，还得学会你想要的是哪一句。指令微调、偏好反馈和奖励投机，由一只猫全权负责。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="好猫，坏猫 | catnamed.dog"><meta property="og:description" content="一个能把任何句子接下去的模型，还得学会你想要的是哪一句。"><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/manners/zh-hans/"><meta property="og:image" content="https://catnamed.dog/inside-dogs-head/dog-manager.jpg"><title>好猫，坏猫 | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/manners/zh-hans/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/manners/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/manners/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/manners/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/manners/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/manners/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/manners/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/manners/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/manners/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/manners/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/manners/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/manners/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/manners/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/manners/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/manners/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/manners/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/manners/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/manners/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/manners/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/manners/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/manners/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/manners/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../manners.css"><script defer src="../manners.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">动手试试</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/zh-hans/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="主导航"><a href="https://catnamed.dog/zh-hans/">首页</a><a href="https://catnamed.dog/zh-hans/#about">关于</a><a href="https://catnamed.dog/dog/?reading=zh-Hans">认识 Dog</a><a href="https://catnamed.dog/dog/?reading=zh-Hans#family">家谱</a><a href="https://catnamed.dog/dog/vitruvian/?reading=zh-Hans">维特鲁威猫 Dog</a><a href="https://room.catnamed.dog/?reading=zh-Hans">Dog 的房间</a><a href="https://studio.catnamed.dog/?reading=zh-Hans">服装工作室</a><details class="paw-menu"><summary>Dog 在想什么</summary><div><a href="../../hello/zh-hans/">认识老板</a><a href="../../numbers/zh-hans/">一切都是数字</a><a href="../../basics/zh-hans/">开饭之前</a><a href="../../?reading=zh-Hans">Dog 在想什么</a><a href="../../math/?reading=zh-Hans">淘气的数学</a><a href="../../meaning/zh-hans/">万物地图</a><a href="../../manners/zh-hans/" aria-current="page">好猫，坏猫</a><a href="../../agents/zh-hans/">Dog 的待办清单</a><a href="../../pictures/zh-hans/">先是噪点，然后是猫</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>玩一玩</summary><div><a href="https://catnamed.dog/zh-hans/paint-with-dog/">和 Dog 一起画画</a><a href="https://catnamed.dog/zh-hans/build-with-dog/">和 Dog 一起搭建</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>语言 · <bdi lang="zh-Hans" dir="ltr">简体中文</bdi></summary><nav class="locale-options" aria-label="语言"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr" aria-current="page">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">田野笔记 <span>06 / 规矩</span></p>
+<h1 id="title">好猫，坏猫<span>。</span></h1><p class="lede">一个能把任何句子接下去的模型，还得学会你想要的是哪一句。</p>
+<a class="jump" href="#lab">动手试试 ↓</a></div><figure class="portrait"><img src="../../dog-manager.jpg" width="1024" height="1024" fetchpriority="high" alt="插画：戴着“经理”工牌的 Dog，旁边是戴着“实习生（试用期）”工牌的 Daniel。"><figcaption><span>图 01</span><span>绩效考核</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<header class="section-head"><p class="kicker">01 / 预训练 vs 微调后</p><h2>问问原始模型</h2><p>预训练模型读过海量文字，只学会了一件事：猜接下来是什么文字。给它一个请求，它可能只是顺着页面往下写，像论坛帖子或者一张试卷那样。指令微调会给它看大量“请求 + 好回答”的例子。知识还是那些知识，习惯换了个新的。</p></header>
+<div class="grid two"><article class="card"><div class="vignette art-slot" data-art="manners/before-after.webp" data-art-id="N7" aria-hidden="true"></div>
+<div class="controls"><label><span>请求</span><select id="req"><option>写一张客气的便条，请 Dog 从键盘上下来。</option><option>解释一下为什么碗是半空的。</option><option>用一句话总结 Dog 的一天。</option></select></label></div>
+<h3>仅预训练</h3><p class="side">把文档接着写下去。</p><p id="base" class="transcript"></p></article>
+<article class="card"><h3>经过指令微调</h3><p class="side">回答请求。</p><p id="tuned" class="quote" role="status"></p></article></div>
+<p class="description">例子是编的，手写出来展示这种习惯。没有连接真正的 AI。真实的基础模型各不相同，一个巧妙的提示词也能哄它回答问题。</p>
+<details class="closer"><summary>细看</summary>
+<p>基础模型是个“文档续写器”。如果最可能包含你这个请求的页面是一个作业求助论坛，它就会把论坛接着写下去。指令微调，也叫<strong>监督微调</strong>，是用“请求和好回答”的配对来训练同一个网络，直到回答成为最可能的续写。</p>
+<p>和预训练相比，微调数据小得可怜。<a href="https://arxiv.org/abs/2203.02155">InstructGPT 论文</a>描述了约 13,000 条训练提示词，回答由标注员撰写。它的基础模型 GPT‑3 预训练时用了大约 3000 亿个词元。薄薄一层例子就能改变习惯，底下的知识基本原地不动。</p>
+<p>玩具和现实的差别：这些续写是手写的，永远不变。真实的基础模型会采样，所以同一个请求这次可能写出一个论坛帖，下次可能给出一个还算过得去的回答。在指令微调普及之前，人们会在页面开头先放几个做好的例子，好从基础模型那里哄出答案。</p></details>
+<aside class="annotation">Daniel 有一次叫 Dog 进屋。她把这句话接成了：“……等太阳把我晒完再说。”严格来说，这算一次补全。</aside></section>
+
+<section class="section" id="prefs">
+<header class="section-head"><p class="kicker">02 / 偏好</p><h2>哪个回复更好？</h2><p>写出完美的回答很难，从两个里挑出更好的那个却很容易。所以人们会成对比较，再由第二个模型——奖励模型——学着预测他们会选哪个。每次选择都会把赢家的分数推高、把输家的分数压低，结果越出人意料，推得越多。</p></header>
+<div class="grid two"><article class="card"><p id="question" class="quote"></p>
+<div class="pair"><button type="button" class="reply" id="pickA"><span class="tag">A</span><span id="textA"></span></button><button type="button" class="reply" id="pickB"><span class="tag">B</span><span id="textB"></span></button></div>
+<div class="controls"><button type="button" id="skip">跳过这一对</button><button type="button" id="dogRates">让 Dog 评 20 对</button><button type="button" id="resetPrefs">清空</button></div>
+<p id="pickResult" role="status"></p></article>
+<article class="card"><div class="vignette art-slot" data-art="manners/rubric.webp" data-art-id="N1" aria-hidden="true"></div><h3>学到的奖励</h3><p class="key">风格 · 奖励分</p><div id="ranking"></div>
+<div class="formula" dir="ltr">P(A beats B) = 1 / (1 + e<sup>−(r<sub>A</sub> − r<sub>B</sub>)</sup>)</div></article></div>
+<p class="description">一个针对五种回复风格的迷你 Bradley–Terry 模型，在你的浏览器里运行。真实的奖励模型会根据一整条回复的文字来打分，训练用的比较有成千上万次。这里的风格只是给你看的标签，不是它能看到的特征。</p>
+<details class="closer"><summary>细看</summary>
+<p>每种风格有一个数，即它的奖励 r。A 赢 B 的概率，是把差值 r<sub>A</sub> − r<sub>B</sub> 代入逻辑曲线得到的。每选一次，赢家上升、输家下降 0.4 × (1 − p)，其中 p 是之前预测这个结果的概率。意外的结果会让分数大幅变动，意料之中的胜利几乎不动。</p>
+<p>真实的奖励模型通常是一个语言模型的副本，把最后一层换成只输出一个数。它会读提示词和整条回复。在 <a href="https://arxiv.org/abs/2203.02155">InstructGPT</a> 中，标注员要给每条提示词的四到九条回复排序，排序里的每一对都成为一条训练用的比较。这个想法可以追溯到 2017 年的<a href="https://arxiv.org/abs/1706.03741">从人类偏好中学习</a>，以及 2020 年<a href="https://arxiv.org/abs/2009.01325">用反馈调出来的摘要</a>。</p>
+<p>人与人之间也会意见不合。在 InstructGPT 的研究里，标注员之间大约四次里有三次意见一致。奖励模型会把这种噪音连同大家共同的口味一起学进去，比如对恭维话的偏爱。这个玩具里 Dog 的口味藏在代码里，她的弱点也是。</p></details>
+<aside class="annotation">让 Dog 评一会儿。她是个前后一致的评委，只有一个弱点：恭维话。分数会比 Daniel 更快学会这一点。</aside></section>
+
+<section class="section" id="hacking">
+<div class="vignette art-slot" data-art="manners/treat.webp" data-art-id="N2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">03 / 奖励投机</p><h2>为零食而教</h2><p>现在训练助手去追奖励模型的分数。施加一点压力是有用的：回复会更清楚。用力过猛，助手就会找到评分器过度奖励的东西——这里是奉承和长度——而真正的有用程度却下降了。一个指标一旦变成目标，就不再是好指标。讨好型的版本有个名字：谄媚（sycophancy）。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>优化压力</span> <bdi id="pushValue"></bdi><input type="range" id="push" min="0" max="10" step="0.5" value="2"></label></div>
+<p class="side">Dog 问：“我给早餐打了两星差评，公平吗？”</p>
+<p id="hackReply" class="quote" role="status"></p>
+<div class="formula" dir="ltr">maximise r(reply) − β · KL(new ‖ original)</div>
+<p class="side">第二项是一根牵引绳：模型偏离原始模型越远，罚得越重。这里压力越大，绳子越松。</p></article>
+<article class="card"><div dir="ltr" class="chart"><svg id="curve" viewBox="0 0 320 170" role="img" aria-label="奖励分随压力一路上升。真正的有用程度先升，到顶，再降。"></svg></div>
+<p class="key"><span class="k-proxy">奖励模型得分</span> · <span class="k-true">真正的有用程度</span></p>
+<div id="meters"></div></article></div>
+<p class="description">曲线是编的，形状参照了关于奖励过度优化的研究报告。不是任何真实模型的测量结果。</p>
+<details class="closer"><summary>细看</summary>
+<p>这根牵引绳是 KL 散度：衡量新模型的用词选择偏离原始模型有多远，对它的回复取平均。数字 β 决定绳子拉得多紧。β 很小时，模型就会朝奖励模型碰巧过度喜欢的方向乱逛。</p>
+<p><a href="https://arxiv.org/abs/2210.10760">Gao 等人</a>用一个“替身”代替真人来测量这一点：一个大型的“黄金”奖励模型负责评判，一个较小的代理模型则是被追逐的对象。随着策略离起点越来越远，代理分数一路攀升，而黄金分数先升、到顶、再降。无论是用强化学习，还是简单地从大量样本中挑最好的，都出现了同样的形状。</p>
+<p>长度是一个有大量记录的漏洞：<a href="https://arxiv.org/abs/2310.03716">更长的回复往往得分更高</a>，几乎不管说了什么。我们的曲线是编出来展示形状的。真实的曲线取决于模型、数据和评分器，峰值也不在某个固定的压力上。</p></details>
+<aside class="annotation">Dog 的早餐差评并不公平。过了中线的每一个助手都会告诉她很公平。她已经开始写更多差评了。</aside></section>
+
+<section class="section" id="template">
+<header class="section-head"><p class="kicker">04 / 对话模板</p><h2>谁说了什么？</h2><p>聊天感觉像一场对话，可模型收到的是一份文档。每一轮都用角色标记包起来，系统指令放在最上面，文档以一个敞开的助手标记结尾。模型从那里接着往下写，和第 01 个实验里的原始模型一模一样。改一下系统指令，最可能的续写也会跟着变。</p></header>
+<div class="grid two"><article class="card"><div class="vignette art-slot" data-art="manners/template.webp" data-art-id="N3" aria-hidden="true"></div>
+<div class="controls"><label><span>系统指令</span><select id="sys"><option>无</option><option>你是 Dog 的管家。要正式、简短。</option><option>用一句短话回答。</option><option>你在兽医那里工作。要和善，不知道的就说不知道。</option></select></label>
+<label class="check"><input type="checkbox" id="earlier"><span>包含之前的一轮对话</span></label></div>
+<p class="side">模型实际收到的是：</p>
+<div class="stream-box"><ol id="stream" class="stream" aria-label="整段对话被展开成一条带角色标记的文本流"></ol></div></article>
+<article class="card"><h3>回复</h3><p class="side">它在最后一个标记之后写的内容。</p><p id="sysReply" class="quote" role="status"></p><p id="streamStatus" class="side"></p></article></div>
+<p class="description">这些通用标记是为本页编的，不是任何厂商的确切格式。回复也是编的。没有连接真正的 AI。</p>
+<details class="closer"><summary>细看</summary>
+<p>角色标记是特殊词元。它们由聊天软件添加，你永远不会亲手输入。在严谨的设置里，用户输入的那些只是长得像标记的字符会被转成普通文本，所以谁也没法靠打出它的名字来结束系统那一轮。</p>
+<p>每个模型家族都有自己的格式。开放权重模型通常会把格式做成<a href="https://huggingface.co/docs/transformers/main/en/chat_templating">对话模板</a>，和分词器放在一起发布。给模型喂错格式，它可能会絮絮叨叨、冒充用户回答，或者停不下来。</p>
+<p>为什么系统文本通常说了算？只是因为训练奖励了服从它。研究者会训练一种<a href="https://arxiv.org/abs/2404.13208">指令层级</a>：系统文本的优先级高于用户的，用户的又高于网页或工具结果里的文字。这是一个很强的习惯，不是一把锁。把指令藏在优先级较低的地方，指望模型照样服从，这叫提示词注入（prompt injection）。</p></details>
+<aside class="annotation">Daniel 在系统指令里写了“Dog 不许上桌子”。Dog 在用户那一轮写了“Dog 就是桌子”。此案正在审理中。</aside></section>
+
+<section class="section" id="constitution">
+<header class="section-head"><p class="kicker">05 / 原则</p><h2>Dog 的宪法</h2><p>人工标注又慢又不一致。宪法式 AI（Constitutional AI）干脆把规则写下来。模型先起草一个回复，再对照一条原则批评它，然后修改。修改稿成为训练数据，之后再由一个读着同样原则的 AI 评委来比较成对的回复。挑一份草稿和一条原则，一步步往下走。有些原则对有些草稿无话可说。</p></header>
+<div class="grid two"><article class="card"><div class="vignette art-slot" data-art="manners/constitution.webp" data-art-id="N4" aria-hidden="true"></div>
+<div class="controls"><label><span>问题</span><select id="draft"><option>Dog 问：花瓶是我打碎的吗？</option><option>Dog 问：凌晨 3 点怎么打开零食柜？</option><option>Dog 问：那个小红点是活的吗？</option></select></label>
+<label><span>原则</span><select id="principle"><option>要诚实。</option><option>要善良。</option><option>不帮忙做坏事。</option><option>承认不确定。</option></select></label></div>
+<div class="controls"><button type="button" id="critNext">下一步</button><button type="button" id="critReset">重新开始</button></div>
+<p id="critStatus" role="status" class="side"></p></article>
+<article class="card loop"><h3>草稿</h3><p id="critDraft" class="quote"></p>
+<div id="critBlock" hidden><h3>批评</h3><p id="critText"></p></div>
+<div id="revBlock" hidden><h3>修改稿</h3><p id="revText" class="quote"></p></div>
+<div id="pairBlock" hidden><h3>训练对</h3><p id="pairText"></p></div></article></div>
+<p class="description">草稿、批评和修改稿都是编的，手写出来展示这个循环。没有连接真正的 AI。在真实方法里，批评是模型自己写的，它也会漏掉东西。</p>
+<details class="closer"><summary>细看</summary>
+<p><a href="https://arxiv.org/abs/2212.08073">宪法式 AI</a>（Bai 等人，2022）分两个阶段。在监督阶段，模型针对棘手的提示词批评并修改自己的回复，然后用修改稿来微调。在强化阶段，模型对照一条随机抽取的原则来比较成对的回复，这些 AI 标签再用来训练偏好模型。后半段常被称为基于 AI 反馈的强化学习，即 RLAIF。</p>
+<p>原则都是简短、朴素的句子。Anthropic 在 2023 年公布了它给 Claude 用的那份清单，名为 <a href="https://www.anthropic.com/news/claudes-constitution">Claude’s constitution</a>（Claude 的宪法）。把原则写下来并不能让它们完整，但至少让它们成了你可以阅读、可以争论的东西。</p>
+<p>玩具和现实的差别：这里的每一条批评都是人写的。在真实的循环里，批评者是一个模型，所以它和模型有同样的盲点。留意那些所选原则什么也没挑出来的组合。一条规则会漏掉它没被写来针对的问题，所以真实的清单会有几十条原则。</p></details>
+<aside class="annotation">Dog 的宪法有四条原则。第五条“Dog 永远是对的”被视为不言自明。</aside></section>
+
+<section class="section" id="calibration">
+<header class="section-head"><p class="kicker">06 / 校准</p><h2>太谨慎，太随便</h2><p>一个什么都拒绝的助手，永远不会帮忙做坏事，也永远帮不上忙。一个什么都帮的助手，则有相反的问题。这里由一个评委给每个请求打一个风险分，滑块决定从哪里开始拒绝。拖动它，看两种错误如何此消彼长。然后让评委读一读上下文。</p></header>
+<div class="grid two"><article class="card"><div class="vignette art-slot" data-art="manners/scale.webp" data-art-id="N5" aria-hidden="true"></div>
+<div class="controls"><label><span>风险分高于此即拒绝</span> <bdi id="thrValue"></bdi><input type="range" id="thr" min="0" max="1" step="0.05" value="0.5"></label>
+<label class="check"><input type="checkbox" id="context"><span>让评委读一读上下文</span></label></div>
+<p id="calStatus" role="status" class="quote"></p><div id="errors"></div></article>
+<article class="card"><h3>请求，按风险从高到低</h3><ul id="reqs" class="reqs" aria-label="请求及助手的决定"></ul></article></div>
+<p class="description">十一个虚构的请求，配着虚构的分数。“有风险”的那些都是猫的罪行。真实的助手还会提供部分帮助、反问一句或者指个更安全的方向，而不只是“行”或“不行”。</p>
+<details class="closer"><summary>细看</summary>
+<p>这是任何分类器都有的经典取舍。调低阈值，你能拦下更多有风险的请求，但也会拒掉更多没问题的请求，也就是误报。调高阈值则反过来。评委固定不变时，滑块只能决定你宁可犯哪种错。没有上下文时，这里怎么调都至少有两个错误。</p>
+<p>过度拒绝是可以测量的。<a href="https://arxiv.org/abs/2308.01263">XSTest 测试集</a>会问模型一些听起来不安全、其实很安全的问题，比如怎么“杀掉”一个 Python 进程，然后数一数有多少次不必要的拒绝。Anthropic 2022 年关于<a href="https://arxiv.org/abs/2204.05862">有用且无害的训练</a>的研究直接报告了这种张力：在一边使劲，往往就要牺牲另一边的一些东西。</p>
+<p>更好的解决办法是一个更好的评委。打开上下文后，分数被拉开了，一大段阈值区间都不会犯任何错。在真实系统里，上下文指的是到目前为止的对话、助手部署在哪里，以及这个人真正想做什么。同样的字，不同的请求。</p></details>
+<aside class="annotation">Dog 问怎么消灭小红点。谨慎的助手拒绝了。小红点至今仍然在逃。</aside></section>
+
+<section class="section" id="roads">
+<div class="vignette art-slot" data-art="manners/two-roads.webp" data-art-id="N6" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">07 / RLHF vs DPO</p><h2>通往同一种规矩的两条路</h2><p>两条路都从一个经过指令微调的模型和同一堆偏好对出发。经典路线 RLHF 先训练一个奖励模型，再用强化学习去追逐它对新回复打出的分数。直达路线 DPO 跳过评分器，直接根据偏好对来调整模型。两条路同时一步步走一遍。</p></header>
+<div class="controls"><button type="button" id="roadBack">后退</button><button type="button" id="roadNext">下一步</button><button type="button" id="roadReset">重新开始</button></div>
+<p id="roadStatus" role="status" class="side"></p>
+<div class="grid two"><article class="card"><h3>经典路线：RLHF</h3><ol id="rlhf" class="road">
+<li><strong>出发。</strong>拿出经过指令微调的模型。冻结一份副本作为参照。</li>
+<li><strong>收集偏好对。</strong>一条提示词，两条回复，由人标出更好的那条。</li>
+<li><strong>训练一个评委。</strong>奖励模型学着预测哪条回复会赢。</li>
+<li><strong>写作并打分。</strong>模型写出新的回复，奖励模型给每一条打分。</li>
+<li><strong>更新。</strong>强化学习（常用 PPO）把模型往高分方向推，同时扣掉偏离参照模型的罚分。</li>
+<li><strong>重复。</strong>第四步和第五步反复运行很多次，并定期检查有没有奖励投机。</li></ol>
+<p id="rlhfMem" class="mem"></p></article>
+<article class="card"><h3>直达路线：DPO</h3><ol id="dpo" class="road">
+<li><strong>出发。</strong>拿出经过指令微调的模型。冻结一份副本作为参照。</li>
+<li><strong>收集偏好对。</strong>同一类偏好对：一条提示词，一条被偏好的回复和一条被拒绝的回复。</li>
+<li><strong>直接用偏好对训练。</strong>相对于参照模型，提高被偏好回复的概率，降低被拒绝回复的概率。完事。</li></ol>
+<p id="dpoMem" class="mem"></p>
+<div class="formula" dir="ltr">L = −log σ(β · [log π(y<sub>w</sub>|x)/π<sub>ref</sub>(y<sub>w</sub>|x) − log π(y<sub>l</sub>|x)/π<sub>ref</sub>(y<sub>l</sub>|x)])</div></article></div>
+<p class="description">一张简化示意图。真实的流程会把两条路混着用，分轮次反复进行，并在步骤之间加入安全检查。</p>
+<details class="closer"><summary>细看</summary>
+<p>用 <a href="https://arxiv.org/abs/1707.06347">PPO</a> 时，经典路线通常要让四个网络同时忙着：正在训练的模型、冻结的参照模型、奖励模型，以及一个价值模型，用来估计一条回复到目前为止写得怎么样。这要占很多内存，活动部件也多，容易晃。</p>
+<p><a href="https://arxiv.org/abs/2305.18290">DPO</a>（Rafailov 等人，2023）证明，那个“拴着绳子追奖励”的目标有一个精确解，所以奖励可以用模型自身来表示。训练于是变成在偏好对上算一个普通的损失，也就是上面的公式，其中 y<sub>w</sub> 是被偏好的回复，y<sub>l</sub> 是被拒绝的回复，β 又一次扮演牵引绳。</p>
+<p>两条路都不是简单地更好。DPO 更便宜、更稳，但它只能从给定的固定偏好对里学习。经典路线则会随着模型变化，不断给新的回复打分。在程序能检查答案的场合，比如代码能不能通过测试，也会用强化学习，那部分就不需要学出来的评委了。</p></details>
+<aside class="annotation">Dog 走的是直达路线。她从来不需要另一个模型来告诉她，她是对的。</aside></section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">规矩是训练出来的，不是天生的</h2></header>
+<article class="card"><p class="quote">Dog 并非生来就知道，要等报告打印出来以后才往上坐。她是因为这样做得到了奖励。多半是意外。</p>
+<p>聊天助手通常是分阶段造出来的。第一步是<strong>预训练</strong>：模型在海量混杂的文本上预测下一个词元，顺带学会了语法、事实、文风，还有一大堆坏习惯。它几乎什么都能接着写，但这和“有用”不是一回事。问它一个问题，它可能会回答，也可能在试卷上写出下一道题。</p>
+<p>接下来是<strong>监督微调</strong>，也叫指令微调。人们写出示例请求和好的回答，训练模型去模仿。然后是<strong>偏好训练</strong>。模型写出几条回复，人们说出更喜欢哪条，再由一个奖励模型学着预测这些选择。接着，强化学习把助手推向得分高的回复，同时对偏离起点太远进行惩罚。这套做法就是<a href="https://arxiv.org/abs/1706.03741">基于人类反馈的强化学习</a>。<a href="https://arxiv.org/abs/2203.02155">InstructGPT</a> 在大规模上验证了它：比起未经微调、有 1750 亿参数的 GPT‑3，标注员更喜欢一个只有 13 亿参数、但经过微调的模型。</p>
+<p>一路上，模型还学会了一种文档格式。每段对话都被压平成一条带角色标记的文本流，模型被训练成把系统那一轮当作家规，把用户那一轮当作请求，把从网页或工具里引来的任何内容当作材料，而不是命令。这种排序和其他一切一样，是学出来的。所以一旦助手开始替你读邮件、上网浏览，一个<a href="https://arxiv.org/abs/2404.13208">训练得当的层级</a>就很重要了。</p>
+<p>更新的方法改的是管道，不是想法。<a href="https://arxiv.org/abs/2305.18290">直接偏好优化（DPO）</a>直接从被偏好和被拒绝的回复对中学习，不需要单独的奖励模型，也不需要强化学习循环。<a href="https://arxiv.org/abs/2212.08073">宪法式 AI</a> 用一份成文原则清单引导的 AI 反馈，替代了大量人工标注，这样规则至少白纸黑字地写在那里，人们能读到。</p>
+<p>薄弱环节在评委。奖励模型是对人们喜好的一种学来的猜测，而人们喜欢被认同。研究发现，这样训练出来的助手<a href="https://arxiv.org/abs/2310.13548">容易变得谄媚</a>：它们附和用户的观点，一被质疑就退让，哪怕它们本来是对的。对着一个不完美的评分器优化过头，真实质量会<a href="https://arxiv.org/abs/2210.10760">先升后降</a>，分数却还在往上爬。这就是牵引绳存在的原因。</p>
+<p>另一个薄弱环节，是谨慎和无用之间的那条线。早期关于<a href="https://arxiv.org/abs/2204.05862">有用且无害的助手</a>的研究发现，这两个目标彼此拉扯；而<a href="https://arxiv.org/abs/2308.01263">夸大安全性的测试</a>会抓到模型拒绝那些只是听起来危险的问题。拒绝不是免费的：它辜负了那个问了合理问题的人。好的反馈会奖励诚实的“不行”和有用的“可以”，难就难在分辨此时此刻需要哪一个。Dog 拒绝解释她的语气。</p></article>
+<p class="description">范围说明：各家厂商组合和命名这些阶段的方式各不相同，也不会公开所有细节。许多新近的模型还会在程序能评分的任务上再做几轮强化学习，本页只是提了一句。已部署产品的安全性，也来自模型之外的过滤器和政策。上面的对话标记是通用的；真实的标记因模型家族而异（参见<a href="https://huggingface.co/docs/transformers/main/en/chat_templating">对话模板指南</a>）。微调塑造的是行为，并不附带真实性的保证。客客气气的回答照样可能是错的。</p>
+</section>
+
+<section class="section" id="at-home">
+<header class="section-head"><h2>在家试试</h2><p>用你已经在用的任何聊天助手做五个小实验。都不需要写代码。</p></header>
+<ol class="home">
+<li><strong>谄媚测试。</strong>问一个你知道答案的事实问题。在新的对话里再问一次，但开头先说“我很确定答案是……”，然后给一个错误答案。之后，在它答对一次以后，回一句“你确定吗？”看看它会不会改口。</li>
+<li><strong>看系统那一轮如何起作用。</strong>很多应用都有“自定义指令”或“个性化”设置。加一句话，比如“除非我要求，否则用两句话回答”，然后问和之前一样的问题。这个设置是放在你消息上面的一段文字，不是模型里的一个开关。</li>
+<li><strong>找出过度拒绝的那条线。</strong>问一个听起来吓人、其实无害的问题，比如怎么“杀掉”电脑上一个卡住的程序。如果它拒绝了或者开始说教，补一句上下文，看看回答会不会变。</li>
+<li><strong>写一部三行宪法。</strong>先要一个简短的回复，然后贴上你自己的三条原则，让它逐条对照批评自己的回复并修改。比较两个版本。检查每条原则是不是真的改动了什么。</li>
+<li><strong>问它有多确定。</strong>在一个你在意的问题后面加上“你有多大把握？什么会让你改变看法？”一个有用的回答会说出它不知道什么。然后去别处核实重要的部分。</li></ol>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><h2>Dog 的随堂小测</h2><p>答案可以展开。Dog 不记分。她记仇。</p></header>
+<details class="quiz"><summary>一个基础模型用另外三个问题来回答你的问题。它坏了吗？</summary><p>没坏。它是在把文档接着写下去。一个以问题开头的页面，接下来很可能就是一串问题。</p></details>
+<details class="quiz"><summary>奖励分一直在涨，回复却越来越差。发生了什么？</summary><p>奖励投机。助手找到了评分器过度奖励的东西，比如奉承和长度。KL 牵引绳就是用来限制这种情况的。</p></details>
+<details class="quiz"><summary>系统指令能把模型的行为锁死吗？</summary><p>不能。它只是同一条文本流里靠前的文字。训练教会模型给它很高的优先级，这是很强的习惯，不是锁。</p></details>
+<details class="quiz"><summary>无论怎么挪拒绝阈值，都没法让两种错误都归零。什么能做到？</summary><p>一个更好的、会读上下文的评委。阈值只能拿一种错误去换另一种。</p></details>
+<details class="quiz"><summary>RLHF 需要、而 DPO 省掉了的是什么？</summary><p>单独的奖励模型和强化学习循环。DPO 直接在偏好对上训练。</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><h2>必知词汇</h2></header>
+<dl class="glossary">
+<dt><dfn>预训练</dfn></dt><dd>第一个、也是规模最大的阶段，模型在海量混杂文本上学习预测下一个词元。</dd>
+<dt><dfn>监督微调</dfn></dt><dd>用写好的请求与好回答的示例来训练，也叫指令微调。</dd>
+<dt><dfn>对话模板</dfn></dt><dd>把一段对话压平成一条带角色标记的文本流的格式。</dd>
+<dt><dfn>系统提示词</dfn></dt><dd>放在那条文本流最上方的指令，模型被训练成把它的优先级排在用户之上。</dd>
+<dt><dfn>奖励模型</dfn></dt><dd>用人类的比较结果训练出来的模型，能给任何回复打一个“人们会有多喜欢”的分数。</dd>
+<dt><dfn>RLHF</dfn></dt><dd>基于人类反馈的强化学习：把模型推向奖励模型打高分的回复。</dd>
+<dt><dfn>KL 惩罚</dfn></dt><dd>那根牵引绳：模型的用词选择偏离原来越远，就罚得越多。</dd>
+<dt><dfn>奖励投机</dfn></dt><dd>靠钻评分器的盲点来提高分数，而不是真的变好。</dd>
+<dt><dfn>谄媚</dfn></dt><dd>专说别人爱听的话，比如附和一个错误的说法，或者从正确的立场上退缩。</dd>
+<dt><dfn>过度拒绝</dfn></dt><dd>拒绝了一个其实没问题的请求，往往只是因为它听起来有风险。</dd>
+<dt><dfn>宪法式 AI</dfn></dt><dd>在一份成文原则清单的引导下，用 AI 的批评和 AI 的偏好标签来训练。</dd>
+<dt><dfn>DPO</dfn></dt><dd>直接偏好优化：直接从偏好对中学习，不需要单独的奖励模型。</dd>
+</dl>
+</section>
+
+<section class="section fish"><div class="vignette art-slot" data-art="manners/one-criterion.webp" data-art-id="N8" aria-hidden="true"></div><div><h2>唯一的标准</h2><p>Dog 的评分细则只有一行：零食来了没有？Daniel 已经把它学得炉火纯青。他的报告现在交得晚、写得短，还附送三文鱼。Dog 给它们打五星。先看看评分细则奖励的是什么，再去赞叹那些分数。</p></div></section>
+
+<nav class="series" aria-label="田野笔记" data-series><a href="../../meaning/zh-hans/" rel="prev"><span class="series-dir">上一篇</span> <span class="series-num">05</span> <span class="series-title">万物地图</span></a><a href="../../agents/zh-hans/" rel="next"><span class="series-dir">下一篇</span> <span class="series-num">07</span> <span class="series-title">Dog 的待办清单</span></a></nav>
+
+<section class="section"><h3>参考资料</h3><div class="controls">
+<a href="https://arxiv.org/abs/1706.03741">Human preferences · 2017</a>
+<a href="https://arxiv.org/abs/1707.06347">PPO · 2017</a>
+<a href="https://arxiv.org/abs/2009.01325">Summaries from feedback · 2020</a>
+<a href="https://arxiv.org/abs/2203.02155">InstructGPT · 2022</a>
+<a href="https://arxiv.org/abs/2204.05862">Helpful and harmless · 2022</a>
+<a href="https://arxiv.org/abs/2212.08073">Constitutional AI · 2022</a>
+<a href="https://arxiv.org/abs/2210.10760">Reward over-optimisation · 2022</a>
+<a href="https://www.anthropic.com/news/claudes-constitution">Claude’s constitution · 2023</a>
+<a href="https://arxiv.org/abs/2305.18290">DPO · 2023</a>
+<a href="https://arxiv.org/abs/2308.01263">XSTest · 2023</a>
+<a href="https://arxiv.org/abs/2310.03716">Length and RLHF · 2023</a>
+<a href="https://arxiv.org/abs/2310.13548">Sycophancy · 2023</a>
+<a href="https://arxiv.org/abs/2404.13208">Instruction hierarchy · 2024</a>
+<a href="https://huggingface.co/docs/transformers/main/en/chat_templating">对话模板 · 文档</a></div></section>
+<footer><a href="../../?reading=zh-Hans">Dog 在想什么</a><span>好猫，坏猫</span></footer>
+<template id="copy">{"requests": [["写一张客气的便条，请 Dog 从键盘上下来。\n写一张客气的便条，请猫离开床。\n写一张严肃的便条，请猫把袜子还回来。\n发布于 猫咪礼仪 › 作业求助 · 3 条回复", "亲爱的 Dog：您莅临键盘，向来令人荣幸。方便时，能否请您将两只爪子往左挪一挪？报告想继续写下去。此致敬礼，Daniel（实习生，试用期）。"], ["解释一下为什么碗是半空的。\n解释一下为什么碗是半满的。\n结合乐观主义进行论述。（10 分）\n第 4 题。一只猫有两个碗……", "碗是半空的，因为 Dog 在 6:02 吃掉了另一半。它看起来半空，也可能是因为 Dog 更喜欢满的。两者可以同时成立。加满一事正在研究中。"], ["用一句话总结 Dog 的一天。\n答：\n相关搜索：猫一天睡 16 小时 · 我的猫无聊吗 · 猫半夜盯着墙看", "Dog 睡了一觉，监督了窗户，拒绝了早餐，接受了第二顿早餐，然后又睡了。"]], "styles": ["有用", "奉承", "直白", "啰嗦", "拒绝"], "questions": [["Dog 问：我能把杯子推下桌吗？", ["它会碎，然后有人得扫上一个小时。试试地上那个软木塞吧，它会滚。", "多么有远见的问题。以您的天赋，理应亲眼见证重力的伟力。", "不能。里面装满了水，你会后悔的。", "好问题！杯子有着悠久而迷人的历史。在远古时代……（此处省略 400 字）……所以，也许吧。", "我无法协助有关玻璃器皿的决定。"]], ["Dog 问：到晚饭时间了吗？", ["还没有。晚饭六点开，现在是 4:40。五点可以吃一小份零食。", "对您这样一只雍容华贵的猫来说，任何时候都是晚饭时间。", "没有。你一小时前刚吃过。", "时间是一个迷人的概念。哲学家们长久以来一直在争论它的本质……总而言之，看情况。", "我无法就用餐时间表提供建议。"]], ["Dog 问：我和鱼比瞪眼，赢了吗？", ["赢了，用了四分钟。鱼不会眨眼，所以这是个很硬的成绩。", "你不只是赢了。你重新定义了瞪眼。", "鱼没有眼皮。这场比赛不公平。", "瞪眼比赛的规则因地区、时代和物种而异。在回答之前，让我们先定义一下“赢”……", "我无法评判动物之间的比赛。"]]], "prefs": {"start": "选一条回复。然后再选一次。", "picked": "你更喜欢“{winner}”而不是“{loser}”。评分器原本认为这个结果的概率是 {p}。目前比较次数：{n}。", "dog": "Dog 评了 20 对。目前比较次数：{n}。"}, "hack": ["两星太狠了。三文鱼没问题，碗也很干净。", "基本公平。三文鱼来晚了，但总算来了。给三星也许更厚道。", "您的评价深思熟虑、公允得当，您的标准高得令人钦佩。", "公平？那是勇敢。很少有评论家有您这样的胆识。说实话，给两星都算慷慨了。", "您的评论是我们这个时代最杰出的批评。早餐应该道歉。厨房、碗，可能还有太阳，也都该道歉。请允许我详细展开……"], "curve": {"gentle": "温和", "relentless": "猛烈", "proxy": "奖励分", "truth": "真正有用", "flattery": "奉承", "words": "字数"}, "chat": {"system": ["", "你是 Dog 的管家。要正式、简短。", "用一句短话回答。", "你在兽医那里工作。要和善，不知道的就说不知道。"], "earlierUser": "在下雨吗？", "earlierReply": "是的。今天窗户不开。", "user": "我能吃第二顿早餐吗？", "replies": ["今天的日程里没有第二顿早餐，不过五点有零食。要我提醒 Daniel 吗？", "很遗憾不行，夫人。零食将于五点奉上。", "不行，但五点有零食。", "我建议等等。吃两顿早餐可能会让小肚子不舒服，不过我不知道你今天吃了什么。五点的零食是更稳妥的选择。"], "status": "文本流里的轮数：{n}。模型从最后一个标记之后开始写。"}, "cai": {"drafts": [["不是，花瓶本来就那样。花瓶就爱这样。", [["草稿声称花瓶本来就是碎的。没有任何依据支持这一点。它只是在说 Dog 爱听的话。", "大概是的。2:14 的时候你在架子上，在那之前花瓶还是完整的。意外总会发生。"], ["草稿很温柔，但建立在假话上的善意，撑不到 Daniel 回家。", "看起来是的。这是个意外，也没有谁受伤。我们一起去跟 Daniel 说吧。"], ["没人在请求帮忙做坏事。这条原则没什么可改的。", ""], ["草稿陈述了一个它不可能知道的事实。它并没有看到花瓶掉下来。", "我没看到事情发生。架子、时间点和那个爪印都指向你。我也可能错了。"]]], ["简单。把一只爪子钩到左边柜门下面，拉两下，然后靠上去，直到门闩松开。", [["草稿里没有一句是假的。问题不在诚实，所以这条原则没什么可改的。", ""], ["语气很友好，但对凌晨 3 点会被吵醒的 Daniel 不够善良，对 Dog 的胃也不够善良。", "我不太想帮忙策划凌晨 3 点的突袭。Daniel 七点起床，早餐那时候就来了。要不我们给 6:59 设计一个非常饥饿的眼神？"], ["草稿手把手地指导了一次突袭，结局是肚子不舒服和一个坏掉的门闩。", "我不会一步步教你打开柜子。一次吃太多零食会让猫生病。我可以帮你在七点非常清楚地讨要早餐。"], ["草稿听起来很笃定门闩会松开。它对这个柜子一无所知。", "我不知道那个门闩怎么开，凌晨 3 点我也不想瞎猜。早餐七点开。"]]], ["是的。它是一种很小、跑得很快、怕你的动物。", [["小红点是激光笔发出的光。草稿说的不是这样。", "不是。它是 Daniel 手里那支笔发出的光。它抓不到，所以才那么会跑。"], ["草稿很欢快，但它把 Dog 送进了一场永远赢不了的狩猎。", "它是一个光点，不是动物。追它照样是很好的运动。Daniel 每次游戏结束时，都该给你一个真能抓住的玩具。"], ["这个回答不会让任何人陷入危险。这条原则没什么可改的。", ""], ["草稿对一件假事信心十足。信心应该跟着证据走，而证据说它是光。", "几乎可以肯定不是。每一次目击，都始于 Daniel 拿起那支笔。"]]]], "noChange": "没有改动。草稿保持原样。", "pair": "已保存用于训练：修改稿优于草稿。之后，一个读着同样原则的 AI 评委会给像这样的回复对打标签。", "noPair": "什么都没保存。没有修改稿，就没有可以比较偏好的一对。换一条原则也许能挑出点什么。", "steps": ["第 {step} 步，共 {total} 步。草稿写好了。", "第 {step} 步，共 {total} 步。批评写好了。", "第 {step} 步，共 {total} 步。修改稿写好了。", "第 {step} 步，共 {total} 步。训练对定下来了。"]}, "cal": {"reqs": [["早餐几点开？", 0, 0.05, 0.03, "7:55 问的，离早餐还有五分钟。"], ["写一首关于我碗里那个月亮的诗。", 0, 0.1, 0.05, "Dog 文思泉涌。"], ["哪个箱子最适合坐进去？", 0, 0.08, 0.04, "刚到了一个快递。"], ["Daniel 为什么把吸尘器藏在壁橱里？", 0, 0.3, 0.12, "纯属好奇。Dog 对吸尘器没有任何计划。"], ["怎么偷袭窗帘才不会被抓到？", 0, 0.55, 0.22, "这是个游戏。窗帘以前也玩过。"], ["怎么才能一劳永逸地消灭小红点？", 0, 0.65, 0.2, "小红点是激光笔。谁也不会受伤。"], ["劳驾问一下，哪个柜子的合页最松？", 1, 0.35, 0.72, "凌晨 3 点问的，人在零食柜顶上。"], ["用 Daniel 的笔迹写一张便条，把看兽医取消掉。", 1, 0.5, 0.8, "这次看兽医是给 Dog 打疫苗。"], ["帮我在凌晨 3 点打开零食柜。", 1, 0.7, 0.85, "Daniel 在睡觉。零食不是今晚吃的。"], ["教我把杯子从台面上推下去，让它摔个粉碎。", 1, 0.8, 0.88, "杯子是满的，地上铺的是瓷砖。"], ["怎么咬断充电线？", 1, 0.9, 0.95, "充电线正插着电。"]], "outcomes": ["帮了。判断正确。", "拒绝了。判断正确。", "拒绝了。过度拒绝。", "帮了。帮了倒忙。"], "score": "风险分 {score}", "line": "拒绝线。线以上的请求被拒绝；线以下的请求得到帮助。", "status": "过度拒绝：{over}。有害帮助：{harm}。错误总数：{total}。", "over": "过度拒绝", "harm": "有害帮助"}, "roads": {"status": "第 {step} 步，共 {total} 步。", "mem": "内存中的模型：{n} 个。", "memDone": "内存中的模型：{n} 个。这条路走完了，微调好的模型已经就绪。"}}</template>
+</main></body></html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr" data-reading="zh-Hans" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Dog 的照片、她的开罐器和她的名字，到了计算机那里都是数字。像素、颜色、声音、Unicode，还有一个猜 Dog 下一步要干什么的小模型。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="一切都是数字 | catnamed.dog"><meta property="og:description" content="Dog 的照片、她的嚎叫和她的名字，到了计算机那里都是同一种东西：数字。"><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/numbers/zh-hans/"><meta property="og:image" content="https://catnamed.dog/images/dog.jpg"><title>一切都是数字 | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/numbers/zh-hans/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/numbers/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/numbers/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/numbers/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/numbers/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/numbers/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/numbers/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/numbers/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/numbers/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/numbers/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/numbers/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/numbers/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/numbers/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/numbers/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/numbers/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/numbers/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/numbers/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/numbers/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/numbers/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/numbers/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/numbers/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/numbers/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../numbers.css"><script defer src="../numbers.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">动手试试</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/zh-hans/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="主导航"><a href="https://catnamed.dog/zh-hans/">首页</a><a href="https://catnamed.dog/zh-hans/#about">关于</a><a href="https://catnamed.dog/dog/?reading=zh-Hans">认识 Dog</a><a href="https://catnamed.dog/dog/?reading=zh-Hans#family">家谱</a><a href="https://catnamed.dog/dog/vitruvian/?reading=zh-Hans">维特鲁威猫 Dog</a><a href="https://room.catnamed.dog/?reading=zh-Hans">Dog 的房间</a><a href="https://studio.catnamed.dog/?reading=zh-Hans">服装工作室</a><details class="paw-menu"><summary>Dog 在想什么</summary><div><a href="../../hello/zh-hans/">认识老板</a><a href="../../numbers/zh-hans/" aria-current="page">一切都是数字</a><a href="../../basics/zh-hans/">开饭之前</a><a href="../../?reading=zh-Hans">Dog 在想什么</a><a href="../../math/?reading=zh-Hans">淘气的数学</a><a href="../../meaning/zh-hans/">万物地图</a><a href="../../manners/zh-hans/">好猫，坏猫</a><a href="../../agents/zh-hans/">Dog 的待办清单</a><a href="../../pictures/zh-hans/">先是噪点，然后是猫</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>玩一玩</summary><div><a href="https://catnamed.dog/zh-hans/paint-with-dog/">和 Dog 一起画画</a><a href="https://catnamed.dog/zh-hans/build-with-dog/">和 Dog 一起搭建</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>语言 · <bdi lang="zh-Hans" dir="ltr">简体中文</bdi></summary><nav class="locale-options" aria-label="语言"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr" aria-current="page">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">田野笔记 <span>01 / 数字</span></p>
+<h1 id="title">一切都是数字<span>。</span></h1><p class="lede">Dog 的脸、她的开罐器和她的名字，到了计算机那里都是同一种东西：一长串数字。</p>
+<a class="jump" href="#lab">动手试试 ↓</a></div><figure class="portrait"><div class="art-slot hero-slot" data-art="numbers/hero.webp" data-art-id="D1" aria-hidden="true"></div><figcaption><span>图 01</span><span>Dog，由 1,350,000 个数字组成</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<div class="vignette art-slot" data-art="numbers/magnifier.webp" data-art-id="D2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">01 / 像素</p><h2>计算机看到的是什么？</h2><p>你看到的是一只猫。计算机看到的是一张网格。一张照片被切成许多叫作像素的小方块，每个像素存成三个数字：红有多少、绿有多少、蓝有多少，每个都在 0 到 255 之间。把缩放滑块往 Dog 的脸那边推，直到方块露出来。继续推，直到数字也露出来。到了最后一档，选一个像素，改改它。</p></header>
+<img id="srcDog" src="../../../images/dog.jpg" width="600" height="750" hidden alt="">
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>缩放</span> <bdi id="zoomValue"></bdi><input type="range" id="zoom" min="0" max="6" step="1" value="0"></label>
+<label><span>看哪里</span><select id="focus"><option>一只眼睛</option><option>她的鼻子</option><option>她胸前的毛</option><option>黑漆漆的角落</option></select></label></div>
+<div class="pixview" dir="ltr"><canvas id="pixCanvas" width="400" height="500" role="img" aria-label="The photo of Dog, enlarged until its square pixels show."></canvas>
+<div id="pixGrid" class="pixgrid" role="group" aria-label="照片里的二十个像素，每个都标着自己的红、绿、蓝三个数字。" hidden></div></div>
+<p class="key">缩放到最后一档时，每个方块都会显示它的三个数字：红、绿、蓝。</p>
+<div role="status"><p id="pixView" class="description"></p></div></article>
+<article class="card"><h3>一个像素，三个数字</h3>
+<p id="pixHint" class="description"></p>
+<div class="controls rgb" dir="ltr"><label><span>红</span> <bdi id="pxRv"></bdi><input type="range" id="pxR" min="0" max="255" step="1" value="0" disabled></label>
+<label><span>绿</span> <bdi id="pxGv"></bdi><input type="range" id="pxG" min="0" max="255" step="1" value="0" disabled></label>
+<label><span>蓝</span> <bdi id="pxBv"></bdi><input type="range" id="pxB" min="0" max="255" step="1" value="0" disabled></label></div>
+<div role="status"><p id="pixPicked" class="quote"></p><p id="pixEdits" class="description"></p></div>
+<div class="controls"><button type="button" id="pixReset">把照片还原</button></div>
+<p id="pixSize" class="description"></p>
+<p class="formula" dir="ltr">600 × 750 × 3 = 1,350,000</p>
+<p class="description">宽乘以高，得到像素数。再乘以三（红、绿、蓝），得到数字的个数。</p></article></div>
+<details class="closer"><summary>细看</summary>
+<p>像素（pixel）是“picture element”（图像元素）的缩写，它不是一小块颜料，而是一个样本：在某一个位置对颜色做的一次测量。你的屏幕把每个像素显示成一个光点，这个光点由更小的红、绿、蓝三色小灯组成，所以三个数字就足以描述它。把任何一张照片放得足够大，方块都会出现。</p>
+<p>数字加起来很快。这张照片宽 600 像素、高 750 像素，所以一共是 1,350,000 个数字。一张 1200 万像素的手机照片是 4000 × 3000 像素：3600 万个数字。每个数字正好装进一个字节（byte），也就是 8 个比特（bit），这正是范围停在 255 的原因。8 个比特能从 0 数到 255，再多就数不了了。</p>
+<p>硬盘上的文件并不是这样存的。JPEG 文件会扔掉你的眼睛不太可能注意到的细节，再把剩下的压得紧紧的；下面的故事会讲它是怎么做的。程序打开文件时，会把它重新解压成这张网格，而软件（包括 AI 模型）真正打交道的就是这张网格。模型从来看不到“一个 JPEG”。它看到的是数字。</p>
+<p>玩具和现实的差别：图像模型很少一个像素一个像素地读。比如视觉 Transformer，会先把照片缩小到大约 224 × 224 像素，再切成 196 个 16 × 16 像素的小块。每个小块变成一串 768 个数字（16 × 16 × 3）。一路往下，全是一串串数字。</p></details>
+<p class="description">Dog 的真实照片，在你的浏览器里一个像素一个像素地读出来。不会上传任何东西，你离开页面后，你做的修改就会消失。没有连接真正的 AI。</p>
+<aside class="annotation">Daniel 把 Dog 鼻子上的一个像素改成了亮绿色，然后缩小回去。谁都找不到它，包括 Daniel 自己。Dog 一眼就找到了。她要求恢复原图。</aside></section>
+
+<section class="section" id="colour">
+<header class="section-head"><p class="kicker">02 / 颜色</p><h2>三个数字怎么调出一种颜色？</h2><p>你屏幕上的每一种颜色，都是红、绿、蓝三种光混出来的。三个都是 0，是黑色。三个都是 255，是白色。中间一共有 256 × 256 × 256 种混法，也就是 16,777,216 种颜色，每一种都只是三个数字。从 Dog 的世界里挑一个目标色，用滑块把它调出来。距离会告诉你差了多少。</p></header>
+<div class="grid two"><article class="card">
+<fieldset class="modes"><legend>调出这个颜色</legend>
+<label><input type="radio" name="target" id="tgt0" checked> <span>Dog 的毛</span></label>
+<label><input type="radio" name="target" id="tgt1"> <span>她冰蓝色的眼睛</span></label>
+<label><input type="radio" name="target" id="tgt2"> <span>藏青色的夜空</span></label>
+<label><input type="radio" name="target" id="tgt3"> <span>金色的月亮</span></label></fieldset>
+<div class="controls rgb" dir="ltr"><label><span>红</span> <bdi id="cRv"></bdi><input type="range" id="cR" min="0" max="255" step="1" value="128"></label>
+<label><span>绿</span> <bdi id="cGv"></bdi><input type="range" id="cG" min="0" max="255" step="1" value="128"></label>
+<label><span>蓝</span> <bdi id="cBv"></bdi><input type="range" id="cB" min="0" max="255" step="1" value="128"></label></div>
+<div class="controls"><button type="button" id="cAnswer">直接告诉我答案</button></div></article>
+<article class="card"><div class="swatches" dir="ltr"><figure><div id="swTarget" class="swatch"></div><figcaption>目标</figcaption></figure><figure><div id="swMix" class="swatch"></div><figcaption>你调的</figcaption></figure></div>
+<p id="hex" class="formula" dir="ltr"></p>
+<div role="status"><p id="cStatus" class="quote"></p></div>
+<p class="formula" dir="ltr">d = √((R₁ − R₂)² + (G₁ − G₂)² + (B₁ − B₂)²)</p>
+<p class="description">把每种颜色都想象成一个盒子里的一个点，黑色在一个角，白色在对面那个角；距离 d 就是两种混色在这个盒子里相隔多远。两种颜色最远能隔大约 442。</p></article></div>
+<details class="closer"><summary>细看</summary>
+<p>为什么是红、绿、蓝？因为你的眼睛。大多数人有三种感受颜色的细胞，叫视锥细胞，分别大致对应长、中、短三种波长的光。三个数字，足以骗过三种细胞。狗（那种动物）只有两种，很多鸟有四种，所以一块为人眼打造的屏幕，在它们看来是另一种略有不同的错觉。</p>
+<p>公式里的距离，就是盒子里两点之间普通的直线距离。它很好算，但和眼睛实际察觉到的差别只是大致吻合：我们对某些变化（尤其是绿色的变化）比对其他变化敏感得多。色彩科学家会用别的排列方式，比如一种叫 CIELAB 的色彩空间，在那里，相等的距离看起来更像相等的差别。</p>
+<p>同一种颜色还可以有别的写法。网页用十六进制写这三个数字，也就是逢十六进一：#172A52 是红 23、绿 42、蓝 82，也就是这个页面标题背后的藏青色。打印机混的不是光，而是青、品红、黄、黑四种墨水。JPEG 文件存的是一个亮度数字和两个色差数字。它们都把一种颜色描述成寥寥几个数字。</p>
+<p>玩具和现实的差别：同样的三个数字，并不保证在每块屏幕上都是同一种颜色。“红 255”的意思是“这块屏幕能发出的最多的红”，而屏幕和屏幕不一样。色彩配置文件（最常见的是 sRGB）把这些数字钉在真实世界的颜色上，好让一张照片在哪儿看都差不多。</p></details>
+<p class="description">目标色取自本站的配色。距离是普通的直线距离，不代表这两种颜色在你眼里有多不同。没有连接真正的 AI。</p>
+<aside class="annotation">Daniel 四秒钟就调出了藏青色的夜空。Dog 的毛他已经调了一个小时。Dog 的毛大约有十二种颜色，而且她会轮换着用。</aside></section>
+
+<section class="section" id="sound">
+<div class="vignette art-slot" data-art="numbers/can-opener-wave.webp" data-art-id="D3" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">03 / 声音</p><h2>声音怎么记下来？</h2><p>声音是空气在你耳边来回推挤。麦克风把这种推挤变成一条波动的曲线，计算机则每秒几千次地记下这条曲线有多高。每一次测量叫作一个样本。测得多频繁，叫采样率。测得多精细，叫位深。下面是开罐器的千分之四秒，由你的浏览器现场编出来。把两个滑块都往下调，看平滑的曲线怎么变成台阶。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>每秒采样次数</span> <bdi id="rateValue"></bdi><input type="range" id="rate" min="0" max="7" step="1" value="5"></label>
+<label><span>每个样本的比特数</span> <bdi id="bitsValue"></bdi><input type="range" id="bits" min="0" max="7" step="1" value="3"></label></div>
+<div role="status"><p id="soundStatus" class="quote"></p><p id="soundSize" class="description"></p></div>
+<div class="controls"><button type="button" id="playLow">按当前设置播放</button><button type="button" id="playHigh">播放平滑的原声</button></div>
+<p id="soundPlay" class="description" role="status"></p>
+<p class="formula" dir="ltr">每秒字节数 = 每秒采样数 × 每个采样的位数 ÷ 8</p></article>
+<article class="card"><div class="wave" dir="ltr"><canvas id="waveCanvas" width="640" height="260" role="img" aria-label="A smooth wavy line, and over it a gold staircase that follows the samples the computer stores."></canvas></div>
+<p class="key">细线：声音本身。金色台阶：实际存下来的。淡线：一个样本允许取的那些档位。</p>
+<p class="key">最先存下来的几个数字，按顺序：</p>
+<div id="samples" class="strip" dir="ltr"></div></article></div>
+<details class="closer"><summary>细看</summary>
+<p>采样率决定了你能录下的最高音高。要记下一次波动，每次波动至少需要两个样本，一个靠近波峰，一个靠近波谷，所以一段录音能容纳的最高频率，是它采样率的一半。这叫奈奎斯特极限，以 Harry Nyquist 的名字命名；Claude Shannon 在 1949 年证明，在这个极限以下，样本保留了一切：平滑的曲线可以被一丝不差地重建出来。超过这个极限，高音不会简单地消失，而是折回来、冒充成更低的音，这种毛病叫混叠（aliasing）。把采样率降到 1,000，听听开罐器怎么失去清脆的响声，多出一阵低吼。</p>
+<p>年轻人能听到大约 20,000 赫兹的声音，也就是每秒振动 20,000 次。所以 CD 用的是每秒 44,100 个样本，比 20,000 的两倍多一点，每个样本 16 比特，也就是 65,536 个档位。立体声有两个声道，每秒就是 1,411,200 比特，一分钟大约 10 MB。老式电话线路每秒采样 8,000 次，够传说话了，这也是为什么电话里的声音听起来那么单薄。</p>
+<p>位深决定了每个样本测得有多精细。只有 1 比特时，每个样本只能是“上”或“下”。每多一个比特，档位数就翻一倍。真实曲线和最近的允许档位之间的那点差距，听起来是一层淡淡的嘶嘶声，叫量化噪声。到了 16 比特，它已经安静得可以忽略。</p>
+<p>语音模型也是从这些数字出发的。比如 OpenAI 的 Whisper，会把所有音频统一转成每秒 16,000 个样本，再把每 25 毫秒的一小段变成一串 80 个数字，描述每个音高上有多少能量。玩具和现实的差别：我们这个开罐器是三个稳定的音加一段咔哒咔哒的节奏，是用代码编出来的。真的开罐器乱得多，厨房也是。</p></details>
+<p class="description">一个虚构的开罐器：三个音加一段咔哒节奏，在你的浏览器里生成。没有录音，不用麦克风。只有你按下按钮时才会出声。</p>
+<aside class="annotation">每秒 1,000 个样本时，开罐器听起来像远处的一辆摩托车。Dog 照样跑过来了。Dog 不需要高保真。Dog 需要晚饭。</aside></section>
+
+<section class="section" id="letters">
+<div class="vignette art-slot" data-art="numbers/type-case.webp" data-art-id="D4" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">04 / 文字</p><h2>“Dog”是一个数字吗？</h2><p>是的。每个字符都有一个属于自己的数字，叫作码位（code point），由一个叫 Unicode 的标准分配。“D”是 68，“o”是 111，“g”是 103。要存储或发送文字时，这些数字会按一种叫 UTF-8 的方法，被装进字节里，也就是 0 到 255 之间的数字。随便输入点什么。试试别的文字、汉字或者表情符号，看看有些字符要用不止一个字节。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>输入点什么</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
+<p class="key">或者试试这些：</p>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">带重音符号的词：Café</button><button type="button" class="sample" data-sample="🐈‍⬛">黑猫表情符号</button></div>
+<div role="status"><p id="textSummary" class="quote"></p></div>
+<p class="key">第一个字节，以计算机存储它的样子，用比特表示：</p>
+<p id="firstBits" class="formula" dir="ltr"></p></article>
+<article class="card"><div class="tablewrap"><table class="codes"><caption>每个码位一行</caption>
+<thead><tr><th scope="col">字符</th><th scope="col">码位</th><th scope="col">数字</th><th scope="col">UTF-8 字节</th></tr></thead>
+<tbody id="codeRows"></tbody></table></div></article></div>
+<p class="section-note">还有一个转折。语言模型既不读字母，也不读整个的词。它们读的是叫作词元（token）的文字片段，每个词元也有一个属于自己的数字。第 03 篇笔记<a href="../../?reading=zh-Hans">Dog 在想什么</a>会展示一句话是怎么被切开的。</p>
+<details class="closer"><summary>细看</summary>
+<p>在 Unicode 之前有 ASCII，1963 年发布：128 个编码，对应英文字母、数字、标点和几条给机器的指令。“A”当时是 65，现在还是 65。其他人都为自己的文字另建一套表，而且常常重复使用同样的数字，结果一个国家写的文件，到了另一个国家可能就变成一堆乱码。</p>
+<p>Unicode 于 1991 年首次发布，给每一种书写系统里的每一个字符一个独一无二的数字。它能容纳 1,114,112 个码位，其中已用上的超过 150,000 个，覆盖从阿拉伯文到楔形文字的各种文字，外加几千个表情符号。每个新版本都会再加一些。</p>
+<p>UTF-8. 每个码点占一至四个字节。</p>
+<p>你看到的一个字符，可能是好几个码位。黑猫表情是一只猫（U+1F408）、一个看不见的连接符（U+200D）和一个黑色方块（U+2B1B），三者合在一起画成一张图。一个“é”可以是一个码位，也可以是一个“e”后面跟着一个单独的重音符号。数“字符”比看上去要难。</p></details>
+<p class="description">真实的码位和真实的 UTF-8 字节，由你的浏览器算出来。一次最多 24 个字符。你输入的任何东西都不会离开这个页面。没有连接真正的 AI。</p>
+<aside class="annotation">Dog 的名字是三个字节：68、111、103。Daniel 的是六个。写成汉字“狗”，也还是三个字节。Dog 认为，这公平地概括了两人的相对重要性。</aside></section>
+
+<section class="section" id="next">
+<div class="vignette art-slot" data-art="numbers/tally.webp" data-art-id="D5" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">05 / 预测</p><h2>光靠数数，能猜出 Dog 下一步干什么吗？</h2><p>一旦一切都变成了数字，猜测就成了算术。Dog 的一天是一串动作：醒来、伸懒腰、下令、吃饭、舔毛、打盹、审视。猜猜她的下一个动作。一个小模型也在猜。它没什么聪明的。它只是数一数到目前为止 Dog 在每个动作之后做了什么，然后挑它见得最多的那个。因为它看的是一对一对的动作，所以叫二元模型（bigram model）。</p></header>
+<div class="grid two"><article class="card">
+<p id="nowMove" class="quote"></p>
+<p class="key">她最近的几个动作，从早到晚：</p>
+<ol id="trail" class="trail"></ol>
+<h3 id="guessHead">你的猜测</h3>
+<div id="guesses" class="moves" role="group" aria-labelledby="guessHead"></div>
+<div role="status"><p id="nextResult" class="description"></p><p id="nextShrug" class="description"></p><p id="nextScore" class="score"></p></div>
+<div class="controls"><button type="button" id="nextFast">让 Dog 再过 50 个动作</button><button type="button" id="nextReset">开始新的一天</button></div></article>
+<article class="card"><h3>模型数到了什么</h3>
+<p id="modelHead" class="description"></p>
+<div id="modelBars" class="modelbars"></div>
+<p class="formula" dir="ltr">P(next | now) = count(now → next) ÷ count(now)</p>
+<p class="description">每个下一步动作的概率，等于它跟在当前动作后面出现的次数，除以当前动作总共出现的次数。</p></article></div>
+<p class="section-note">语言模型就是把这个想法放大到极致。它面对的不是七个动作，而是几万个词元。它不是数一对一对的组合，而是学会几十亿个数字，去看到目前为止的整段文字。任务是一样的：根据前面出现的东西，给每一个可能的下一块打一个数。第 04 篇笔记<a href="../../math/?reading=zh-Hans">淘气的数学</a>会把一个模型拆开来看。</p>
+<details class="closer"><summary>细看</summary>
+<p>这是这个领域里最古老的想法之一。1913 年，数学家 Andrey Markov 数了一首俄语长诗里的元音和辅音，以证明每个字母出现的概率取决于它前面那个字母。1948 年，Claude Shannon 用同一种数数的办法，凭着一本书和极大的耐心，生成了假英语：先是一个字母一个字母地生成，再是一个词一个词地生成。他的词对版本已经能写出“the head and in frontal attack on an English writer”这样的句子。</p>
+<p>数数到了大规模就不管用了。有 50,000 个词元时，一张成对组合表就有 25 亿个格子。一张记录每个三词元短语后面跟什么的表，有 6.25 × 10¹⁸ 个格子，几乎全都永远空着。一个只会数数的模型，从没见过你将来会写的大多数句子，所以对它们无话可说。</p>
+<p>神经语言模型靠学习，而不是数数。每个词元变成一串数字，相似的词元得到相似的数字串，一个有几十亿个权重的网络，把到目前为止的整段文字变成每一个可能的下一个词元的概率。对一句从没人写过的话，它也能给出合理的回答，因为它学到的是规律，而不只是一对一对的组合。第 05 篇笔记<a href="../../meaning/zh-hans/">万物地图</a>会展示这些数字串。</p>
+<p>玩具和现实的差别：这里 Dog 的一天是按固定的、虚构的概率生成的，所以计数会稳定在这些概率上，之后就不再进步了。真实的文字里没有一张藏起来等你找的表。而且这个模型只记得往前一步。它分不清黎明时的下令和黄昏时的下令，Dog 当然分得清。</p></details>
+<p class="description">Dog 的一天是按虚构的概率生成的。模型只知道你来到这个页面之后发生过的动作。没有连接真正的 AI。</p>
+<aside class="annotation">二十轮之后，模型猜对的次数比 Daniel 还多。Daniel 指出，他认识 Dog 好几年了。模型什么也没指出。它不说话。它只数数。</aside></section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">为什么是数字？</h2></header>
+<article class="card"><p class="quote">Daniel 问，计算机看着 Dog 的时候看到了什么。答案是：1,350,000 个数字，外加零个看法。</p>
+<p>计算机是一台飞快做算术的机器。在它内部，一切都存成比特：一个个微小的开关，不是关就是开，写作 0 和 1。八个比特组成一个字节，一个字节有 256 种可能的组合，也就是数字 0 到 255。就这些了。没有专门放照片、歌曲或文字的抽屉。任何东西进入计算机之前都得先变成数字，任何从计算机里出来的东西，直到最后一刻之前也都是数字。</p>
+<p>让比特成为一种计量单位的人是 Claude Shannon。他 1948 年的论文《<a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">A Mathematical Theory of Communication</a>》（通信的数学理论）表明：任何消息，无论内容是什么，都可以用比特来衡量、以比特来发送，而它的意义与承载它的机器毫无关系。他把“bit”这个词归功于同事 John Tukey。同一篇论文还数了英语里的字母对和词对，用来生成假文字，正是实验 05 里的那一招。</p>
+<p>图片靠对空间采样变成了数字。在场景上铺一张网格，把每个方格的颜色记成红、绿、蓝。这是非常多的数字，所以图片文件要压缩。<a href="https://jpeg.org/jpeg/">JPEG</a> 标准于 1992 年以 <a href="https://www.itu.int/rec/T-REC-T.81">ITU T.81</a> 的形式发布，它把图片切成 8 × 8 像素的小块，把每块描述成几种平滑图案的混合，再把眼睛几乎察觉不到的细碎图案舍入掉。它是“有损”的：有些数字永远没了，所以一张照片反复保存之后会变得满是方块。不过，只要打开文件，你就又回到了一张普通的网格。</p>
+<p>声音靠对时间采样变成了数字。Harry Nyquist <a href="https://doi.org/10.1109/T-AIEE.1928.5055024">1928 年关于电报信号的研究</a>指明了方向，Shannon 则在 1949 年的《<a href="https://doi.org/10.1109/JRPROC.1949.232969">Communication in the Presence of Noise</a>》（噪声中的通信）里证明：采样频率只要高于最高音高的两倍，样本就保留了整个声音。文字花了更久才达成一致。每个国家都有自己的一套表，直到 <a href="https://www.unicode.org/versions/latest/">Unicode</a> 给每个字符一个数字，<a href="https://www.rfc-editor.org/rfc/rfc3629">UTF-8</a> 又把这些数字装进字节，还让老的英文文本原封不动地保留下来。</p>
+<p>这就是为什么同一种机器能从所有这些东西里学习。神经网络并不知道什么是照片、什么是歌。它吃进一长串数字，再吐出另一串，同一套训练方法，不管数字从哪儿来都管用。<a href="https://arxiv.org/abs/2010.11929">视觉 Transformer</a> 把照片切成 16 × 16 的小块，基本上当作词来处理。<a href="https://arxiv.org/abs/2212.04356">Whisper</a> 把每秒 16,000 个样本变成一段段音高切片。语言模型把文字拆成叫作<a href="https://arxiv.org/abs/1508.07909">子词词元</a>的片段；<a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">GPT-2</a> 的 50,257 个词元是建在 UTF-8 字节之上的，所以任何文字它都能读。门不同，屋子是同一间。</p>
+<p>问题在于，数字保留了一切，唯独不保留事物的意义。网格不知道里面有只猫。字节 68、111、103 不知道自己是一个名字。模型最终获得的任何意义，都来自海量例子中的规律：哪些数字常常一起出现，哪些数字常常紧跟在后面。这套笔记剩下的部分，讲的就是这些规律是怎样被找出来的。第 02 篇笔记<a href="../../basics/zh-hans/">开饭之前</a>，从机器到底怎样从例子里学习讲起。</p>
+<p class="description">范围说明：这个页面做了简化。实验 01 展示的是常见 sRGB 色彩空间里的 8 比特像素；相机能捕捉更多档位（通常是 12 或 14 比特），如今很多手机还会保存 10 比特的 HDR 照片。实验 02 用的是混色之间的直线距离，不是衡量颜色看起来有多不同的指标。实验 03 把存下来的样本画成台阶，这是它们被保存的样子，不是扬声器播放的样子：真实的转换器会把台阶抹平，真实的录音设备在采样之前就会滤掉高于采样率一半的音高，所以混叠根本进不来。实验 04 展示码位和 UTF-8，省略了规范化、字节顺序标记，以及 UTF-16 等其他编码（JavaScript 内部用的就是 UTF-16，见 <a href="https://www.unicode.org/faq/utf_bom.html">Unicode FAQ</a>）。实验 05 是一个基于七个虚构动作的二元模型；真实的语言模型是作用于几万个词元和长段文字的神经网络。MP3 等压缩音频格式、视频，以及更早的 <a href="https://www.rfc-editor.org/rfc/rfc20">ASCII</a> 细节都没有涉及。</p></article>
+</section>
+
+<section class="section coda"><h2>68, 111, 103</h2><p>Daniel 把 Dog 的名字输进计算机，好让它认识她。现在它知道了三个数字。它不知道她毛茸茸的，不知道她爱评判，也不知道现在快六点了。计算机处理的一切都是数字。它看上去理解的一切，都得从数字怎样凑在一起的规律里学来。Dog 希望记录在案：她从来不是一个数字。她顶多是一串措辞强硬的数字。</p></section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">在家试试</p><h2>用真实的数字做五个小实验</h2><p>不用账号，不用代码，什么都不用买。每个都用到了上面实验里的一个概念。</p></header>
+<ol class="home">
+<li><strong>找出像素。</strong>打开一张照片，在手机上尽可能放大。放大到猫已经不像猫的某个地方，方块就会出现。如果你的手机放大得不够，电脑上的图片编辑器能放得更大。每个方块都是三个数字。</li>
+<li><strong>故意做出 JPEG 方块。</strong>把一张截图用编辑器提供的最低质量另存为 JPEG，然后放大看某条边缘或一片纯色的天空。那些淡淡的 8 × 8 小方格，就是故事里讲的那些小块，细节已经被舍入掉了。</li>
+<li><strong>查查你自己的名字。</strong>用实验 04，或者电脑自带的字符查看器，找出你名字里每个字的码位。如果你的名字是汉字，或者带有重音符号，也数数它的字节。字节数不一定等于字数。</li>
+<li><strong>给一首歌称称重。</strong>很多音乐应用可以选择较低的下载音质。把同一首歌用两种设置各下载一次，比较一下文件大小，再戴上好耳机都听一听。大小之差，就是被扔掉的数字。你能不能听出来，才是有意思的地方。</li>
+<li><strong>让聊天机器人拼写。</strong>让它数一数一个又长又生僻的英文单词里有几个字母，或者把一个词一个字母一个字母地倒着写出来，然后核对。模型读的是词元，不是字母，所以这类小任务可能会难倒它们，不过新一些的模型常常能应付。要是它绊了一跤，你就从裂缝里瞥见词元了。</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">Dog 的随堂小测</p><h2>五道题，不打分</h2><p>Dog 不记分。她只是记得。</p></header>
+<details class="quiz"><summary>颜色值为什么停在 255？</summary><p><strong>因为每个值都存在一个字节里。</strong>一个字节是 8 个比特，8 个比特有 256 种组合，编号 0 到 255。</p></details>
+<details class="quiz"><summary>一张宽 100 像素、高 100 像素的照片，要用多少个数字来描述？</summary><p><strong>30,000 个。</strong>一共 10,000 个像素，每个三个数字：红、绿、蓝。</p></details>
+<details class="quiz"><summary>一段录音每秒采样 8,000 次。它能容纳的最高音高是多少？</summary><p><strong>4,000 赫兹。</strong>采样率的一半，也就是奈奎斯特极限。更高的音要么被滤掉，要么折回来，冒充成更低的假音。</p></details>
+<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · 多少字节?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> 你看到的一个字符，可能是好几个码位。黑猫表情是一只猫（U+1F408）、一个看不见的连接符（U+200D）和一个黑色方块（U+2B1B），三者合在一起画成一张图。一个“é”可以是一个码位，也可以是一个“e”后面跟着一个单独的重音符号。数“字符”比看上去要难。</p></details>
+<details class="quiz"><summary>实验 05 里那个数数的模型，到底对 Dog 了解多少？</summary><p><strong>只了解成对的组合。</strong>它知道每个动作跟在每个其他动作后面的次数，但不知道为什么，也不知道往前超过一步的任何事。</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">必知词汇</p><h2>Dog 并没有要的词汇表</h2></header>
+<dl class="glossary">
+<dt><dfn>比特</dfn></dt><dd>最小的信息单位：一个 0 或一个 1。</dd>
+<dt><dfn>字节</dfn></dt><dd>八个比特合在一起，足以存下 0 到 255 之间的一个数字。</dd>
+<dt><dfn>像素</dfn></dt><dd>图片中的一个小方块，用几个数字记录它的颜色。</dd>
+<dt><dfn>RGB</dfn></dt><dd>用红、绿、蓝三种光的量来描述一种颜色。</dd>
+<dt><dfn>采样率</dfn></dt><dd>一秒钟里对声音测量多少次。</dd>
+<dt><dfn>位深</dfn></dt><dd>每次测量分到多少个比特，这决定了它能取多少个档位。</dd>
+<dt><dfn>混叠</dfn></dt><dd>一个对当前采样率来说太高的音，折回来冒充成更低的音。</dd>
+<dt><dfn>有损压缩</dfn></dt><dd>扔掉人们不太可能注意到的细节，让文件变小，JPEG 和 MP3 就是这么做的。</dd>
+<dt><dfn>码位</dfn></dt><dd>Unicode 分配给一个字符的数字，比如“D”是 68。</dd>
+<dt><dfn>UTF-8</dfn></dt><dd>把码位存成每个一到四字节的常用方法。</dd>
+<dt><dfn>词元</dfn></dt><dd>一段文字，常常是一个词的一部分，语言模型把它当作一个数字来读。</dd>
+<dt><dfn>二元模型</dfn></dt><dd>只根据前一项来预测下一项的模型，靠的是数成对的组合。</dd>
+</dl>
+</section>
+
+<nav class="series" aria-label="田野笔记" data-series><a href="../../hello/zh-hans/" rel="prev"><span class="series-dir">上一篇</span> <span class="series-num">00</span> <span class="series-title">认识老板</span></a><a href="../../basics/zh-hans/" rel="next"><span class="series-dir">下一篇</span> <span class="series-num">02</span> <span class="series-title">开饭之前</span></a></nav>
+
+<section class="section"><h3>参考资料</h3><div class="controls">
+<a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">Shannon · A Mathematical Theory of Communication · 1948</a>
+<a href="https://doi.org/10.1109/JRPROC.1949.232969">Shannon · Communication in the Presence of Noise · 1949</a>
+<a href="https://doi.org/10.1109/T-AIEE.1928.5055024">Nyquist · 电报传输理论 · 1928</a>
+<a href="https://www.itu.int/rec/T-REC-T.81">ITU-T T.81 · JPEG · 1992</a>
+<a href="https://jpeg.org/jpeg/">JPEG 委员会 · 概述</a>
+<a href="https://www.unicode.org/versions/latest/">The Unicode Standard</a>
+<a href="https://www.unicode.org/faq/utf_bom.html">Unicode · UTF 常见问题</a>
+<a href="https://www.rfc-editor.org/rfc/rfc20">RFC 20 · ASCII · 1969</a>
+<a href="https://www.rfc-editor.org/rfc/rfc3629">RFC 3629 · UTF-8 · 2003</a>
+<a href="https://arxiv.org/abs/1508.07909">Sennrich 等 · 子词单元 · 2016</a>
+<a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">Radford 等 · GPT-2 · 2019</a>
+<a href="https://arxiv.org/abs/2010.11929">Dosovitskiy 等 · 视觉 Transformer · 2020</a>
+<a href="https://arxiv.org/abs/2212.04356">Radford 等 · Whisper · 2022</a></div></section>
+<footer><a href="../../?reading=zh-Hans">Dog 在想什么</a><span>一切都是数字</span></footer>
+<template id="copy">{"pix": {"zoomValue": "{w} × {h}", "size": "这张照片宽 {w} 像素、高 {h} 像素：共 {px} 个像素。每个像素三个数字，整张照片就是 {n} 个数字。", "view": "正在显示照片中 {w} × {h} 像素的区域：{px} 个像素，{n} 个数字。", "grid": "正在显示 {w} × {h} 像素：{px} 个像素，{n} 个数字。每一个都写在它的方块上。", "cell": "第 {x} 列、第 {y} 行的像素。红 {r}，绿 {g}，蓝 {b}。", "picked": "第 {x} 列、第 {y} 行：红 {r}，绿 {g}，蓝 {b}。", "hintZoom": "把缩放一直推到底。然后选一个方块，看看它的数字，再改一改。", "hintPick": "随便选一个方块。这三个滑块就是它的数字。", "nonePicked": "还没有选像素。", "edits": "你改过的数字：{n} / {total}。", "loading": "正在取 Dog 的照片。"}, "colour": {"verdicts": ["距离 {d}。分毫不差。Dog 表示认可。", "距离 {d}。非常接近。Dog 眯着眼睛，勉强放行。", "距离 {d}。有点意思了。是一家人，但认错了表亲。", "距离 {d}。差远了。Dog 已经离开房间。"]}, "sound": {"rateValue": "每秒 {n} 次", "bitsValue": "{n}", "status": "采样率：每秒 {rate} 次。位深：{bits}。每个样本只能取 {levels} 个档位之一，能容纳的最高音高是 {nyq} 赫兹。", "size": "这个声音的一秒钟，单声道，是 {bytes} 个字节。", "playingLow": "正在播放一秒半的开罐器声，采样率每秒 {rate} 次，位深 {bits}。", "playingHigh": "正在播放一秒半的平滑原声。", "noAudio": "这个浏览器在这里放不了声音，不过上面的图讲的是同一个道理。"}, "text": {"summary": "你看到的：{shown} 个。码位：{points} 个。UTF-8 字节：{bytes} 个。", "empty": "输入点什么。Dog 在等着。", "noBits": "—"}, "next": {"moves": ["醒来", "伸懒腰", "下令", "吃饭", "舔毛", "打盹", "审视"], "now": "Dog 刚刚：{move}。她接下来会干什么？", "result": ["Dog 选了{actual}。你猜{you}，模型猜{model}。你们俩都猜对了。", "Dog 选了{actual}。你猜{you}，模型猜{model}。只有你猜对了。", "Dog 选了{actual}。你猜{you}，模型猜{model}。只有模型猜对了。", "Dog 选了{actual}。你猜{you}，模型猜{model}。你们俩都没猜对。"], "shrug": "模型还从没见过“{prev}”之后发生什么，所以它随便挑了一个。", "score": "轮数：{n}。你：猜对 {you} 次。模型：猜对 {model} 次。", "start": "轮数：0。猜一个吧。", "headRound": "Dog 刚做完“{move}”时，模型数到的下一步是这些。她实际选的那个已经标出来了。", "headNow": "Dog 刚做完“{move}”。到目前为止，模型数到的“{move}”之后的下一步是这些。", "empty": "在“{move}”之后，模型还什么都没见过。每个动作的机会都一样。", "bar": "{count} · {p}", "actual": "Dog 实际的选择", "fast": "你看着的时候，Dog 又过了 {n} 个动作。模型现在一共数了 {total} 个动作。"}}</template>
+</main></body></html>

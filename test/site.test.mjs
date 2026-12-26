@@ -82,7 +82,7 @@ function resolveLocalReference(file, reference) {
   const target = clean.startsWith('/')
     ? path.join(root, clean.slice(1))
     : path.resolve(root, path.dirname(file), clean);
-  return reference.endsWith('/') || target.endsWith(path.sep)
+  return clean.endsWith('/') || target.endsWith(path.sep)
     ? path.join(target, 'index.html')
     : target;
 }
@@ -115,7 +115,7 @@ test('HTML assets resolve and Math has a local favicon', async () => {
       assert.match(source, /src="\/paw\/play\.js"><\/script><script defer src="\/paw\/play-a11y\.js">/, file);
     }
   }
-  assert.equal(companionRoutes, 93 + 20);
+  assert.equal(companionRoutes, 93 + 20 + 140);
   for (const locale of editions) {
     const source = await text(mathPath(locale));
     assert.match(source, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/, locale);
@@ -294,5 +294,40 @@ test('the annual inspection has complete, linked static editions', async () => {
       assert.ok(story.includes('hreflang="' + language + '" href="' + url(language) + '"'), id);
       assert.ok(menu.includes('href="' + url(language) + '"'), id);
     }
+  }
+});
+
+test('Field Notes include all seven new modules in all 20 editions, with working series navigation and paintings', async () => {
+  const sequence = ['hello', 'numbers', 'basics', '', 'math', 'meaning', 'manners', 'agents', 'pictures'];
+  const languages = [...editions, 'zh-hans', 'zh-hant', 'ja', 'ko', 'de', 'tr', 'fa', 'la', 'eo', 'tok'];
+  const route = (part, locale) => {
+    const base = '/inside-dogs-head/' + (part ? part + '/' : '');
+    if (locale === 'en') return base;
+    if (['', 'math'].includes(part) && !editions.includes(locale)) return base + '?reading=' + locale.replace('zh-han','zh-Han');
+    return base + locale + '/';
+  };
+  const paintings = new Set();
+  for (const locale of languages) {
+    for (const [index, part] of sequence.entries()) {
+      const current = route(part, locale);
+      if (current.includes('?')) continue;
+      const html = await readFile(path.join(root, current, 'index.html'), 'utf8');
+      const series = html.match(/<nav class="series"[^>]*data-series[^>]*>(.*?)<\/nav>/s)?.[1];
+      assert.ok(series, current);
+      const links = Array.from(series.matchAll(/href="([^"]+)"/g), match => {
+        const url = new URL(match[1], 'https://catnamed.dog' + current);
+        return url.pathname + url.search;
+      });
+      assert.deepEqual(links, sequence.filter((_, i) => Math.abs(i - index) === 1).map(s => route(s, locale)), current);
+      const art = Array.from(html.matchAll(/data-art="([^"]+\.webp)"/g), match => match[1]);
+      assert.equal(art.length, [5,5,5,0,0,7,8,6,8][index], current);
+      for (const name of art) paintings.add(name);
+      assert.ok(html.includes('paint-with-dog/') && html.includes('build-with-dog/'), current);
+    }
+  }
+  assert.equal(paintings.size, 44);
+  for (const name of paintings) {
+    const buffer = await readFile(path.join(root, 'inside-dogs-head', name));
+    assert.equal(buffer.toString('ascii', 8, 12), 'WEBP', name);
   }
 });

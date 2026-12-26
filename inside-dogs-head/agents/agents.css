@@ -1,0 +1,169 @@
+.hero .intro, .controls label, .grid > * { min-width: 0 }
+html .hero h1 {
+  font-size: clamp(2.2rem,6vw,5.6rem);
+  line-height: 1.09;
+  overflow-wrap: anywhere;
+}
+.jump { display:inline-block; margin-top:1rem }
+
+/* The ship is landscape: let the frame follow it. */
+.portrait.wide { max-width:30rem }
+.portrait.wide img { aspect-ratio:1672/941; background:var(--navy) }
+
+button {
+  background:var(--navy); color:var(--white); font-weight:700;
+  border:1px solid var(--muted); padding:.65rem 1rem; min-height:2.85rem;
+}
+button:hover, button.quiet { background:var(--wash); color:var(--ink) }
+button:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+button:disabled { opacity:.55; cursor:not-allowed }
+.controls label { max-width:100%; flex:1 1 14rem }
+.controls label.check { flex:0 1 auto }
+.controls label:has(input[type=range]) { grid-template-columns:1fr auto }
+.slider { display:block; grid-column:1/-1; width:100%; min-width:0 }
+.slider input[type=range] { display:block; width:100%; min-height:2.75rem; margin:0 }
+select { width:100%; min-width:0; text-overflow:ellipsis }
+progress, input { accent-color:var(--accent) }
+progress { width:100%; display:block; height:1rem }
+.key, .formula { font-variant-numeric:tabular-nums; color:var(--muted) }
+.formula { background:var(--wash); padding:.65rem; text-align:center; font:1.1rem var(--serif) }
+.card h3 { font: bold 1.5rem/1.35 var(--serif) }
+#toolAnswer, #loopStatus, #risk, #noteResult, #memStatus, #relStatus, #bearReturn, #plugAnswer { border-inline-start:3px solid var(--gold); padding-inline-start:1rem }
+.over { color:var(--gold); font-weight:bold }
+
+/* Step-by-step traces */
+.trace { list-style:none; padding:0; margin:1rem 0 0; display:grid; gap:.5rem; counter-reset:step }
+.trace li { counter-increment:step; display:grid; grid-template-columns:auto minmax(0,1fr); gap:.2rem .7rem; background:var(--wash); padding:.6rem .75rem; border-inline-start:3px solid var(--rule) }
+.trace li::before { content:counter(step); font:700 1rem var(--serif); color:var(--muted); grid-row:span 2 }
+.trace .who { font-size:.8rem; font-weight:750; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.trace .what { overflow-wrap:anywhere }
+.trace li[data-kind=call] { border-color:var(--accent) }
+.trace li[data-kind=result] { border-color:var(--gold) }
+.trace li[data-kind=stop] { border-color:var(--gold); font-weight:700 }
+.trace code, .toollist code, .closer pre { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92rem }
+.note-paper { font-family:ui-monospace,SFMono-Regular,Menlo,monospace,system-ui; font-size:.92rem }
+.trace code { background:var(--panel); border:1px solid var(--rule); padding:.1rem .35rem; display:inline-block }
+
+/* Permissions */
+.perms { border:0; padding:0; margin:0; display:grid; gap:.25rem }
+.perms legend { font-weight:750; margin-bottom:.4rem; padding:0 }
+.perms label.check { display:flex; align-items:center; gap:.55rem; min-height:2.85rem; cursor:pointer }
+.perms input { width:1.25rem; height:1.25rem; flex:none }
+.plan { list-style:none; padding:0; margin:.6rem 0 0; display:grid; gap:.4rem }
+.plan li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3rem .8rem; border-bottom:1px solid var(--rule); padding-block:.4rem }
+.plan b { font-size:.85rem; letter-spacing:.04em }
+.plan [data-s=do] b { color:var(--accent) }
+.plan [data-s=ask] b { color:var(--gold) }
+.plan [data-s=no] { color:var(--muted) }
+
+/* The note */
+.note-paper { background:var(--wash); border:1px dashed var(--muted); padding:1rem; margin:0 0 1rem; line-height:1.7; transform:rotate(-1deg) }
+@media(prefers-reduced-motion:reduce){ .note-paper { transform:none } }
+
+/* Scenes sprite, borrowed from the math page */
+.vignette {
+  width: min(46%, 13rem);
+  aspect-ratio: 1;
+  float: inline-end;
+  margin: 0 0 1rem;
+  margin-inline-start: 1.2rem;
+  background: var(--navy) url("../math/scenes.webp") no-repeat;
+  background-size: 301% 201%;
+  border: 1px solid var(--rule);
+}
+.v0 {background-position: 0 0}
+.v1 {background-position: 50% 0}
+.v2 {background-position: 100% 0}
+.v3 {background-position: 0 100%}
+.v4 {background-position: 50% 100%}
+.v5 {background-position: 100% 100%}
+.section > .grid, .section .description, .section .annotation { clear:both }
+.section > .description { margin-top:1.1rem }
+.bear {display:grid; grid-template-columns:minmax(12rem,20rem) 1fr; gap:clamp(1rem,5vw,4rem); align-items:center}
+.bear .vignette {margin:0; width:100%}
+
+@media(max-width: 760px) {
+  .grid.two { grid-template-columns: minmax(0,1fr) }
+  .hero .intro { width:100% }
+  .card { padding:1rem }
+}
+@media(max-width:960px) and (min-width:761px), (max-width:540px) {
+  .vignette {float:none;width:min(100%,18rem);margin:0 auto 1.4rem}
+}
+@media(max-width:640px) {
+  .bear {grid-template-columns:1fr}
+  .bear .vignette {max-width:18rem;margin:auto}
+}
+@media(prefers-color-scheme:dark) { button {border-color:var(--rule)} }
+
+html[lang^=hi] .hero h1, html[dir=rtl] .hero h1, html[lang^=hi] h2 { letter-spacing:normal; line-height:1.4 }
+.card .key { margin:1rem 0 .4rem; font-size:.88rem; font-weight:750 }
+.card .key:first-child { margin-top:0 }
+
+/* 05 Memory and 07 Delegation: simple lists of lines */
+.slots { list-style:none; padding:0; margin:0 0 .4rem; display:grid; gap:.35rem }
+.slots li { display:flex; gap:.6rem; align-items:baseline; flex-wrap:wrap; padding:.45rem .7rem; background:var(--wash); border-inline-start:3px solid var(--rule) }
+.slots li b { font:700 .95rem var(--serif); color:var(--muted); min-width:1.2rem }
+.slots li span { flex:1 1 10rem; min-width:0 }
+.slots li small { flex-basis:100%; color:var(--muted) }
+.slots li[data-kind=note] { border-color:var(--gold) }
+.slots li[data-kind=daniel] { border-color:var(--accent) }
+.slots li[data-kind=empty] { background:transparent; border:1px dashed var(--rule); color:var(--muted) }
+.slots.lost li { background:transparent; color:var(--muted); text-decoration:line-through; text-decoration-color:var(--rule) }
+.slots.lost li[data-kind=saved], .slots.lost li[data-kind=empty] { text-decoration:none }
+.known { margin:0 0 1rem; padding-inline-start:1.2rem; color:var(--muted) }
+.flags { list-style:none; padding:0; margin:1rem 0 0; display:grid; gap:.5rem }
+.flags li { border-inline-start:3px solid var(--gold); padding-inline-start:1rem; font:400 1.15rem/1.45 var(--serif) }
+
+/* 06 Reliability */
+.bar { margin-block:.9rem }
+.bar p { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.2rem .8rem; margin:0 0 .3rem }
+.bar bdi { font-variant-numeric:tabular-nums; color:var(--muted) }
+progress.gold { accent-color:var(--gold) }
+.card .formula { margin:.4rem 0; overflow-wrap:anywhere }
+.chain { display:flex; flex-wrap:wrap; gap:.25rem; min-height:1.1rem; margin-block:.8rem }
+.chain span, .sw { display:inline-block; width:1rem; height:1rem; border:1px solid var(--rule); background:var(--panel) }
+.chain [data-s=ok], .sw.ok { background:var(--accent); border-color:var(--accent) }
+.chain [data-s=retry], .sw.retry { background:var(--gold); border-color:var(--gold) }
+.chain [data-s=fail], .sw.fail { background:var(--ink); border-color:var(--ink) }
+.legend { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .5rem; font-size:.85rem; color:var(--muted); margin:0 }
+.legend .sw { vertical-align:middle }
+.legend .sw:not(:first-child) { margin-inline-start:.6rem }
+
+/* 08 Connectors */
+.toollist { list-style:none; padding:0; margin:0; display:grid; gap:.35rem }
+.toollist li { display:flex; flex-wrap:wrap; gap:.2rem .7rem; align-items:baseline; padding:.45rem .7rem; border-inline-start:3px solid var(--rule); background:var(--wash) }
+.toollist code { background:var(--panel); border:1px solid var(--rule); padding:.05rem .35rem }
+.toollist li[data-state=chosen] { border-color:var(--gold); font-weight:650 }
+.toollist li[data-state=off] { background:transparent; color:var(--muted); opacity:.65 }
+.toollist li[data-state=off] code { text-decoration:line-through }
+
+/* Look closer, quiz, glossary, series: quiet and editorial */
+.closer { margin-block:1.2rem; border-block:1px solid var(--rule); padding-block:.2rem }
+.closer summary, .quiz summary { min-height:2.75rem; display:flex; align-items:center; gap:.6rem; font:700 1.05rem var(--serif); color:var(--accent); list-style:none }
+.closer summary::-webkit-details-marker, .quiz summary::-webkit-details-marker { display:none }
+.closer summary::before, .quiz summary::before { content:"+"; font:400 1.3rem/1 var(--serif); color:var(--gold); width:1rem; flex:none }
+.closer[open] summary::before, .quiz[open] summary::before { content:"−" }
+.closer > p, .closer > .formula, .closer > pre { max-width:46rem; margin-block:.3rem 1rem }
+.closer > .formula { text-align:start; font:.9rem ui-monospace,SFMono-Regular,Menlo,monospace; overflow-wrap:anywhere }
+.closer pre { background:var(--wash); padding:.8rem; overflow-x:auto; white-space:pre-wrap; overflow-wrap:anywhere; text-align:start }
+.athome { max-width:48rem; padding-inline-start:1.4rem; margin:0; display:grid; gap:.9rem }
+.athome strong { font-family:var(--serif); font-size:1.08rem }
+.quiz { border-bottom:1px solid var(--rule); max-width:48rem }
+.quiz summary { font-weight:400; color:var(--ink); padding-block:.5rem }
+.quiz p { margin:0 0 1rem; padding-inline-start:1.6rem; color:var(--muted) }
+.glossary { display:grid; grid-template-columns:minmax(9rem,14rem) minmax(0,1fr); gap:0 1.5rem; max-width:54rem; margin:0 }
+.glossary dt, .glossary dd { border-top:1px solid var(--rule); padding-block:.65rem; margin:0 }
+.glossary dfn { font:italic 400 1.1rem var(--serif); color:var(--ink) }
+.series { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; padding-block:2rem; border-bottom:1px solid var(--rule) }
+.series a { display:grid; gap:.2rem; text-decoration:none; border-top:2px solid var(--gold); padding-top:.7rem; min-height:2.75rem }
+.series a[rel=next] { text-align:end }
+.series .kicker { margin:0 }
+.series .title { font:400 clamp(1.3rem,3vw,1.8rem)/1.2 var(--serif); color:var(--ink) }
+.series a:hover .title { text-decoration:underline }
+@media(max-width:540px) {
+  .glossary { grid-template-columns:1fr }
+  .glossary dd { border-top:0; padding-top:0 }
+  .series { grid-template-columns:1fr }
+  .series a[rel=next] { text-align:start }
+}

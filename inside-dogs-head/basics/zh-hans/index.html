@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr" data-reading="zh-Hans" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="没人给 Dog 写过一条“开饭规则”。她是听声音自己学会的。人工智能、模型、学习、损失、层和标签，到底是什么意思。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="开饭之前 | catnamed.dog"><meta property="og:description" content="没人给 Dog 写过一条“开饭规则”。她是听声音自己学会的。"><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/basics/zh-hans/"><meta property="og:image" content="https://catnamed.dog/field/kitten.webp"><title>开饭之前 | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/basics/zh-hans/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/basics/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/basics/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/basics/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/basics/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/basics/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/basics/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/basics/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/basics/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/basics/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/basics/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/basics/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/basics/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/basics/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/basics/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/basics/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/basics/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/basics/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/basics/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/basics/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/basics/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/basics/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../basics.css"><script defer src="../basics.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">动手试试</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/zh-hans/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="主导航"><a href="https://catnamed.dog/zh-hans/">首页</a><a href="https://catnamed.dog/zh-hans/#about">关于</a><a href="https://catnamed.dog/dog/?reading=zh-Hans">认识 Dog</a><a href="https://catnamed.dog/dog/?reading=zh-Hans#family">家谱</a><a href="https://catnamed.dog/dog/vitruvian/?reading=zh-Hans">维特鲁威猫 Dog</a><a href="https://room.catnamed.dog/?reading=zh-Hans">Dog 的房间</a><a href="https://studio.catnamed.dog/?reading=zh-Hans">服装工作室</a><details class="paw-menu"><summary>Dog 在想什么</summary><div><a href="../../hello/zh-hans/">认识老板</a><a href="../../numbers/zh-hans/">一切都是数字</a><a href="../../basics/zh-hans/" aria-current="page">开饭之前</a><a href="../../?reading=zh-Hans">Dog 在想什么</a><a href="../../math/?reading=zh-Hans">淘气的数学</a><a href="../../meaning/zh-hans/">万物地图</a><a href="../../manners/zh-hans/">好猫，坏猫</a><a href="../../agents/zh-hans/">Dog 的待办清单</a><a href="../../pictures/zh-hans/">先是噪点，然后是猫</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>玩一玩</summary><div><a href="https://catnamed.dog/zh-hans/paint-with-dog/">和 Dog 一起画画</a><a href="https://catnamed.dog/zh-hans/build-with-dog/">和 Dog 一起搭建</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>语言 · <bdi lang="zh-Hans" dir="ltr">简体中文</bdi></summary><nav class="locale-options" aria-label="语言"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr" aria-current="page">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">田野笔记 <span>02 / 基础</span></p>
+<h1 id="title">开饭之前<span>。</span></h1><p class="lede">没人给 Dog 写过一条“开饭规则”。她是听声音自己学会的。</p>
+<a class="jump" href="#lab">动手试试 ↓</a></div><figure class="portrait"><img src="../../../field/kitten.webp" width="640" height="800" fetchpriority="high" alt="还是小猫的 Dog，那时她对晚饭还一无所知。"><figcaption><span>图 01</span><span>开饭之前</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<header class="section-head"><p class="kicker">01 / 规则还是例子</p><h2>谁说了算：这是不是开饭？</h2><p>想让电脑说出“开饭了”，有两种办法。一种是你自己把规则写好。另一种是给它看一堆贴好标签的例子，让它自己找规律。第二种，就是大家说的机器学习。在两种办法之间切换，听听某个傍晚和某个早上的八种声音。</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/can-opener.webp" data-art-id="B1" aria-hidden="true"></div>
+<fieldset class="modes"><legend>谁说了算？</legend>
+<label><input type="radio" name="mode" id="modeRules" value="rules" checked> <span>Daniel 写的一条规则</span></label>
+<label><input type="radio" name="mode" id="modeLearned" value="learned"> <span>从例子里学到的规律</span></label></fieldset>
+<p class="quote" id="method"></p>
+<div role="status"><p id="rulesScore" class="score"></p></div></article>
+<article class="card"><p class="key">声音 · <span class="expected">实际情况</span> · <span class="actual">判断</span></p><ul id="cases" class="cases"></ul></article></div>
+<details class="closer"><summary>细看</summary>
+<p>手写规则并不是什么傻主意，它撑起过人工智能的一整个时代。上世纪七八十年代，像医疗程序 MYCIN 这样的“专家系统”里装着几百条“如果……就……”规则，都是人去采访医生之后一条条敲进去的。它们在自己的小天地里很好用，一到边界就失灵，因为没人能把所有例外都列出来。回收袋就是个例外，邻居家的开罐器也是。</p>
+<p>“机器学习”这个说法可以追溯到 Arthur Samuel。1959 年，他写了一个跳棋程序，靠和自己对弈越下越好。思路和这个实验一样：别告诉电脑规则是什么，而是给它一个给自己的猜测打分的办法，再给它一个调整的办法。</p>
+<p>玩具和现实的差别：这五条线索是 Daniel 替 Dog 挑好的。真实系统拿到的往往是原始数据，比如一段声音录音，深度网络得自己去发现线索。规则也没有消失。真实的产品两者都用：学出来的模型负责猜，手写的规则负责把关那些绝对不能出错的事。</p></details>
+<p class="description">八种声音都是虚构的。学到的规律来自下一个实验里那八个贴好标签的例子，在你打开页面之前已经在浏览器里训练好了。没有连接真正的 AI。</p>
+<aside class="annotation">Daniel 的规则写着“塑料袋窸窣响就是开饭”。然后他去倒了回收垃圾。Dog 一路狂奔过来。Dog 已就回收垃圾一事正式投诉。</aside></section>
+
+<section class="section" id="learning">
+<div class="vignette art-slot" data-art="basics/flashcards.webp" data-art-id="B2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">02 / 学习</p><h2>教 Dog 听出开饭的声音</h2><p>每种声音都用五条“是或否”的线索来描述。模型给每条线索记一个数，叫权重（weight），另外还有一个起始倾向，叫偏置（bias）。要猜的时候，它把出现了的线索的权重加起来，再把总和压成 0% 到 100% 之间的一个概率。要学的时候，它把这个猜测和你的标签比一比，然后把每个权重朝正确答案的方向轻轻推一点。这一推，就是全部的诀窍。</p></header>
+<div class="grid two"><article class="card">
+<h3>你的标签</h3><p>改一个标签，故意教 Dog 一点错的东西。她会信你的。</p>
+<div id="examples" class="examples"></div>
+<div class="controls"><button type="button" id="one">学一个例子</button><button type="button" id="all">八个全学</button><button type="button" id="reset">清空</button></div>
+<div role="status"><p id="studied" class="quote"></p></div></article>
+<article class="card"><h3>Dog 现在相信什么</h3><p class="key">每条线索的权重 · 往左是“不开饭”，往右是“开饭”</p><div id="weights" class="weights"></div>
+<div class="controls"><label><span>她从没听过的新声音</span><select id="test"><option>开罐器，早上 8 点</option><option>零食袋，晚上 6:30</option><option>冰箱门，半夜</option></select></label></div>
+<div role="status"><p id="guess" class="quote"></p><p id="truth" class="description"></p></div>
+<div class="formula" dir="ltr">w ← w + η (y − p) x</div>
+<p class="description">w 是权重，η（eta）是步长，y 是你的标签（1 或 0），p 是 Dog 的猜测，线索出现时 x 为 1。</p></article></div>
+<details class="closer"><summary>细看</summary>
+<p>那个“压”用的是逻辑函数（logistic function）：1 ÷ (1 + e<sup>−z</sup>)，其中 z 是加权和。它能把任何数变成 0 到 1 之间的概率。那一“推”也不是临时编出来的，它恰好就是一种标准误差度量——对数损失（log loss）——的下坡方向，第 04 个实验会让一个球顺着它滚下去。Dog 猜 90% 而标签说“不开饭”时，推得很猛；她猜 52% 而且猜对了，就只推一丁点。</p>
+<p>Rosenblatt 在 1958 年提出的感知机用的是更粗糙的版本：输出只有硬邦邦的“是”或“否”，而且只在出错之后才推一下。这里这个平滑的版本叫逻辑回归，统计学家用它的时候，还没人管它叫 AI。</p>
+<p>放到真实规模上，同样的“推”要作用在多得多的数字上。2020 年发布的 GPT-3 有 1750 亿个权重，训练用了大约 3000 亿个词元（token）。这么大的规模，没人一次只推一个例子。每一步都把一批例子的推力取平均（GPT-3 每一步要处理几百万个词元），而且步长通常在训练中途会变：一开始小，然后变大，最后再变小。</p>
+<p>玩具和现实的差别：我们这八个例子干干净净，标签是手工贴的。真实数据乱七八糟，标签有时是错的，一个信誓旦旦的错标签，就能让模型信誓旦旦地学会一件错事。在上面试试看。</p></details>
+<p class="description">一个单神经元模型，叫逻辑回归，和 Rosenblatt 1958 年的感知机很接近。真实模型用的是同一种推法，叫梯度下降，只不过一次要推几十亿个权重。</p>
+<aside class="annotation">把八个例子多学几遍，看“傍晚”这条线索越长越大。Dog 并没有看钟。她只是发现，天黑以后总有好事发生。</aside></section>
+
+<section class="section" id="generalising">
+<header class="section-head"><p class="kicker">03 / 泛化</p><h2>是背下来了，还是真懂了？</h2><p>在学过的例子上拿高分很容易，背下来就行。真正的考验是一个从没听过的声音。搞机器学习的人专门留出一套测试集，就是为了这个。多给模型一些例子，或者多给它一些用来死记的空间，看看两个分数怎么变。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>见过的例子</span> <bdi id="nValue"></bdi><input type="range" id="n" min="5" max="200" step="5" value="20"></label>
+<label><span>学习者类型</span><select id="kind"><option>简单型：五个权重</option><option>中等型：几条经验法则</option><option>死记型：每个傍晚都记得</option></select></label></div>
+<p id="kindNote" class="description"></p></article>
+<article class="card"><div id="scores"><div class="bar"><p><strong>学过的声音</strong> <bdi></bdi></p><progress aria-hidden="true" max="1"></progress></div><div class="bar"><p><strong>新的声音</strong> <bdi></bdi></p><progress aria-hidden="true" max="1" class="observed"></progress></div></div>
+<p role="status" class="quote" id="verdict"></p></article></div>
+<details class="closer"><summary>细看</summary>
+<p>实际操作中，数据要分成三份。训练集是模型用来学习的。验证集在你调整各种设置时使用，比如要训练多久。测试集只在最后打开一次，这样最终分数衡量的才是模型真正没听过的声音。偷看测试集的次数多了，你就会不知不觉地去迎合它。</p>
+<p>治死记硬背的经典办法有：更多数据、更小的模型、提前停止训练，还有“正则化”，也就是温和地惩罚过于极端的权重。大型神经网络让事情变复杂了：它们的空间大到足以把一切都背下来，却依然能泛化得很好；模型大到能完美拟合训练数据之后，测试误差甚至还会再次下降。研究者把这叫做“双下降”（double descent），至今还没完全搞清楚。</p>
+<p>对语言模型来说，还有一个更新的陷阱：数据污染。基准测试的题目会公布在网上，网上的内容又会进入训练数据，于是模型可能在考试之前就见过考题了。这时候高分衡量的是记性，不是本事。所以评测者会保留不公开的测试集，并且不断出新题。</p></details>
+<p class="description">这些曲线是模拟出来的，形状像真的，但不是实测数据。真实结果取决于数据和模型。</p>
+<aside class="annotation">死记型把每个学过的傍晚都答对了。它知道 3 月 14 日 6:31 是开饭时间。至于 3 月 15 日，它一无所知。这叫过拟合。Dog 管这叫“没喝咖啡的 Daniel”。</aside></section>
+
+<section class="section" id="loss">
+<header class="section-head"><p class="kicker">04 / 损失</p><h2>一路滚下坡</h2><p>模型怎么知道该往哪边推？它用一个数来衡量自己错得有多离谱，这个数叫损失（loss），然后问：哪边是下坡？这里只有一个权重 w：Dog 有多信任开罐器。每个 w 值对应一个损失，于是所有损失连成了一片地形。训练就是一个球顺着它往下滚。每一步都让 w 逆着坡度移动，移动多少由步长 η 决定，步长也叫学习率。</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/downhill.webp" data-art-id="B3" aria-hidden="true"></div>
+<div class="controls"><label><span>步长 η</span> <bdi id="lrValue"></bdi><input type="range" id="lr" min="0" max="5" step="1" value="2"></label>
+<label><span>Dog 的起点</span><select id="start"><option>最右边</option><option>最左边</option><option>靠近山顶</option></select></label></div>
+<p id="lrNote" class="description"></p>
+<div class="controls"><button type="button" id="lossStep">走一步</button><button type="button" id="lossRun">走 20 步</button><button type="button" id="lossReset">重置</button></div>
+<div class="formula" dir="ltr">w ← w − η · slope</div></article>
+<article class="card"><div class="plot" dir="ltr"><svg id="lossPlot" viewBox="0 0 320 200" role="img" aria-label="一条有两个谷底的曲线，左边的深，右边的浅。一个金色的球标出 Dog 当前的权重。">
+<line class="axis" x1="20" y1="185" x2="300" y2="185"/><line class="axis" x1="20" y1="20" x2="20" y2="185"/>
+<path id="lossCurve" class="curve" d=""/><g id="lossTrail"></g><circle id="lossBall" class="ball" r="7" cx="0" cy="0"/></svg></div>
+<p class="key">横轴：权重 w。纵轴：损失。越低越不离谱。</p>
+<p role="status" class="quote" id="lossStatus"></p></article></div>
+<details class="closer"><summary>细看</summary>
+<p>坡度叫梯度。只有一个权重时，它就是一个数。真实模型的每个权重都有自己的坡度，所以梯度是一张和模型一样长的清单：GPT-3 有 1750 亿个坡度，每一步都要重新算。一种叫反向传播的方法，只需在网络里反向扫一遍就能把它们全部算出来，工作量大约是做一次猜测的两倍。</p>
+<p>语言模型的损失通常是交叉熵：模型给“实际出现的下一个词元”分配的概率，取对数再取负。以 90% 的把握猜中正确的词，损失约为 0.1；只给它 1%，损失约为 4.6。在<a href="../../math/?reading=zh-Hans#training">淘气的数学</a>里，你可以亲手用它来训练。</p>
+<p>为什么“下坡”只是局部的：坡度只描述球脚下的那块地。从右边出发，你就会停在浅谷里，永远不知道还有个深谷。在有几十亿个方向的地形里，这个问题没听起来那么严重，因为一个在所有方向上同时都是谷底的地方很少见；更常见的是球停在一个马鞍形的地方，总还有某个方向能继续往下走。真实训练用的坡度也带着噪声，是在随机抽取的小批量数据上量出来的，而且会用 Adam 这类优化器，它们会持续记住过去的坡度。</p>
+<p>玩具和现实的差别：这条曲线是编的，两个谷是故意画上去的。真实的损失地形根本画不出来；你见到的那些图，都是压扁后的切片。</p></details>
+<p class="description">一个权重的虚构损失曲线。球严格按照显示的更新公式移动。没有连接真正的 AI。</p>
+<aside class="annotation">步子太小，Dog 就像周一早上一样朝晚饭慢慢爬。步子太大，她会一下子跳过饭碗、跳过山头、跳出厨房。Dog 偏爱中间那一档，偏爱更深的那个谷，还偏爱一条毯子。</aside></section>
+
+<section class="section" id="layers">
+<header class="section-head"><p class="kicker">05 / 层</p><h2>一个神经元不行，两层就行</h2><p>如果 Daniel 在厨房，或者时钟指向六点，就开饭。但两者不能同时成立。Daniel 六点钟在厨房的时候，是看兽医的日子：猫包被拿出来，谁也没饭吃。一个神经元只能在情况地图上画一条直线：一边开饭，一边不开饭。每条线都试试看。然后给 Dog 加一个隐藏层。</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/vet-day.webp" data-art-id="B4" aria-hidden="true"></div>
+<fieldset class="modes"><legend>Dog 的大脑</legend>
+<label><input type="radio" name="brain" id="brainOne" checked> <span>一个神经元：一条直线</span></label>
+<label><input type="radio" name="brain" id="brainTwo"> <span>两层：一个有两个神经元的隐藏层</span></label></fieldset>
+<div class="controls" id="lineWrap"><label><span>线画在哪儿</span><select id="line"><option>任一线索出现就开饭</option><option>除非两条线索都出现，否则开饭</option><option>Daniel 在厨房就开饭</option><option>两条线索都出现才开饭</option></select></label></div>
+<p id="layerNote" class="description"></p>
+<div role="status"><p id="xorScore" class="score"></p></div></article>
+<article class="card"><div class="plot xorplot" dir="ltr"><svg id="xorPlot" viewBox="0 0 200 200" role="img" aria-label="一张由四种情况组成的方形地图。横轴：Daniel 在厨房。纵轴：时钟指向六点。阴影区域是模型判断开饭的地方。">
+<polygon id="xorShade" class="shade" points=""/><line id="xorLine1" class="cut" x1="0" y1="0" x2="0" y2="0"/><line id="xorLine2" class="cut" x1="0" y1="0" x2="0" y2="0"/>
+<circle class="pt nodinner" id="pt0" cx="40" cy="160" r="11"/><circle class="pt dinner" id="pt1" cx="160" cy="160" r="11"/><circle class="pt dinner" id="pt2" cx="40" cy="40" r="11"/><circle class="pt nodinner" id="pt3" cx="160" cy="40" r="11"/></svg></div>
+<p class="key">横轴：Daniel 在厨房。纵轴：时钟指向六点。<span class="expected">金色圆点</span>：应该开饭。空心圆点：不应该开饭。虚线圈：模型判断错了。</p>
+<ul id="xorCases" class="cells"></ul></article></div>
+<details class="closer"><summary>细看</summary>
+<p>这里说的神经元，就是第 02 个实验里那个东西：输入的加权和加上偏置，再经过一次“压缩”。它的决策边界永远是一条直线（输入更多时，是一张平面）。能用一条直线分开的情况叫“线性可分”。看兽医日就是教科书上那个不可分的例子，叫 XOR，也就是“异或”。1969 年，Marvin Minsky 和 Seymour Papert 在《Perceptrons》一书中仔细论证了单层网络做不到什么。此后好几年，人们对神经网络的兴趣都冷了下来。</p>
+<p>解决办法是加一个隐藏层。这里一个隐藏神经元在“任一线索出现”时激活，另一个在“两条线索都出现”时激活。第一个激活而第二个没激活时，输出神经元就说开饭。每个神经元画的依然是直线；把它们叠起来，几条线就能组合成一条带子。层与层之间的“压缩”必不可少。没有它，两层加权和会塌缩成一层加权和，你又回到了一条直线。</p>
+<p>隐藏层一度很难训练，直到 1986 年 Rumelhart、Hinton 和 Williams 让反向传播广为人知，它能给每一层的每个权重算出坡度。“深度学习”的意思不过是层数很多。GPT-3 有 96 层，每层对每个词元都要处理成千上万个数。</p>
+<p>玩具和现实的差别：这里的权重是我们手工挑的，好让隐藏神经元的含义清清楚楚。训练出来的网络里，权重是学来的，一个神经元往往会对一堆互不相干的东西都有反应。弄清楚它们在干什么，本身就是一个研究领域，叫可解释性。</p></details>
+<p class="description">四种情况都是虚构的。隐藏层的权重是手工挑选的，不是训练出来的。没有连接真正的 AI。</p>
+<aside class="annotation">没有哪一条直线能把看兽医日和开饭分开。Dog 试过了。她用爪子在沙发上划了一道。</aside></section>
+
+<section class="section" id="grading">
+<header class="section-head"><p class="kicker">06 / 学习的种类</p><h2>谁来打分？</h2><p>每种学习都需要某种信号，告诉它“热了”还是“冷了”。不同的只是这个信号从哪儿来。挑一种。每种都有一个 Dog 尺寸的小例子，可以戳戳看。</p></header>
+<div class="grid two"><article class="card">
+<fieldset class="modes"><legend>谁给 Dog 打分？</legend>
+<label><input type="radio" name="kind" id="kindSup" checked> <span>监督学习：由人写出答案</span></label>
+<label><input type="radio" name="kind" id="kindSelf"> <span>自监督学习：数据里藏着自己的答案</span></label>
+<label><input type="radio" name="kind" id="kindRl"> <span>强化学习：做完动作后才有奖励</span></label></fieldset>
+<p class="description">谁打分、举个例子、代价是什么：每个面板都会讲清这三点。</p></article>
+<article class="card">
+<div id="panelSup" class="panel"><h3>Daniel 写标签</h3><p>每个例子都附有人给出的正确答案：这个声音，开饭；那个声音，不开饭。第 02 个实验就是监督学习。它准确，但很贵，因为每个例子都得有人去贴标签。</p>
+<div class="controls"><button type="button" id="labelMore">再给一个声音贴标签</button></div><p role="status" class="quote" id="supStatus"></p></div>
+<div id="panelSelf" class="panel" hidden><h3>文本自己给自己打分</h3><p>把一句话的下一个词遮住，让 Dog 猜。答案本来就在文本里，所以不用任何人写标签。一句话就能变出好多个训练例子。语言模型绝大部分的学习就是这样完成的，这一步叫预训练。</p>
+<p class="quote" id="ssShown"></p><p id="ssAnswer" class="hidden-word"></p>
+<div class="controls"><button type="button" id="ssNext">把遮挡往后挪一个词</button></div><p role="status" class="description" id="ssStatus"></p></div>
+<div id="panelRl" class="panel" hidden><h3>世界发放奖励</h3><p>没人告诉 Dog 正确的动作是什么。她先试一下，之后奖励才到：一份零食，或者一声“不行”。她对每个动作的效果都有一个估计，每试一次就更新一次。</p>
+<div class="controls"><button type="button" class="act" data-act="0">盯着饭碗</button><button type="button" class="act" data-act="1">把杯子推下桌</button><button type="button" class="act" data-act="2">早上 5 点嚎叫</button><button type="button" id="rlChoose">让 Dog 自己选</button><button type="button" id="rlReset">忘掉</button></div>
+<div id="rlValues" class="weights"></div>
+<div class="formula" dir="ltr">Q ← Q + α (r − Q)</div>
+<p role="status" class="quote" id="rlStatus"></p></div>
+</article></div>
+<details class="closer"><summary>细看</summary>
+<p>2010 年代是监督学习撑起来的。ImageNet 收集了约 1400 万张照片，每张都由人手工标注了内容。2012 年，深度网络正是在这块试验场上超越了老方法。标签是瓶颈：每一个都要耗费一个人的注意力。</p>
+<p>自监督学习去掉了这个瓶颈：把数据藏起一部分，再去预测它。GPT 类模型从左到右预测下一个词元。2018 年的 BERT 则是把句子中间大约 15% 的词遮住，再把它们填回来。无论哪种，文本都自带答案，所以模型才能从几千亿个没人标注过的词元里学习。</p>
+<p>强化学习从动作之后才到来的奖励中学习，有时奖励来得很晚。弄清楚到底是之前哪一步赢得了奖励，叫做功劳分配（credit assignment）。上面的更新是最简单的版本：把估计值 Q 朝奖励 r 挪动一小部分 α。Dog 还面临“探索还是利用”的选择：继续做她最喜欢的事，还是试试新东西，万一更好呢。“让 Dog 自己选”大多数时候会挑她最喜欢的，偶尔随机来一下。</p>
+<p>一个聊天助手三种都用。预训练是自监督的。然后用人写的示例对话做监督微调。再然后是基于人类反馈的强化学习，奖励来自人的偏好，或者来自一个专门训练来预测这些偏好的模型。<a href="../../manners/zh-hans/">好猫，坏猫</a>讲的就是最后这一步。注意一下早上 5 点的嚎叫教会了什么：Dog 学到的是奖励在奖励什么，而不是 Daniel 本来想要什么。选对奖励才是最难的部分。</p></details>
+<p class="description">奖励是编的，句子是编的，贴标签的速度也是假设的。强化学习面板是最简单的情形，叫“老虎机”（bandit）问题：一个选择，一个奖励，没有后续影响。没有连接真正的 AI。</p>
+<aside class="annotation">早上 5 点的嚎叫回报最高。Daniel 为了让她闭嘴，开了罐头。Dog 得出结论：Daniel 是一台带贪睡按钮的自动售货机。</aside></section>
+
+<section class="section" id="boxes">
+<header class="section-head"><p class="kicker">07 / 词语</p><h2>AI 在哪个盒子里？</h2><p>这些词一层套一层，就像猫钻进盒子里。</p></header>
+<div class="nest">
+<div class="box"><h3>人工智能</h3><p>电脑做了任何我们会称之为聪明的事。包括 Daniel 手写的规则。</p>
+<div class="box"><h3>机器学习</h3><p>电脑从例子里自己找出规则。第 02 个实验。</p>
+<div class="box"><h3>深度学习</h3><p>很多层这种小小的加权和，叠在一起。第 05 个实验。</p>
+<div class="box"><h3>语言模型</h3><p>训练来猜下一段文字的深度学习。Dog 的碗里装着……</p></div></div></div></div></div>
+<details class="closer"><summary>细看</summary>
+<p>“人工智能”这个名字出自 1955 年的一份提案，提议次年在达特茅斯学院办一场暑期研讨会，会议于 1956 年召开。它一直更像一个目标而不是一种方法，所以这个词总在挪位置：一样东西一旦好用了，人们往往就不再叫它 AI，而是改叫它软件。</p>
+<p>这些盒子比现实整齐。很多机器学习并不“深”：对于数字表格，比如价格或病历，基于大量小决策树的方法往往仍然最好用。语言模型是“基础模型”的一种，也就是先广泛训练、再做调整的大模型。图像生成器也属于深度学习，但它们不猜下一个词；<a href="../../pictures/zh-hans/">先是噪点，然后是猫</a>会告诉你它们是怎么做的。</p>
+<p>“生成式 AI”并不是一个单独的盒子。它描述的是模型做什么——生成新的文字、图片或声音——而不是模型是怎么造出来的。</p></details>
+</section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">模型就是一张带数字的菜谱</h2></header>
+<article class="card"><p class="quote">Daniel 问 Dog，她是怎么知道开饭了的。她看了一眼橱柜。解释到此为止。</p>
+<p>模型是一张固定的菜谱，把输入变成输出，上面留着填数字的空。这些数字就是权重，也叫参数。训练就是填空。你收集数据，给每个例子附上正确答案（标签），让模型猜，量一量它错得多离谱（损失），再把权重推一推，让它错得少一点。重复很多很多次。最后那些数字不是谁敲进去的，而是所有这些“推一推”留下的痕迹。</p>
+<p>这种“推一推”有个名字，叫梯度下降，而且历史悠久。1958 年，Frank Rosenblatt 的<a href="https://doi.org/10.1037/h0042519">感知机</a>学会了一层权重。1959 年，Arthur Samuel 的<a href="https://doi.org/10.1147/rd.33.0210">跳棋程序</a>给这个领域起了名字。单层网络只能画直线，所以它败给了看兽医日；而训练多层网络的诀窍——<a href="https://doi.org/10.1038/323533a0">反向传播</a>——在 1986 年广为人知。之后，这些想法一直在等数据和更快的芯片。2012 年，一个在显卡上训练的深度网络 <a href="https://doi.org/10.1145/3065386">AlexNet</a> 在 ImageNet 竞赛中把其他所有参赛者远远甩在后面，“深度学习”从此成了默认选项。</p>
+<p>使用一个训练好的模型是另一个步骤，叫推理（inference）。权重保持不动。你的声音进去，菜谱跑一遍，一个猜测出来。今晚 Dog 听到零食袋响的时候，她不是在学习，而是在运用学过的东西。问聊天机器人问题也是一样：你的消息不会改变它的权重。那些“记得”你的应用，是把笔记存在模型旁边，等以后对话时再贴回去；权重本身一点没动。</p>
+<p>猜测是一个概率，不是事实。模型可以信心满满地犯错，尤其是遇到和训练例子不一样的东西时。所以人们才要留出测试集，所以“它在训练数据上表现很好”是关于一个模型最没意思的一句话。模型还会学会任何能预测标签的线索，而不一定是你想让它学的那条。如果训练集里所有开饭照片碰巧都是在暖光下拍的，模型学到的可能是暖光。</p>
+<p>大语言模型就是把同一个想法放大到极致。输入是到目前为止的文字，被切成一块块的，叫词元（token）。标签就是下一个词元，这意味着一大堆精心整理过的文字自带免费答案。<a href="https://arxiv.org/abs/2005.14165">GPT-3</a> 就是这样从大约 3000 亿个词元中学出了 1750 亿个权重。菜谱是一种叫 <a href="https://arxiv.org/abs/1706.03762">Transformer</a> 的深度网络。那一推依然是梯度下降。预训练模型只会接着往下写，所以助手们还要在示例对话上微调，再用<a href="https://arxiv.org/abs/2203.02155">人类反馈</a>训练，才学会听从指令。</p>
+<p>所以，下次有人说某个 AI“决定”了什么，把它翻译回来：一张菜谱，带着从例子里学到的数字，针对给它的输入，产出了看起来最可能的输出。有时候这非常有用。有时候那是一个订书机。<a href="../../math/?reading=zh-Hans">淘气的数学</a>从这里接着讲。</p>
+<p class="description">范围说明：这一页简化了很多。五条线索是手工挑选的“是或否”特征；真实模型通常会从原始数据中学出自己的特征。第 02 个实验是固定步长、一次训练一个例子的<a href="https://developers.google.com/machine-learning/crash-course">逻辑回归</a>。第 03 个实验的曲线是模拟的，真实情况可能出现<a href="https://arxiv.org/abs/1812.11118">双下降</a>。第 04 个实验只展示一个权重；<a href="https://arxiv.org/abs/1412.6980">Adam</a> 这样的真实优化器在几十亿维空间里工作，而高维地形里主要是<a href="https://arxiv.org/abs/1406.2572">鞍点</a>，糟糕的谷底反倒不多。第 05 个实验用的是手挑的权重和硬阈值。第 06 个实验没有讲无监督学习（完全没人打分，只是找出分组）、迁移学习，也没讲完整<a href="http://incompleteideas.net/book/the-book-2nd.html">强化学习</a>中的状态和延迟奖励。预训练也有遮盖式的形式，比如 <a href="https://arxiv.org/abs/1810.04805">BERT</a>。训练一个现代模型，每个权重每个词元大约要做六次算术运算，<a href="https://arxiv.org/abs/2001.08361">缩放定律研究</a>就用这个来估算成本；电费的事我们就不再提了。</p></article>
+</section>
+
+<section class="section fish"><div class="vignette art-slot" data-art="basics/peas.webp" data-art-id="B5" aria-hidden="true"></div><div><h2>开罐器难题</h2><p>Dog 学会了开罐器意味着开饭。接着她学会了 Daniel 拿着开罐器意味着开饭。现在，Daniel 手里拿着任何东西都意味着开饭。订书机。手机。银行寄来的信。模型找到的每一条规律，都是在猜到底哪条线索才真正重要。要检查它学到了什么，而不只是看它答对了什么。</p></div></section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">在家试试</p><h2>用真实 AI 工具做的五个小实验</h2><p>这些都不需要升级账户，也不需要写代码。每个都用到了上面实验里的一个概念。</p></header>
+<ol class="home">
+<li><strong>当场抓住推理。</strong>告诉聊天机器人一个编造的事实（“我的猫叫 Dog”）。然后关掉记忆功能，开一个全新的对话，问它你的猫叫什么。它不会知道。你的消息没有改变它的权重；如果它在新对话里还记得什么，那是来自存储的笔记，通常可以在设置里查看和删除。</li>
+<li><strong>测试是背下来还是真懂了。</strong>问聊天机器人一个著名的谜语，再问一个改了细节的版本，让那个著名答案不再成立（调换谁是谁，改个数字）。如果它还是给出那个著名答案，说明它是在匹配套路，而不是在读题。这就是野外版的第 03 个实验。</li>
+<li><strong>找出那个开罐器。</strong>在手机相册里搜“猫”“狗”或“海滩”。看看那些搜错的结果，想想它们有什么共同点：一种颜色、一种纹理、一种形状。那个共同的线索，就是模型真正学会去找的东西。</li>
+<li><strong>当一回监督者。</strong>下次你把一封邮件标记为垃圾邮件，或者标记为不是垃圾邮件时，留意一下：你正在写一个标签。垃圾邮件过滤器就是从这些点击里学习的。认真标一个星期，算是给未来的收件箱帮个小忙。</li>
+<li><strong>看看奖励在起作用。</strong>在任何一个无限刷的信息流应用里，花五分钟，只在一个无害的话题上停留，比如云。然后看看信息流里有多少变成了云。一个系统正把你的行为当作奖励来学习。如果应用允许，事后记得重置或清除历史记录。</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">Dog 的随堂小测</p><h2>五道题，不打分</h2><p>Dog 不记分。她只是记得。</p></header>
+<details class="quiz"><summary>你和模型聊天时，它的权重在变吗？</summary><p><strong>不变。</strong>这是推理：权重是固定的，菜谱只是跑一遍。学习发生在单独的训练步骤里。</p></details>
+<details class="quiz"><summary>一个模型在训练例子上得了 99 分，在新例子上只有 60 分。发生了什么？</summary><p><strong>它过拟合了。</strong>它把学过的例子背了下来，而不是学到一个能套用到新例子上的规律。</p></details>
+<details class="quiz"><summary>学习率大得离谱。球会怎样？</summary><p><strong>它会冲过头。</strong>每一步都跳过了谷底，于是它在两边坡壁之间来回弹，或者干脆飞出去。</p></details>
+<details class="quiz"><summary>为什么一个神经元学不会看兽医日？</summary><p><strong>它只能画一条直线。</strong>开饭的两种情况在对角，没有哪条直线能把它们分到同一边，又不把另外某种情况也一起带上。</p></details>
+<details class="quiz"><summary>语言模型预训练时，标签是谁写的？</summary><p><strong>没人写，是文本自己写的。</strong>下一个词元就是答案，所以每句话都给自己打分。这就是自监督学习。</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">必知词汇</p><h2>Dog 并没有要的词汇表</h2></header>
+<dl class="glossary">
+<dt><dfn>模型</dfn></dt><dd>一张固定的菜谱，把输入变成输出，里面有待填的数字。</dd>
+<dt><dfn>权重</dfn>（参数）</dt><dd>那些数字中的一个，是在训练中学到的，而不是敲进去的。</dd>
+<dt><dfn>偏置</dfn></dt><dd>一个永远会加上的权重，是模型在计算任何线索之前的起始倾向。</dd>
+<dt><dfn>标签</dfn></dt><dd>附在训练例子上的正确答案。</dd>
+<dt><dfn>训练</dfn></dt><dd>一个例子接一个例子地调整权重，让模型错得越来越少。</dd>
+<dt><dfn>推理</dfn></dt><dd>用训练好的模型做出猜测，权重保持不变。</dd>
+<dt><dfn>损失</dfn></dt><dd>一个数，表示模型的猜测错得有多离谱；训练就是想办法把它降下来。</dd>
+<dt><dfn>梯度下降</dfn></dt><dd>让每个权重都朝自己的下坡方向迈一小步，从而降低损失。</dd>
+<dt><dfn>学习率</dfn></dt><dd>每一步的大小，就是上面公式里的 η。</dd>
+<dt><dfn>过拟合</dfn></dt><dd>在学过的例子上表现好、在新例子上表现差，因为模型是死记硬背，而不是举一反三。</dd>
+<dt><dfn>隐藏层</dfn></dt><dd>夹在输入和输出之间的一排神经元，让网络能把简单的直线组合成复杂的形状。</dd>
+<dt><dfn>自监督学习</dfn></dt><dd>通过预测数据中被藏起来的部分来学习，所以数据自己提供标签。</dd>
+</dl>
+</section>
+
+<nav class="series" aria-label="田野笔记" data-series><a href="../../numbers/zh-hans/" rel="prev"><span class="series-dir">上一篇</span> <span class="series-num">01</span> <span class="series-title">一切都是数字</span></a><a href="../../?reading=zh-Hans" rel="next"><span class="series-dir">下一篇</span> <span class="series-num">03</span> <span class="series-title">Dog 在想什么</span></a></nav>
+
+<section class="section"><h3>参考资料</h3><div class="controls">
+<a href="https://doi.org/10.1037/h0042519">Rosenblatt · Perceptron · 1958</a>
+<a href="https://doi.org/10.1147/rd.33.0210">Samuel · Checkers · 1959</a>
+<a href="https://doi.org/10.1038/323533a0">Rumelhart, Hinton, Williams · Backpropagation · 1986</a>
+<a href="https://doi.org/10.1109/CVPR.2009.5206848">Deng 等 · ImageNet · 2009</a>
+<a href="https://doi.org/10.1145/3065386">Krizhevsky 等 · AlexNet</a>
+<a href="https://arxiv.org/abs/1412.6980">Kingma, Ba · Adam · 2014</a>
+<a href="https://arxiv.org/abs/1406.2572">Dauphin 等 · 鞍点 · 2014</a>
+<a href="https://arxiv.org/abs/1810.04805">Devlin 等 · BERT · 2018</a>
+<a href="https://arxiv.org/abs/1812.11118">Belkin 等 · 双下降 · 2019</a>
+<a href="https://arxiv.org/abs/2001.08361">Kaplan 等 · 缩放定律 · 2020</a>
+<a href="https://arxiv.org/abs/2005.14165">Brown 等 · GPT-3 · 2020</a>
+<a href="https://arxiv.org/abs/2203.02155">Ouyang 等 · 人类反馈 · 2022</a>
+<a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton, Barto · Reinforcement Learning</a>
+<a href="https://www.deeplearningbook.org/">Goodfellow 等 · Deep Learning · 2016</a>
+<a href="https://developers.google.com/machine-learning/crash-course">Google 机器学习速成课程</a>
+<a href="https://developers.google.com/machine-learning/crash-course/overfitting">过拟合 · Google</a></div></section>
+<footer><a href="../../?reading=zh-Hans">Dog 在想什么</a><span>开饭之前</span></footer>
+<template id="copy">{"verdict": ["不开饭", "开饭"], "mark": ["错", "对"], "clues": ["金属叮当声", "在厨房里", "傍晚", "袋子窸窣声", "Daniel 在橱柜旁", "偏置（起始倾向）"], "train": ["开罐器，晚上 6:30", "冰箱门，晚上 6:45", "零食袋，晚上 7 点", "脚步声，早上 7 点", "门铃，傍晚 6 点", "吸尘器，中午", "回收袋，上午 10 点", "钥匙开门，傍晚 6 点"], "evening": ["开罐器，晚上 6:30", "冰箱门，晚上 6:45", "零食袋，晚上 7 点", "回收袋，上午 10 点", "开罐器，早上 8 点", "脚步声，早上 7 点", "门铃，傍晚 6 点", "吸尘器，中午"], "tests": ["实际情况：不开饭。Daniel 是在给自己开一罐豆子。", "实际情况：开饭。确实开饭了。", "实际情况：不开饭。Daniel 在吃夜宵。Dog 没被邀请。"], "rules": {"method": ["如果开罐器叮当响，或者袋子窸窣响，那么开饭。", "Dog 研究了八个贴好标签的傍晚和早上，然后把所有线索一起掂量。"], "score": ["规则答对了 {total} 个里的 {right} 个。", "学到的规律答对了 {total} 个里的 {right} 个。"]}, "learn": {"start": "Dog 现在什么都不知道。每次都猜 {p}。", "toward": "学了“{name}”，标签是开饭。她猜的是 {p}，所以其中每条线索都往开饭那边挪了挪。", "away": "学了“{name}”，标签是不开饭。她猜的是 {p}，所以其中每条线索都往远离开饭的方向挪了挪。", "all": "把每个例子又学了一遍。目前一共学了 {n} 轮。", "guessYes": "Dog 的猜测：开饭的概率是 {p}。她冲向饭碗。", "guessNo": "Dog 的猜测：开饭的概率是 {p}。她继续躺在沙发上。"}, "gen": {"notes": ["权重少，所以背不下来。它学到大致规律，很早就不再进步了。", "空间足够学会有用的例外。需要更多例子才能稳定下来。", "空间大到能把每个例子原封不动地存下来。见过的全对。"], "right": "答对 {p}", "verdict": ["背下来了。新旧声音之间差距很大。", "快了。对听过的声音还是更拿手。", "基本懂了。新声音的得分和旧声音接近。"]}, "loss": {"lrNotes": ["太小了。Dog 在爬。她下周才能到。", "偏小。稳，但慢。", "正好。够快，也能停稳。", "偏大，但这里还行。很快，带一点晃动。", "太大了。每一步都冲过谷底，所以她会来回弹，还可能跳过山头。", "大得离谱。每一步都比山谷还宽。准备好看她飞出去吧。"], "start": "Dog 从 w = {w} 出发。损失 {loss}。坡度 {slope}。", "step": "第 {step} 步。w = {w}。损失 {loss}。坡度 {slope}。", "deep": "第 {step} 步。停在 w = {w}，损失 {loss}。这是较深的那个谷。", "shallow": "第 {step} 步。停在 w = {w}，损失 {loss}。这是较浅的那个谷。下坡只知道脚下的路，所以她从没见过更深的那个。", "gone": "第 {step} 步。Dog 飞出了图表。步长比山谷还大。请按“重置”。"}, "xor": {"cases": ["Daniel 不在厨房，不是六点", "Daniel 在厨房，不是六点", "Daniel 不在厨房，六点整", "Daniel 六点在厨房"], "truth": ["不开饭", "开饭", "开饭", "看兽医日，所以不开饭"], "should": "应该是：{v}", "says": "模型说：{v}", "hidden": "隐藏神经元：“任一” {a}，“两者” {b}", "notes": ["任一线索出现就开饭。接近了，但看兽医那天也会喂 Dog。", "除非两条线索都出现，否则开饭。接近了，但中午家里没人时也会喂 Dog。", "只要 Daniel 在厨房就开饭。一半时候是错的。", "两条线索都出现才开饭。那恰恰是看兽医日。错得离谱。"], "twoNote": "隐藏神经元一在“任一线索出现”时激活。隐藏神经元二在“两条线索都出现”时激活。第一个激活而第二个没激活时，输出就说开饭。两条线，一条带。", "scoreOne": "这条线答对了 {total} 个里的 {right} 个。没有哪条直线能四个全对。", "scoreTwo": "两层答对了 {total} 个里的 {right} 个。隐藏层把地图折了起来。"}, "kinds": {"labelled": "Daniel 已经手工标注了 {n} 个声音，花了 {minutes} 分钟。ImageNet 有大约 1400 万张标注好的照片。", "ss": [{"shown": "Dog……", "answer": "把"}, {"shown": "Dog 把……", "answer": "桌上的"}, {"shown": "Dog 把桌上的……", "answer": "杯子"}, {"shown": "Dog 把桌上的杯子……", "answer": "推"}, {"shown": "Dog 把桌上的杯子推……", "answer": "了"}, {"shown": "Dog 把桌上的杯子推了……", "answer": "下去"}, {"shown": "Dog 把桌上的杯子推了下去……", "answer": "故意的"}], "ssAnswer": "被遮住的下一个词：{answer}", "ssCount": "第 {n} 个训练例子（共 {total} 个），全都出自同一句话。这个标签没有人写。", "actions": ["盯着饭碗", "把杯子推下桌", "早上 5 点嚎叫"], "rlStart": "Dog 还什么都没试过。每个估计值都是零。", "tried": "Dog 试了“{action}”。奖励 {reward}。她对它的估计现在是 {value}。", "chose": "Dog 选了她目前的最爱，“{action}”。奖励 {reward}。估计值现在是 {value}。", "explored": "Dog 随便试了一下“{action}”，就想看看会怎样。奖励 {reward}。估计值现在是 {value}。"}}</template>
+</main></body></html>

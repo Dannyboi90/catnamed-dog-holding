@@ -1,0 +1,148 @@
+.hero .intro, .controls label, .grid > * { min-width: 0 }
+html .hero h1 {
+  font-size: clamp(2.2rem,6vw,5.6rem);
+  line-height: 1.09;
+  overflow-wrap: anywhere;
+}
+html[lang^=hi] .hero h1, html[dir=rtl] .hero h1, html[lang^=hi] h2 {
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+.jump { display:inline-block; margin-top:1rem }
+button {
+  background:var(--navy); color:var(--white); font-weight:700;
+  border:1px solid var(--muted); padding:.65rem 1rem; min-height:2.85rem;
+}
+button:hover, button.quiet { background:var(--wash); color:var(--ink) }
+button:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+button:disabled { opacity:.55; cursor:not-allowed }
+.controls label { max-width:100%; flex:1 1 14rem }
+.controls label:has(input[type=range]) { grid-template-columns:1fr auto }
+.controls input[type=range] { grid-column:1/-1; width:100%; min-height:2.75rem; margin:0 }
+input[type=number] {
+  background:var(--panel); color:var(--ink); border:1px solid var(--muted); border-radius:.25rem;
+  padding:.55rem .75rem; min-height:2.85rem; width:100%; font-variant-numeric:tabular-nums;
+}
+input[type=number]:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+select { width:100%; min-width:0; text-overflow:ellipsis }
+progress, input { accent-color:var(--accent) }
+progress { width:100%; display:block; height:1rem }
+progress.observed { accent-color:var(--gold) }
+.bar { margin-block:1.15rem }
+.bar p { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem; margin:0 0 .3rem; font-weight:700 }
+.bar bdi, .key, .formula { font-variant-numeric:tabular-nums; color:var(--muted) }
+.bar bdi { font-weight:400 }
+.formula { background:var(--wash); padding:.65rem; text-align:center; font:1.1rem var(--serif); overflow-wrap:anywhere }
+.key { font-size:.9rem; margin:1rem 0 .4rem }
+.card h3 { font: bold 1.2rem/1.35 var(--serif); margin-top:1.1rem }
+#fwdStatus, #revStatus, #cfgStatus, #latStatus, #stepsStatus, #seedStatus, #clipStatus {
+  border-inline-start:3px solid var(--gold); padding-inline-start:1rem;
+}
+#latStatus, #stepsStatus, #seedStatus, #clipStatus { font-size:clamp(1.1rem,1.6vw,1.35rem) }
+
+/* Canvases: low-res pixels, scaled up to the card. Geometry never mirrors. */
+.stage { display:grid; place-items:center; background:var(--navy) }
+.canvas-box { width:100%; display:grid; place-items:center }
+.stage canvas {
+  width:100%; max-width:26rem; aspect-ratio:1; height:auto; display:block;
+  border:1px solid #d3def16b; background:#243758;
+}
+.film { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.35rem; margin:0 0 1rem; padding:0; list-style:none }
+.film canvas { width:100%; aspect-ratio:1; height:auto; display:block; background:var(--wash); border:1px solid var(--rule) }
+.gallery { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.gallery span { display:block; font-size:.78rem; color:var(--muted); text-align:center; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+
+/* 04 / Latent: two pictures side by side, four channel tiles. */
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; width:100% }
+.pair figure, .tiles figure { margin:0; min-width:0 }
+.pair figcaption { color:#e9effc; font-size:.85rem; margin-top:.4rem; text-align:center }
+.tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; margin-bottom:1rem }
+.tiles canvas {
+  width:100%; aspect-ratio:1; height:auto; display:block; image-rendering:pixelated;
+  border:1px solid var(--rule); background:var(--wash);
+}
+.tiles figcaption { font-size:.78rem; color:var(--muted); text-align:center; line-height:1.3; margin-top:.3rem }
+
+/* 07 / Words to pictures. */
+.pieces { display:flex; flex-wrap:wrap; gap:.35rem; list-style:none; padding:0; margin:.4rem 0 .8rem }
+.pieces li {
+  display:grid; text-align:center; min-width:2.6rem; padding:.2rem .45rem;
+  border:1px solid var(--rule); border-block-start:3px solid var(--accent); background:var(--wash);
+}
+.pieces small { font:600 .72rem/1.25 monospace; color:var(--muted) }
+.strip canvas { width:100%; height:2.5rem; display:block; border:1px solid var(--rule) }
+.table-wrap { overflow-x:auto }
+.scores { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums }
+.scores caption { caption-side:top; text-align:start; color:var(--muted); font-size:.9rem; margin-bottom:.6rem }
+.scores th, .scores td { border-block-end:1px solid var(--rule); padding:.4rem .3rem; text-align:center; vertical-align:middle }
+.scores tbody th { text-align:start; font:400 .95rem/1.3 var(--serif) }
+.scores thead img { width:100%; max-width:4rem; aspect-ratio:1; height:auto; object-fit:cover; display:block; margin-inline:auto; border:1px solid var(--rule) }
+.scores td b { display:block; font-size:1rem }
+.scores td small { color:var(--muted) }
+.scores tr.on th { color:var(--accent); font-weight:700 }
+.scores tr.on { background:var(--wash) }
+.scores td.best b { color:var(--gold) }
+.scores td.best { box-shadow:inset 0 -3px 0 var(--gold) }
+
+/* Look closer, quiz, glossary, practice, series: quiet and editorial. */
+.closer { border-block:1px solid var(--rule); margin-block:1.25rem; padding-block:.2rem; clear:both }
+.closer summary { padding-block:.75rem; min-height:2.75rem; font:700 1.05rem var(--serif); color:var(--accent) }
+.closer[open] summary { border-block-end:1px solid var(--rule); margin-block-end:.4rem }
+.closer p { max-width:48rem; margin-block:.7rem }
+.quiz { border-block-end:1px solid var(--rule); max-width:52rem }
+.quiz:first-of-type { border-block-start:1px solid var(--rule) }
+.quiz summary { padding-block:.85rem; min-height:2.75rem; font:400 1.2rem/1.4 var(--serif) }
+.quiz p { margin:0 0 1rem; padding-inline-start:1rem; border-inline-start:3px solid var(--gold) }
+.glossary { display:grid; grid-template-columns:minmax(10rem,16rem) 1fr; gap:0 1.5rem; max-width:56rem; margin:0 }
+.glossary dt, .glossary dd { border-block-start:1px solid var(--rule); padding-block:.7rem; margin:0 }
+.glossary dfn { font:italic 400 1.15rem var(--serif); color:var(--ink) }
+.practice { max-width:52rem; padding-inline-start:1.4rem; margin:0 }
+.practice li { padding-block:.6rem; border-block-end:1px solid var(--rule) }
+.practice li::marker { font-family:var(--serif); color:var(--gold); font-weight:700 }
+.series { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; padding-block:2rem; border-bottom:1px solid var(--rule) }
+.series a { display:grid; gap:.15rem; text-decoration:none; padding-block-start:.7rem; border-block-start:2px solid var(--gold); min-height:2.75rem }
+.series a[rel=next] { text-align:end }
+.series-dir { font-size:.8rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted) }
+.series-num { color:var(--gold); font-weight:700; font-variant-numeric:tabular-nums }
+.series-title { font:400 1.4rem/1.2 var(--serif); color:var(--ink) }
+.series a:hover .series-title { text-decoration:underline }
+html[dir=rtl] .series-dir, html[lang^=hi] .series-dir { letter-spacing:normal }
+
+/* The six square illustrations share one 3 by 2 sheet. */
+.vignette {
+  width: min(46%, 13rem);
+  aspect-ratio: 1;
+  float: inline-end;
+  margin: 0 0 1rem;
+  margin-inline-start: 1.2rem;
+  background: var(--navy) url("../math/scenes.webp") no-repeat;
+  background-size: 301% 201%;
+  border: 1px solid var(--rule);
+}
+.v0 {background-position: 0 0}
+.v1 {background-position: 50% 0}
+.v2 {background-position: 100% 0}
+.v3 {background-position: 0 100%}
+.v4 {background-position: 50% 100%}
+.v5 {background-position: 100% 100%}
+.section > .grid, .section > .description, .section > .annotation { clear:both }
+.fish {display:grid; grid-template-columns:minmax(12rem,20rem) 1fr; gap:clamp(1rem,5vw,4rem); align-items:center}
+.fish .vignette {margin:0; width:100%}
+@media(max-width:960px) and (min-width:761px), (max-width:540px) {
+  .vignette {float:none;width:min(100%,18rem);margin:0 auto 1.4rem}
+}
+@media(max-width:760px) {
+  .grid.two { grid-template-columns: minmax(0,1fr) }
+  .hero .intro { width:100% }
+  .card { padding:1rem }
+}
+@media(max-width:640px) {
+  .fish {grid-template-columns:1fr}
+  .fish .vignette {max-width:18rem;margin:auto}
+  .glossary { grid-template-columns:1fr }
+  .glossary dd { border-block-start:0; padding-block-start:0 }
+  .series { grid-template-columns:1fr }
+  .series a[rel=next] { text-align:start }
+  .tiles { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(prefers-color-scheme:dark) { button {border-color:var(--rule)} }

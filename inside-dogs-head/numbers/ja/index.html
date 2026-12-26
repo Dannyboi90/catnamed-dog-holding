@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja" dir="ltr" data-reading="ja" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Dog の写真も、缶切りの音も、名前も、コンピューターには数字として届きます。ピクセル、色、音、Unicode、そして Dog の次の行動を当てる小さなモデル。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="すべては数字 | catnamed.dog"><meta property="og:description" content="Dog の写真も、鳴き声も、名前も、コンピューターには同じ形で届きます。数字として。"><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/numbers/ja/"><meta property="og:image" content="https://catnamed.dog/images/dog.jpg"><title>すべては数字 | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/numbers/ja/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/numbers/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/numbers/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/numbers/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/numbers/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/numbers/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/numbers/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/numbers/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/numbers/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/numbers/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/numbers/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/numbers/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/numbers/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/numbers/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/numbers/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/numbers/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/numbers/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/numbers/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/numbers/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/numbers/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/numbers/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/numbers/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../numbers.css"><script defer src="../numbers.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">実験してみる</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/ja/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="メインメニュー"><a href="https://catnamed.dog/ja/">ホーム</a><a href="https://catnamed.dog/ja/#about">このサイトについて</a><a href="https://catnamed.dog/dog/?reading=ja">Dog を紹介します</a><a href="https://catnamed.dog/dog/?reading=ja#family">家系図</a><a href="https://catnamed.dog/dog/vitruvian/?reading=ja">ウィトルウィウスの猫 Dog</a><a href="https://room.catnamed.dog/?reading=ja">Dog の部屋</a><a href="https://studio.catnamed.dog/?reading=ja">アトリエ</a><details class="paw-menu"><summary>Dog の頭の中</summary><div><a href="../../hello/ja/">ボスにごあいさつ</a><a href="../../numbers/ja/" aria-current="page">すべては数字</a><a href="../../basics/ja/">ごはんの前に</a><a href="../../?reading=ja">Dog の頭の中</a><a href="../../math/?reading=ja">いたずらの数学</a><a href="../../meaning/ja/">すべての地図</a><a href="../../manners/ja/">いい猫、わるい猫</a><a href="../../agents/ja/">Dog のやることリスト</a><a href="../../pictures/ja/">ノイズ、それから猫</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>遊ぶ</summary><div><a href="https://catnamed.dog/ja/paint-with-dog/">ドッグとお絵かき</a><a href="https://catnamed.dog/ja/build-with-dog/">ドッグと世界づくり</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>言語 · <bdi lang="ja" dir="ltr">日本語</bdi></summary><nav class="locale-options" aria-label="言語"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr" aria-current="page">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">フィールドノート <span>01 / 数字</span></p>
+<h1 id="title">すべては数字<span>.</span></h1><p class="lede">Dog の顔も、缶切りも、名前も、コンピューターには同じ形で届きます。長い長い数字のリストとして。</p>
+<a class="jump" href="#lab">実験してみる ↓</a></div><figure class="portrait"><div class="art-slot hero-slot" data-art="numbers/hero.webp" data-art-id="D1" aria-hidden="true"></div><figcaption><span>FIG. 01</span><span>1,350,000 個の数字でできた Dog</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<div class="vignette art-slot" data-art="numbers/magnifier.webp" data-art-id="D2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">01 / ピクセル</p><h2>コンピューターには何が見えている？</h2><p>あなたには猫が見えます。コンピューターにはマス目が見えます。写真はピクセルと呼ばれる小さな四角に切り分けられ、ピクセル一つは三つの数字で保存されます。赤がどれだけ、緑がどれだけ、青がどれだけ。それぞれ 0 から 255 まで。ズームを Dog の顔のほうへすべらせて、四角が見えるまで寄ってください。数字が見えるまで、さらに寄ってください。最後の段階で、ピクセルを一つ選んで変えてみましょう。</p></header>
+<img id="srcDog" src="../../../images/dog.jpg" width="600" height="750" hidden alt="">
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>ズーム</span> <bdi id="zoomValue"></bdi><input type="range" id="zoom" min="0" max="6" step="1" value="0"></label>
+<label><span>どこを見る？</span><select id="focus"><option>目</option><option>鼻</option><option>胸の毛</option><option>暗いすみっこ</option></select></label></div>
+<div class="pixview" dir="ltr"><canvas id="pixCanvas" width="400" height="500" role="img" aria-label="The photo of Dog, enlarged until its square pixels show."></canvas>
+<div id="pixGrid" class="pixgrid" role="group" aria-label="写真から取り出したピクセル二十個。それぞれに赤・緑・青の数字が書いてあります。" hidden></div></div>
+<p class="key">ズームの最後の段階では、四角それぞれに三つの数字が出ます。赤、緑、青。</p>
+<div role="status"><p id="pixView" class="description"></p></div></article>
+<article class="card"><h3>ピクセル一つ、数字三つ</h3>
+<p id="pixHint" class="description"></p>
+<div class="controls rgb" dir="ltr"><label><span>赤</span> <bdi id="pxRv"></bdi><input type="range" id="pxR" min="0" max="255" step="1" value="0" disabled></label>
+<label><span>緑</span> <bdi id="pxGv"></bdi><input type="range" id="pxG" min="0" max="255" step="1" value="0" disabled></label>
+<label><span>青</span> <bdi id="pxBv"></bdi><input type="range" id="pxB" min="0" max="255" step="1" value="0" disabled></label></div>
+<div role="status"><p id="pixPicked" class="quote"></p><p id="pixEdits" class="description"></p></div>
+<div class="controls"><button type="button" id="pixReset">写真をもとに戻す</button></div>
+<p id="pixSize" class="description"></p>
+<p class="formula" dir="ltr">600 × 750 × 3 = 1,350,000</p>
+<p class="description">幅かける高さでピクセルの数。それに赤・緑・青の三をかけると、数字の数になります。</p></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>ピクセルは「picture element（画素）」の略で、絵の具を塗った小さな四角ではありません。標本です。ある一点で色を一回はかったもの。画面はそれぞれを、さらに小さな赤・緑・青の光でできた光の点として表示します。だから三つの数字で足りるのです。どんな写真でも、十分に寄れば四角が現れます。</p>
+<p>数字はあっという間に増えます。この写真は幅 600 ピクセル、高さ 750 ピクセルなので、数字は 1,350,000 個。1200万画素のスマホ写真は 4,000 × 3,000 ピクセルで、数字は 3600万個です。数字一つは 1 バイト、つまり 8 ビットに収まります。範囲が 255 で止まるのは、まさにそのためです。8 ビットで数えられるのは 0 から 255 まで。そこから先はありません。</p>
+<p>ディスクの上のファイルは、こういう形では保存されていません。JPEG ファイルは、目が気づきそうにない細部を捨てて、残りをずっとぎゅっと詰めこみます。そのやり方は下のお話で説明します。プログラムがファイルを開くと、このマス目に展開し直します。ソフトウェアが、AI モデルも含めて、実際に扱っているのはこのマス目です。モデルは「JPEG」を見ることはありません。見ているのは数字です。</p>
+<p>おもちゃとの違い：画像のモデルがピクセルを一個ずつ受け取ることはめったにありません。たとえばビジョントランスフォーマーは、写真を 224 × 224 ピクセルくらいに縮めて、16 × 16 ピクセルのパッチ 196 枚に切り分けます。パッチ一枚が、768 個（16 × 16 × 3）の数字のリスト一本になります。どこまで行っても数字のリストです。</p></details>
+<p class="description">本物の Dog の写真を、あなたのブラウザの中で一ピクセルずつ読んでいます。何もアップロードされず、加えた変更はページを離れると消えます。本物の AI は動いていません。</p>
+<aside class="annotation">Daniel は Dog の鼻のピクセルを一つ、あざやかな緑に変えてから、ズームを戻しました。だれも見つけられませんでした。Daniel 本人も。Dog は一瞬で見つけました。原本を返すよう求めています。</aside></section>
+
+<section class="section" id="colour">
+<header class="section-head"><p class="kicker">02 / 色</p><h2>数字三つで、どうやって色になる？</h2><p>画面の上の色はどれも、赤・緑・青の光を混ぜたものです。三つとも 0 なら黒。三つとも 255 なら白。そのあいだには 256 × 256 × 256 とおりの混ぜ方があり、つまり 16,777,216 色。そのどれもが、ただの数字三つです。Dog の世界からお題を一つ選んで、スライダーで合わせてみてください。距離を見れば、どれだけずれているかがわかります。</p></header>
+<div class="grid two"><article class="card">
+<fieldset class="modes"><legend>この色に合わせて</legend>
+<label><input type="radio" name="target" id="tgt0" checked> <span>Dog の毛</span></label>
+<label><input type="radio" name="target" id="tgt1"> <span>アイスブルーの目</span></label>
+<label><input type="radio" name="target" id="tgt2"> <span>紺色の夜</span></label>
+<label><input type="radio" name="target" id="tgt3"> <span>金色の月</span></label></fieldset>
+<div class="controls rgb" dir="ltr"><label><span>赤</span> <bdi id="cRv"></bdi><input type="range" id="cR" min="0" max="255" step="1" value="128"></label>
+<label><span>緑</span> <bdi id="cGv"></bdi><input type="range" id="cG" min="0" max="255" step="1" value="128"></label>
+<label><span>青</span> <bdi id="cBv"></bdi><input type="range" id="cB" min="0" max="255" step="1" value="128"></label></div>
+<div class="controls"><button type="button" id="cAnswer">答えを見る</button></div></article>
+<article class="card"><div class="swatches" dir="ltr"><figure><div id="swTarget" class="swatch"></div><figcaption>お題</figcaption></figure><figure><div id="swMix" class="swatch"></div><figcaption>あなたの色</figcaption></figure></div>
+<p id="hex" class="formula" dir="ltr"></p>
+<div role="status"><p id="cStatus" class="quote"></p></div>
+<p class="formula" dir="ltr">d = √((R₁ − R₂)² + (G₁ − G₂)² + (B₁ − B₂)²)</p>
+<p class="description">距離 d は、すべての色を箱の中の点だと思ったときに、二つの色がどれだけ離れているかです。箱の一方のすみが黒、反対のすみが白。二つの色がいちばん離れても、約 442 です。</p></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>どうして赤・緑・青なのか。あなたの目のせいです。たいていの人は、錐体（すいたい）と呼ばれる色を感じる細胞を三種類持っていて、それぞれおおよそ長い波長、中くらいの波長、短い波長の光に合わせてあります。三種類の細胞をだますには、数字三つで足ります。犬（動物のほう）は二種類、多くの鳥は四種類持っているので、人間の目向けに作られた画面は、彼らにとっては少し違う錯覚になります。</p>
+<p>式の距離は、その箱の中の二点を結ぶただの直線距離です。計算は簡単ですが、目が気づくものとはおおまかにしか一致しません。私たちは、ある種の変化、とくに緑の変化に、ほかよりずっと敏感だからです。色の科学者たちは CIELAB などの別の並べ方を使います。そこでは、同じ距離が同じ違いに見えやすくなっています。</p>
+<p>同じ色をほかの書き方で表すこともできます。ウェブページは三つの数字を十六進数、つまり十六ずつ数えるやり方で書きます。#172A52 は赤 23、緑 42、青 82。このページのタイトルの後ろにある紺色です。プリンターは光ではなく、シアン・マゼンタ・イエロー・黒のインクを混ぜます。JPEG ファイルは明るさの数字一つと、色の差の数字二つで保存します。どれも、色を一握りの数字として表しています。</p>
+<p>おもちゃとの違い：同じ数字三つでも、どの画面でも同じ色になるとは限りません。「赤 255」は「このディスプレイに出せるだけの赤」という意味で、ディスプレイはそれぞれ違います。カラープロファイル（いちばん一般的なのは sRGB）が数字を現実の色に結びつけるので、写真はどこで見てもだいたい同じに見えるのです。</p></details>
+<p class="description">お題の色はこのサイトの配色から取りました。距離はただの直線距離で、あなたの目に色がどれだけ違って見えるかではありません。本物の AI は動いていません。</p>
+<aside class="annotation">Daniel は紺色の夜を四秒で合わせました。Dog の毛のほうは一時間挑戦しています。Dog の毛はだいたい十二色あって、しかも Dog はそれを入れかえます。</aside></section>
+
+<section class="section" id="sound">
+<div class="vignette art-slot" data-art="numbers/can-opener-wave.webp" data-art-id="D3" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">03 / 音</p><h2>音はどうやって書きとめる？</h2><p>音とは、空気があなたの耳を行ったり来たり押していることです。マイクはその押しを波うつ揺れに変え、コンピューターはその揺れの高さを一秒間に何千回も書きとめます。一回はかるごとに、それを標本（サンプル）と呼びます。どれくらいの頻度ではかるかがサンプリングレート。どれくらい細かくはかるかがビット深度です。ここにあるのは、ブラウザの中で作った缶切りの音の、千分の四秒ぶん。両方のスライダーを下げて、なめらかな揺れが階段に変わるのを見てください。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>一秒あたりのサンプル数</span> <bdi id="rateValue"></bdi><input type="range" id="rate" min="0" max="7" step="1" value="5"></label>
+<label><span>サンプルあたりのビット数</span> <bdi id="bitsValue"></bdi><input type="range" id="bits" min="0" max="7" step="1" value="3"></label></div>
+<div role="status"><p id="soundStatus" class="quote"></p><p id="soundSize" class="description"></p></div>
+<div class="controls"><button type="button" id="playLow">この設定で再生</button><button type="button" id="playHigh">なめらかな元の音を再生</button></div>
+<p id="soundPlay" class="description" role="status"></p>
+<p class="formula" dir="ltr">1秒あたりのバイト数 = 1秒あたりのサンプル数 × 1サンプルあたりのビット数 ÷ 8</p></article>
+<article class="card"><div class="wave" dir="ltr"><canvas id="waveCanvas" width="640" height="260" role="img" aria-label="A smooth wavy line, and over it a gold staircase that follows the samples the computer stores."></canvas></div>
+<p class="key">細い線：音そのもの。金色の階段：保存されるもの。うすい線：サンプルがとれる段階。</p>
+<p class="key">最初に保存された数字（順番どおり）：</p>
+<div id="samples" class="strip" dir="ltr"></div></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>サンプリングレートで、記録できるいちばん高い音が決まります。揺れを一つ記録するには、少なくともサンプルが二つ要ります。てっぺん近くで一つ、底近くで一つ。だから記録できるいちばん高い周波数は、サンプリングレートの半分です。これを Harry Nyquist にちなんでナイキスト限界と呼びます。Claude Shannon は1949年に、その限界より下なら、サンプルはすべてを保っていることを証明しました。なめらかな曲線を正確に組み立て直せるのです。限界より上では、高い音はただ消えるわけではありません。折り返して、低い音のふりをします。これをエイリアシングという欠陥と呼びます。レートを 1,000 まで下げると、缶切りの音から響きが消えて、うなり声が加わるのが聞こえます。</p>
+<p>若い人は 20,000 ヘルツくらいまで聞こえます。一秒間に 20,000 回の振動ということです。だから CD は一秒間に 44,100 サンプル（20,000 の二倍より少し多い）を使い、サンプルあたり 16 ビットで、65,536 段階を表せます。ステレオで二チャンネルなら毎秒 1,411,200 ビット、一分でおよそ 10 メガバイトです。昔の電話回線は一秒間に 8,000 サンプルでした。話し声には足りる量で、電話の声が細く聞こえたのはそのためです。</p>
+<p>ビット深度で、サンプル一つをどれだけ細かくはかるかが決まります。1 ビットなら、どのサンプルも「上」か「下」だけ。ビットが一つ増えるごとに、段階の数は二倍になります。本当の揺れと、いちばん近い許された段階とのすき間は、かすかなシャーという音として聞こえます。量子化ノイズといいます。16 ビットなら、気にしなくていいほど静かです。</p>
+<p>音声のモデルも、出発点はこれと同じ数字です。たとえば OpenAI の Whisper は、すべての音声を一秒間に 16,000 サンプルに変換し、千分の二十五秒ずつの切れ端を、それぞれの音の高さにどれだけのエネルギーがあるかを表す 80 個の数字のリストに変えます。おもちゃとの違い：ここの缶切りは、コードで作った一定の音三つとカチカチいうリズムです。本物はもっとごちゃごちゃしています。台所もです。</p></details>
+<p class="description">架空の缶切り。三つの音とカチカチいうリズムを、あなたのブラウザの中で作っています。録音もマイクも使っていません。音が鳴るのはボタンを押したときだけです。</p>
+<aside class="annotation">一秒間に 1,000 サンプルだと、缶切りは遠くのバイクみたいな音になります。それでも Dog は走ってきました。Dog に高音質はいりません。Dog に必要なのは晩ごはんです。</aside></section>
+
+<section class="section" id="letters">
+<div class="vignette art-slot" data-art="numbers/type-case.webp" data-art-id="D4" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">04 / 文字</p><h2>「Dog」は数字？</h2><p>そうです。文字にはそれぞれ専用の番号があり、コードポイントと呼ばれます。番号をつけているのは Unicode という規格です。「D」は 68、「o」は 111、「g」は 103。文字を保存したり送ったりするときは、その番号を UTF-8 というレシピでバイト（0 から 255 までの数字）に詰めます。なんでも打ってみてください。ひらがなや漢字や絵文字を試すと、1 バイトでは足りない文字があるのがわかります。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>何か打ってみて</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
+<p class="key">または、これを試してみて：</p>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">アクセントつきの単語</button><button type="button" class="sample" data-sample="🐈‍⬛">黒猫の絵文字</button></div>
+<div role="status"><p id="textSummary" class="quote"></p></div>
+<p class="key">最初のバイトを、コンピューターが保存しているとおりにビットで：</p>
+<p id="firstBits" class="formula" dir="ltr"></p></article>
+<article class="card"><div class="tablewrap"><table class="codes"><caption>コードポイントごとに一行</caption>
+<thead><tr><th scope="col">文字</th><th scope="col">コードポイント</th><th scope="col">番号</th><th scope="col">UTF-8 のバイト</th></tr></thead>
+<tbody id="codeRows"></tbody></table></div></article></div>
+<p class="section-note">もう一ひねりあります。言語モデルは文字を読みませんし、単語まるごとを読むわけでもありません。トークンと呼ばれる文章のかけらを読み、トークンにはそれぞれ専用の番号があります。文がどう切り刻まれるかは、ノート 03 の<a href="../../?reading=ja">Dog の頭の中</a>で見られます。</p>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>Unicode の前には ASCII がありました。1963年に発表されたもので、英語の文字、数字、句読点、それに機械への命令いくつかのための 128 個のコードです。「A」は当時 65 で、今も 65 です。ほかの国の人たちはそれぞれ自分の文字のために自前の表を作り、同じ番号を使い回すことも多かったので、ある国で書いたファイルが別の国ではでたらめな文字になることがありました。日本語ではこれを「文字化け」と呼びます。</p>
+<p>1991年に最初の版が出た Unicode は、あらゆる文字体系のあらゆる文字に、その文字だけの番号を一つずつ与えます。コードポイントの空きは 1,114,112 個あり、15万個以上がすでに使われていて、アラビア文字から楔形文字までの文字に、数千の絵文字も加わっています。新しい版が出るたびに増えていきます。</p>
+<p>UTF-8. 一つのコードポイントは1～4バイトです。</p>
+<p>あなたに一文字に見えるものが、いくつものコードポイントでできていることもあります。黒猫の絵文字は、猫（U+1F408）、見えない接続文字（U+200D）、黒い四角（U+2B1B）を、一枚の絵としていっしょに描いたものです。「é」は一つのコードポイントのこともあれば、「e」のあとに別のアクセント記号が続いたものであることもあります。「文字」を数えるのは、見た目より難しいのです。</p></details>
+<p class="description">本物のコードポイントと本物の UTF-8 のバイトを、あなたのブラウザが計算しています。一度に 24 文字まで。打ちこんだものはページの外に出ません。本物の AI は動いていません。</p>
+<aside class="annotation">Dog の名前は 3 バイト。68、111、103。Daniel は 6 バイト。Dog はこれを、二人の重要度を公平にまとめたものだと考えています。</aside></section>
+
+<section class="section" id="next">
+<div class="vignette art-slot" data-art="numbers/tally.webp" data-art-id="D5" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">05 / 予測</p><h2>数えるだけで、Dog の次の行動を当てられる？</h2><p>すべてが数字になれば、当てることは算数になります。Dog の一日は行動のつながりです。お目覚め、のび、催促、ごはん、毛づくろい、昼寝、品定め。Dog の次の行動を当ててください。小さなモデルも当てようとします。かしこいことは何もしません。これまでに、それぞれの行動のあと Dog が何をしたかを数えて、いちばんよく見た行動を選ぶだけです。行動を二つ組で見るので、バイグラムモデルと呼ばれます。</p></header>
+<div class="grid two"><article class="card">
+<p id="nowMove" class="quote"></p>
+<p class="key">最近の行動（古い順）：</p>
+<ol id="trail" class="trail"></ol>
+<h3 id="guessHead">あなたの予想</h3>
+<div id="guesses" class="moves" role="group" aria-labelledby="guessHead"></div>
+<div role="status"><p id="nextResult" class="description"></p><p id="nextShrug" class="description"></p><p id="nextScore" class="score"></p></div>
+<div class="controls"><button type="button" id="nextFast">Dog にあと 50 回行動してもらう</button><button type="button" id="nextReset">新しい一日を始める</button></div></article>
+<article class="card"><h3>モデルが数えたもの</h3>
+<p id="modelHead" class="description"></p>
+<div id="modelBars" class="modelbars"></div>
+<p class="formula" dir="ltr">P(next | now) = count(now → next) ÷ count(now)</p>
+<p class="description">次の行動それぞれの確率は、それが今の行動のあとに続いた回数を、今の行動がそもそも起きた回数で割ったものです。</p></article></div>
+<p class="section-note">言語モデルは、この考えをとてつもない規模にしたものです。行動七つのかわりに、何万ものトークンがあります。二つ組を数えるかわりに、ここまでの文章全体を見る何十億個もの数字を学習します。仕事は同じです。それまでに来たものをもとに、次に来うるかけら一つひとつに数字をつけること。ノート 04 の<a href="../../math/?reading=ja">いたずらの数学</a>で、一つ開けて中を見られます。</p>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>これはこの分野でいちばん古い考えの一つです。1913年、数学者 Andrey Markov はロシアの詩の母音と子音を数えて、それぞれの文字の確率が一つ前の文字によって変わることを示しました。1948年、Claude Shannon は同じような数え方を、本一冊とたっぷりの根気を使って、にせの英語を作るのに使いました。最初は一文字ずつ、次に一単語ずつ。単語の二つ組版は、すでに「the head and in frontal attack on an English writer」のような文の連なりを生み出していました。</p>
+<p>数えるやり方は、規模が大きくなると通用しなくなります。トークンが 50,000 個あれば、二つ組の表のマスは 25 億個。三つのトークンの並びそれぞれのあとに何が来るかの表なら、マスは 625 京個（6.25 × 10¹⁸）で、そのほとんどは永遠に空っぽです。数えるだけのモデルは、あなたがこれから書く文のほとんどを見たことがないので、それについて何も言えません。</p>
+<p>ニューラルネットワークの言語モデルは、数えるかわりに学習します。トークンはそれぞれ数字のリストになり、似たトークンには似たリストがつき、何十億個もの重みを持つネットワークが、ここまでの文章全体を、次に来うるすべてのトークンの確率に変えます。だれもまだ書いたことのない文にも筋の通った答えを出せます。ただの二つ組ではなく、パターンを学んだからです。そのリストは、ノート 05 の<a href="../../meaning/ja/">すべての地図</a>で見られます。</p>
+<p>おもちゃとの違い：ここでの Dog の一日は、固定された架空の確率から作られているので、数はその確率に落ち着いて、それ以上は良くなりません。本物の文章には、見つけるべき隠れた表はありません。それに、このモデルが覚えているのは一つ前の行動だけ。夜明けの催促と夕暮れの催促を区別できません。Dog はもちろん区別できます。</p></details>
+<p class="description">Dog の一日は架空の確率から作られています。モデルが知っているのは、あなたが来てからこのページで起きた行動だけです。本物の AI は動いていません。</p>
+<aside class="annotation">二十回やったところで、モデルは Daniel より多く当てていました。Daniel は、自分は何年も前から Dog を知っていると指摘しました。モデルは何も指摘しませんでした。しゃべらないのです。数えるだけです。</aside></section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">どうして数字なのか</h2></header>
+<article class="card"><p class="quote">Daniel は、コンピューターが Dog を見るとき何が見えているのか聞きました。答えは、1,350,000 個の数字。意見はゼロ。</p>
+<p>コンピューターは、算数をものすごく速くこなすための機械です。中では、すべてがビットとして保存されています。オフかオンかのどちらかしかない小さなスイッチで、0 と 1 で書きます。8 ビットで 1 バイト。とりうる並びは 256 とおりで、0 から 255 までの数字です。それで全部です。写真や歌やことばのための特別な引き出しはありません。コンピューターに入るものは、まず数字にならなければならず、出てくるものは、最後の瞬間まで数字だったのです。</p>
+<p>ビットを測る単位にしたのは Claude Shannon です。1948年の論文「<a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">A Mathematical Theory of Communication</a>」で、どんなメッセージも、何についてのものであれ、ビットで測ってビットとして送れること、そしてその意味は、それを運ぶ機械にとって関係ないことを示しました。「ビット」ということばは同僚の John Tukey のものだと Shannon は書いています。同じ論文では英語の文字の二つ組と単語の二つ組を数えて、にせの文章も作っています。実験 05 のしかけそのものです。</p>
+<p>絵は、空間を標本にすることで数字になりました。景色の上にマス目をかぶせて、マスごとの色を赤・緑・青で記録します。数字がとても多くなるので、画像ファイルは圧縮されます。<a href="https://jpeg.org/jpeg/">JPEG</a> の規格は1992年に <a href="https://www.itu.int/rec/T-REC-T.81">ITU T.81</a> として発表されたもので、絵を 8 × 8 ピクセルのブロックに切り分け、各ブロックをなめらかな模様の組み合わせとして表し、目がほとんど気づかない細かい模様を丸めて捨てます。「非可逆」なので、一部の数字は永遠に失われます。何度も保存し直した写真がブロック状になっていくのはそのためです。それでもファイルを開けば、ただのマス目に戻ります。</p>
+<p>音は、時間を標本にすることで数字になりました。Harry Nyquist の<a href="https://doi.org/10.1109/T-AIEE.1928.5055024">1928年の電信信号の研究</a>が道を示し、Shannon は1949年に「<a href="https://doi.org/10.1109/JRPROC.1949.232969">Communication in the Presence of Noise</a>」で、いちばん高い音の二倍より多くサンプルをとれば音全体が保たれることを示しました。文字は、合意までにもっと時間がかかりました。<a href="https://www.unicode.org/versions/latest/">Unicode</a> がすべての文字に番号を一つずつ与え、<a href="https://www.rfc-editor.org/rfc/rfc3629">UTF-8</a> がその番号を、昔の英語の文章をそのまま生き残らせるやり方でバイトに詰めるまで、どの国も自前の表を持っていたのです。</p>
+<p>だからこそ、一種類の機械がそのすべてから学べるのです。ニューラルネットワークは、写真や歌が何なのかを知りません。長い数字のリストを受け取って、別のリストを出すだけです。数字がどこから来ても、同じ学習のレシピが使えます。<a href="https://arxiv.org/abs/2010.11929">ビジョントランスフォーマー</a>は写真を 16 × 16 のパッチに切り分け、それを単語とほとんど同じように扱います。<a href="https://arxiv.org/abs/2212.04356">Whisper</a> は一秒あたり 16,000 個のサンプルを、音の高さの切れ端に変えます。言語モデルは文章を<a href="https://arxiv.org/abs/1508.07909">サブワードトークン</a>と呼ばれるかけらに分けます。<a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">GPT-2</a> は 50,257 個のトークンを UTF-8 のバイトの上に組み立てたので、どんな文章でも読めました。入口は違っても、部屋は同じです。</p>
+<p>落とし穴は、数字はすべてを残すのに、ものの意味だけは残さないことです。マス目は、自分の中に猫がいることを知りません。68、111、103 というバイトは、自分が名前だとは知りません。モデルが最終的に持つ意味は、どれも膨大な数の例にまたがるパターンから来ます。どの数字がいっしょに出やすいか、どの数字が次に来やすいか。このノートシリーズの残りは、そのパターンがどう見つかるかについての話です。ノート 02 の<a href="../../basics/ja/">ごはんの前に</a>は、そもそも機械が例からどう学ぶのか、から始まります。</p>
+<p class="description">範囲についての注記：このページは単純化しています。実験 01 は一般的な sRGB 色空間での 8 ビットのピクセルを見せています。カメラはもっと多くの段階（たいてい 12 か 14 ビット）でとらえ、今では 10 ビットの HDR 写真を保存するスマホも多くあります。実験 02 は色の混ぜ方同士の直線距離を使っていて、色がどれだけ違って見えるかの尺度ではありません。実験 03 は保存されたサンプルを階段として描いています。保存のされ方はそうですが、スピーカーの鳴らし方は違います。本物の変換器は段差をならしますし、本物の録音機はサンプリングの前にサンプリングレートの半分より高い音をフィルターで取りのぞくので、エイリアシングは入りこみません。実験 04 はコードポイントと UTF-8 を見せていて、正規化、バイト順マーク、そして JavaScript が内部で使っている UTF-16 などのほかの符号化は省いています（<a href="https://www.unicode.org/faq/utf_bom.html">Unicode FAQ</a> を参照）。実験 05 は架空の行動七つのバイグラムモデルです。本物の言語モデルは、何万ものトークンと長い文章を相手にするニューラルネットワークです。MP3 のような圧縮音声形式、動画、そして古い <a href="https://www.rfc-editor.org/rfc/rfc20">ASCII</a> の細かい話は省いています。</p></article>
+</section>
+
+<section class="section coda"><h2>68, 111, 103</h2><p>Daniel は、コンピューターに Dog のことを知ってもらおうと、Dog の名前を打ちこみました。コンピューターが今知っているのは、数字三つです。Dog がふわふわなことも、品定めすることも、そろそろ六時だということも知りません。コンピューターが扱うものは、すべて数字です。コンピューターがわかっているように見えることはすべて、数字の並び方から学ばなければならなかったのです。Dog は、自分は一度も数字だったことはない、と記録に残すよう求めています。せいぜい、強い口調の数字の連なりだったことがあるだけだ、と。</p></section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">おうちで試してみよう</p><h2>本物の数字でできる、五つの小さな実験</h2><p>アカウントもコードもいりません。買うものもありません。それぞれ、上の実験に出てきた考えを使います。</p></header>
+<ol class="home">
+<li><strong>ピクセルを見つける。</strong>写真を開いて、スマホでできる限り拡大してみましょう。猫が猫に見えなくなるあたりのどこかで、四角が現れます。スマホが早めに止まってしまうなら、パソコンの画像編集ソフトならもっと寄れます。四角一つひとつが、数字三つです。</li>
+<li><strong>わざと JPEG のブロックを作る。</strong>スクリーンショットを、編集ソフトで選べるいちばん低い画質の JPEG で保存してから、ふちや、何もない空の部分を拡大してみましょう。うっすら見える 8 × 8 の四角が、お話に出てきたブロックです。細かい部分は丸めて捨てられています。</li>
+<li><strong>自分の名前を調べる。</strong>実験 04 か、パソコンに入っている文字ビューアを使って、自分の名前の文字のコードポイントを調べてみましょう。漢字やかなの名前なら、バイト数も数えてみてください。バイト数が文字数と同じとは限りません。</li>
+<li><strong>歌の重さをはかる。</strong>音楽アプリの多くは、ダウンロードの音質を下げられます。同じ曲を二つの設定でダウンロードしてファイルの大きさを比べ、いいヘッドホンで両方聞いてみましょう。大きさの差は、捨てられた数字です。それが聞き分けられるかどうかが、おもしろいところです。</li>
+<li><strong>チャットボットにつづりを聞く。</strong>長くて珍しい英単語の文字数を数えさせたり、単語を一文字ずつ逆から書かせたりして、確かめてみましょう。モデルは文字ではなくトークンを読むので、こういう小さな作業でつまずくことがあります。新しいモデルはうまくこなすことも多いですが。つまずいたら、すき間からトークンが見えたということです。</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">Dog の抜き打ちテスト</p><h2>五問、成績はつけません</h2><p>Dog は点数をつけません。ただ覚えているだけです。</p></header>
+<details class="quiz"><summary>色の値はどうして 255 で止まるの？</summary><p><strong>一つひとつが 1 バイトに保存されるから。</strong>1 バイトは 8 ビットで、8 ビットでは 256 とおりの並びができ、0 から 255 まで番号がつきます。</p></details>
+<details class="quiz"><summary>幅 100 ピクセル、高さ 100 ピクセルの写真は、いくつの数字で表される？</summary><p><strong>30,000 個。</strong>ピクセルが 10,000 個で、それぞれに赤・緑・青の三つの数字。</p></details>
+<details class="quiz"><summary>一秒間に 8,000 サンプルとる録音で、記録できるいちばん高い音は？</summary><p><strong>4,000 ヘルツ。</strong>サンプリングレートの半分、ナイキスト限界です。それより高い音は、フィルターで取りのぞかれるか、低い音のにせものとして折り返されます。</p></details>
+<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · 何バイト?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> あなたに一文字に見えるものが、いくつものコードポイントでできていることもあります。黒猫の絵文字は、猫（U+1F408）、見えない接続文字（U+200D）、黒い四角（U+2B1B）を、一枚の絵としていっしょに描いたものです。「é」は一つのコードポイントのこともあれば、「e」のあとに別のアクセント記号が続いたものであることもあります。「文字」を数えるのは、見た目より難しいのです。</p></details>
+<details class="quiz"><summary>実験 05 の数えるモデルは、Dog について実際に何を知っている？</summary><p><strong>二つ組だけ。</strong>それぞれの行動が、それぞれの行動のあとにどれくらい続いたかは知っていますが、理由は知りませんし、一つより前の行動についても何も知りません。</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">知っておきたいことば</p><h2>Dog が頼んでもいない用語集</h2></header>
+<dl class="glossary">
+<dt><dfn>ビット</dfn></dt><dd>情報のいちばん小さなかけら。0 か 1 が一つ。</dd>
+<dt><dfn>バイト</dfn></dt><dd>ビット八つのまとまり。0 から 255 までの数字を一つ保存できる。</dd>
+<dt><dfn>ピクセル</dfn></dt><dd>絵の小さな四角一つ。色を表すいくつかの数字で保存される。</dd>
+<dt><dfn>RGB</dfn></dt><dd>色を、赤・緑・青の三つの光の量で表すこと。</dd>
+<dt><dfn>サンプリングレート</dfn></dt><dd>音を一秒間に何回はかるか。</dd>
+<dt><dfn>ビット深度</dfn></dt><dd>一回はかるごとに使うビットの数。とれる段階の数がそれで決まる。</dd>
+<dt><dfn>エイリアシング</dfn></dt><dd>サンプリングレートに対して高すぎる音が折り返して、低い音のふりをすること。</dd>
+<dt><dfn>非可逆圧縮</dfn></dt><dd>人が気づきそうにない細部を捨てて、ファイルを小さくすること。JPEG や MP3 がそうしている。</dd>
+<dt><dfn>コードポイント</dfn></dt><dd>Unicode が文字一つにつける番号。たとえば「D」なら 68。</dd>
+<dt><dfn>UTF-8</dfn></dt><dd>コードポイントを一つにつき 1 から 4 バイトで保存する、ふつうのレシピ。</dd>
+<dt><dfn>トークン</dfn></dt><dd>文章のかけら。単語の一部であることが多く、言語モデルはそれを一つの番号として読む。</dd>
+<dt><dfn>バイグラムモデル</dfn></dt><dd>一つ前のものだけをもとに、二つ組を数えて次のものを予測するモデル。</dd>
+</dl>
+</section>
+
+<nav class="series" aria-label="フィールドノート" data-series><a href="../../hello/ja/" rel="prev"><span class="series-dir">前へ</span> <span class="series-num">00</span> <span class="series-title">ボスにごあいさつ</span></a><a href="../../basics/ja/" rel="next"><span class="series-dir">次へ</span> <span class="series-num">02</span> <span class="series-title">ごはんの前に</span></a></nav>
+
+<section class="section"><h3>参考文献</h3><div class="controls">
+<a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">Shannon · A Mathematical Theory of Communication · 1948</a>
+<a href="https://doi.org/10.1109/JRPROC.1949.232969">Shannon · Communication in the Presence of Noise · 1949</a>
+<a href="https://doi.org/10.1109/T-AIEE.1928.5055024">Nyquist · 電信伝送の理論 · 1928</a>
+<a href="https://www.itu.int/rec/T-REC-T.81">ITU-T T.81 · JPEG · 1992</a>
+<a href="https://jpeg.org/jpeg/">JPEG 委員会 · 概要</a>
+<a href="https://www.unicode.org/versions/latest/">The Unicode Standard</a>
+<a href="https://www.unicode.org/faq/utf_bom.html">Unicode · UTF FAQ</a>
+<a href="https://www.rfc-editor.org/rfc/rfc20">RFC 20 · ASCII · 1969</a>
+<a href="https://www.rfc-editor.org/rfc/rfc3629">RFC 3629 · UTF-8 · 2003</a>
+<a href="https://arxiv.org/abs/1508.07909">Sennrich ほか · サブワード単位 · 2016</a>
+<a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">Radford ほか · GPT-2 · 2019</a>
+<a href="https://arxiv.org/abs/2010.11929">Dosovitskiy ほか · ビジョントランスフォーマー · 2020</a>
+<a href="https://arxiv.org/abs/2212.04356">Radford ほか · Whisper · 2022</a></div></section>
+<footer><a href="../../?reading=ja">Dog の頭の中</a><span>すべては数字</span></footer>
+<template id="copy">{"pix": {"zoomValue": "{w} × {h}", "size": "この写真は幅 {w} ピクセル、高さ {h} ピクセル。ピクセルは {px} 個です。一つにつき数字三つなので、写真全体で {n} 個の数字です。", "view": "写真の {w} × {h} ピクセルを表示中：ピクセル {px} 個、数字 {n} 個。", "grid": "{w} × {h} ピクセルを表示中：ピクセル {px} 個、数字 {n} 個。その一つひとつが、マスに書いてあります。", "cell": "{x} 列目、{y} 行目のピクセル。赤 {r}、緑 {g}、青 {b}。", "picked": "{x} 列目、{y} 行目：赤 {r}、緑 {g}、青 {b}。", "hintZoom": "ズームをいちばん端まで動かしてください。それからマスを一つ選ぶと、その数字が見えて、変えることもできます。", "hintPick": "どのマスでも選んでください。この三つのスライダーが、そのマスの数字です。", "nonePicked": "まだピクセルを選んでいません。", "edits": "変えた数字：{total} 個中 {n} 個。", "loading": "Dog の写真を取ってきています。"}, "colour": {"verdicts": ["距離 {d}。ぴったりです。Dog も満足。", "距離 {d}。かなり近い。Dog は目を細めて、よしとしました。", "距離 {d}。おしい。同じ一族の、違ういとこです。", "距離 {d}。ぜんぜん違う。Dog は部屋を出ていきました。"]}, "sound": {"rateValue": "毎秒 {n}", "bitsValue": "{n}", "status": "サンプリングレート：毎秒 {rate}。ビット深度：{bits}。どのサンプルも {levels} 段階のどれかで、記録できるいちばん高い音は {nyq} ヘルツです。", "size": "この音の一秒ぶん（一チャンネル）は {bytes} バイトです。", "playingLow": "サンプリングレート毎秒 {rate}、ビット深度 {bits} で、缶切りの音を一秒半再生中。", "playingHigh": "なめらかな元の音を一秒半再生中。", "noAudio": "このブラウザではここで音を鳴らせませんが、上の図が同じ考えを表しています。"}, "text": {"summary": "見えている文字：{shown}。コードポイント：{points}。UTF-8 のバイト：{bytes}。", "empty": "何か打ってください。Dog が待っています。", "noBits": "—"}, "next": {"moves": ["お目覚め", "のび", "催促", "ごはん", "毛づくろい", "昼寝", "品定め"], "now": "Dog がたった今したこと：{move}。次は何をする？", "result": ["Dog が選んだのは {actual}。あなたの予想は {you}、モデルの予想は {model}。どちらも当たり。", "Dog が選んだのは {actual}。あなたの予想は {you}、モデルの予想は {model}。当たったのはあなただけ。", "Dog が選んだのは {actual}。あなたの予想は {you}、モデルの予想は {model}。当たったのはモデルだけ。", "Dog が選んだのは {actual}。あなたの予想は {you}、モデルの予想は {model}。どちらもはずれ。"], "shrug": "モデルは {prev} のあとに何かが来るのを見たことがなかったので、でたらめに選びました。", "score": "回数：{n}。あなた：{you} 回当たり。モデル：{model} 回当たり。", "start": "回数：0。予想してみてください。", "headRound": "Dog が {move} をした直後、モデルが数えていた次の行動はこれです。Dog が実際に選んだものに印がついています。", "headNow": "Dog はたった今 {move} をしました。{move} のあとの行動として、モデルがこれまでに数えたものです。", "empty": "{move} のあとのことは、モデルはまだ何も見ていません。どの行動も同じ確率です。", "bar": "{count} · {p}", "actual": "Dog が実際に選んだもの", "fast": "あなたが見ているあいだに、Dog はあと {n} 回行動しました。モデルが数えた行動は、これで全部で {total} 回です。"}}</template>
+</main></body></html>

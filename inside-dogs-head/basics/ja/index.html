@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja" dir="ltr" data-reading="ja" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Dog に晩ごはんのルールを書いてあげた人はいません。Dog は音から覚えました。AI、モデル、学習、損失、層、ラベルの本当の意味。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="ごはんの前に | catnamed.dog"><meta property="og:description" content="Dog に晩ごはんのルールを書いてあげた人はいません。Dog は音から覚えました。"><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/basics/ja/"><meta property="og:image" content="https://catnamed.dog/field/kitten.webp"><title>ごはんの前に | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/basics/ja/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/basics/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/basics/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/basics/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/basics/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/basics/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/basics/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/basics/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/basics/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/basics/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/basics/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/basics/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/basics/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/basics/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/basics/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/basics/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/basics/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/basics/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/basics/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/basics/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/basics/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/basics/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../basics.css"><script defer src="../basics.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">実験してみる</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/ja/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="メインメニュー"><a href="https://catnamed.dog/ja/">ホーム</a><a href="https://catnamed.dog/ja/#about">このサイトについて</a><a href="https://catnamed.dog/dog/?reading=ja">Dog を紹介します</a><a href="https://catnamed.dog/dog/?reading=ja#family">家系図</a><a href="https://catnamed.dog/dog/vitruvian/?reading=ja">ウィトルウィウスの猫 Dog</a><a href="https://room.catnamed.dog/?reading=ja">Dog の部屋</a><a href="https://studio.catnamed.dog/?reading=ja">アトリエ</a><details class="paw-menu"><summary>Dog の頭の中</summary><div><a href="../../hello/ja/">ボスにごあいさつ</a><a href="../../numbers/ja/">すべては数字</a><a href="../../basics/ja/" aria-current="page">ごはんの前に</a><a href="../../?reading=ja">Dog の頭の中</a><a href="../../math/?reading=ja">いたずらの数学</a><a href="../../meaning/ja/">すべての地図</a><a href="../../manners/ja/">いい猫、わるい猫</a><a href="../../agents/ja/">Dog のやることリスト</a><a href="../../pictures/ja/">ノイズ、それから猫</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>遊ぶ</summary><div><a href="https://catnamed.dog/ja/paint-with-dog/">ドッグとお絵かき</a><a href="https://catnamed.dog/ja/build-with-dog/">ドッグと世界づくり</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>言語 · <bdi lang="ja" dir="ltr">日本語</bdi></summary><nav class="locale-options" aria-label="言語"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr" aria-current="page">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">フィールドノート <span>02 / きほん</span></p>
+<h1 id="title">ごはんの前に<span>.</span></h1><p class="lede">Dog に晩ごはんのルールを書いてあげた人はいません。Dog は音から覚えました。</p>
+<a class="jump" href="#lab">実験してみる ↓</a></div><figure class="portrait"><img src="../../../field/kitten.webp" width="640" height="800" fetchpriority="high" alt="子猫のころの Dog。晩ごはんのことはまだ何も知りません。"><figcaption><span>FIG. 01</span><span>ごはんの前に</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<header class="section-head"><p class="kicker">01 / ルールと例</p><h2>「ごはんだ」と決めるのはだれ？</h2><p>コンピューターに「ごはん」と言わせる方法は二つあります。ルールを自分で書く。または、答え（ラベル）つきの例を見せて、パターンを見つけさせる。二つ目のやり方が、いわゆる機械学習です。切り替えながら、ある晩とある朝の八つの音を聞いてみましょう。</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/can-opener.webp" data-art-id="B1" aria-hidden="true"></div>
+<fieldset class="modes"><legend>決めるのはだれ？</legend>
+<label><input type="radio" name="mode" id="modeRules" value="rules" checked> <span>Daniel が書いたルール</span></label>
+<label><input type="radio" name="mode" id="modeLearned" value="learned"> <span>例から学んだパターン</span></label></fieldset>
+<p class="quote" id="method"></p>
+<div role="status"><p id="rulesScore" class="score"></p></div></article>
+<article class="card"><p class="key">音 · <span class="expected">正体</span> · <span class="actual">判定</span></p><ul id="cases" class="cases"></ul></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>ルールを手で書くのは、ばかげた考えではありません。AI のひとつの時代をまるごと支えた方法です。1970〜80年代の「エキスパートシステム」、たとえば医療プログラムの MYCIN には、医師に聞き取りをした人たちが打ち込んだ何百もの「もし〜なら〜」というルールが入っていました。小さな世界の中ではうまく動き、その端っこで壊れました。例外をすべて書き出せる人はいないからです。資源ごみの袋は例外です。お隣の缶切りもそうです。</p>
+<p>「機械学習（machine learning）」という言葉は、1959年に自分自身と対戦して強くなるチェッカーのプログラムを書いたアーサー・サミュエルにさかのぼります。考え方はこの実験室と同じです。コンピューターにルールを教えるのではなく、自分の予想に点をつける方法と、それを直す方法を渡すのです。</p>
+<p>おもちゃとの違い：Dog の五つの手がかりは Daniel が選びました。実際のシステムには、音の録音のような生のデータがそのまま渡されることが多く、深いネットワークが自分で手がかりを見つけなければなりません。ルールも消えたわけではありません。実際の製品は両方を組み合わせます。学習したモデルが予想をして、絶対に間違えてはいけないところは手書きのルールがチェックします。</p></details>
+<p class="description">八つの音は架空のものです。学習したパターンは、次の実験にある八つのラベルつきの例から、あなたが来る前にブラウザ内で学習したものです。本物の AI は動いていません。</p>
+<aside class="annotation">Daniel のルールは「カサカサいう袋は晩ごはん」。そして Daniel は資源ごみを出しました。Dog は走ってきました。Dog は資源ごみについて正式に苦情を申し立てています。</aside></section>
+
+<section class="section" id="learning">
+<div class="vignette art-slot" data-art="basics/flashcards.webp" data-art-id="B2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">02 / 学習</p><h2>晩ごはんの音を Dog に教えよう</h2><p>それぞれの音は、はい・いいえで答える五つの手がかりで表されます。モデルは手がかりごとに一つの数、重み（weight）を持ち、さらにバイアスと呼ばれる最初の傾きを持ちます。予想するときは、出てきた手がかりの重みを足し合わせ、その合計を 0% から 100% の確率に押しつぶします。学習するときは、その予想をあなたのラベルと比べて、それぞれの重みを正しい答えのほうへ少しだけ動かします。この「ちょっと動かす」が、仕掛けのすべてです。</p></header>
+<div class="grid two"><article class="card">
+<h3>あなたのラベル</h3><p>ラベルを変えると、わざと間違ったことを Dog に教えられます。Dog はあなたを信じます。</p>
+<div id="examples" class="examples"></div>
+<div class="controls"><button type="button" id="one">例を一つ学ぶ</button><button type="button" id="all">八つ全部学ぶ</button><button type="button" id="reset">クリア</button></div>
+<div role="status"><p id="studied" class="quote"></p></div></article>
+<article class="card"><h3>Dog が信じていること</h3><p class="key">手がかりごとの重み · 左は「ごはんじゃない」、右は「ごはん」</p><div id="weights" class="weights"></div>
+<div class="controls"><label><span>初めて聞く音</span><select id="test"><option>缶切り、午前8時</option><option>おやつの袋、午後6時半</option><option>冷蔵庫のドア、真夜中</option></select></label></div>
+<div role="status"><p id="guess" class="quote"></p><p id="truth" class="description"></p></div>
+<div class="formula" dir="ltr">w ← w + η (y − p) x</div>
+<p class="description">w は重み、η（イータ）は歩幅、y はあなたのラベル（1 か 0）、p は Dog の予想、x はその手がかりがあれば 1。</p></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>押しつぶしに使うのはロジスティック関数 1 ÷ (1 + e<sup>−z</sup>) で、z は重みつきの合計です。どんな数も 0 から 1 の確率に変えます。この「ちょっと動かす」量は、その場の思いつきではありません。ログ損失という標準的な誤差の尺度の、ちょうど下り坂の方向です。実験 04 では、その坂でボールを転がします。Dog が 90% と予想してラベルが「ごはんじゃない」なら、動かす量は大きくなります。52% と予想して当たっていれば、ほんのわずかです。</p>
+<p>ローゼンブラットの 1958年のパーセプトロンは、もっと荒っぽい版でした。出力は「はい」か「いいえ」のどちらかだけで、動かすのは間違えたときだけ。ここで使っているなめらかな版はロジスティック回帰と呼ばれ、だれかがそれを AI と呼ぶずっと前から統計学者が使っていました。</p>
+<p>本物の規模では、同じ「ちょっと動かす」を、はるかに多くの数に対して行います。2020年に発表された GPT-3 は 1750億個の重みを持ち、約 3000億トークン（token）で学習しました。この規模で例を一つずつ処理する人はいません。各ステップでは、ひとまとまり（バッチ）の例から出た動かし量を平均します（GPT-3 では 1 ステップあたり数百万トークン）。歩幅も学習中にたいてい変わります。最初は小さく、次に大きく、それからまた小さく。</p>
+<p>おもちゃとの違い：ここの八つの例はきれいで、手でラベルがついています。本物のデータはごちゃごちゃで、ラベルが間違っていることもあり、自信満々に間違ったラベルが一つあるだけで、モデルは自信満々に間違ったことを覚えてしまいます。上で試してみてください。</p></details>
+<p class="description">ロジスティック回帰と呼ばれる、ニューロン一つだけのモデル。ローゼンブラットの 1958年のパーセプトロンに近いものです。本物のモデルも、勾配降下法と呼ばれる同じ「ちょっと動かす」を、何十億もの重みに一度に使っています。</p>
+<aside class="annotation">「八つ全部学ぶ」を何回か押して、「夕方」が育つのを見てください。Dog は時計を読んだわけではありません。暗くなるといいことが起きる、と気づいただけです。</aside></section>
+
+<section class="section" id="generalising">
+<header class="section-head"><p class="kicker">03 / 汎化</p><h2>丸暗記？それとも理解？</h2><p>勉強した例でいい点を取るのは簡単です。覚えてしまえばいいのですから。本当のテストは、一度も聞いたことのない音です。機械学習の人たちは、まさにそのためにテストデータを別にとっておきます。モデルに例を増やしたり、覚える余地を増やしたりして、二つのスコアを見比べてみましょう。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>見た例の数</span> <bdi id="nValue"></bdi><input type="range" id="n" min="5" max="200" step="5" value="20"></label>
+<label><span>学び方のタイプ</span><select id="kind"><option>シンプル：重み五つ</option><option>中くらい：経験則がいくつか</option><option>丸暗記型：毎晩を全部覚える</option></select></label></div>
+<p id="kindNote" class="description"></p></article>
+<article class="card"><div id="scores"><div class="bar"><p><strong>勉強した音</strong> <bdi></bdi></p><progress aria-hidden="true" max="1"></progress></div><div class="bar"><p><strong>新しい音</strong> <bdi></bdi></p><progress aria-hidden="true" max="1" class="observed"></progress></div></div>
+<p role="status" class="quote" id="verdict"></p></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>実際には、データを三つに分けます。訓練データはモデルが学ぶためのもの。検証データは、どれくらい長く学習させるかなどを調整するあいだに使います。テストデータは最後に一度だけ開けます。そうすれば、最終スコアは本当に聞いたことのない音についての点数になります。テストデータを何度ものぞくと、気づかないうちにそれに合わせ込んでしまいます。</p>
+<p>丸暗記への昔ながらの対策は、データを増やす、モデルを小さくする、学習を早めに止める、そして極端な重みにやんわり罰を与える「正則化」です。大きなニューラルネットワークでは話がややこしくなります。すべてを丸暗記できるほどの余地があっても、ちゃんと汎化できることがあるのです。訓練データに完璧に合う地点を越えてモデルを大きくしていくと、テストの誤差がもう一度下がることさえあります。研究者はこれを「二重降下（double descent）」と呼んでいて、まだ解明の途中です。</p>
+<p>言語モデルには、もっと新しい落とし穴があります。汚染（コンタミネーション）です。ベンチマークの問題はウェブで公開され、ウェブは学習データに入り、モデルはテストの前にテストを見てしまっているかもしれません。そうなると高いスコアは実力ではなく記憶を測っています。だから評価する人たちは非公開のテストを持ち、新しい問題を書き続けるのです。</p></details>
+<p class="description">本物に似せたシミュレーションの曲線で、測定値ではありません。実際の結果はデータとモデルによって変わります。</p>
+<aside class="annotation">丸暗記型は、勉強した晩を全部当てます。3月14日 6時31分は晩ごはんだった、と知っています。3月15日のことはさっぱりわかりません。これを過学習（overfitting）といいます。Dog は「コーヒー前の Daniel」と呼んでいます。</aside></section>
+
+<section class="section" id="loss">
+<header class="section-head"><p class="kicker">04 / 損失</p><h2>坂を転がりおりる</h2><p>どちらに動かせばいいか、モデルはどうやって知るのでしょう？ どれだけ間違っているかを損失（loss）という一つの数で測り、どっちが下り坂かを調べるのです。ここには重みが一つ、w しかありません。Dog が缶切りをどれだけ信用しているか、です。w の値ごとに損失が一つ決まるので、損失は地形になります。学習とは、その上をボールが転がりおりること。各ステップで w を坂と逆向きに、歩幅 η（学習率ともいいます）をかけた分だけ動かします。</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/downhill.webp" data-art-id="B3" aria-hidden="true"></div>
+<div class="controls"><label><span>歩幅 η</span> <bdi id="lrValue"></bdi><input type="range" id="lr" min="0" max="5" step="1" value="2"></label>
+<label><span>Dog のスタート地点</span><select id="start"><option>右のはし</option><option>左のはし</option><option>山のてっぺん近く</option></select></label></div>
+<p id="lrNote" class="description"></p>
+<div class="controls"><button type="button" id="lossStep">1歩</button><button type="button" id="lossRun">20歩</button><button type="button" id="lossReset">リセット</button></div>
+<div class="formula" dir="ltr">w ← w − η · slope</div></article>
+<article class="card"><div class="plot" dir="ltr"><svg id="lossPlot" viewBox="0 0 320 200" role="img" aria-label="谷が二つある曲線。左に深い谷、右に浅い谷。金色のボールが Dog の今の重みを示しています。">
+<line class="axis" x1="20" y1="185" x2="300" y2="185"/><line class="axis" x1="20" y1="20" x2="20" y2="185"/>
+<path id="lossCurve" class="curve" d=""/><g id="lossTrail"></g><circle id="lossBall" class="ball" r="7" cx="0" cy="0"/></svg></div>
+<p class="key">横：重み w。縦：損失。低いほど間違いが少ない。</p>
+<p role="status" class="quote" id="lossStatus"></p></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>坂の傾きは勾配（gradient）と呼ばれます。重みが一つなら、勾配も一つの数です。本物のモデルには重みごとに傾きがあるので、勾配はモデルと同じ長さのリストになります。GPT-3 なら 1750億個の傾きを、毎ステップ計算し直します。誤差逆伝播法（バックプロパゲーション）という方法を使うと、ネットワークを後ろ向きに一回なぞるだけで全部が手に入ります。手間は、最初に予想を出すときのおよそ二倍です。</p>
+<p>言語モデルの損失は、たいてい交差エントロピーです。実際に次に来たトークンにモデルがつけた確率の、対数のマイナス。正しい単語を 90% の自信で当てれば損失は約 0.1。1% しかつけていなければ約 4.6。<a href="../../math/?reading=ja#training">いたずらの数学</a>で実際に学習させてみられます。</p>
+<p>「下り坂」が局所的なわけ：傾きがわかるのは、ボールの真下の地面だけです。右からスタートすると、深い谷があることを知らないまま浅い谷に落ち着いてしまいます。何十億もの方向がある地形では、これは思ったほど問題になりません。あらゆる方向で同時に谷になっている地点はめったにないからです。たいていボールは鞍点にいて、どこかの方向はまだ下っています。本物の学習では、小さなランダムなバッチで測ったノイズまじりの傾きを使い、過去の傾きを覚えておく Adam のような最適化手法も使います。</p>
+<p>おもちゃとの違い：この曲線は作り物で、谷を二つわざと描いています。本物の損失の地形はそもそも描けません。よく見る絵は、平らに切り出した断面です。</p></details>
+<p class="description">重み一つの架空の損失曲線。ボールは表示どおりの更新式で動きます。本物の AI は動いていません。</p>
+<aside class="annotation">歩幅が小さすぎると、Dog は月曜の朝みたいにのろのろ晩ごはんへ向かいます。大きすぎると、お皿も山も台所も飛び越えてしまいます。Dog のお気に入りは、真ん中の設定と、深いほうの谷と、毛布です。</aside></section>
+
+<section class="section" id="layers">
+<header class="section-head"><p class="kicker">05 / 層</p><h2>ニューロン一つでは無理、二層ならできる</h2><p>晩ごはんになるのは、Daniel が台所にいるとき、または時計が六時を指しているとき。ただし両方はだめ。Daniel が六時に台所にいたら、それは動物病院の日です。キャリーバッグが出てきて、だれも食べません。ニューロン一つでは、場合分けの地図にまっすぐな線を一本引くことしかできません。片側がごはん、反対側がごはんなし。どんな線でも試してみてください。それから Dog に隠れ層をあげましょう。</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/vet-day.webp" data-art-id="B4" aria-hidden="true"></div>
+<fieldset class="modes"><legend>Dog の脳</legend>
+<label><input type="radio" name="brain" id="brainOne" checked> <span>ニューロン一つ：まっすぐな線一本</span></label>
+<label><input type="radio" name="brain" id="brainTwo"> <span>二層：ニューロン二つの隠れ層</span></label></fieldset>
+<div class="controls" id="lineWrap"><label><span>線をどこに引く？</span><select id="line"><option>どちらかの手がかりがあればごはん</option><option>両方そろわなければごはん</option><option>Daniel が台所にいればごはん</option><option>両方そろったときだけごはん</option></select></label></div>
+<p id="layerNote" class="description"></p>
+<div role="status"><p id="xorScore" class="score"></p></div></article>
+<article class="card"><div class="plot xorplot" dir="ltr"><svg id="xorPlot" viewBox="0 0 200 200" role="img" aria-label="四つの場合を並べた正方形の地図。横：Daniel が台所にいる。縦：時計が六時。色のついた部分が、モデルが「ごはん」と言う範囲です。">
+<polygon id="xorShade" class="shade" points=""/><line id="xorLine1" class="cut" x1="0" y1="0" x2="0" y2="0"/><line id="xorLine2" class="cut" x1="0" y1="0" x2="0" y2="0"/>
+<circle class="pt nodinner" id="pt0" cx="40" cy="160" r="11"/><circle class="pt dinner" id="pt1" cx="160" cy="160" r="11"/><circle class="pt dinner" id="pt2" cx="40" cy="40" r="11"/><circle class="pt nodinner" id="pt3" cx="160" cy="40" r="11"/></svg></div>
+<p class="key">横：Daniel が台所にいる。縦：時計が六時。<span class="expected">金色の点</span>：ごはんのはず。白抜きの点：ごはんじゃないはず。点線の輪：モデルが間違えたところ。</p>
+<ul id="xorCases" class="cells"></ul></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>ここでいうニューロンは、実験 02 のあれです。入力の重みつき合計にバイアスを足し、押しつぶしに通したもの。その判定の境界は、いつもまっすぐな線です（入力が多ければ平らな面）。一本の線で分けられる場合を「線形分離可能」といいます。動物病院の日は、そうでない場合の教科書的な例です。XOR（排他的論理和）と呼ばれ、1969年にマービン・ミンスキーとシーモア・パパートの本『Perceptrons』が、一層では何ができないかを丁寧に指摘しました。ニューラルネットワークへの関心は何年も冷え込みました。</p>
+<p>解決策は隠れ層です。ここでは隠れニューロンの一つが「どちらかの手がかり」で、もう一つが「両方の手がかり」で発火します。出力ニューロンは、一つ目が発火して二つ目が発火しないときに「ごはん」と言います。どのニューロンもまっすぐな線を引くだけですが、重ねると線が組み合わさって帯になります。層と層のあいだの押しつぶしが欠かせません。それがないと、重みつき合計の二層は一つの重みつき合計にまとまってしまい、線一本に逆戻りです。</p>
+<p>隠れ層は、1986年にラメルハート、ヒントン、ウィリアムズが広めた誤差逆伝播法が、すべての層のすべての重みに傾きを与えるまで、学習させるのが大変でした。「ディープラーニング（深層学習）」とは、単に層がたくさんあるという意味です。GPT-3 には 96 層あり、どの層もトークン一つあたり何千もの数を扱います。</p>
+<p>おもちゃとの違い：隠れニューロンがきれいな意味を持つように、ここでは重みを手で選びました。学習したネットワークでは重みは学習で決まり、一つのニューロンがたいてい無関係なものの寄せ集めに反応します。それぞれが何をしているかを読み解くのは、解釈可能性と呼ばれる独立した研究分野です。</p></details>
+<p class="description">四つの架空の場合。隠れ層の重みは学習ではなく手で選んだもの。本物の AI は動いていません。</p>
+<aside class="annotation">動物病院の日と晩ごはんを分けられる線は一本もありません。Dog も試しました。ソファに爪で線を引いて。</aside></section>
+
+<section class="section" id="grading">
+<header class="section-head"><p class="kicker">06 / 学習の種類</p><h2>採点するのはだれ？</h2><p>どんな学習にも「あったかい」「つめたい」と教えてくれる合図が必要です。違うのは、その合図がどこから来るか。一つ選んでみてください。それぞれに、つついて遊べる Dog サイズの小さな例があります。</p></header>
+<div class="grid two"><article class="card">
+<fieldset class="modes"><legend>Dog を採点するのはだれ？</legend>
+<label><input type="radio" name="kind" id="kindSup" checked> <span>教師あり：人が答えを書く</span></label>
+<label><input type="radio" name="kind" id="kindSelf"> <span>自己教師あり：データが自分の答えを隠し持つ</span></label>
+<label><input type="radio" name="kind" id="kindRl"> <span>強化学習：行動のあとにごほうびが来る</span></label></fieldset>
+<p class="description">採点者、例、コスト。どのパネルも三つとも書いてあります。</p></article>
+<article class="card">
+<div id="panelSup" class="panel"><h3>Daniel がラベルを書く</h3><p>どの例にも、人がつけた正しい答えがついています。この音はごはん、あの音はごはんじゃない。実験 02 は教師あり学習でした。正確ですが、お金がかかります。だれかが例を一つずつラベルづけしなければならないからです。</p>
+<div class="controls"><button type="button" id="labelMore">もう一つ音にラベルをつける</button></div><p role="status" class="quote" id="supStatus"></p></div>
+<div id="panelSelf" class="panel" hidden><h3>文章が自分で採点する</h3><p>文の次の単語を隠して、Dog に当てさせます。答えはもう文章の中にあるので、だれもラベルを書かなくていいのです。一つの文が、たくさんの学習用の例になります。言語モデルは学習の大部分をこのやり方で行います。事前学習と呼ばれます。</p>
+<p class="quote" id="ssShown"></p><p id="ssAnswer" class="hidden-word"></p>
+<div class="controls"><button type="button" id="ssNext">カバーを一語ずらす</button></div><p role="status" class="description" id="ssStatus"></p></div>
+<div id="panelRl" class="panel" hidden><h3>世界がごほうびを配る</h3><p>正しい行動はだれも Dog に教えません。Dog が何かを試すと、そのあとでごほうびがやってきます。おやつか、「だめ」か。Dog はそれぞれの行動がどれくらいうまくいきがちかの見積もりを持っていて、試すたびにそれを更新します。</p>
+<div class="controls"><button type="button" class="act" data-act="0">お皿をじっと見る</button><button type="button" class="act" data-act="1">テーブルからコップを落とす</button><button type="button" class="act" data-act="2">朝5時に鳴きわめく</button><button type="button" id="rlChoose">Dog に選ばせる</button><button type="button" id="rlReset">忘れる</button></div>
+<div id="rlValues" class="weights"></div>
+<div class="formula" dir="ltr">Q ← Q + α (r − Q)</div>
+<p role="status" class="quote" id="rlStatus"></p></div>
+</article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>2010年代を動かしたのは教師あり学習でした。写っているものを人の手でラベルづけした約1400万枚の写真の集まり ImageNet は、2012年に深いネットワークが古い手法を追い越した試験場です。ボトルネックはラベルです。一つつけるたびに、人の注意力がひとつ分かかります。</p>
+<p>自己教師あり学習は、データの一部を隠してそれを予測することで、このボトルネックを取りのぞきます。GPT 型のモデルは、左から右へ次のトークンを予測します。2018年の BERT は代わりに、文の途中の単語の約15%を隠して埋めさせました。どちらにしても、文章が自分の答え合わせ用の解答を持っています。だからモデルは、だれもラベルをつけていない何千億ものトークンから学べるのです。</p>
+<p>強化学習は、行動のあとに、ときにはずっとあとに届くごほうびから学びます。どの手がごほうびにつながったのかを突き止めることを、信用割当問題（credit assignment）といいます。上の更新式はいちばん単純な版で、見積もり Q をごほうび r のほうへ割合 α だけ動かします。Dog は「探索か活用か」の選択にも直面します。お気に入りを続けるか、もっといいかもしれないから新しいことを試すか。「Dog に選ばせる」は、ほとんどの場合お気に入りを選び、ときどきランダムに何かを選びます。</p>
+<p>チャットアシスタントは三つ全部を使います。事前学習は自己教師あり。次に、人が書いた会話の例で教師ありのファインチューニング。そして、人間のフィードバックによる強化学習（RLHF）。ごほうびは人の好み、またはそれを予測するように学習したモデルから来ます。最後のステップは<a href="../../manners/ja/">いい猫、わるい猫</a>で扱います。朝5時の鳴き声が何を教えるか、注目してください。Dog が学ぶのは、ごほうびが何に払われるかであって、Daniel が何を意図したかではありません。ごほうびを決めるところが、いちばん難しいのです。</p></details>
+<p class="description">ごほうびも、文も、ラベルづけの速さも架空のものです。強化学習のパネルはいちばん単純な「バンディット」の場合です。選択は一つ、ごほうびも一つ、あとに残る影響はなし。本物の AI は動いていません。</p>
+<aside class="annotation">朝5時の鳴き声がいちばん割がいいのです。Daniel は鳴きやませるために缶を開けました。Dog の結論：Daniel はスヌーズボタンつきの自動販売機である。</aside></section>
+
+<section class="section" id="boxes">
+<header class="section-head"><p class="kicker">07 / ことば</p><h2>AI はどの箱に入っている？</h2><p>ことばは、箱に入った猫みたいに、入れ子になっています。</p></header>
+<div class="nest">
+<div class="box"><h3>人工知能</h3><p>コンピューターが、私たちが「かしこい」と呼びそうなことをすること全般。Daniel が手で書いたルールも含みます。</p>
+<div class="box"><h3>機械学習</h3><p>コンピューターが例からルールを見つける。実験 02。</p>
+<div class="box"><h3>ディープラーニング</h3><p>小さな重みつき合計を、何層も積み重ねたもの。実験 05。</p>
+<div class="box"><h3>言語モデル</h3><p>文章の次のかけらを当てるように学習したディープラーニング。Dog のお皿に入っていたのは…</p></div></div></div></div></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>「人工知能（artificial intelligence）」という名前は、1956年にダートマス大学で開かれた夏のワークショップのための、1955年の提案書でつけられました。この言葉はずっと、方法というより目標を指してきました。だから意味が動き続けるのです。何かがうまく動くようになると、人はそれを AI と呼ぶのをやめて、ソフトウェアと呼びはじめがちです。</p>
+<p>箱は現実よりも整頓されています。機械学習の多くはディープではありません。価格やカルテのような数字の表なら、小さな決定木をたくさん使った手法がいまでもよく勝ちます。言語モデルは「基盤モデル」の一種で、幅広く学習してから用途に合わせて調整する大きなモデルです。画像生成もディープラーニングですが、次の単語を当てるわけではありません。代わりに何をしているかは<a href="../../pictures/ja/">ノイズ、それから猫</a>で見られます。</p>
+<p>「生成AI」は別の箱ではありません。どう作られたかではなく、モデルが何をするか、つまり新しい文章や絵や音を生み出すことを表す言葉です。</p></details>
+</section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">モデルとは、数字の入ったレシピのこと</h2></header>
+<article class="card"><p class="quote">Daniel は Dog に、どうして晩ごはんだとわかるのか聞きました。Dog は戸棚を見ました。説明はそれで全部でした。</p>
+<p>モデルとは、入力を出力に変えるための決まったレシピで、数字を入れる空欄があります。その数字が重みで、パラメーターとも呼ばれます。学習は、その空欄を埋めることです。データを集め、それぞれの例に正しい答え（ラベル）をつけ、モデルに予想させ、どれだけ間違えたか（損失）を測り、少しだけ間違いが減るように重みを動かす。これを何度もくり返します。最終的な数字を打ち込む人はいません。数字は、その「ちょっと動かす」を積み重ねた残りかすなのです。</p>
+<p>この「ちょっと動かす」には名前と長い歴史があります。勾配降下法です。フランク・ローゼンブラットの<a href="https://doi.org/10.1037/h0042519">パーセプトロン</a>は 1958年に一層分の重みを学習しました。アーサー・サミュエルの<a href="https://doi.org/10.1147/rd.33.0210">チェッカーのプログラム</a>が、1959年にこの分野に名前を与えました。一層ではまっすぐな線しか引けません。動物病院の日に負けたのはそのためです。そして何層も学習させる仕掛け、<a href="https://doi.org/10.1038/323533a0">誤差逆伝播法</a>が広く知られるようになったのが 1986年。それからアイデアは、データと速いチップを待ちました。2012年、グラフィックスカードで学習した深いネットワーク <a href="https://doi.org/10.1145/3065386">AlexNet</a> が ImageNet のコンテストで他の参加者を大差で破り、「ディープラーニング」が標準になりました。</p>
+<p>できあがったモデルを使うのは、推論（inference）と呼ばれる別のステップです。重みは動きません。あなたの音が入り、レシピが走り、予想が出てくる。今夜 Dog がおやつの袋の音を聞いても、それは学習ではありません。学んだことを当てはめているのです。チャットボットに質問するのも同じです。あなたのメッセージで重みは変わりません。あなたを「覚えている」アプリは、モデルの横にメモを保存して、あとの会話に貼り戻しているだけ。重みには手がついていません。</p>
+<p>予想は確率であって、事実ではありません。モデルは自信満々に間違えることがあります。特に、学習した例と似ていないものに対しては。だから人はテストデータをとっておくのですし、「学習したデータではよくできた」というのは、モデルについて言えるいちばんつまらないことなのです。モデルはまた、あなたが意図した手がかりではなく、ラベルを予測できる手がかりなら何でも学びます。学習データの晩ごはんの写真がたまたま全部あたたかい光で撮られていたら、モデルはあたたかい光を学ぶかもしれません。</p>
+<p>大規模言語モデルは、これと同じ考えをとてつもなく大きくしたものです。入力はここまでの文章で、トークン（token）と呼ばれるかけらに分けられています。ラベルは単に次のトークン。つまり、選び抜かれた膨大な文章の山には、答えが最初からおまけでついてくるのです。<a href="https://arxiv.org/abs/2005.14165">GPT-3</a> はこのやり方で、約3000億トークンから1750億個の重みを学習しました。レシピは<a href="https://arxiv.org/abs/1706.03762">トランスフォーマー</a>と呼ばれる深いネットワーク。「ちょっと動かす」はやっぱり勾配降下法です。事前学習しただけのモデルは文章の続きを書くだけなので、アシスタントはそのあと会話の例でファインチューニングされ、指示に従うように<a href="https://arxiv.org/abs/2203.02155">人間のフィードバック</a>で学習します。</p>
+<p>だから、だれかが「AI が〜と判断した」と言ったら、言い直してみてください。例から学んだ数字の入ったレシピが、与えられた入力に対していちばんそれっぽく見える出力を出した。それはとても役に立つこともあります。ホッチキスのこともあります。続きは<a href="../../math/?reading=ja">いたずらの数学</a>で。</p>
+<p class="description">範囲についての注記：このページはかなり単純化しています。五つの手がかりは、手で選んだ「はい・いいえ」の特徴です。本物のモデルはたいてい生のデータから自分で特徴を学びます。実験 02 は、歩幅を固定して例を一つずつ学習させる<a href="https://developers.google.com/machine-learning/crash-course">ロジスティック回帰</a>です。実験 03 の曲線はシミュレーションで、本物のふるまいには<a href="https://arxiv.org/abs/1812.11118">二重降下</a>が含まれることもあります。実験 04 は重みを一つだけ見せています。<a href="https://arxiv.org/abs/1412.6980">Adam</a> のような本物の最適化手法は何十億もの次元で動き、高次元の地形で幅をきかせているのは悪い谷よりも<a href="https://arxiv.org/abs/1406.2572">鞍点</a>です。実験 05 は手で選んだ重みと、きっぱりしたしきい値を使っています。実験 06 では、教師なし学習（採点者なしでグループを見つけること）、転移学習、そして本格的な<a href="http://incompleteideas.net/book/the-book-2nd.html">強化学習</a>の状態や遅れて届くごほうびは省きました。事前学習には、<a href="https://arxiv.org/abs/1810.04805">BERT</a> のような穴埋め型もあります。現代のモデルの学習には、重み一つ・トークン一つあたりおよそ六回の算術演算がかかり、<a href="https://arxiv.org/abs/2001.08361">スケーリング則の研究</a>はそれを使ってコストを見積もります。電気代の話は二度としません。</p></article>
+</section>
+
+<section class="section fish"><div class="vignette art-slot" data-art="basics/peas.webp" data-art-id="B5" aria-hidden="true"></div><div><h2>缶切り問題</h2><p>Dog は、缶切りは晩ごはんの合図だと学びました。次に、缶切りを持った Daniel は晩ごはんの合図だと学びました。いまでは、何かを持った Daniel はすべて晩ごはんの合図です。ホッチキス。スマホ。銀行からの手紙。モデルが見つけるパターンは、どれも「本当に大事な手がかりはどれか」についての推測です。正解数だけでなく、何を学んだのかを確かめましょう。</p></div></section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">おうちで試してみよう</p><h2>本物の AI ツールでできる五つの小さな実験</h2><p>どれも有料プランもコードもいりません。それぞれ、上の実験室のアイデアを一つずつ使います。</p></header>
+<ol class="home">
+<li><strong>推論の現場を押さえる。</strong>チャットボットに作り話の事実を教えます（「うちの猫の名前は Dog です」）。メモリー機能をオフにして新しいチャットを開き、猫の名前を聞いてみましょう。知らないはずです。あなたのメッセージで重みは変わっていません。新しいチャットで何か覚えていたら、それは保存されたメモから来たもので、たいてい設定画面で確認したり削除したりできます。</li>
+<li><strong>丸暗記か理解かを試す。</strong>チャットボットに有名ななぞなぞを出し、次に有名な答えが合わなくなるように細部を変えた版を出します（だれがだれかを入れ替える、数を変える）。それでも有名な答えを返したら、問題を読まずにパターンに合わせたということ。野生の実験 03 です。</li>
+<li><strong>缶切りを見つける。</strong>スマホの写真ライブラリで「猫」「犬」「海」などを検索してみましょう。間違った結果を見て、共通点を考えます。色、手ざわり、形。その共通の手がかりこそ、モデルが実際に探すようになったものです。</li>
+<li><strong>教師になる。</strong>次にメールを迷惑メールに、あるいは迷惑メールではないと指定するとき、自分がラベルを書いていることに気づいてください。迷惑メールフィルターは、まさにこのクリックから学びます。一週間ていねいにラベルをつけるのは、未来の受信箱へのささやかな親切です。</li>
+<li><strong>ごほうびの働きを見る。</strong>終わりのないフィードのあるアプリで、五分間、雲のような無害な話題一つにだけ手を止めてみます。それからフィードがどれだけ雲になったか見てみましょう。システムがあなたの行動をごほうびとして学んでいるのです。アプリでできるなら、あとで履歴をリセットするか消しておきましょう。</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">Dog の抜き打ちテスト</p><h2>五問、成績はつけません</h2><p>Dog は点数をつけません。ただ覚えているだけです。</p></header>
+<details class="quiz"><summary>モデルとチャットしているとき、その重みは変わっている？</summary><p><strong>いいえ。</strong>それは推論です。重みは固定されていて、レシピが走るだけ。学習は別の訓練ステップで起きます。</p></details>
+<details class="quiz"><summary>あるモデルが訓練の例では 99%、新しい例では 60% でした。何が起きた？</summary><p><strong>過学習です。</strong>新しい例にも通用するパターンを学ぶかわりに、勉強した例を丸暗記しました。</p></details>
+<details class="quiz"><summary>学習率が大きすぎます。ボールはどうなる？</summary><p><strong>行きすぎます。</strong>一歩ごとに谷底を飛び越えるので、壁のあいだで跳ね返るか、どこかへ飛んでいってしまいます。</p></details>
+<details class="quiz"><summary>ニューロン一つでは、なぜ動物病院の日を学べない？</summary><p><strong>まっすぐな線を一本しか引けないから。</strong>ごはんの場合は向かい合った角にあって、ほかの場合を一つも巻き込まずに両方を同じ側に入れられる線はありません。</p></details>
+<details class="quiz"><summary>言語モデルの事前学習で、ラベルを書くのはだれ？</summary><p><strong>だれでもない。文章が書きます。</strong>次のトークンが答えなので、どの文も自分で採点します。それが自己教師あり学習です。</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">知っておきたいことば</p><h2>Dog が頼んでもいない用語集</h2></header>
+<dl class="glossary">
+<dt><dfn>モデル</dfn></dt><dd>入力を出力に変える決まったレシピ。埋めるべき数字がある。</dd>
+<dt><dfn>重み</dfn>（パラメーター）</dt><dd>その数字の一つ。打ち込むのではなく、学習で身につけるもの。</dd>
+<dt><dfn>バイアス</dfn></dt><dd>いつも足される重み。手がかりを数える前の、モデルの最初の傾き。</dd>
+<dt><dfn>ラベル</dfn></dt><dd>学習用の例についている正しい答え。</dd>
+<dt><dfn>学習（訓練）</dfn></dt><dd>例を一つまた一つと使って重みを調整し、モデルの間違いを減らしていくこと。</dd>
+<dt><dfn>推論</dfn></dt><dd>できあがったモデルを使って予想すること。重みは変えない。</dd>
+<dt><dfn>損失</dfn></dt><dd>モデルの予想がどれだけ間違っているかを表す一つの数。学習はこれを下げようとする。</dd>
+<dt><dfn>勾配降下法</dfn></dt><dd>すべての重みを、それぞれの下り坂の方向へ小さく一歩動かして、損失を下げること。</dd>
+<dt><dfn>学習率</dfn></dt><dd>その一歩一歩の大きさ。上の式の η。</dd>
+<dt><dfn>過学習</dfn></dt><dd>汎化せずに丸暗記したせいで、勉強した例ではよくできて、新しい例ではだめなこと。</dd>
+<dt><dfn>隠れ層</dfn></dt><dd>入力と出力のあいだに並ぶニューロンの列。単純な線を組み合わせて複雑な形を作れるようにする。</dd>
+<dt><dfn>自己教師あり学習</dfn></dt><dd>データの隠れた部分を予測して学ぶこと。データが自分でラベルを用意する。</dd>
+</dl>
+</section>
+
+<nav class="series" aria-label="フィールドノート" data-series><a href="../../numbers/ja/" rel="prev"><span class="series-dir">前へ</span> <span class="series-num">01</span> <span class="series-title">すべては数字</span></a><a href="../../?reading=ja" rel="next"><span class="series-dir">次へ</span> <span class="series-num">03</span> <span class="series-title">Dog の頭の中</span></a></nav>
+
+<section class="section"><h3>参考文献</h3><div class="controls">
+<a href="https://doi.org/10.1037/h0042519">Rosenblatt · パーセプトロン · 1958</a>
+<a href="https://doi.org/10.1147/rd.33.0210">Samuel · チェッカー · 1959</a>
+<a href="https://doi.org/10.1038/323533a0">Rumelhart, Hinton, Williams · 誤差逆伝播法 · 1986</a>
+<a href="https://doi.org/10.1109/CVPR.2009.5206848">Deng ほか · ImageNet · 2009</a>
+<a href="https://doi.org/10.1145/3065386">Krizhevsky ほか · AlexNet</a>
+<a href="https://arxiv.org/abs/1412.6980">Kingma, Ba · Adam · 2014</a>
+<a href="https://arxiv.org/abs/1406.2572">Dauphin ほか · 鞍点 · 2014</a>
+<a href="https://arxiv.org/abs/1810.04805">Devlin ほか · BERT · 2018</a>
+<a href="https://arxiv.org/abs/1812.11118">Belkin ほか · 二重降下 · 2019</a>
+<a href="https://arxiv.org/abs/2001.08361">Kaplan ほか · スケーリング則 · 2020</a>
+<a href="https://arxiv.org/abs/2005.14165">Brown ほか · GPT-3 · 2020</a>
+<a href="https://arxiv.org/abs/2203.02155">Ouyang ほか · 人間のフィードバック · 2022</a>
+<a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton, Barto · Reinforcement Learning</a>
+<a href="https://www.deeplearningbook.org/">Goodfellow ほか · Deep Learning · 2016</a>
+<a href="https://developers.google.com/machine-learning/crash-course">Google ML Crash Course</a>
+<a href="https://developers.google.com/machine-learning/crash-course/overfitting">過学習 · Google</a></div></section>
+<footer><a href="../../?reading=ja">Dog の頭の中</a><span>ごはんの前に</span></footer>
+<template id="copy">{"verdict": ["ごはんじゃない", "ごはん"], "mark": ["はずれ", "当たり"], "clues": ["金属のカチン", "台所で", "夕方", "袋のカサカサ", "戸棚の前の Daniel", "バイアス（最初の傾き）"], "train": ["缶切り、午後6時半", "冷蔵庫のドア、午後6時45分", "おやつの袋、午後7時", "足音、午前7時", "玄関のチャイム、午後6時", "掃除機、正午", "資源ごみの袋、午前10時", "ドアの鍵、午後6時"], "evening": ["缶切り、午後6時半", "冷蔵庫のドア、午後6時45分", "おやつの袋、午後7時", "資源ごみの袋、午前10時", "缶切り、午前8時", "足音、午前7時", "玄関のチャイム、午後6時", "掃除機、正午"], "tests": ["実際は：ごはんじゃない。Daniel が自分用に豆の缶を開けていました。", "実際は：ごはん。ごはんでした。", "実際は：ごはんじゃない。Daniel の夜食でした。Dog は招かれていません。"], "rules": {"method": ["もし 缶切りがカチンと鳴る または 袋がカサカサいう なら、ごはん。", "Dog はラベルつきの八つの晩と朝を勉強し、すべての手がかりをいっぺんに天秤にかけました。"], "score": ["ルールは {total} 問中 {right} 問正解。", "学習したパターンは {total} 問中 {right} 問正解。"]}, "learn": {"start": "Dog はまだ何も知りません。どの予想も {p}。", "toward": "「{name}」を勉強。ラベルはごはん。予想は {p} だったので、そこにある手がかりがすべてごはんのほうへ動きました。", "away": "「{name}」を勉強。ラベルはごはんじゃない。予想は {p} だったので、そこにある手がかりがすべてごはんから遠ざかりました。", "all": "全部の例をもう一度勉強しました。ここまでの周回：{n}。", "guessYes": "Dog の予想：ごはんの確率 {p}。お皿へダッシュ。", "guessNo": "Dog の予想：ごはんの確率 {p}。ソファから動きません。"}, "gen": {"notes": ["重みが少ないので丸暗記できません。大まかなパターンを学び、早めに伸びが止まります。", "役に立つ例外を覚えるだけの余地あり。落ち着くにはもっと例が必要です。", "すべての例をそのまま覚えられる余地あり。見たことのあるものには完璧。"], "right": "正解 {p}", "verdict": ["丸暗記。知っている音と新しい音の差が大きい。", "もう少し。まだ聞いたことのある音のほうが得意。", "だいたい理解。新しい音も知っている音に近いスコア。"]}, "loss": {"lrNotes": ["小さすぎ。Dog はのろのろ。到着は来週です。", "小さめ。着実だけど遅い。", "ちょうどいい。十分速く、ちゃんと落ち着きます。", "大きめだけど、ここではまだ大丈夫。速くて、少しふらつく。", "大きすぎ。一歩ごとに谷底を行きすぎて跳ね返り、山を飛び越えるかも。", "大きすぎにもほどがある。一歩が谷より大きいので、飛んでいくと思ってください。"], "start": "Dog は w = {w} からスタート。損失 {loss}。傾き {slope}。", "step": "{step} 歩目。w = {w}。損失 {loss}。傾き {slope}。", "deep": "{step} 歩目。w = {w}、損失 {loss} で落ち着きました。こちらが深いほうの谷です。", "shallow": "{step} 歩目。w = {w}、損失 {loss} で落ち着きました。こちらは浅いほうの谷。下り坂は自分の足もとしか知らないので、深いほうの谷は一度も見えませんでした。", "gone": "{step} 歩目。Dog はグラフの外へ飛んでいきました。歩幅が谷より大きかったのです。リセットを押してください。"}, "xor": {"cases": ["Daniel は別の場所、六時じゃない", "Daniel は台所、六時じゃない", "Daniel は別の場所、六時", "Daniel が六時に台所"], "truth": ["ごはんじゃない", "ごはん", "ごはん", "動物病院の日なので、ごはんじゃない"], "should": "正しくは：{v}", "says": "モデルの答え：{v}", "hidden": "隠れニューロン：「どちらか」{a}、「両方」{b}", "notes": ["どちらかの手がかりがあればいつでもごはん。惜しいけれど、動物病院の日にもごはんをあげてしまいます。", "両方そろわなければごはん。惜しいけれど、お昼にだれもいないときにもごはんをあげてしまいます。", "Daniel が台所にいればいつでもごはん。半分はずれ。", "両方そろったときだけごはん。それは動物病院の日です。大はずれ。"], "twoNote": "隠れニューロン1は「どちらかの手がかり」で発火。隠れニューロン2は「両方の手がかり」で発火。出力は、1が発火して2が発火しないときに「ごはん」。線二本で、帯が一本。", "scoreOne": "この線は {total} 問中 {right} 問正解。四つ全部を当てる直線はありません。", "scoreTwo": "二層なら {total} 問中 {right} 問正解。隠れ層が地図を折りたたみました。"}, "kinds": {"labelled": "Daniel は手で {n} 個の音にラベルをつけました。かかった時間は {minutes} 分。ImageNet にはラベルつきの写真が約1400万枚あります。", "ss": [{"shown": "Dog は …", "answer": "テーブル"}, {"shown": "Dog はテーブル …", "answer": "から"}, {"shown": "Dog はテーブルから …", "answer": "コップ"}, {"shown": "Dog はテーブルからコップ …", "answer": "を"}, {"shown": "Dog はテーブルからコップを …", "answer": "わざと"}, {"shown": "Dog はテーブルからコップをわざと …", "answer": "落とし"}, {"shown": "Dog はテーブルからコップをわざと落とし …", "answer": "た"}], "ssAnswer": "隠れた次の語：{answer}", "ssCount": "一つの文から作った学習例 {total} 個中 {n} 個目。このラベルはだれも書いていません。", "actions": ["お皿をじっと見る", "テーブルからコップを落とす", "朝5時に鳴きわめく"], "rlStart": "Dog はまだ何も試していません。見積もりはどれもゼロです。", "tried": "Dog は「{action}」を試しました。ごほうび {reward}。この行動の見積もりは {value} になりました。", "chose": "Dog は今のお気に入り「{action}」を選びました。ごほうび {reward}。見積もりは {value}。", "explored": "Dog はためしに、ランダムに「{action}」をやってみました。ごほうび {reward}。見積もりは {value}。"}}</template>
+</main></body></html>

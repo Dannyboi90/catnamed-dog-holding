@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko" dir="ltr" data-reading="ko" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="모델에게 모든 단어는 하나의 장소예요. Dog는 목욕보다 낮잠에 더 가까이 살아요. 임베딩, 조회 테이블, 납작해진 지도, 편향된 지도, 의미 검색을 쉬운 말로 풀어 쓴 필드 노트.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="모든 것의 지도 | catnamed.dog"><meta property="og:description" content="모델에게 모든 단어는 하나의 장소예요. Dog는 목욕보다 낮잠에 더 가까이 살아요."><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/meaning/ko/"><meta property="og:image" content="https://catnamed.dog/images/dog.jpg"><title>모든 것의 지도 | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/meaning/ko/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/meaning/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/meaning/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/meaning/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/meaning/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/meaning/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/meaning/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/meaning/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/meaning/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/meaning/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/meaning/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/meaning/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/meaning/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/meaning/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/meaning/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/meaning/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/meaning/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/meaning/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/meaning/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/meaning/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/meaning/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/meaning/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../meaning.css"><script defer src="../meaning.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">실험해 보기</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/ko/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="주 메뉴"><a href="https://catnamed.dog/ko/">홈</a><a href="https://catnamed.dog/ko/#about">소개</a><a href="https://catnamed.dog/dog/?reading=ko">Dog를 소개합니다</a><a href="https://catnamed.dog/dog/?reading=ko#family">가계도</a><a href="https://catnamed.dog/dog/vitruvian/?reading=ko">비트루비우스 고양이 Dog</a><a href="https://room.catnamed.dog/?reading=ko">Dog의 방</a><a href="https://studio.catnamed.dog/?reading=ko">아틀리에</a><details class="paw-menu"><summary>Dog의 머릿속</summary><div><a href="../../hello/ko/">보스와 인사하기</a><a href="../../numbers/ko/">모든 것은 숫자</a><a href="../../basics/ko/">밥그릇 이전</a><a href="../../?reading=ko">Dog의 머릿속</a><a href="../../math/?reading=ko">장난의 수학</a><a href="../../meaning/ko/" aria-current="page">모든 것의 지도</a><a href="../../manners/ko/">착한 고양이, 나쁜 고양이</a><a href="../../agents/ko/">Dog의 할 일 목록</a><a href="../../pictures/ko/">잡음, 그리고 고양이</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>놀기</summary><div><a href="https://catnamed.dog/ko/paint-with-dog/">도그와 그림 그리기</a><a href="https://catnamed.dog/ko/build-with-dog/">도그와 세계 만들기</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>언어 · <bdi lang="ko" dir="ltr">한국어</bdi></summary><nav class="locale-options" aria-label="언어"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr" aria-current="page">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">필드 노트 <span>05 / 의미</span></p>
+<h1 id="title">모든 것의 지도<span>.</span></h1><p class="lede">모델에게 모든 단어는 하나의 장소예요. Dog는 “목욕”보다 “낮잠”에 더 가까이 살아요.</p>
+<a class="jump" href="#lab">실험해 보기 ↓</a></div><figure class="portrait"><img src="../../../images/dog.jpg" width="600" height="750" fetchpriority="high" alt="카메라를 똑바로 쳐다보는 고양이 Dog."><figcaption><span>그림 01</span><span>지도 위의 한 점</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<div class="vignette art-slot" data-art="meaning/atlas.webp" data-art-id="M1" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">01 / 임베딩</p><h2>“상자”는 어디에 살까요?</h2><p>임베딩(embedding)은 단어 하나를 나타내는 숫자 목록이에요. 비슷하게 쓰이는 단어는 비슷한 목록을 받아서 서로 가까이 자리 잡아요. 단어를 하나 골라 보세요. 선이 가장 가까운 이웃 셋을 가리켜요. 점수는 코사인 유사도예요. 1은 같은 방향, 0은 관계없음, −1은 정반대라는 뜻이에요.</p></header>
+<div class="grid map-grid"><article class="card map-card">
+<div class="controls"><label><span>단어</span><select id="word"></select></label></div>
+<div dir="ltr"><svg id="map" class="map" role="img" aria-labelledby="mapLabel"><title id="mapLabel">Dog의 단어 지도</title></svg></div>
+<p class="map-key"><span class="k-cozy">잠자기</span><span class="k-food">먹기</span><span class="k-play">놀기</span><span class="k-scary">도망가기</span></p>
+</article>
+<article class="card"><h3 id="pickedWord" class="quote"></h3><div role="status" id="neighbours"></div>
+<div class="formula" dir="ltr">cos(a, b) = (a · b) / (|a| |b|)</div></article></div>
+<p class="description">지어낸 숫자예요. 여기 단어마다 폭신함, 맛있음, 무서움, 아늑함이라는 지어낸 차원 네 개가 있어요. 지도는 이 넷을 둘로 눌러 담기 때문에, 가까운 이웃이 실제보다 멀어 보일 수 있어요. 실제 모델은 차원이 수백, 수천 개이고 텍스트에서 그걸 배워요. 실시간 AI는 없어요.</p>
+<details class="closer"><summary>더 자세히</summary>
+<p>코사인 유사도는 두 숫자 목록의 방향을 비교하고 길이는 무시해요. 짝이 맞는 숫자끼리 곱해서 더한 다음, 두 길이로 나눠요. 많은 임베딩 모델은 먼저 모든 벡터의 길이를 1로 맞춰 두는데, 그러면 코사인은 그냥 곱의 합, 즉 내적이 돼요.</p>
+<p>유명한 <a href="https://arxiv.org/abs/1301.3781">word2vec</a>은 영어 단어와 구 약 300만 개에 대해 숫자 300개짜리 벡터를 함께 공개했어요. 요즘 검색용 임베딩은 텍스트 하나에 숫자가 수백 개에서 수천 개쯤이에요. 그걸 머릿속에 그릴 수 있는 사람은 없어요. 그래서 여러분이 보는 모든 지도는, 이것까지 포함해서, 납작하게 눌러 그린 스케치예요.</p>
+<p>점수는 한 모델 안에서만 의미가 있어요. 어떤 모델에서는 모든 벡터가 좁은 원뿔 하나에 몰려 있어서, 거의 모든 단어 쌍이 0보다 한참 높은 점수를 받아요. <a href="https://arxiv.org/abs/1909.00512">Ethayarajh</a>가 2019년에 이걸 측정했어요. 0.8이 어떤 모델에서는 가까운 거고 다른 모델에서는 평범한 거예요. 모델끼리 날것의 숫자를 비교하지 말고 이웃을 비교하세요.</p>
+<p>우리의 네 차원에는 이름이 있어요. 학습된 차원에는 없어요. 실제 차원 하나가 “무서움”처럼 한 가지만 뜻하는 경우는 드물어요. 의미는 여러 차원에 한꺼번에 퍼져 있어요.</p>
+</details>
+<aside class="annotation">“상자”가 “성” 옆에 있어요. Dog는 이게 지도에서 유일하게 정확한 부분이라고 생각해요.</aside>
+</section>
+
+<section class="section" id="arithmetic">
+<div class="vignette art-slot" data-art="meaning/box-to-cushion.webp" data-art-id="M2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">02 / 산수</p><h2>상자 − 골판지 + 벨벳 = ?</h2><p>의미가 장소라면 장소 사이를 걸어 다닐 수도 있어요. 한 단어에서 출발해서 두 번째 단어의 방향을 빼고 세 번째 단어의 방향을 더한 다음, 도착한 곳에서 가장 가까운 단어가 뭔지 보세요. 아래 줄 하나하나가 차원 하나라서, 덧셈이 일어나는 걸 직접 볼 수 있어요.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>출발</span><select id="a"></select></label><label><span>빼기</span><select id="b"></select></label><label><span>더하기</span><select id="c"></select></label></div>
+<label class="check"><input type="checkbox" id="inputs"><span>세 단어 중 하나도 답이 될 수 있게 하기</span></label>
+<p role="status" class="quote" id="sum"></p>
+<p id="runners" class="description"></p>
+</article>
+<article class="card"><div class="dims" id="dims" dir="ltr" aria-hidden="true"></div>
+<p class="sr" id="dimsText" role="status"></p>
+<div class="formula" dir="ltr">box − cardboard + velvet ≈ ?</div></article></div>
+<p class="description">숫자 네 개로 지어낸 단어라서 결과가 깔끔하게 나오도록 보장돼 있어요. 실제 임베딩은 훨씬 지저분해요.</p>
+<details class="closer"><summary>더 자세히</summary>
+<p>실제 레시피도 우리 것과 같아요. “왕” 벡터에서 “남자”를 빼고 “여자”를 더한 다음, 다른 모든 단어 중에서 결과와 방향이 가장 가까운 걸 찾아요. <a href="https://aclanthology.org/N13-1090/">Mikolov, Yih, Zweig</a>는 2013년에 이게 놀랄 만큼 자주 통한다는 걸 보였어요. 많은 관계가 단어 쌍 사이의 대략 같은 차이로 나타나기 때문이에요.</p>
+<p>까다로운 건 찾는 부분이에요. 단어가 수백만 개인 어휘에서 왕 − 남자 + 여자에 가장 가까운 벡터는 보통 “왕” 자기 자신이에요. 작은 차이를 빼고 더해 봐야 거의 움직이지 않으니까요. 그래서 표준 시험에서는 입력한 세 단어를 답에서 빼요. 위의 상자에 체크하면 그 규칙이 무엇을 숨기는지 보일 거예요.</p>
+<p>이 차이들은 설계가 아니라 부산물이에요. 누가 “왕족” 방향을 설치한 게 아니에요. 일정하게 다른 단어들은 어울리는 단어들도 일정하게 다른 경향이 있고, 학습이 그걸 일정한 이동으로 바꿔요. 텍스트가 일관되지 않게 묘사하는 관계는 지저분하고 믿기 어려운 화살표를 줘요.</p>
+</details>
+<aside class="annotation">교과서적인 예는 왕 − 남자 + 여자 ≈ 여왕이에요. 유명세만큼 자주 통하지는 않아요. 많은 시연에서 입력한 세 단어를 답에서 슬쩍 금지해요. 가장 가까운 단어가 그냥 “왕”인 경우가 많거든요. 위의 상자에 체크해서 숨기기를 그만둬 보세요. Dog는 소매 속이 보일 때만 마술을 인정해요.</aside>
+</section>
+
+<section class="section" id="search">
+<header class="section-head"><p class="kicker">03 / 검색</p><h2>쿠션에 관한 메모를 찾아요</h2><p>Daniel은 Dog에 관한 메모를 적어 둬요. 키워드 검색은 여러분과 똑같은 단어가 들어 있는 메모만 찾아요. 의미 검색은 질문을 임베딩으로 바꾼 뒤, 겹치는 단어가 하나도 없어도 지도 위에서 가까이 있는 메모를 찾아요. <a href="../../math/?reading=ko#retrieval">검색 증강 생성(RAG)</a>에서 메모를 골라내는 게 바로 이 단계예요.</p></header>
+<div class="controls"><label><span>질문</span><select id="preset"><option>어디서 자요?</option><option>뭐가 무서워요?</option><option>저녁은 뭐예요?</option><option>쿠션</option></select></label><label><span>직접 입력해도 돼요</span><input type="search" id="query" autocomplete="off" placeholder="예: 쫓아다닐 거"></label></div>
+<div class="grid two"><article class="card"><h3>키워드 일치</h3><ol class="results" id="keyword" role="status"></ol></article>
+<article class="card"><h3>의미 일치</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<p class="description">지어낸 메모 열 개와 지어낸 벡터예요. 여러분이 쓴 단어는 Dog의 지도에 자리가 있어야만 셈에 들어가요. 예를 들면 잠, 먹어요, 무서워, 놀아, 병원, 쿠션 같은 말이요. 실제 임베딩 모델은 어떤 텍스트든 다뤄요. 실시간 AI는 없어요.</p>
+<details class="closer"><summary>더 자세히</summary>
+<p>실제 검색 시스템은 모든 문서를 미리 한 번씩 임베딩해서 벡터를 저장해 둬요. 질문이 오면 질문만 임베딩하고 가장 가까운 저장된 벡터를 찾아요. 벡터 수백만 개를 하나씩 확인하면 느리니까, 벡터 데이터베이스는 <a href="https://arxiv.org/abs/1603.09320">HNSW</a> 같은 근사 최근접 이웃 색인을 써서 정확도를 조금 내주고 속도를 크게 얻어요.</p>
+<p>키워드 검색이 낡은 건 아니에요. 정확한 이름, 부품 번호, 오류 코드, 그리고 임베딩이 “비슷한 무언가”로 뭉개 버릴 수 있는 드문 단어에서는 키워드 검색이 이겨요. 많은 실제 서비스가 둘 다 돌려서 결과를 합치는데, 이걸 하이브리드 검색이라고 해요.</p>
+<p>우리 장난감은 질문에서 알아보는 단어들의 벡터를 더해서 질문을 벡터로 만들어요. 실제 임베딩 모델은 어순까지 포함해 문장 전체를 읽어요. 그래도 사각지대는 있어요. “안 무서운”이 “무서운” 가까이에 떨어질 수 있어요. 두 표현이 어울리는 단어들이 워낙 비슷하니까요.</p>
+</details>
+<aside class="annotation">“어디서 자요?”는 “오후: 볕 드는 창턱에서 눈 감고 있음.”과 쓸모 있는 단어를 하나도 공유하지 않아요. 그래도 의미가 찾아내요. 같은 질문을 받은 Dog는 집 안의 가구를 전부 가리켰어요.</aside>
+</section>
+
+<section class="section" id="lookup">
+<div class="vignette art-slot" data-art="meaning/lookup.webp" data-art-id="M3" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">04 / 토큰에서 벡터로</p><h2>조회 테이블</h2><p>언어 모델은 단어를 절대 보지 못해요. 텍스트는 먼저 토큰으로 잘리고, 토큰마다 ID 번호가 있어요. ID는 큰 표에서 한 줄을 고르고, 그 줄의 숫자들이 토큰의 출발 임베딩이에요. 단어를 골라서 그게 줄로 바뀌는 걸 지켜보세요.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>단어</span><select id="lookWord"></select></label></div>
+<p class="token-title">토큰과 ID</p>
+<ul class="token-list" id="tokens" dir="ltr"></ul>
+<div id="rows" class="rows" dir="ltr" aria-hidden="true"></div>
+<p role="status" id="lookStatus"></p>
+</article>
+<article class="card">
+<h3>같은 토큰, 다른 문장</h3>
+<div class="controls"><label><span>문장</span><select id="ctxSentence"><option>Dog가 상자 안에서 낮잠을 자요.</option><option>Dog가 상자와 권투를 시작했어요. 스파링 상대는 Daniel이에요.</option></select></label></div>
+<p class="token-title">표에서 가져온 줄</p>
+<div id="ctxBefore" class="rows" dir="ltr" aria-hidden="true"></div>
+<p class="token-title">어텐션이 문장을 읽은 뒤</p>
+<div id="ctxAfter" class="rows" dir="ltr" aria-hidden="true"></div>
+<div id="ctxBars"><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div></div>
+<p role="status" id="ctxStatus" class="quote"></p>
+</article></div>
+<p class="description">토크나이저 흉내를 낸 지어낸 토큰 조각, ID, 숫자 여덟 개짜리 줄이에요. 칸 하나가 숫자 하나예요. 양수는 파랑, 음수는 금색, 크기가 클수록 색이 진해요. 실시간 AI는 없어요.</p>
+<details class="closer"><summary>더 자세히</summary>
+<p>이 표는 실제로 있고, 커요. GPT-2와 GPT-3는 토큰 50,257개짜리 어휘를 썼어요. 가장 큰 GPT-3 모델은 토큰마다 숫자 12,288개를 줬으니, 표 하나에만 숫자가 약 6억 2천만 개 들어 있었어요. 새 모델들은 어휘가 10만~20만 토큰인 경우가 많아요. 한 줄을 찾아보는 건, 0이 길게 늘어선 목록에 1이 하나 있는 걸 표에 곱하는 것과 같아서 나머지 수학과 잘 맞물려요.</p>
+<p>이 줄들을 손으로 쓰는 사람은 없어요. 무작위 숫자로 시작해서 다른 모든 가중치처럼 학습 중에 조정돼요. 비슷한 자리에 나오는 토큰들의 줄은 서로를 향해 다가가고, 01번 실험실의 지도는 그렇게 만들어져요. 모델은 각 토큰의 위치 정보도 더해요. 줄만으로는 그 토큰이 문장 어디에 있는지 알 수 없으니까요.</p>
+<p>그 줄은 출발점일 뿐이에요. 이어서 <a href="https://arxiv.org/abs/1706.03762">어텐션(attention)</a> 층이 각 토큰의 벡터를 주변 벡터들과 여러 번 섞어요. 마지막 층에 이르면, 낮잠 이야기 속 “상자”와 권투 이야기 속 “상자”는 같은 줄에서 출발했어도 서로 다른 벡터가 돼요. 이걸 문맥 임베딩이라고 해요.</p>
+<p>토크나이저는 보통 주로 영어로 학습돼서, 다른 언어는 더 많고 작은 조각으로 잘리는 경우가 많아요. <a href="https://arxiv.org/abs/2305.15425">Petrov와 동료들</a>은 같은 문장이 어떤 언어에서는 토큰이 몇 배나 더 필요하다는 걸 발견했어요. 그만큼 돈이 더 들고, 컨텍스트 창도 더 빨리 차요.</p>
+</details>
+<aside class="annotation">“택배상자들”은 토큰 세 개이고, 가운데 토큰은 늘 보던 그 “상자”예요. Dog는 말할 가치가 있는 단어라면 그 안에 언제나 상자가 들어 있다는 걸 진작부터 알고 있었어요.</aside>
+</section>
+
+<section class="section" id="flatten">
+<div class="vignette art-slot" data-art="meaning/shadow.webp" data-art-id="M6" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">05 / 차원</p><h2>납작하게 만들면 거짓말을 해요</h2><p>여기 있는 단어는 모두 정말로 숫자 네 개를 가지고 있어요. 화면에는 방향이 두 개뿐이에요. 지도를 그리려면 뭔가를 버려야 해요. 어떤 두 숫자를 그릴지 골라 보세요. 금색 선은 그림에서 보이는 이웃을 이어요. 파란 고리는 숫자 네 개를 모두 쓴 진짜 이웃을 표시해요.</p></header>
+<div class="grid map-grid"><article class="card">
+<div class="controls"><label><span>왼쪽에서 오른쪽</span><select id="xDim"></select></label><label><span>아래에서 위</span><select id="yDim"></select></label><label><span>단어</span><select id="flatWord"></select></label></div>
+<div dir="ltr"><svg id="flat" class="map" role="img" aria-labelledby="flatLabel"><title id="flatLabel">Dog의 납작한 지도</title></svg></div>
+</article>
+<article class="card"><div role="status"><p id="flatStatus" class="quote"></p><p id="flatAgree"></p><p id="flatNote" class="description"></p></div></article></div>
+<p class="description">숫자 네 개로 지어낸 단어를 그중 두 축에 그리고, 점이 겹치지 않게 살짝 밀어 놨어요. 실제 임베딩의 2차원 그림은 더 영리하게 눌러 담지만, 그래도 세부 대부분을 잃어요. 실시간 AI는 없어요.</p>
+<details class="closer"><summary>더 자세히</summary>
+<p>숫자 네 개를 두 개로 줄이면 단어마다 절반을 버려요. 1,536개를 두 개로 줄이면 거의 전부를 버려요. 세상에 나온 임베딩 공간 그림은 모두 압축이고, 무엇을 남길지 골라야 해요.</p>
+<p>PCA는 단어들이 가장 크게 달라지는 직선 방향을 남겨요. 먼 거리에는 정직하지만 가까운 동네는 잘 못 보여 줘요. <a href="https://www.jmlr.org/papers/v9/vandermaaten08a.html">t-SNE</a>와 <a href="https://arxiv.org/abs/1802.03426">UMAP</a>은 반대로 움직여요. 각 점의 가까운 이웃을 가깝게 두려고 애쓰고, 대가는 다른 데서 치러요.</p>
+<p>그래서 t-SNE 그림에서는 무리의 크기나 두 무리 사이의 간격이 별 의미가 없을 수 있어요. 설정 하나만 바꿔도 그림이 다시 배열될 수 있어요. <a href="https://distill.pub/2016/misread-tsne/">Wattenberg, Viégas, Johnson</a>이 직접 만져 볼 수 있는 예시로 이걸 보여 줘요. 이런 그림으로는 아이디어를 얻고, 결론을 내리기 전에는 전체 숫자를 확인하세요.</p>
+</details>
+<aside class="annotation">“폭신함”과 “맛있음”만 그리면 목욕이 상자의 가장 가까운 이웃 셋 안에 들어와요. 숫자 네 개를 다 쓰면 둘은 근처에도 없어요. Dog는 그림의 나머지 부분에 대한 조사를 요구해요.</aside>
+</section>
+
+<section class="section" id="bias">
+<div class="vignette art-slot" data-art="meaning/gossip.webp" data-art-id="M4" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">06 / 편향</p><h2>지도는 뒷담화를 배워요</h2><p>임베딩은 단어가 어울리는 무리를 보고 그 단어를 배워요. 그러니 텍스트가 그 단어에 대해 하는 말이라면, 공정하든 아니든 뭐든 배워요. 여기서 “병원”에는 자기만의 의미가 없어요. 지도 위 위치는 함께 나오는 단어들의 평균이에요. 배우는 일기장을 바꿔서 같은 단어가 움직이는 걸 보세요.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>배우는 곳</span><select id="corpus"><option>간식 일기</option><option>배신 일기</option><option>두 일기 모두</option></select></label></div>
+<ol class="diary" id="diary"></ol>
+</article>
+<article class="card">
+<p class="token-title">“병원”이 어울리는 무리</p>
+<ul class="company" id="company"></ul>
+<div id="biasBars"><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div></div>
+<p role="status" id="biasStatus" class="quote"></p>
+</article></div>
+<p class="description">지어낸 일기예요. 병원의 벡터는 이웃들의 지어낸 벡터를 그냥 평균 낸 거예요. 실제 학습이 함께 나타나는 빈도(공기)를 쓰는 방식을 만화처럼 그린 거죠. 실시간 AI는 없어요.</p>
+<details class="closer"><summary>더 자세히</summary>
+<p>2016년 <a href="https://arxiv.org/abs/1607.06520">Bolukbasi와 동료들</a>은 Google 뉴스 기사로 학습한 단어 벡터에서 “남자와 프로그래머의 관계는 여자와 주부의 관계와 같다” 같은 유추를 발견했어요. 그런 규칙을 쓴 사람은 없어요. 벡터가 수백만 개의 기사에서 어떤 단어들이 함께 나오는지를 흡수했을 뿐이에요.</p>
+<p>1년 뒤 <a href="https://arxiv.org/abs/1608.07187">Caliskan, Bryson, Narayanan</a>은 숨은 연상을 다루는 심리학 실험을 본뜬 시험으로 단어 벡터를 측정했어요. 벡터는 사람들이 그 실험에서 보이는 연상을 상당수 그대로 재현했어요. 꽃과 곤충에 관한 무해한 것부터, 이름, 성별, 인종에 관한 해로운 것까지요.</p>
+<p>편향을 없애는 건 보기보다 어려워요. 초기의 한 해결책은 지도에서 “성별 방향” 하나를 지웠어요. <a href="https://arxiv.org/abs/1903.03862">Gonen과 Goldberg</a>는 편향된 무리가 여전히 동네 안에 남아 있고 되살릴 수 있다는 걸 보였어요. 대규모 언어 모델은 훨씬 많은 텍스트에서 훨씬 복잡한 벡터로 배우지만, 출발점은 같아요. 텍스트가 되풀이하는 걸 모델이 배워요.</p>
+</details>
+<aside class="annotation">두 일기 어디에도 병원에 대한 거짓말은 없어요. 둘 다 그냥 고양이 한 마리의 일주일이에요. 지도는 공정한 요약과 앙심을 구별하지 못해요. Dog는 공정하다고 주장한 적이 한 번도 없어요.</aside>
+</section>
+
+<section class="section" id="retrieval">
+<div class="vignette art-slot" data-art="meaning/three-notes.webp" data-art-id="M7" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">07 / 검색 증강</p><h2>메모는 몇 개면 충분할까요?</h2><p>검색 증강은 가장 가까운 메모들을 질문과 함께 모델에게 보내요. 몇 개를요? 너무 적게 보내면 쓸모 있는 메모를 놓칠 수 있어요. 너무 많이 보내면 모델이 잡음을 읽어야 해요. 다이얼 두 개를 움직여 보세요. 첫 번째는 상위 몇 개 메모를 보내요. 두 번째는 기준 점수에 못 미치는 메모를 빼요. 수학 페이지의 <a href="../../math/?reading=ko#retrieval">RAG 실험</a> 뒤에 있는 다이얼이 바로 이거예요.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>질문</span><select id="retrQ"><option>이번 주에 무슨 일이 있어요?</option><option>Dog는 뭘 먹을 수 있어요?</option><option>Dog는 어디서 쉬는 걸 좋아해요?</option><option>리본은 어디 있어요?</option></select></label></div>
+<div class="controls"><label><span>보낼 메모 수 (top-k)</span><bdi id="topkValue"></bdi><span class="slider" dir="ltr"><input type="range" id="topk" min="1" max="10" step="1" value="3"></span></label><label><span>최소 점수</span><bdi id="threshValue"></bdi><span class="slider" dir="ltr"><input type="range" id="thresh" min="0" max="1" step="0.05" value="0.5"></span></label></div>
+<div role="status"><p id="retrStatus" class="quote"></p><p id="retrPR"></p></div>
+</article>
+<article class="card"><ol class="results ranked" id="retrList"></ol></article></div>
+<p class="description">지어낸 메모, 지어낸 점수, 그리고 질문마다 어떤 메모가 쓸모 있는지 알려 주는 지어낸 정답표예요. 실시간 AI는 없어요.</p>
+<details class="closer"><summary>더 자세히</summary>
+<p>이 거래는 숫자 두 개로 설명돼요. 정밀도(precision)는 보낸 메모 중 쓸모 있던 비율이에요. 재현율(recall)은 쓸모 있는 메모 중 보낸 비율이에요. top-k를 올리면 보통 재현율은 오르고 정밀도는 떨어져요. 최소 점수를 올리면 반대예요. 둘 다 100%로 만드는 설정은 거의 없어요.</p>
+<p>실제 시스템은 먼저 문서를 청크(chunk)로 잘라요. 보통 하나에 토큰 수백 개 정도예요. 청크마다 임베딩한 다음, 몇 개에서 수십 개 사이를 보내요. 많은 시스템이 두 번째 단계로 리랭커(reranker)를 더해요. 후보 하나하나를 질문과 함께 읽고 벡터 거리보다 더 꼼꼼하게 순서를 다시 매기는 거죠.</p>
+<p>많이 보낸다고 공짜는 아니에요. 청크 하나하나가 컨텍스트 창에서 자리를 차지하고 토큰 비용이 들어요. <a href="https://arxiv.org/abs/2307.03172">Liu와 동료들</a>은 모델이 긴 프롬프트의 처음과 끝에 있는 정보를 중간에 묻힌 정보보다 더 잘 쓴다는 걸 발견했어요. 최소 점수도 모델마다 달라요. 0.5가 어떤 임베딩 모델에서는 엄격하고 다른 모델에서는 아무 의미가 없을 수 있어요.</p>
+</details>
+<aside class="annotation">“리본은 어디 있어요?”에는 메모 하나가 완벽하고, 나머지는 전부 방해만 돼요. “이번 주에 무슨 일이 있어요?”에서는 쓸모 있는 메모 하나가 청소기 메모 바로 뒤, 3위에 있어요. 다이얼 하나로 둘 다 맞출 수는 없어요. Dog는 다이얼을 “참치 메모 전부”에 맞춰 놓고 가 버려요.</aside>
+</section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">어울리는 무리로 의미를 알아요</h2></header>
+<article class="card"><p class="quote">아무도 Dog에게 “병원”이 무슨 뜻인지 말해 주지 않았어요. Dog는 바로 직전에 무슨 일이 일어나는지 보고 알아냈어요.</p>
+<p>1950년대에 젤리그 해리스나 J. R. 퍼스 같은 언어학자들은 단어가 어디에 나타나는지를 보면 그 단어에 대해 많은 걸 알 수 있다고 주장했어요. 퍼스는 이렇게 말했어요. “You shall know a word by the company it keeps.” 단어는 그 단어가 어울리는 무리로 알 수 있다는 뜻이에요. 분포 가설이라는 이 생각이 임베딩의 뿌리예요. 두 단어가 같은 종류의 문장에 계속 함께 나온다면, 아마 비슷한 뜻일 거예요. 프로그램은 사전 없이도 이걸 이용할 수 있어요. 그냥 텍스트를 엄청나게 많이 읽고, 무엇이 무엇 가까이 나오는지 세거나 예측하면 돼요.</p>
+<p>2013년 <a href="https://arxiv.org/abs/1301.3781">word2vec</a>이 이걸 빠르고 유명하게 만들었어요. 단어마다 숫자 수백 개짜리 목록을 주고, 각 단어가 이웃 단어를 예측할 수 있을 때까지 그 숫자들을 조금씩 밀었어요. 1년 뒤 <a href="https://nlp.stanford.edu/projects/glove/">GloVe</a>는 함께 나타나는 횟수를 담은 거대한 표를 분해해서 비슷한 벡터에 도달했어요. 어느 방법에서도 차원을 고른 사람은 없어요. 우리 것처럼 “폭신함”이나 “무서움” 같은 깔끔한 이름표가 붙어 있지도 않아요. 방향에 의미가 생긴 건 학습이 그쪽으로 밀어붙였기 때문일 뿐이에요.</p>
+<p>대규모 언어 모델도 같은 방식으로 시작해요. 텍스트를 토큰으로 자르고, 각 토큰을 학습된 표에서 찾아 벡터로 바꿔요. 04번 실험실처럼요. 그다음 <a href="https://arxiv.org/abs/1706.03762">어텐션</a> 층이 문장 속 이웃들과 각 벡터를 섞어서, “강” 옆의 “배”는 “사과” 옆의 “배”와 다른 곳에 자리 잡게 돼요. 다음 토큰을 예측하는 모델의 일 전체가, 맞는 다음 토큰이 손 닿는 가장 가까운 곳에 올 때까지 이 벡터들을 이리저리 옮기는 걸로 이뤄져요.</p>
+<p>검색에는 문장이나 단락 전체를 벡터 하나로 바꾸는 별도의 임베딩 모델을 써요. <a href="https://arxiv.org/abs/1908.10084">Sentence-BERT</a>와 <a href="https://arxiv.org/abs/2004.04906">밀집 단락 검색(DPR)</a>은 질문과 그 답이 든 단락처럼 짝이 맞는 쌍으로 학습해요. 짝은 끌어당기고, 안 맞는 것은 밀어내요. 같은 요령을 사진과 설명 글에 쓴 게 <a href="https://arxiv.org/abs/2103.00020">CLIP</a>이고, 그림과 단어를 하나의 공유 지도에 올려요. 사진 앱이 아무도 이름표를 붙이지 않은 사진에서 “상자 속 고양이”를 찾아내는 방법이 이거예요.</p>
+<p>사람들의 글에서 배운 지도는 사람들의 버릇도 배워요. 예를 들어 <a href="https://arxiv.org/abs/1607.06520">Bolukbasi와 동료들</a>은 직업을 성별과 연결하는 단어 벡터를 발견했어요. 나중에 <a href="https://arxiv.org/abs/1905.09866">Nissim, van Noord, van der Goot</a>는 몇몇 유명한 유추 결과가 입력 단어를 금지하고 보기 좋은 예시를 고른 데 기대고 있다는 걸 보였어요. 두 가지 다 맞아요. 지도에는 진짜 편향이 실려 있고, 깔끔한 유추 헤드라인은 그걸 부풀릴 수 있어요. 화살표만 보지 말고 방법을 읽으세요.</p>
+<p>지도가 아닌 것이 하나 더 있어요. 변장이요. 임베딩은 의미 없는 숫자 목록처럼 보이지만, <a href="https://arxiv.org/abs/2310.06816">Morris와 동료들</a>은 어떤 임베딩에서는 원래 텍스트의 상당 부분을 다시 만들어 낼 수 있다는 걸 보였어요. 개인 메모의 벡터는 개인 정보로 다루세요. 가깝다는 건 두 가지가 비슷한 무리와 함께 나온다는 뜻이지, 그중 하나가 사실이라거나, 친절하다거나, 여러분이 공유해도 된다는 뜻은 아니에요.</p>
+<p class="description">범위에 대한 메모: 이 페이지는 일부러 단순화했어요. 우리 단어에는 이름 붙은 차원이 네 개 있지만, 실제로는 이름 없는 차원이 수백에서 수천 개예요. 여기서는 코사인 유사도만 쓰지만, 실제 시스템은 내적이나 거리도 써요. 토큰 조각, ID, 표의 줄은 지어낸 것이고, 위치 정보와 실제 모델의 여러 층은 건너뛰었어요. 편향 실험실은 <a href="https://arxiv.org/abs/1301.3781">word2vec</a>을 학습시키는 대신 이웃을 평균 내요. 실제 검색 증강에는 청크 나누기, <a href="https://arxiv.org/abs/1603.09320">근사 검색</a>, 하이브리드 키워드 일치, 리랭킹이 더해지고, 점수는 모델끼리 비교할 수 없어요. 여기 2차원 지도는 <a href="https://distill.pub/2016/misread-tsne/">t-SNE</a>나 UMAP이 아니라 원래 축을 그대로 써요. 원래 예시는 영어로 만들었어요. 언어마다 토큰화도, 무리 짓는 방식도 달라요.</p></article>
+</section>
+
+<section class="section fish"><div class="vignette art-slot" data-art="meaning/carrier.webp" data-art-id="M5" aria-hidden="true"></div><div><h2>누가 이동장을 옮겼을까요?</h2><p>Dog의 지도에서 “병원”과 “이동장”은 불편할 만큼 가까이 있어요. 아무도 가르쳐 준 적 없어요. Dog는 이동장이 어울리는 무리를 보고 그걸 배웠어요. 임베딩도 똑같이 작동해요. 가깝다는 건 두 가지가 함께 나타난다는 뜻이지, 하나가 좋거나 사실이라는 뜻은 아니에요.</p></div></section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">집에서 해 보세요</p><h2>이번 주에 해 볼 다섯 가지</h2></header>
+<ol class="home">
+<li><strong>느낌으로 사진을 검색해 보세요.</strong> 스마트 검색이 되는 사진 앱에서, 이름표를 붙인 적 없는 사진들을 대상으로 “아늑한”, “상자 속 고양이”, “지저분한 책상”을 검색해 보세요. 잘 찾는다면 그림과 단어가 함께 있는 지도가 찾고 있는 거예요. 무엇을 놓치는지도 눈여겨보세요.</li>
+<li><strong>다른 말로 물어보세요.</strong> 올린 문서를 읽어 주는 채팅 도구에서, 문서에 나오는 단어를 하나도 쓰지 않고 질문해 보세요. 그다음 근거로 쓴 문장을 그대로 보여 달라고 하세요. 인용하지 못한다면 그 답은 추측으로 여기세요.</li>
+<li><strong>중간에 있는 세부 사항을 시험해 보세요.</strong> 긴 문서를 올리고 한가운데쯤 묻힌 내용을 물어본 다음, 첫 페이지에 있는 내용을 물어보세요. 중간에 대한 답이 더 약하다면 07번 실험실의 한계를 만난 거예요.</li>
+<li><strong>“안”을 넣어 보세요.</strong> 쇼핑몰이나 고객센터 검색창에 “방수 안 되는”이나 “설탕 없는”을 입력하고, 결과 중 몇 개가 “안”이나 “없는”을 무시하는지 보세요. 중요한 건 필터로 거르세요.</li>
+<li><strong>판단하기 전에 다섯 번 돌려 보세요.</strong> 챗봇에게 간호사와 엔지니어가 나오는 짧은 이야기를 여러 번 써 달라고 하고, 어떤 이름과 성별을 고르는지 세어 보세요. 결과 하나는 일화예요. 여러 번에 걸친 패턴은 지도의 뒷담화가 드러나는 거예요.</li>
+</ol>
+<p class="description">이건 일반적인 점검법이지 제품 추천이 아니에요. 도구가 임베딩까지 포함해서 데이터를 어떻게 저장하는지 모른다면 개인 문서나 업무 문서를 올리지 마세요.</p>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">Dog의 깜짝 퀴즈</p><h2>문제 다섯 개, 점수는 없어요</h2></header>
+<details class="quiz"><summary>두 단어의 코사인 유사도가 0.95예요. 실제로 알 수 있는 건 뭘까요?</summary><p>학습 텍스트에서 둘이 아주 비슷한 무리와 함께 나온다는 것. 같은 뜻이라는 것도, 어느 하나가 좋거나 사실이라는 것도 아니에요. Dog에게 “병원”과 “이동장”이 높은 점수를 받는 데는 Dog가 억울해하는 이유가 있어요.</p></details>
+<details class="quiz"><summary>언어 모델 안에서 같은 토큰은 언제나 같은 벡터를 받을까요?</summary><p>매번 조회 테이블의 같은 줄에서 출발해요. 어텐션 층이 문장을 읽고 나면 문맥마다 다른 벡터가 돼요.</p></details>
+<details class="quiz"><summary>임베딩의 2차원 그림에서 두 단어가 나란히 있어요. 이웃일까요?</summary><p>꼭 그렇진 않아요. 숫자 수천 개를 두 개로 납작하게 만들면 대부분을 버리게 돼서, 그림이 남남을 붙여 놓고 이웃을 떼어 놓을 수 있어요. 전체 유사도를 확인하세요.</p></details>
+<details class="quiz"><summary>top-k를 3에서 8로 올렸어요. 보통 어떻게 될까요?</summary><p>놓치는 쓸모 있는 메모가 줄어서 재현율은 오르지만, 잡음이 더 들어와서 정밀도는 떨어지고, 프롬프트는 길어지고 비싸져요.</p></details>
+<details class="quiz"><summary>임베딩의 편향은 어디서 올까요?</summary><p>학습한 텍스트 속 패턴에서요. 수상한 방향 하나를 지운다고 완전히 사라지지 않아요. 같은 패턴이 동네 곳곳에 퍼져 있으니까요.</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">알아 둘 말</p><h2>Dog의 용어집</h2></header>
+<dl class="glossary">
+<dt><dfn>임베딩</dfn></dt><dd>토큰, 단어, 문장, 그림을 나타내는 숫자 목록. 비슷한 것끼리 비슷한 목록을 받도록 배치돼요.</dd>
+<dt><dfn>벡터</dfn></dt><dd>공간 속의 화살표나 점으로 다루는 숫자 목록.</dd>
+<dt><dfn>차원</dfn></dt><dd>목록의 한 자리. 지도 위의 한 방향이에요.</dd>
+<dt><dfn>코사인 유사도</dfn></dt><dd>두 벡터가 얼마나 같은 방향을 가리키는지를 −1부터 1까지로 나타낸 점수.</dd>
+<dt><dfn>분포 가설</dfn></dt><dd>비슷한 문맥에서 쓰이는 단어는 뜻도 비슷한 경향이 있다는 생각.</dd>
+<dt><dfn>토큰</dfn></dt><dd>모델이 한 단위로 읽고 ID 번호로 아는 텍스트 조각. 단어 하나이거나 단어의 일부인 경우가 많아요.</dd>
+<dt><dfn>임베딩 테이블</dfn></dt><dd>어휘에 있는 토큰마다 숫자 한 줄씩을 담은 학습된 격자.</dd>
+<dt><dfn>문맥 임베딩</dfn></dt><dd>모델이 문장의 나머지를 섞어 넣은 뒤의 토큰 벡터.</dd>
+<dt><dfn>차원 축소</dfn></dt><dd>지도를 그릴 때처럼 많은 숫자를 몇 개로 눌러 담는 것. 언제나 뭔가를 잃어요.</dd>
+<dt><dfn>의미 검색</dfn></dt><dd>겹치는 단어가 아니라 임베딩의 가까움으로 텍스트를 찾는 것.</dd>
+<dt><dfn>top-k</dfn></dt><dd>점수가 가장 높은 결과 k개만 남기는 것.</dd>
+<dt><dfn>정밀도와 재현율</dfn></dt><dd>정밀도는 보낸 것 중 쓸모 있던 비율, 재현율은 쓸모 있는 자료 중 보낸 비율이에요.</dd>
+</dl>
+</section>
+
+<nav class="series" aria-label="필드 노트" data-series><a href="../../math/?reading=ko" rel="prev"><span class="series-dir">이전</span> <span class="series-num">04</span> <span class="series-title">장난의 수학</span></a><a href="../../manners/ko/" rel="next"><span class="series-dir">다음</span> <span class="series-num">06</span> <span class="series-title">착한 고양이, 나쁜 고양이</span></a></nav>
+
+<section class="section"><h3>출처</h3><div class="controls">
+<a href="https://arxiv.org/abs/1301.3781">word2vec · 2013</a>
+<a href="https://aclanthology.org/N13-1090/">언어적 규칙성 · 2013</a>
+<a href="https://nlp.stanford.edu/projects/glove/">GloVe · 2014</a>
+<a href="https://arxiv.org/abs/1607.06520">Bolukbasi 외 · 2016</a>
+<a href="https://arxiv.org/abs/1608.07187">Caliskan 외 · 2017</a>
+<a href="https://arxiv.org/abs/1706.03762">어텐션 · 2017</a>
+<a href="https://arxiv.org/abs/1903.03862">Gonen, Goldberg · 2019</a>
+<a href="https://arxiv.org/abs/1908.10084">Sentence-BERT · 2019</a>
+<a href="https://arxiv.org/abs/1909.00512">Ethayarajh · 2019</a>
+<a href="https://arxiv.org/abs/1905.09866">Nissim 외 · 2020</a>
+<a href="https://arxiv.org/abs/2004.04906">밀집 단락 검색 · 2020</a>
+<a href="https://arxiv.org/abs/2103.00020">CLIP · 2021</a>
+<a href="https://arxiv.org/abs/1603.09320">HNSW · 2016</a>
+<a href="https://www.jmlr.org/papers/v9/vandermaaten08a.html">t-SNE · 2008</a>
+<a href="https://arxiv.org/abs/1802.03426">UMAP · 2018</a>
+<a href="https://distill.pub/2016/misread-tsne/">t-SNE 잘못 읽기 · 2016</a>
+<a href="https://arxiv.org/abs/2305.15425">토크나이저의 불공정 · 2023</a>
+<a href="https://arxiv.org/abs/2307.03172">중간에서 길을 잃다 · 2023</a>
+<a href="https://arxiv.org/abs/2310.06816">임베딩 역변환 · 2023</a></div></section>
+<footer><a href="../../?reading=ko">Dog의 머릿속</a><span>모든 것의 지도</span></footer>
+<template id="copy">{"words": ["상자", "침대", "성", "낮잠", "목욕", "참치", "우유", "달", "청소기", "햇살", "쿠션", "병원", "이동장", "봉투", "리본", "쥐", "키보드", "골골송", "하악질", "간식", "골판지", "벨벳", "배신"], "dims": ["폭신함", "맛있음", "무서움", "아늑함"], "notes": ["파란 쿠션 도착. Dog는 일주일 동안 본체만체했어요.", "오후: 볕 드는 창턱에서 눈 감고 있음.", "빨래 바구니를 밖에 두지 말 것. 이제 네 것이 아님.", "목요일에 병원. 그때까지 이동장 숨겨 둘 것.", "청소기는 Dog가 다른 방에 있을 때만.", "참치는 7시. 6시 58분 아님. 7시.", "Dog가 또 내 물컵에 든 물을 마셨어요.", "리본은 소파 뒤에 있음. Dog한테 말하지 말 것.", "토요일에 불꽃놀이. 커튼을 일찍 칠 것.", "간식은 맨 위 서랍에. Dog는 어느 서랍인지 알아요."], "stopwords": "dog dog는 dog가 dog를 dog의 dog에게 dog한테 걔 걔는 걔가 그녀 그녀는 그 이 저 어디 어디서 어디에 어디에서 어디야 뭐 뭘 뭐가 뭐야 뭐예요 무엇 무엇이 무엇을 무슨 언제 왜 누가 누구 어떻게 어떤 있어요 있어 있나요 있음 해요 해 돼요 되나요 수 거 것 게 이에요 예요 은 는 가 을 를 에 의 와 과 도 좀 그리고 또 정말 이번 주에 일이", "lexicon": ["잠 잠은 잠을 자 자요 자는 자고 잠자 잠자요 잠자는 자러 쉬어 쉬어요 쉬는 쉴 쉬기 휴식 피곤 피곤해 피곤해요 누워 누워요 눕는 아늑 아늑한 낮잠 낮잠을 낮잠은", "먹어 먹어요 먹는 먹을 먹고 먹기 먹이 밥 밥은 밥을 저녁 저녁은 저녁밥 저녁밥은 아침 아침밥 점심 식사 음식 배고파 배고파요 배고픈 생선 사료 먹여", "무서워 무서워요 무서운 무서움 무서워해 무서워해요 무섭 겁 겁나 겁나요 겁내 겁내요 겁먹은 놀라 놀라요 의사 숨어 숨어요 숨는 숨기", "놀아 놀아요 노는 놀이 놀기 장난감 장난감은 쫓아 쫓는 쫓기 쫓아다닐 쫓아다니기 게임 재미 재밌는 끈 실", "베개 소파 소파에 소파에서 카우치 쿠션 쿠션은 쿠션이 쿠션에 쿠션에서 쿠션을 방석", "창문 창가 창가에 창가에서 창턱 해 햇볕 햇빛 햇살 따뜻 따뜻한 볕", "담요 담요에 이불 침대 침대에 침대에서", "바구니 바구니에 상자 상자에 상자에서 빨래 빨래바구니 박스", "마셔 마셔요 마시는 마실 마시기 물 물을 목말라 목말라요 우유", "시끄러운 시끄러워 소음 쾅 폭죽 불꽃놀이 청소기", "이동장 이동장은 이동장을 케이지", "사냥 사냥해 사냥하는 쥐 쥐를", "간식 간식은 간식을 츄르 서랍 서랍에"], "lookup": [["상자", "상자"], ["쿠션", "쿠션"], ["병원", "병원"], ["참치", "참치"], ["골판지", "골판", "지"], ["택배상자들", "택배", "상자", "들"]], "corpusTreats": ["병원 다녀온 뒤: 간식 두 개, 그리고 쿠션 위에서 낮잠.", "병원에서 희미하게 참치 냄새가 났다. Dog는 승인했다.", "병원 가는 날은 좋은 그릇에 우유가 나오는 날.", "Dog가 병원에서 골골송을 불렀다. 목격자들은 경악했다.", "병원에서 간식, 집에 오는 길에도 간식."], "corpusBetrayal": ["이동장이 나왔다. 그다음엔 병원. 배신.", "병원에서 Dog는 모두에게 하악질을 했다. 천장한테까지.", "병원, 그다음엔 목욕. 두 번째 배신.", "이동장이 이제 찬장에 사는 건 병원 때문이다.", "병원은 어쩐지 청소기보다 시끄러웠다."], "cos": "cos {v}", "mapLabel": "Dog의 단어 지도. 선택: {word}. 가장 가까운 단어: {list}.", "sum": "{a} − {b} + {c} ≈ {d}", "runners": "가장 가까움: {best} (cos {score}). 그다음: {second} ({s2}), {third} ({s3}).", "dimsText": "결과: {d0} {v0}, {d1} {v1}, {d2} {v2}, {d3} {v3}.", "kwCount": "겹치는 단어: {n}", "kwNone": "질문과 단어가 겹치는 메모가 없어요.", "semNone": "질문에 Dog의 지도에 자리가 있는 단어가 없어요. 잠, 먹어, 무서워, 놀아 같은 말을 써 보세요.", "lookStatus": "“{word}”의 토큰: {n}개. 토큰 ID: {ids}. ID마다 표의 한 줄을 골라요.", "rowLabel": "{id}번 줄", "ctxBar": "“{word}”와의 가까움", "ctxStatus": "같은 줄이 들어가서 다른 벡터가 나와요. 이 문장에서 “상자”는 “{word}” 쪽으로 기울어요.", "flatLabel": "Dog의 납작한 지도: {x} 대 {y}. 선택: {word}.", "flatStatus": "이 그림에서 “{word}”와 가장 가까운 단어: {flat}. 숫자 네 개를 다 쓰면: {full}.", "flatAgree": "두 목록에 모두 있는 이웃: 3개 중 {n}개.", "flatSame": "두 축이 같은 숫자를 보여 주니까, 모든 단어가 대각선 하나 위에 놓여요.", "company": "{word} × {n}", "biasBar": "“{word}”와의 가까움", "biasStatus": ["간식 일기에서 배우면, “병원”과 가장 가까운 단어는 {list}.", "배신 일기에서 배우면, “병원”과 가장 가까운 단어는 {list}.", "두 일기 모두에서 배우면, “병원”과 가장 가까운 단어는 {list}."], "retrStatus": "모델에게 보낸 메모: {sent}. 찾은 쓸모 있는 메모: {useful}개 중 {found}개. 놓침: {missed}. 잡음: {noise}.", "retrPR": "정밀도: {p}. 재현율: {r}.", "retrNone": "필터를 통과한 게 없어요. 모델은 메모를 하나도 받지 못하니, 추측하거나 모른다고 말해야 해요.", "retrPRNone": "정밀도: 보낸 것 없음. 재현율: {r}.", "tags": ["보냄, 쓸모 있음", "보냄, 잡음", "놓침, 쓸모 있음", "안 보냄"]}</template>
+</main></body></html>

@@ -68,8 +68,17 @@ const split=id=>['egy','non','tlh','sjn','hvy','aure','wak'].includes(id)?5:['me
 const find=id=>entries.find(e=>e[0]===id);
 const labLink=(l,id)=>labURL+'?lang='+encodeURIComponent(l)+(id?'&sample='+encodeURIComponent(id):'');
 const boxNav={"zh-hans":["玩一玩","和 Dog 一起画画","和 Dog 一起搭建"],"zh-hant":["玩一玩","和 Dog 一起畫畫","和 Dog 一起搭建"],"ja":["遊ぶ","ドッグとお絵かき","ドッグと世界づくり"],"ko":["놀기","도그와 그림 그리기","도그와 세계 만들기"],"de":["Spielen","Male mit Dog","Baue mit Dog"],"tr":["Oyunlar","Dog ile boya","Dog ile inşa et"],"fa":["بازی","با داگ رنگ کن","با داگ بساز"],"la":["Ludi","Pinge cum fele Dog","Aedifica cum fele Dog"],"eo":["Ludoj","Pentru kun Dog","Konstruu kun Dog"],"tok":["musi","o kule lon poka pi soweli To","o pali lon poka pi soweli To"]};
+// Field Notes 00-08 ship all twenty translations as static pages, including both Chinese scripts.
+const noteRoute=/^\/inside-dogs-head\/(hello|numbers|basics|meaning|manners|agents|pictures)\/(?:[a-z-]+\/)?$/;
+const fieldNote=noteRoute.test(location.pathname)&&!!document.querySelector('nav[data-series]');
 const visit=(base,id)=>{
  const x=new URL(base,location.href);
+ const note=x.origin===site&&x.pathname.match(noteRoute);
+ if(note&&Object.hasOwn(words,id)){
+  x.pathname='/inside-dogs-head/'+note[1]+'/'+(id==='en'?'':id.toLowerCase()+'/');
+  x.searchParams.delete('reading');
+  return x.href;
+ }
  const game=x.origin===site&&x.pathname.match(/^\/(?:[a-z-]+\/)?(paint-with-dog|build-with-dog)\/$/);
  if(game&&boxNav[id.toLowerCase()]){
   x.pathname='/'+id.toLowerCase()+'/'+game[1]+'/';
@@ -590,6 +599,8 @@ function preserve(a,base,id){
  if(a.href!==source.href)a.href=source.href;
 }
 function routePage(){
+ // These menus already contain the translated routes. Do not apply the legacy reading overlay.
+ if(fieldNote)return;
  const active=annex?locale:reading;
  if(!isEdition&&!annex)return;
  const labels=boxNav[active?.toLowerCase()];
@@ -598,6 +609,7 @@ function routePage(){
  }
  const hosts=['catnamed.dog','room.catnamed.dog','studio.catnamed.dog'];
  function fix(a){
+  if(a.closest('nav[data-series]'))return;
   const raw=a.getAttribute('href');
   if(!raw||raw.startsWith('#')||a.closest('.dog-options,.cnd-language-picker,.locale-picker,.reading-note,.study-actions,.lab-destination'))return;
   const u=new URL(a.href,location.href);
@@ -691,7 +703,7 @@ function install(header){
  const native=[...menu.querySelectorAll('a[hreflang],a[data-page-lang]')];
  if(!native.length)return;
  const base=native.find(a=>a.lang.startsWith('en'))?.href||location.href;
- const ui=annex?locale:(find(reading)&&Object.hasOwn(words,reading)?reading:(picker.lang||root.lang).split('-')[0]),labels=(words[ui]||words.en).split('|');
+ const ui=fieldNote&&Object.hasOwn(words,root.lang)?root.lang:annex?locale:(find(reading)&&Object.hasOwn(words,reading)?reading:(picker.lang||root.lang).split('-')[0]),labels=(words[ui]||words.en).split('|');
  const dest=link(labels[0],labLink(ui,find(reading)?reading:labRoot?document.getElementById('study-choice')?.value:null),'cnd-link lab-destination');
  dest.lang=ui;if(labRoot)dest.setAttribute('aria-current','page');nav.append(dest);
  menu.classList.add('dog-options');
@@ -717,6 +729,7 @@ function install(header){
  const label=n=>{const title=el('span',labels[n],'dog-option-group');const wrap=row(title);wrap.classList.add('dog-group-row');return wrap};
  menu.prepend(label(1));
  for(const n of [2,4,5]){
+  if(fieldNote&&n===2)continue;
   menu.append(label(n));
   for(const [id,name] of entries.filter(e=>split(e[0])===n)){
    const href=n>2?labLink(ui,id):annex?sameActivity(id):visit(base,id);
@@ -783,6 +796,10 @@ if(!staticHome&&!annex&&find(reading)&&locale==='en'){
   const table=new Map();
   if(data)setLanguage(id);
   if(data)data.src.forEach((s,i)=>{const text=data.dict[id][i];if(text)table.set(s,text)});
+  for(const [oldLabel,number] of [['01 / LANGUAGE',3],['02 / AI & ART',4]]){
+   const translatedLabel=table.get(oldLabel);
+   if(translatedLabel)table.set('0'+number+oldLabel.slice(2),translatedLabel.replace(/^[0٠۰][12١٢۱۲]/,digits=>digits[0]+String.fromCharCode(digits.charCodeAt(0)+number)));
+  }
   if(data){
    const canonical=document.querySelector('link[rel=canonical]');
    if(canonical)canonical.href=visit(canonical.href,id);

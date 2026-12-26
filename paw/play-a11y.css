@@ -4,6 +4,18 @@
 .paw-menu:not([open])>div{display:none!important}
 .paw-menu>div[hidden]{display:none!important}
 .paw-menu>div>a{ text-decoration:underline;text-underline-offset:.2em}
+/* Field Notes in learning order: play.css labels every link after the first "02"; number all nine by position. */
+.paw-menu:not(.box-menu)>div>a:nth-child(1):before{content:'00  ·  ';color:inherit}
+.paw-menu:not(.box-menu)>div>a:nth-child(2):before{content:'01  ·  ';color:inherit}
+.paw-menu:not(.box-menu)>div>a:nth-child(3):before{content:'02  ·  ';color:inherit}
+.paw-menu:not(.box-menu)>div>a:nth-child(4):before{content:'03  ·  ';color:inherit}
+.paw-menu:not(.box-menu)>div>a:nth-child(5):before{content:'04  ·  ';color:inherit}
+.paw-menu:not(.box-menu)>div>a:nth-child(6):before{content:'05  ·  ';color:inherit}
+.paw-menu:not(.box-menu)>div>a:nth-child(7):before{content:'06  ·  ';color:inherit}
+.paw-menu:not(.box-menu)>div>a:nth-child(8):before{content:'07  ·  ';color:inherit}
+.paw-menu:not(.box-menu)>div>a:nth-child(9):before{content:'08  ·  ';color:inherit}
+/* A header with backdrop-filter traps the open panel in its own layer; lift that layer above the page. */
+header:has(.paw-menu[open]){position:relative;z-index:10000}
 #creations a strong,.paw-models a strong{text-decoration:underline;text-underline-offset:.2em}
 #paw-stage button:focus-visible,#paw-error button:focus-visible{
   outline:3px solid #fff;
@@ -36,4 +48,16 @@
   .paw-menu>div,#paw-stage .gear,#paw-stage .tools{
     border:2px solid CanvasText
   }
+}
+
+/* Keep the final note reachable above companion controls, even on a short screen. */
+.paw-menu:not(.box-menu)>div {
+  max-height: min(70vh, max(8rem, calc(100dvh - var(--paw-menu-top, 6rem) - 5.5rem)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: .5rem;
+}
+.paw-menu:not(.box-menu)>div>a { padding: .7rem .9rem; min-height: 44px; overflow-wrap: anywhere }
+@media (max-width:760px), (pointer:coarse) {
+  .mast .paw-menu summary { min-height: 44px }
 }

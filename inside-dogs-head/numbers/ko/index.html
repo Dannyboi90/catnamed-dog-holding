@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko" dir="ltr" data-reading="ko" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Dog의 사진도, 캔 따개 소리도, 이름도 컴퓨터에는 숫자로 도착해요. 픽셀, 색, 소리, 유니코드, 그리고 Dog가 다음에 뭘 할지 짐작하는 작은 모델.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="모든 것은 숫자 | catnamed.dog"><meta property="og:description" content="Dog의 사진도, 울음소리도, 이름도 컴퓨터에는 똑같은 모습으로 도착해요. 숫자로요."><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/numbers/ko/"><meta property="og:image" content="https://catnamed.dog/images/dog.jpg"><title>모든 것은 숫자 | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/numbers/ko/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/numbers/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/numbers/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/numbers/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/numbers/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/numbers/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/numbers/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/numbers/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/numbers/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/numbers/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/numbers/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/numbers/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/numbers/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/numbers/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/numbers/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/numbers/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/numbers/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/numbers/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/numbers/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/numbers/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/numbers/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/numbers/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../numbers.css"><script defer src="../numbers.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">실험해 보기</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/ko/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="주 메뉴"><a href="https://catnamed.dog/ko/">홈</a><a href="https://catnamed.dog/ko/#about">소개</a><a href="https://catnamed.dog/dog/?reading=ko">Dog를 소개합니다</a><a href="https://catnamed.dog/dog/?reading=ko#family">가계도</a><a href="https://catnamed.dog/dog/vitruvian/?reading=ko">비트루비우스 고양이 Dog</a><a href="https://room.catnamed.dog/?reading=ko">Dog의 방</a><a href="https://studio.catnamed.dog/?reading=ko">아틀리에</a><details class="paw-menu"><summary>Dog의 머릿속</summary><div><a href="../../hello/ko/">보스와 인사하기</a><a href="../../numbers/ko/" aria-current="page">모든 것은 숫자</a><a href="../../basics/ko/">밥그릇 이전</a><a href="../../?reading=ko">Dog의 머릿속</a><a href="../../math/?reading=ko">장난의 수학</a><a href="../../meaning/ko/">모든 것의 지도</a><a href="../../manners/ko/">착한 고양이, 나쁜 고양이</a><a href="../../agents/ko/">Dog의 할 일 목록</a><a href="../../pictures/ko/">잡음, 그리고 고양이</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>놀기</summary><div><a href="https://catnamed.dog/ko/paint-with-dog/">도그와 그림 그리기</a><a href="https://catnamed.dog/ko/build-with-dog/">도그와 세계 만들기</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>언어 · <bdi lang="ko" dir="ltr">한국어</bdi></summary><nav class="locale-options" aria-label="언어"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr" aria-current="page">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">필드 노트 <span>01 / 숫자</span></p>
+<h1 id="title">모든 것은 숫자<span>.</span></h1><p class="lede">Dog의 얼굴도, 캔 따개도, 이름도 컴퓨터에는 똑같은 모습으로 도착해요. 길고 긴 숫자 목록으로요.</p>
+<a class="jump" href="#lab">실험해 보기 ↓</a></div><figure class="portrait"><div class="art-slot hero-slot" data-art="numbers/hero.webp" data-art-id="D1" aria-hidden="true"></div><figcaption><span>그림 01</span><span>숫자 1,350,000개로 된 Dog</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<div class="vignette art-slot" data-art="numbers/magnifier.webp" data-art-id="D2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">01 / 픽셀</p><h2>컴퓨터에는 무엇이 보일까?</h2><p>여러분에게는 고양이가 보여요. 컴퓨터에게는 격자가 보여요. 사진은 픽셀이라는 작은 정사각형으로 잘리고, 픽셀 하나는 숫자 세 개로 저장돼요. 빨강이 얼마나, 초록이 얼마나, 파랑이 얼마나. 각각 0부터 255까지예요. 확대 슬라이더를 Dog의 얼굴 쪽으로 밀어서 네모가 보일 때까지 들어가 보세요. 숫자가 보일 때까지 더 들어가 보세요. 마지막 단계에서 픽셀 하나를 골라 바꿔 보세요.</p></header>
+<img id="srcDog" src="../../../images/dog.jpg" width="600" height="750" hidden alt="">
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>확대</span> <bdi id="zoomValue"></bdi><input type="range" id="zoom" min="0" max="6" step="1" value="0"></label>
+<label><span>어디를 볼까</span><select id="focus"><option>눈</option><option>코</option><option>가슴 털</option><option>어두운 구석</option></select></label></div>
+<div class="pixview" dir="ltr"><canvas id="pixCanvas" width="400" height="500" role="img" aria-label="The photo of Dog, enlarged until its square pixels show."></canvas>
+<div id="pixGrid" class="pixgrid" role="group" aria-label="사진에서 가져온 픽셀 스무 개. 각각 빨강, 초록, 파랑 숫자를 보여 줘요." hidden></div></div>
+<p class="key">확대 마지막 단계에서는 네모마다 숫자 세 개가 나와요. 빨강, 초록, 파랑.</p>
+<div role="status"><p id="pixView" class="description"></p></div></article>
+<article class="card"><h3>픽셀 하나, 숫자 셋</h3>
+<p id="pixHint" class="description"></p>
+<div class="controls rgb" dir="ltr"><label><span>빨강</span> <bdi id="pxRv"></bdi><input type="range" id="pxR" min="0" max="255" step="1" value="0" disabled></label>
+<label><span>초록</span> <bdi id="pxGv"></bdi><input type="range" id="pxG" min="0" max="255" step="1" value="0" disabled></label>
+<label><span>파랑</span> <bdi id="pxBv"></bdi><input type="range" id="pxB" min="0" max="255" step="1" value="0" disabled></label></div>
+<div role="status"><p id="pixPicked" class="quote"></p><p id="pixEdits" class="description"></p></div>
+<div class="controls"><button type="button" id="pixReset">사진 원래대로</button></div>
+<p id="pixSize" class="description"></p>
+<p class="formula" dir="ltr">600 × 750 × 3 = 1,350,000</p>
+<p class="description">가로 곱하기 세로가 픽셀 수예요. 거기에 빨강, 초록, 파랑의 3을 곱하면 숫자의 개수가 돼요.</p></article></div>
+<details class="closer"><summary>더 자세히</summary>
+<p>픽셀은 “picture element(화소)”의 줄임말이고, 물감을 칠한 작은 네모가 아니에요. 표본이에요. 한 지점에서 색을 한 번 잰 값이죠. 화면은 각각을 더 작은 빨강, 초록, 파랑 빛으로 만든 빛의 점으로 보여 줘요. 그래서 숫자 세 개면 충분해요. 어떤 사진이든 충분히 확대하면 네모가 나타나요.</p>
+<p>숫자는 금방 불어나요. 이 사진은 가로 600픽셀, 세로 750픽셀이니까 숫자가 1,350,000개예요. 1,200만 화소 휴대폰 사진은 4,000 × 3,000픽셀이라 숫자가 3,600만 개고요. 숫자 하나는 1바이트, 즉 8비트에 들어가요. 범위가 255에서 멈추는 이유가 바로 그거예요. 8비트로는 0부터 255까지만 셀 수 있어요.</p>
+<p>디스크 위의 파일은 이런 식으로 저장되지 않아요. JPEG 파일은 눈이 알아채기 힘든 세부를 버리고 나머지를 훨씬 촘촘하게 꾸려요. 그 방법은 아래 이야기에서 설명해요. 프로그램이 파일을 열면 이 격자로 다시 풀어 놓고, 소프트웨어가, AI 모델을 포함해서, 실제로 다루는 건 이 격자예요. 모델은 “JPEG”를 보는 일이 없어요. 숫자를 봐요.</p>
+<p>장난감과 다른 점: 이미지 모델이 픽셀을 하나씩 받는 경우는 드물어요. 예를 들어 비전 트랜스포머는 사진을 224 × 224픽셀 정도로 줄이고 16 × 16픽셀짜리 패치 196개로 잘라요. 패치 하나가 숫자 768개(16 × 16 × 3)짜리 목록 하나가 돼요. 끝까지 내려가도 숫자 목록이에요.</p></details>
+<p class="description">진짜 Dog 사진을 여러분 브라우저에서 픽셀 하나하나 읽고 있어요. 아무것도 업로드되지 않고, 바꾼 건 페이지를 떠나면 사라져요. 실시간 AI는 없어요.</p>
+<aside class="annotation">Daniel이 Dog 코의 픽셀 하나를 선명한 초록색으로 바꾼 다음 확대를 풀었어요. 아무도 못 찾았어요. Daniel 본인도요. Dog는 바로 찾았어요. 원본을 돌려 달라고 요청했어요.</aside></section>
+
+<section class="section" id="colour">
+<header class="section-head"><p class="kicker">02 / 색</p><h2>숫자 세 개가 어떻게 색이 될까?</h2><p>화면 위의 모든 색은 빨강, 초록, 파랑 빛을 섞은 거예요. 셋 다 0이면 검정. 셋 다 255면 흰색. 그 사이에는 256 × 256 × 256가지, 즉 16,777,216가지 색이 있고, 그 하나하나가 그냥 숫자 세 개예요. Dog의 세계에서 목표 색을 하나 고르고 슬라이더로 맞춰 보세요. 거리를 보면 얼마나 벗어났는지 알 수 있어요.</p></header>
+<div class="grid two"><article class="card">
+<fieldset class="modes"><legend>이 색에 맞춰 보세요</legend>
+<label><input type="radio" name="target" id="tgt0" checked> <span>Dog의 털</span></label>
+<label><input type="radio" name="target" id="tgt1"> <span>얼음처럼 파란 눈</span></label>
+<label><input type="radio" name="target" id="tgt2"> <span>남색 밤</span></label>
+<label><input type="radio" name="target" id="tgt3"> <span>금빛 달</span></label></fieldset>
+<div class="controls rgb" dir="ltr"><label><span>빨강</span> <bdi id="cRv"></bdi><input type="range" id="cR" min="0" max="255" step="1" value="128"></label>
+<label><span>초록</span> <bdi id="cGv"></bdi><input type="range" id="cG" min="0" max="255" step="1" value="128"></label>
+<label><span>파랑</span> <bdi id="cBv"></bdi><input type="range" id="cB" min="0" max="255" step="1" value="128"></label></div>
+<div class="controls"><button type="button" id="cAnswer">정답 보기</button></div></article>
+<article class="card"><div class="swatches" dir="ltr"><figure><div id="swTarget" class="swatch"></div><figcaption>목표</figcaption></figure><figure><div id="swMix" class="swatch"></div><figcaption>내가 섞은 색</figcaption></figure></div>
+<p id="hex" class="formula" dir="ltr"></p>
+<div role="status"><p id="cStatus" class="quote"></p></div>
+<p class="formula" dir="ltr">d = √((R₁ − R₂)² + (G₁ − G₂)² + (B₁ − B₂)²)</p>
+<p class="description">거리 d는 모든 색을 상자 안의 점이라고 상상했을 때 두 색이 얼마나 떨어져 있는지예요. 상자 한쪽 구석은 검정, 반대쪽 구석은 흰색이에요. 두 색이 가장 멀리 떨어져도 약 442예요.</p></article></div>
+<details class="closer"><summary>더 자세히</summary>
+<p>왜 빨강, 초록, 파랑일까요? 여러분의 눈 때문이에요. 대부분의 사람은 원뿔세포라는 색을 느끼는 세포를 세 종류 갖고 있고, 각각 대략 긴 파장, 중간 파장, 짧은 파장의 빛에 맞춰져 있어요. 세 종류의 세포를 속이는 데는 숫자 세 개면 돼요. 개(동물 쪽)는 두 종류, 많은 새는 네 종류를 갖고 있어서, 사람 눈에 맞춘 화면은 그들에게 조금 다른 착시예요.</p>
+<p>공식의 거리는 그 상자 안 두 점 사이의 평범한 직선거리예요. 계산은 쉽지만 눈이 알아채는 것과는 대충만 맞아요. 우리는 어떤 변화, 특히 초록의 변화에 다른 것보다 훨씬 민감하거든요. 색채 과학자들은 CIELAB 같은 다른 배치를 써요. 거기서는 같은 거리가 같은 차이로 보이는 쪽에 더 가까워요.</p>
+<p>같은 색을 다른 방식으로 쓸 수도 있어요. 웹 페이지는 숫자 세 개를 16진수, 즉 16씩 세는 방식으로 써요. #172A52는 빨강 23, 초록 42, 파랑 82로, 이 페이지 제목 뒤의 남색이에요. 프린터는 빛 대신 청록, 자홍, 노랑, 검정 잉크를 섞어요. JPEG 파일은 밝기 숫자 하나와 색 차이 숫자 두 개로 저장해요. 모두 색을 숫자 한 줌으로 나타내요.</p>
+<p>장난감과 다른 점: 같은 숫자 세 개라도 모든 화면에서 같은 색이 나온다는 보장은 없어요. “빨강 255”는 “이 디스플레이가 낼 수 있는 만큼의 빨강”이라는 뜻이고, 디스플레이마다 달라요. 색 프로필(가장 흔한 건 sRGB)이 숫자를 현실의 색에 묶어 두기 때문에 사진이 어디서나 대략 비슷하게 보여요.</p></details>
+<p class="description">목표 색은 이 사이트의 팔레트에서 가져왔어요. 거리는 평범한 직선거리이고, 여러분 눈에 색이 얼마나 다르게 보이는지가 아니에요. 실시간 AI는 없어요.</p>
+<aside class="annotation">Daniel은 남색 밤을 4초 만에 맞췄어요. Dog의 털은 한 시간째 맞추는 중이에요. Dog의 털은 열두 가지쯤 되는 색이고, Dog는 그걸 돌아가며 바꿔요.</aside></section>
+
+<section class="section" id="sound">
+<div class="vignette art-slot" data-art="numbers/can-opener-wave.webp" data-art-id="D3" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">03 / 소리</p><h2>소리는 어떻게 적어 둘까?</h2><p>소리는 공기가 여러분의 귀를 앞뒤로 미는 거예요. 마이크는 그 밀림을 출렁임으로 바꾸고, 컴퓨터는 그 출렁임이 얼마나 높은지를 1초에 수천 번 적어 둬요. 한 번 잰 값을 샘플이라고 불러요. 얼마나 자주 재는지가 샘플링 레이트, 얼마나 세밀하게 재는지가 비트 깊이예요. 여기 있는 건 여러분 브라우저에서 지어낸 캔 따개 소리 1,000분의 4초예요. 두 슬라이더를 모두 내리고, 매끄러운 출렁임이 계단으로 바뀌는 걸 지켜보세요.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>초당 샘플 수</span> <bdi id="rateValue"></bdi><input type="range" id="rate" min="0" max="7" step="1" value="5"></label>
+<label><span>샘플당 비트 수</span> <bdi id="bitsValue"></bdi><input type="range" id="bits" min="0" max="7" step="1" value="3"></label></div>
+<div role="status"><p id="soundStatus" class="quote"></p><p id="soundSize" class="description"></p></div>
+<div class="controls"><button type="button" id="playLow">이 설정으로 재생</button><button type="button" id="playHigh">매끄러운 원본 재생</button></div>
+<p id="soundPlay" class="description" role="status"></p>
+<p class="formula" dir="ltr">초당 바이트 = 초당 샘플 수 × 샘플당 비트 수 ÷ 8</p></article>
+<article class="card"><div class="wave" dir="ltr"><canvas id="waveCanvas" width="640" height="260" role="img" aria-label="A smooth wavy line, and over it a gold staircase that follows the samples the computer stores."></canvas></div>
+<p class="key">가는 선: 소리 그 자체. 금색 계단: 저장되는 것. 흐린 선: 샘플이 가질 수 있는 단계.</p>
+<p class="key">처음 저장된 숫자들, 순서대로:</p>
+<div id="samples" class="strip" dir="ltr"></div></article></div>
+<details class="closer"><summary>더 자세히</summary>
+<p>샘플링 레이트가 담을 수 있는 가장 높은 음을 정해요. 출렁임 하나를 기록하려면 샘플이 적어도 두 개 필요해요. 꼭대기 근처에서 하나, 바닥 근처에서 하나. 그래서 녹음이 담을 수 있는 가장 높은 주파수는 샘플링 레이트의 절반이에요. Harry Nyquist의 이름을 따서 나이퀴스트 한계라고 부르고, Claude Shannon은 1949년에 그 아래에서는 샘플이 모든 걸 간직한다는 걸 증명했어요. 매끄러운 곡선을 정확히 다시 만들 수 있다는 거죠. 그 위에서는 높은 음이 그냥 사라지지 않아요. 접혀 돌아와서 낮은 음인 척해요. 이 결함을 에일리어싱이라고 해요. 레이트를 1,000으로 내리면 캔 따개가 울림을 잃고 으르렁거림을 얻는 게 들려요.</p>
+<p>젊은 사람은 20,000헤르츠쯤까지 들어요. 1초에 20,000번 진동한다는 뜻이에요. 그래서 CD는 1초에 44,100개의 샘플(20,000의 두 배보다 조금 많아요)을 쓰고, 샘플당 16비트로 65,536단계를 나타내요. 스테레오 두 채널이면 1초에 1,411,200비트, 1분에 약 10메가바이트예요. 옛날 전화선은 1초에 8,000개의 샘플을 썼어요. 말소리에는 충분했고, 전화 목소리가 가늘게 들렸던 이유이기도 해요.</p>
+<p>비트 깊이는 샘플 하나를 얼마나 세밀하게 잴지 정해요. 1비트면 모든 샘플이 그냥 “위” 아니면 “아래”예요. 비트가 하나 늘 때마다 단계 수가 두 배가 돼요. 진짜 출렁임과 가장 가까운 허용 단계 사이의 틈은 희미한 쉬익 소리로 들리는데, 이걸 양자화 잡음이라고 해요. 16비트면 무시해도 될 만큼 조용해요.</p>
+<p>음성 모델도 출발점은 이 숫자들이에요. 예를 들어 OpenAI의 Whisper는 모든 오디오를 1초에 16,000개 샘플로 바꾼 다음, 1,000분의 25초씩 자른 조각을 각 음높이에 에너지가 얼마나 있는지 나타내는 숫자 80개짜리 목록으로 바꿔요. 장난감과 다른 점: 우리 캔 따개는 코드로 지어낸 일정한 음 세 개와 딸깍거리는 리듬이에요. 진짜는 더 지저분하고, 부엌도 그래요.</p></details>
+<p class="description">지어낸 캔 따개: 음 세 개와 딸깍거리는 리듬을 여러분 브라우저에서 만들었어요. 녹음도 마이크도 없어요. 소리는 버튼을 누를 때만 나요.</p>
+<aside class="annotation">1초에 1,000개 샘플이면 캔 따개가 멀리서 들리는 오토바이 소리 같아요. 그래도 Dog는 달려왔어요. Dog에게 고음질은 필요 없어요. Dog에게 필요한 건 저녁밥이에요.</aside></section>
+
+<section class="section" id="letters">
+<div class="vignette art-slot" data-art="numbers/type-case.webp" data-art-id="D4" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">04 / 글자</p><h2>“Dog”는 숫자일까?</h2><p>맞아요. 모든 글자에는 저마다의 번호가 있고, 이걸 코드 포인트라고 불러요. 번호를 매기는 건 유니코드(Unicode)라는 표준이에요. “D”는 68, “o”는 111, “g”는 103. 글자를 저장하거나 보낼 때는 그 번호를 UTF-8이라는 레시피로 바이트(0부터 255까지의 숫자)에 담아요. 아무거나 입력해 보세요. 한글이나 다른 문자, 이모지를 넣어 보면 1바이트로는 모자란 글자가 있다는 걸 볼 수 있어요.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>뭔가 입력해 보세요</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
+<p class="key">아니면 이걸 해 보세요:</p>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">كلب</button><button type="button" class="sample" data-sample="狗">狗</button><button type="button" class="sample" data-sample="Café">악센트가 있는 단어</button><button type="button" class="sample" data-sample="🐈‍⬛">검은 고양이 이모지</button></div>
+<div role="status"><p id="textSummary" class="quote"></p></div>
+<p class="key">첫 번째 바이트를 컴퓨터가 저장하는 그대로, 비트로:</p>
+<p id="firstBits" class="formula" dir="ltr"></p></article>
+<article class="card"><div class="tablewrap"><table class="codes"><caption>코드 포인트마다 한 줄</caption>
+<thead><tr><th scope="col">글자</th><th scope="col">코드 포인트</th><th scope="col">번호</th><th scope="col">UTF-8 바이트</th></tr></thead>
+<tbody id="codeRows"></tbody></table></div></article></div>
+<p class="section-note">한 번 더 꼬인 이야기가 있어요. 언어 모델은 글자를 읽지 않고, 단어 통째로 읽지도 않아요. 토큰이라는 텍스트 조각을 읽고, 토큰마다 저마다의 번호가 있어요. 문장이 어떻게 잘게 잘리는지는 노트 03 <a href="../../?reading=ko">Dog의 머릿속</a>에서 볼 수 있어요.</p>
+<details class="closer"><summary>더 자세히</summary>
+<p>유니코드 이전에는 1963년에 발표된 ASCII가 있었어요. 영어 글자, 숫자, 문장 부호, 그리고 기계에게 주는 명령 몇 개를 위한 코드 128개였죠. “A”는 그때도 65였고 지금도 65예요. 다른 나라 사람들은 저마다 자기 문자를 위한 표를 따로 만들었고, 같은 번호를 다시 쓰는 경우가 많아서, 한 나라에서 쓴 파일이 다른 나라에서는 알아볼 수 없는 글자가 되곤 했어요. 한국에서는 이걸 “글자가 깨진다”고 하죠.</p>
+<p>1991년에 처음 나온 유니코드는 모든 문자 체계의 모든 글자에 그 글자만의 번호를 하나씩 줘요. 코드 포인트 자리는 1,114,112개 있고, 그중 15만 개 넘게 쓰이고 있어요. 아랍 문자부터 쐐기 문자까지, 그리고 이모지 수천 개도요. 새 버전이 나올 때마다 더 늘어요.</p>
+<p>UTF-8. 코드 포인트 하나는 1~4바이트예요.</p>
+<p>여러분에게 한 글자로 보이는 게 여러 코드 포인트일 수도 있어요. 검은 고양이 이모지는 고양이(U+1F408), 보이지 않는 연결 문자(U+200D), 검은 사각형(U+2B1B)을 한 그림으로 함께 그린 거예요. “é”는 코드 포인트 하나일 수도 있고, “e” 뒤에 따로 악센트가 붙은 것일 수도 있어요. “글자”를 세는 건 보기보다 어려워요.</p></details>
+<p class="description">진짜 코드 포인트와 진짜 UTF-8 바이트를 여러분 브라우저가 계산해요. 한 번에 24글자까지. 입력한 건 페이지 밖으로 나가지 않아요. 실시간 AI는 없어요.</p>
+<aside class="annotation">Dog의 이름은 3바이트예요. 68, 111, 103. Daniel은 6바이트예요. Dog는 이게 둘의 상대적 중요도를 공정하게 요약한 거라고 봐요.</aside></section>
+
+<section class="section" id="next">
+<div class="vignette art-slot" data-art="numbers/tally.webp" data-art-id="D5" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">05 / 예측</p><h2>세기만 해도 Dog가 다음에 뭘 할지 맞힐 수 있을까?</h2><p>모든 게 숫자가 되면 짐작은 산수가 돼요. Dog의 하루는 행동의 사슬이에요. 기상, 기지개, 요구, 식사, 그루밍, 낮잠, 심사. Dog의 다음 행동을 맞혀 보세요. 작은 모델도 맞혀 봐요. 똑똑한 건 하나도 안 해요. 지금까지 각 행동 다음에 Dog가 뭘 했는지 세어 두고, 가장 자주 본 행동을 고를 뿐이에요. 행동을 두 개씩 짝지어 보니까 바이그램 모델이라고 불러요.</p></header>
+<div class="grid two"><article class="card">
+<p id="nowMove" class="quote"></p>
+<p class="key">최근 행동, 오래된 것부터:</p>
+<ol id="trail" class="trail"></ol>
+<h3 id="guessHead">내 예측</h3>
+<div id="guesses" class="moves" role="group" aria-labelledby="guessHead"></div>
+<div role="status"><p id="nextResult" class="description"></p><p id="nextShrug" class="description"></p><p id="nextScore" class="score"></p></div>
+<div class="controls"><button type="button" id="nextFast">Dog가 50번 더 행동하게 하기</button><button type="button" id="nextReset">새 하루 시작</button></div></article>
+<article class="card"><h3>모델이 센 것</h3>
+<p id="modelHead" class="description"></p>
+<div id="modelBars" class="modelbars"></div>
+<p class="formula" dir="ltr">P(next | now) = count(now → next) ÷ count(now)</p>
+<p class="description">다음 행동 각각의 확률은, 그 행동이 지금 행동 뒤에 따라온 횟수를 지금 행동이 일어난 전체 횟수로 나눈 거예요.</p></article></div>
+<p class="section-note">언어 모델은 이 아이디어를 어마어마한 규모로 키운 거예요. 행동 일곱 개 대신 토큰 수만 개가 있어요. 짝을 세는 대신, 지금까지의 텍스트 전체를 보는 숫자 수십억 개를 학습해요. 하는 일은 같아요. 앞에 온 것을 바탕으로, 다음에 올 수 있는 모든 조각에 숫자를 매기는 거예요. 노트 04 <a href="../../math/?reading=ko">장난의 수학</a>에서 하나를 열어 봐요.</p>
+<details class="closer"><summary>더 자세히</summary>
+<p>이건 이 분야에서 가장 오래된 아이디어 중 하나예요. 1913년 수학자 Andrey Markov는 러시아 시의 모음과 자음을 세어, 각 글자의 확률이 바로 앞 글자에 따라 달라진다는 걸 보였어요. 1948년 Claude Shannon은 같은 방식의 세기를, 책 한 권과 엄청난 인내심으로 가짜 영어를 만드는 데 썼어요. 처음엔 한 글자씩, 다음엔 한 단어씩. 단어 짝 버전은 벌써 “the head and in frontal attack on an English writer” 같은 문장 줄을 만들어 냈어요.</p>
+<p>세기는 규모가 커지면 통하지 않아요. 토큰이 50,000개면 짝 표의 칸은 25억 개예요. 토큰 세 개짜리 구절마다 뒤에 뭐가 오는지 적는 표라면 칸이 625경 개(6.25 × 10¹⁸)이고, 그 거의 전부가 영원히 비어 있어요. 세기만 하는 모델은 여러분이 앞으로 쓸 문장 대부분을 본 적이 없으니, 그것에 대해 할 말이 없어요.</p>
+<p>신경망 언어 모델은 세는 대신 학습해요. 토큰마다 숫자 목록이 되고, 비슷한 토큰은 비슷한 목록을 얻고, 가중치 수십억 개를 가진 신경망이 지금까지의 텍스트 전체를 다음에 올 수 있는 모든 토큰의 확률로 바꿔요. 아무도 써 본 적 없는 문장에도 그럴듯한 답을 낼 수 있어요. 짝만이 아니라 패턴을 배웠으니까요. 노트 05 <a href="../../meaning/ko/">모든 것의 지도</a>에서 그 목록들을 보여 줘요.</p>
+<p>장난감과 다른 점: 여기서 Dog의 하루는 고정된 지어낸 확률로 만들어져서, 세어 둔 값이 그 확률에 자리 잡고 더는 나아지지 않아요. 진짜 텍스트에는 찾아낼 숨은 표가 없어요. 그리고 이 모델은 바로 앞 행동 하나만 기억해요. 새벽의 요구와 해 질 녘의 요구를 구별하지 못해요. Dog는 당연히 구별하지만요.</p></details>
+<p class="description">Dog의 하루는 지어낸 확률로 만들어요. 모델은 여러분이 온 뒤로 이 페이지에서 일어난 행동만 알아요. 실시간 AI는 없어요.</p>
+<aside class="annotation">스무 판이 지나자 모델이 Daniel보다 더 자주 맞혔어요. Daniel은 자기가 Dog를 몇 년이나 알았다고 지적했어요. 모델은 아무것도 지적하지 않았어요. 말을 안 하거든요. 셀 뿐이에요.</aside></section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">왜 숫자일까</h2></header>
+<article class="card"><p class="quote">Daniel이 컴퓨터가 Dog를 볼 때 무엇이 보이느냐고 물었어요. 답은 숫자 1,350,000개, 그리고 의견은 0개였어요.</p>
+<p>컴퓨터는 산수를 아주 빨리 하는 기계예요. 안에서는 모든 게 비트로 저장돼요. 꺼짐 아니면 켜짐뿐인 작은 스위치로, 0과 1로 적어요. 8비트가 1바이트이고, 가능한 패턴은 256가지, 즉 0부터 255까지의 숫자예요. 그게 전부예요. 사진이나 노래나 단어를 위한 특별한 서랍은 없어요. 컴퓨터에 들어가는 건 뭐든 먼저 숫자가 되어야 하고, 나오는 건 뭐든 마지막 순간까지 숫자였어요.</p>
+<p>비트를 측정 단위로 만든 사람은 Claude Shannon이에요. 그의 1948년 논문 <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">A Mathematical Theory of Communication</a>은 어떤 메시지든, 무엇에 관한 것이든 비트로 재고 비트로 보낼 수 있으며, 그 의미는 메시지를 나르는 기계와 상관없다는 걸 보였어요. Shannon은 “비트”라는 말을 동료 John Tukey의 공으로 돌렸어요. 같은 논문에서 영어의 글자 짝과 단어 짝을 세어 가짜 텍스트도 만들었는데, 바로 05번 실험실의 그 수법이에요.</p>
+<p>그림은 공간을 표본으로 떠서 숫자가 됐어요. 장면 위에 격자를 깔고 칸마다 색을 빨강, 초록, 파랑으로 기록해요. 숫자가 엄청나게 많아지니 이미지 파일은 압축돼요. <a href="https://jpeg.org/jpeg/">JPEG</a> 표준은 1992년 <a href="https://www.itu.int/rec/T-REC-T.81">ITU T.81</a>로 발표됐는데, 그림을 8 × 8픽셀 블록으로 자르고, 블록마다 매끄러운 무늬들의 조합으로 나타내고, 눈이 거의 알아채지 못하는 미세한 무늬를 반올림해서 버려요. “손실” 압축이라 어떤 숫자는 영영 사라져요. 계속 다시 저장한 사진이 깍두기처럼 깨지는 이유예요. 그래도 파일을 열면 다시 평범한 격자로 돌아와요.</p>
+<p>소리는 시간을 표본으로 떠서 숫자가 됐어요. Harry Nyquist의 <a href="https://doi.org/10.1109/T-AIEE.1928.5055024">1928년 전신 신호 연구</a>가 길을 가리켰고, Shannon은 1949년 <a href="https://doi.org/10.1109/JRPROC.1949.232969">Communication in the Presence of Noise</a>에서 가장 높은 음의 두 배보다 자주 샘플을 뜨면 소리 전체가 담긴다는 걸 보였어요. 글자는 합의하는 데 더 오래 걸렸어요. <a href="https://www.unicode.org/versions/latest/">유니코드</a>가 모든 글자에 번호 하나씩을 주고, <a href="https://www.rfc-editor.org/rfc/rfc3629">UTF-8</a>이 옛날 영어 텍스트를 그대로 살리는 방식으로 그 번호를 바이트에 담기 전까지는 나라마다 자기 표가 있었어요.</p>
+<p>그래서 한 종류의 기계가 그 모든 것에서 배울 수 있는 거예요. 신경망은 사진이나 노래가 뭔지 몰라요. 긴 숫자 목록을 받아서 다른 목록을 내놓을 뿐이고, 숫자가 어디서 왔든 같은 학습 레시피가 통해요. <a href="https://arxiv.org/abs/2010.11929">비전 트랜스포머</a>는 사진을 16 × 16 패치로 잘라 거의 단어처럼 다뤄요. <a href="https://arxiv.org/abs/2212.04356">Whisper</a>는 1초에 16,000개의 샘플을 음높이 조각으로 바꿔요. 언어 모델은 텍스트를 <a href="https://arxiv.org/abs/1508.07909">서브워드 토큰</a>이라는 조각으로 나눠요. <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">GPT-2</a>는 토큰 50,257개를 UTF-8 바이트 위에 쌓아서 어떤 텍스트든 읽을 수 있었어요. 문은 달라도 방은 같아요.</p>
+<p>함정은 숫자가 모든 걸 간직하지만 사물의 의미만은 간직하지 않는다는 거예요. 격자는 자기 안에 고양이가 있다는 걸 몰라요. 바이트 68, 111, 103은 자기가 이름이라는 걸 몰라요. 모델이 결국 갖게 되는 의미는 전부 엄청난 수의 예시에 걸친 패턴에서 와요. 어떤 숫자들이 함께 나오는 경향이 있는지, 어떤 숫자가 다음에 오는 경향이 있는지. 이 노트들의 나머지는 그 패턴을 어떻게 찾는지에 관한 이야기예요. 노트 02 <a href="../../basics/ko/">밥그릇 이전</a>은 애초에 기계가 예시에서 어떻게 배우는지부터 시작해요.</p>
+<p class="description">범위에 대한 메모: 이 페이지는 단순화했어요. 01번 실험실은 흔한 sRGB 색 공간의 8비트 픽셀을 보여 줘요. 카메라는 더 많은 단계(보통 12비트나 14비트)로 담고, 요즘 휴대폰은 10비트 HDR 사진을 저장하는 경우가 많아요. 02번 실험실은 섞은 색 사이의 직선거리를 쓰고, 색이 얼마나 다르게 보이는지를 재는 척도가 아니에요. 03번 실험실은 저장된 샘플을 계단으로 그려요. 저장되는 방식은 그렇지만 스피커가 재생하는 방식은 아니에요. 실제 변환기는 계단을 매끄럽게 다듬고, 실제 녹음기는 샘플링 전에 샘플링 레이트의 절반보다 높은 음을 걸러 내서 에일리어싱이 끼어들지 못해요. 04번 실험실은 코드 포인트와 UTF-8을 보여 주고, 정규화, 바이트 순서 표식, 그리고 JavaScript가 내부적으로 쓰는 UTF-16 같은 다른 인코딩은 뺐어요(<a href="https://www.unicode.org/faq/utf_bom.html">Unicode FAQ</a> 참고). 05번 실험실은 지어낸 행동 일곱 개에 대한 바이그램 모델이에요. 실제 언어 모델은 토큰 수만 개와 긴 텍스트를 다루는 신경망이에요. MP3 같은 압축 음성 형식, 동영상, 그리고 옛날 <a href="https://www.rfc-editor.org/rfc/rfc20">ASCII</a>의 세부 사항은 뺐어요.</p></article>
+</section>
+
+<section class="section coda"><h2>68, 111, 103</h2><p>Daniel은 컴퓨터가 Dog를 알게 하려고 Dog의 이름을 입력했어요. 이제 컴퓨터가 아는 건 숫자 세 개예요. Dog가 복슬복슬하다는 것도, 심사를 한다는 것도, 곧 6시라는 것도 몰라요. 컴퓨터가 다루는 건 모두 숫자예요. 컴퓨터가 이해하는 것처럼 보이는 건 모두, 숫자들이 함께 놓이는 방식에서 배워야 했던 거예요. Dog는 자기가 한 번도 숫자였던 적이 없다는 점을 기록해 달라고 해요. 기껏해야 아주 단호한 어조의 숫자 행렬이었을 뿐이라고요.</p></section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">집에서 해 보세요</p><h2>진짜 숫자로 해 보는 작은 실험 다섯 가지</h2><p>계정도, 코드도, 살 것도 없어요. 각각 위 실험실에 나온 아이디어를 써요.</p></header>
+<ol class="home">
+<li><strong>픽셀 찾기.</strong> 사진을 열고 휴대폰이 허락하는 만큼 확대해 보세요. 고양이가 더는 고양이처럼 보이지 않는 지점을 지나면 어딘가에서 네모가 나타나요. 휴대폰이 너무 일찍 멈추면 컴퓨터의 이미지 편집기로 더 들어갈 수 있어요. 네모 하나하나가 숫자 세 개예요.</li>
+<li><strong>일부러 JPEG 블록 만들기.</strong> 스크린숏을 편집기에서 고를 수 있는 가장 낮은 품질의 JPEG로 저장한 다음, 가장자리나 민무늬 하늘 부분을 확대해 보세요. 희미한 8 × 8 네모들이 이야기에 나온 블록이고, 세밀한 부분은 반올림되어 사라졌어요.</li>
+<li><strong>내 이름 찾아보기.</strong> 04번 실험실이나 컴퓨터에 들어 있는 문자 뷰어로 이름 글자들의 코드 포인트를 찾아보세요. 한글 이름이라면 바이트도 세어 보세요. 바이트 수가 글자 수와 늘 같지는 않아요.</li>
+<li><strong>노래 무게 달기.</strong> 많은 음악 앱에서 다운로드 음질을 낮출 수 있어요. 같은 곡을 두 가지 설정으로 내려받아 파일 크기를 비교하고, 좋은 헤드폰으로 둘 다 들어 보세요. 크기 차이는 버려진 숫자들이에요. 그걸 들을 수 있느냐가 흥미로운 부분이에요.</li>
+<li><strong>챗봇에게 철자 물어보기.</strong> 길고 흔치 않은 영어 단어의 글자 수를 세어 보라거나, 단어를 한 글자씩 거꾸로 써 보라고 한 다음 확인해 보세요. 모델은 글자가 아니라 토큰을 읽어서, 이런 작은 일에 걸려 넘어질 수 있어요. 요즘 모델은 해낼 때가 많지만요. 비틀거린다면 틈새로 토큰을 본 거예요.</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">Dog의 깜짝 퀴즈</p><h2>문제 다섯 개, 점수는 없어요</h2><p>Dog는 점수를 매기지 않아요. 그냥 기억할 뿐이에요.</p></header>
+<details class="quiz"><summary>색 값은 왜 255에서 멈출까?</summary><p><strong>각각 1바이트에 저장되니까요.</strong> 1바이트는 8비트이고, 8비트로는 0부터 255까지 번호가 붙은 256가지 패턴을 만들 수 있어요.</p></details>
+<details class="quiz"><summary>가로 100픽셀, 세로 100픽셀 사진은 숫자 몇 개로 나타낼까?</summary><p><strong>30,000개.</strong> 픽셀 10,000개에, 각각 빨강, 초록, 파랑 숫자 세 개씩.</p></details>
+<details class="quiz"><summary>1초에 샘플 8,000개를 뜨는 녹음이 담을 수 있는 가장 높은 음은?</summary><p><strong>4,000헤르츠.</strong> 샘플링 레이트의 절반, 나이퀴스트 한계예요. 그보다 높은 음은 걸러지거나, 가짜 낮은 음으로 접혀 돌아와요.</p></details>
+<details class="quiz"><summary>UTF-8 · g / 🐈‍⬛ · 몇 바이트?</summary><p><strong>g = 1 · 🐈‍⬛ = 4 + 3 + 3 = 10</strong> 여러분에게 한 글자로 보이는 게 여러 코드 포인트일 수도 있어요. 검은 고양이 이모지는 고양이(U+1F408), 보이지 않는 연결 문자(U+200D), 검은 사각형(U+2B1B)을 한 그림으로 함께 그린 거예요. “é”는 코드 포인트 하나일 수도 있고, “e” 뒤에 따로 악센트가 붙은 것일 수도 있어요. “글자”를 세는 건 보기보다 어려워요.</p></details>
+<details class="quiz"><summary>05번 실험실의 세는 모델은 Dog에 대해 실제로 무엇을 알까?</summary><p><strong>짝뿐이에요.</strong> 각 행동이 다른 각 행동 뒤에 얼마나 자주 왔는지는 알지만, 왜 그런지도, 한 행동보다 더 앞의 일도 전혀 몰라요.</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">알아 둘 말</p><h2>Dog가 부탁한 적 없는 용어집</h2></header>
+<dl class="glossary">
+<dt><dfn>비트</dfn></dt><dd>가장 작은 정보 조각. 0 또는 1 하나.</dd>
+<dt><dfn>바이트</dfn></dt><dd>비트 여덟 개를 묶은 것. 0부터 255까지의 숫자 하나를 저장할 수 있어요.</dd>
+<dt><dfn>픽셀</dfn></dt><dd>그림의 작은 네모 하나. 색을 나타내는 숫자 몇 개로 저장돼요.</dd>
+<dt><dfn>RGB</dfn></dt><dd>색을 빨강, 초록, 파랑 세 가지 빛의 양으로 나타내는 것.</dd>
+<dt><dfn>샘플링 레이트</dfn></dt><dd>소리를 1초에 몇 번 재는지.</dd>
+<dt><dfn>비트 깊이</dfn></dt><dd>한 번 잴 때마다 쓰는 비트 수. 가질 수 있는 단계의 수를 정해요.</dd>
+<dt><dfn>에일리어싱</dfn></dt><dd>샘플링 레이트에 비해 너무 높은 음이 접혀 돌아와 낮은 음인 척하는 것.</dd>
+<dt><dfn>손실 압축</dfn></dt><dd>사람이 알아채기 힘든 세부를 버려서 파일을 작게 만드는 것. JPEG와 MP3가 그렇게 해요.</dd>
+<dt><dfn>코드 포인트</dfn></dt><dd>유니코드가 글자 하나에 주는 번호. 예를 들어 “D”는 68.</dd>
+<dt><dfn>UTF-8</dfn></dt><dd>코드 포인트를 하나당 1~4바이트로 저장하는 흔한 레시피.</dd>
+<dt><dfn>토큰</dfn></dt><dd>텍스트 조각으로, 단어의 일부일 때가 많아요. 언어 모델은 이걸 번호 하나로 읽어요.</dd>
+<dt><dfn>바이그램 모델</dfn></dt><dd>짝을 세어서, 바로 앞의 것 하나만 보고 다음 것을 예측하는 모델.</dd>
+</dl>
+</section>
+
+<nav class="series" aria-label="필드 노트" data-series><a href="../../hello/ko/" rel="prev"><span class="series-dir">이전</span> <span class="series-num">00</span> <span class="series-title">보스와 인사하기</span></a><a href="../../basics/ko/" rel="next"><span class="series-dir">다음</span> <span class="series-num">02</span> <span class="series-title">밥그릇 이전</span></a></nav>
+
+<section class="section"><h3>출처</h3><div class="controls">
+<a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">Shannon · A Mathematical Theory of Communication · 1948</a>
+<a href="https://doi.org/10.1109/JRPROC.1949.232969">Shannon · Communication in the Presence of Noise · 1949</a>
+<a href="https://doi.org/10.1109/T-AIEE.1928.5055024">Nyquist · 전신 전송 이론 · 1928</a>
+<a href="https://www.itu.int/rec/T-REC-T.81">ITU-T T.81 · JPEG · 1992</a>
+<a href="https://jpeg.org/jpeg/">JPEG 위원회 · 개요</a>
+<a href="https://www.unicode.org/versions/latest/">The Unicode Standard</a>
+<a href="https://www.unicode.org/faq/utf_bom.html">Unicode · UTF FAQ</a>
+<a href="https://www.rfc-editor.org/rfc/rfc20">RFC 20 · ASCII · 1969</a>
+<a href="https://www.rfc-editor.org/rfc/rfc3629">RFC 3629 · UTF-8 · 2003</a>
+<a href="https://arxiv.org/abs/1508.07909">Sennrich 외 · 서브워드 단위 · 2016</a>
+<a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">Radford 외 · GPT-2 · 2019</a>
+<a href="https://arxiv.org/abs/2010.11929">Dosovitskiy 외 · 비전 트랜스포머 · 2020</a>
+<a href="https://arxiv.org/abs/2212.04356">Radford 외 · Whisper · 2022</a></div></section>
+<footer><a href="../../?reading=ko">Dog의 머릿속</a><span>모든 것은 숫자</span></footer>
+<template id="copy">{"pix": {"zoomValue": "{w} × {h}", "size": "이 사진은 가로 {w}픽셀, 세로 {h}픽셀이에요. 픽셀은 {px}개예요. 하나에 숫자 세 개씩이니, 사진 전체는 숫자 {n}개예요.", "view": "사진의 {w} × {h}픽셀 표시 중: 픽셀 {px}개, 숫자 {n}개.", "grid": "{w} × {h}픽셀 표시 중: 픽셀 {px}개, 숫자 {n}개. 그 하나하나가 네모 위에 적혀 있어요.", "cell": "{x}열 {y}행 픽셀. 빨강 {r}, 초록 {g}, 파랑 {b}.", "picked": "{x}열 {y}행: 빨강 {r}, 초록 {g}, 파랑 {b}.", "hintZoom": "확대를 끝까지 밀어 보세요. 그런 다음 네모를 하나 고르면 숫자를 보고 바꿀 수 있어요.", "hintPick": "아무 네모나 고르세요. 이 슬라이더 세 개가 그 네모의 숫자예요.", "nonePicked": "아직 고른 픽셀이 없어요.", "edits": "바꾼 숫자: {total}개 중 {n}개.", "loading": "Dog 사진을 가져오는 중이에요."}, "colour": {"verdicts": ["거리 {d}. 정확히 그 색이에요. Dog가 인정해요.", "거리 {d}. 아주 가까워요. Dog가 눈을 가늘게 뜨고 봐줘요.", "거리 {d}. 따뜻해요. 같은 집안인데 사촌을 잘못 골랐어요.", "거리 {d}. 차가워요. Dog가 방을 나갔어요."]}, "sound": {"rateValue": "초당 {n}", "bitsValue": "{n}", "status": "샘플링 레이트: 초당 {rate}. 비트 깊이: {bits}. 모든 샘플은 {levels}단계 중 하나이고, 담을 수 있는 가장 높은 음은 {nyq}헤르츠예요.", "size": "이 소리 1초 분량, 한 채널은 {bytes}바이트예요.", "playingLow": "샘플링 레이트 초당 {rate}, 비트 깊이 {bits}로 캔 따개 소리 1.5초를 재생하는 중.", "playingHigh": "매끄러운 원본 1.5초를 재생하는 중.", "noAudio": "이 브라우저에서는 여기서 소리를 낼 수 없지만, 위 그림이 같은 아이디어예요."}, "text": {"summary": "보이는 글자: {shown}. 코드 포인트: {points}. UTF-8 바이트: {bytes}.", "empty": "뭔가 입력해 보세요. Dog가 기다리고 있어요.", "noBits": "—"}, "next": {"moves": ["기상", "기지개", "요구", "식사", "그루밍", "낮잠", "심사"], "now": "Dog가 방금 한 일: {move}. 다음엔 뭘 할까요?", "result": ["Dog의 선택은 {actual}. 여러분은 {you}, 모델은 {model}. 둘 다 맞혔어요.", "Dog의 선택은 {actual}. 여러분은 {you}, 모델은 {model}. 여러분만 맞혔어요.", "Dog의 선택은 {actual}. 여러분은 {you}, 모델은 {model}. 모델만 맞혔어요.", "Dog의 선택은 {actual}. 여러분은 {you}, 모델은 {model}. 둘 다 틀렸어요."], "shrug": "모델은 ‘{prev}’ 다음에 뭐가 오는 걸 본 적이 없어서 아무거나 골랐어요.", "score": "판 수: {n}. 여러분: {you}번 맞힘. 모델: {model}번 맞힘.", "start": "판 수: 0. 예측해 보세요.", "headRound": "Dog가 막 ‘{move}’ 행동을 했을 때 모델이 세어 둔 다음 행동들이에요. Dog가 실제로 고른 것에 표시가 있어요.", "headNow": "Dog가 방금 ‘{move}’ 행동을 했어요. ‘{move}’ 다음 행동으로 모델이 지금까지 센 것들이에요.", "empty": "‘{move}’ 다음에 대해서는 모델이 아직 아무것도 못 봤어요. 모든 행동의 확률이 같아요.", "bar": "{count} · {p}", "actual": "Dog의 실제 선택", "fast": "여러분이 지켜보는 동안 Dog가 {n}번 더 행동했어요. 모델이 센 행동은 이제 모두 {total}개예요."}}</template>
+</main></body></html>

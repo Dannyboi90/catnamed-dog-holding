@@ -31,7 +31,7 @@ test('Math sampling, training and RAG controls update locally', async ({ page })
   await page.getByRole('button', { name: 'Train one step' }).click();
   await expect(page.getByRole('status').filter({ hasText: /Loss/ })).toContainText('Loss');
 
-  await page.getByLabel('Note').selectOption({ label: 'Current order' });
+  await page.getByRole('combobox', { name: /^Note/ }).selectOption({ label: 'Current order' });
   await expect(page.getByRole('status').filter({ hasText: 'Answer · Cobalt silk' })).toBeVisible();
 });
 

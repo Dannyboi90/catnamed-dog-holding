@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hant" dir="ltr" data-reading="zh-Hant" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="沒有人替 Dog 寫過一條「開飯規則」。她是從聲音裡自己學會的。AI、模型、學習、損失、層和標籤，到底是什麼意思？">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="開飯之前 | catnamed.dog"><meta property="og:description" content="沒有人替 Dog 寫過一條「開飯規則」。她是從聲音裡自己學會的。"><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/basics/zh-hant/"><meta property="og:image" content="https://catnamed.dog/field/kitten.webp"><title>開飯之前 | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/basics/zh-hant/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/basics/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/basics/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/basics/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/basics/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/basics/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/basics/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/basics/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/basics/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/basics/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/basics/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/basics/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/basics/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/basics/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/basics/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/basics/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/basics/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/basics/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/basics/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/basics/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/basics/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/basics/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../basics.css"><script defer src="../basics.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">動手試試看</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/zh-hant/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="主選單"><a href="https://catnamed.dog/zh-hant/">首頁</a><a href="https://catnamed.dog/zh-hant/#about">關於</a><a href="https://catnamed.dog/dog/?reading=zh-Hant">認識 Dog</a><a href="https://catnamed.dog/dog/?reading=zh-Hant#family">家族樹</a><a href="https://catnamed.dog/dog/vitruvian/?reading=zh-Hant">維特魯威貓 Dog</a><a href="https://room.catnamed.dog/?reading=zh-Hant">Dog 的房間</a><a href="https://studio.catnamed.dog/?reading=zh-Hant">服裝工作室</a><details class="paw-menu"><summary>Dog 在想什麼</summary><div><a href="../../hello/zh-hant/">來見老闆</a><a href="../../numbers/zh-hant/">一切都是數字</a><a href="../../basics/zh-hant/" aria-current="page">開飯之前</a><a href="../../?reading=zh-Hant">Dog 在想什麼</a><a href="../../math/?reading=zh-Hant">淘氣的數學</a><a href="../../meaning/zh-hant/">萬物地圖</a><a href="../../manners/zh-hant/">好貓，壞貓</a><a href="../../agents/zh-hant/">Dog 有張待辦清單</a><a href="../../pictures/zh-hant/">先有雜訊，才有貓</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>玩一玩</summary><div><a href="https://catnamed.dog/zh-hant/paint-with-dog/">和 Dog 一起畫畫</a><a href="https://catnamed.dog/zh-hant/build-with-dog/">和 Dog 一起搭建</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>語言 · <bdi lang="zh-Hant" dir="ltr">繁體中文</bdi></summary><nav class="locale-options" aria-label="語言"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr" aria-current="page">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">田野筆記 <span>02 / 基礎</span></p>
+<h1 id="title">開飯之前<span>。</span></h1><p class="lede">沒有人替 Dog 寫過一條「開飯規則」。她是從聲音裡自己學會的。</p>
+<a class="jump" href="#lab">動手試試看 ↓</a></div><figure class="portrait"><img src="../../../field/kitten.webp" width="640" height="800" fetchpriority="high" alt="還是小貓的 Dog，那時她對晚餐一無所知。"><figcaption><span>圖 01</span><span>開飯之前</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<header class="section-head"><p class="kicker">01 / 規則與例子</p><h2>誰說了算，現在是不是晚餐？</h2><p>要讓電腦說出「開飯了」，有兩種做法。一種是你自己把規則寫好。另一種是給它一堆貼好標籤的例子，讓它自己找出規律。第二種做法，就是大家說的機器學習（machine learning）。在兩種做法之間切換，聽聽某個晚上和某個早上的八種聲音。</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/can-opener.webp" data-art-id="B1" aria-hidden="true"></div>
+<fieldset class="modes"><legend>誰說了算？</legend>
+<label><input type="radio" name="mode" id="modeRules" value="rules" checked> <span>Daniel 寫的規則</span></label>
+<label><input type="radio" name="mode" id="modeLearned" value="learned"> <span>從例子裡學到的規律</span></label></fieldset>
+<p class="quote" id="method"></p>
+<div role="status"><p id="rulesScore" class="score"></p></div></article>
+<article class="card"><p class="key">聲音 · <span class="expected">實際上是</span> · <span class="actual">判定</span></p><ul id="cases" class="cases"></ul></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>手寫規則並不是什麼蠢主意，它撐起了 AI 的一整個時代。1970、80 年代的「專家系統」，例如醫療程式 MYCIN，裡面有好幾百條「如果……就……」的規則，全是人訪問醫生之後一條條打進去的。它們在自己的小世界裡運作良好，一到邊界就出錯，因為沒有人能把所有例外都列出來。回收袋就是一個例外。鄰居家的開罐器也是。</p>
+<p>「機器學習」這個詞可以追溯到 Arthur Samuel。他在 1959 年寫了一個西洋跳棋程式，靠著跟自己對弈越下越好。道理跟這個實驗一樣：不要告訴電腦規則，而是給它一個替自己的猜測打分數的方法，再給它一個調整的方法。</p>
+<p>玩具跟現實的差別：這裡的五條線索是 Daniel 替 Dog 挑好的。真正的系統通常拿到的是原始資料，例如一段錄音，深度網路得自己找出線索。規則也沒有消失。真正的產品兩者並用：學出來的模型負責猜，手寫的規則負責把關那些絕對不能出錯的事。</p></details>
+<p class="description">八種虛構的聲音。學到的規律來自下一個實驗裡那八個貼好標籤的例子，在你來之前就已經在你的瀏覽器裡訓練好了。沒有連線到任何 AI。</p>
+<aside class="annotation">Daniel 的規則寫著「袋子沙沙響就是開飯」。然後他拿出了回收袋。Dog 飛奔而來。Dog 已經針對回收袋提出正式申訴。</aside></section>
+
+<section class="section" id="learning">
+<div class="vignette art-slot" data-art="basics/flashcards.webp" data-art-id="B2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">02 / 學習</p><h2>教 Dog 認出開飯的聲音</h2><p>每種聲音都用五條「是或否」的線索來描述。模型替每條線索記一個數字，叫做權重（weight），另外還有一個起始的傾向，叫做偏置（bias）。要猜的時候，它把出現的線索的權重加起來，再把總和壓進 0% 到 100% 之間，變成一個機率。要學的時候，它拿這個猜測跟你的標籤比一比，再把每個權重往正確答案的方向推一點點。這一推，就是全部的訣竅。</p></header>
+<div class="grid two"><article class="card">
+<h3>你的標籤</h3><p>改一個標籤，故意教 Dog 錯的東西。她會相信你。</p>
+<div id="examples" class="examples"></div>
+<div class="controls"><button type="button" id="one">學一個例子</button><button type="button" id="all">八個全學</button><button type="button" id="reset">清除</button></div>
+<div role="status"><p id="studied" class="quote"></p></div></article>
+<article class="card"><h3>Dog 相信的事</h3><p class="key">每條線索的權重 · 偏左代表「不是晚餐」，偏右代表「晚餐」</p><div id="weights" class="weights"></div>
+<div class="controls"><label><span>她從沒聽過的新聲音</span><select id="test"><option>開罐器，早上 8 點</option><option>零食袋，晚上 6:30</option><option>冰箱門，半夜</option></select></label></div>
+<div role="status"><p id="guess" class="quote"></p><p id="truth" class="description"></p></div>
+<div class="formula" dir="ltr">w ← w + η (y − p) x</div>
+<p class="description">w 是權重，η（eta）是步長，y 是你的標籤（1 或 0），p 是 Dog 的猜測，x 在線索出現時是 1。</p></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>這個「壓」叫做邏輯函數（logistic function）：1 ÷ (1 + e<sup>−z</sup>)，其中 z 是加權總和。它能把任何數字變成 0 到 1 之間的機率。那一推也不是臨時編出來的，它正好是一種標準誤差指標「對數損失」（log loss）的下坡方向，實驗 04 會讓一顆球沿著它滾下去。Dog 猜 90% 但標籤寫著「不是晚餐」時，那一推很大；她猜 52% 而且猜對時，那一推就很小。</p>
+<p>Rosenblatt 在 1958 年提出的感知器（perceptron）用的是比較粗糙的版本：輸出只有硬邦邦的「是」或「否」，而且只在犯錯後才推一下。這裡的平滑版本叫做邏輯斯迴歸（logistic regression），統計學家早在有人叫它 AI 之前就在用了。</p>
+<p>在真實的規模下，同樣的一推會套用在多得多的數字上。2020 年發表的 GPT-3 有 1750 億個權重，用大約 3000 億個詞元（token）訓練。這種規模不可能一次只推一個例子。每一步會把一批例子的推動量取平均（GPT-3 每一步是數百萬個詞元），而步長通常也會在訓練過程中改變：一開始小，接著變大，最後再變小。</p>
+<p>玩具跟現實的差別：我們的八個例子很乾淨，而且是人工標的。真實的資料很亂，標籤有時是錯的，一個信心滿滿的錯誤標籤，就能教會模型一件信心滿滿的錯事。在上面試試看。</p></details>
+<p class="description">一個只有單一神經元的模型，叫做邏輯斯迴歸，跟 Rosenblatt 1958 年的感知器很接近。真正的模型用的是同一種推法，叫做梯度下降，只是一次套用在數十億個權重上。</p>
+<aside class="annotation">把八個例子多學幾遍。看「晚上」那條長大。Dog 沒有看時鐘。她只是注意到，好事都發生在天黑以後。</aside></section>
+
+<section class="section" id="generalising">
+<header class="section-head"><p class="kicker">03 / 舉一反三</p><h2>是背起來了，還是真的懂了？</h2><p>在讀過的例子上考高分很容易，背起來就好。真正的考驗是一個從沒聽過的聲音。做機器學習的人會特地留下一份測試集（test set），就是為了這個。給模型更多例子，或是給它更多記憶的空間，看看兩個分數怎麼變。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>看過的例子</span> <bdi id="nValue"></bdi><input type="range" id="n" min="5" max="200" step="5" value="20"></label>
+<label><span>哪一種學習者</span><select id="kind"><option>簡單型：五個權重</option><option>中等型：幾條經驗法則</option><option>死背型：記得每一個晚上</option></select></label></div>
+<p id="kindNote" class="description"></p></article>
+<article class="card"><div id="scores"><div class="bar"><p><strong>她讀過的聲音</strong> <bdi></bdi></p><progress aria-hidden="true" max="1"></progress></div><div class="bar"><p><strong>新的聲音</strong> <bdi></bdi></p><progress aria-hidden="true" max="1" class="observed"></progress></div></div>
+<p role="status" class="quote" id="verdict"></p></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>實務上資料會切成三份。訓練集是模型拿來學的。驗證集是你在調整設定時用的，例如要訓練多久。測試集只在最後打開一次，這樣最終分數才真的是在考模型沒聽過的聲音。太常偷看測試集，你就會不小心把模型調成專門應付它。</p>
+<p>治死背的經典辦法有：更多資料、更小的模型、提早停止訓練，以及「正規化」（regularization），也就是輕輕懲罰太極端的權重。大型神經網路讓故事變得複雜：它們的空間大到可以把一切背起來，卻還是能舉一反三；模型大到已經能完美貼合訓練資料之後，測試誤差甚至可能再度下降。研究者稱之為「雙重下降」（double descent），至今還沒完全弄清楚。</p>
+<p>語言模型還有一個比較新的陷阱：汙染（contamination）。評測題目會公開在網路上，網路內容又會進到訓練資料裡，於是模型可能在考試前就看過考卷。這時高分量到的是記憶力，不是能力。這就是為什麼評測者要保留不公開的測試集，並且不斷出新題目。</p></details>
+<p class="description">這些曲線是模擬的，形狀像真的，但不是實測。真實結果取決於資料和模型。</p>
+<aside class="annotation">死背型把每一個讀過的晚上都答對了。它知道 3 月 14 日 6:31 有晚餐，對 3 月 15 日卻毫無頭緒。這叫做過度擬合（overfitting）。Dog 管這叫「還沒喝咖啡的 Daniel」。</aside></section>
+
+<section class="section" id="loss">
+<header class="section-head"><p class="kicker">04 / 損失</p><h2>一路滾下坡</h2><p>模型怎麼知道該往哪邊推？它用一個數字來衡量自己錯得多離譜，這個數字叫做損失（loss），然後問：哪邊是下坡？這裡只有一個權重 w：Dog 有多相信開罐器。每個 w 值都對應一個損失，所以這些損失連成了一片地形。訓練就是一顆球沿著它往下滾。每一步都讓 w 逆著坡度移動，移動量再乘上步長 η，也叫做學習率（learning rate）。</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/downhill.webp" data-art-id="B3" aria-hidden="true"></div>
+<div class="controls"><label><span>步長 η</span> <bdi id="lrValue"></bdi><input type="range" id="lr" min="0" max="5" step="1" value="2"></label>
+<label><span>Dog 從哪裡出發</span><select id="start"><option>最右邊</option><option>最左邊</option><option>靠近山頂</option></select></label></div>
+<p id="lrNote" class="description"></p>
+<div class="controls"><button type="button" id="lossStep">走一步</button><button type="button" id="lossRun">連走 20 步</button><button type="button" id="lossReset">重來</button></div>
+<div class="formula" dir="ltr">w ← w − η · slope</div></article>
+<article class="card"><div class="plot" dir="ltr"><svg id="lossPlot" viewBox="0 0 320 200" role="img" aria-label="一條有兩個山谷的曲線，左邊的深，右邊的淺。一顆金色的球標出 Dog 目前的權重。">
+<line class="axis" x1="20" y1="185" x2="300" y2="185"/><line class="axis" x1="20" y1="20" x2="20" y2="185"/>
+<path id="lossCurve" class="curve" d=""/><g id="lossTrail"></g><circle id="lossBall" class="ball" r="7" cx="0" cy="0"/></svg></div>
+<p class="key">橫軸：權重 w。縱軸：損失。越低代表錯得越少。</p>
+<p role="status" class="quote" id="lossStatus"></p></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>坡度叫做梯度（gradient）。只有一個權重時，它就是一個數字。真正的模型每個權重都有自己的坡度，所以梯度是一張跟模型一樣長的清單：GPT-3 有 1750 億個坡度，每一步都要重算。一種叫做反向傳播（backpropagation）的方法，只要從網路倒著掃一遍，就能把它們全部算出來，工作量大約是做出那個猜測本身的兩倍。</p>
+<p>語言模型的損失通常是交叉熵（cross-entropy）：模型給「實際出現的下一個詞元」的機率，取對數再加負號。用 90% 的信心猜中正確的詞，損失大約是 0.1；只給它 1%，損失大約是 4.6。<a href="../../math/?reading=zh-Hant#training">淘氣的數學</a>讓你親手用它來訓練。</p>
+<p>為什麼「下坡」只是局部的：坡度只描述球底下那一小塊地面。從右邊出發，你就會停在淺谷裡，永遠不知道還有一個深谷。在有數十億個方向的地形裡，這件事沒有聽起來那麼嚴重，因為一個「在每個方向上同時都是谷底」的點很少見；更常見的情況是球停在鞍點上，總還有某個方向是往下的。真正的訓練用的也是在小批隨機資料上量到、帶有雜訊的坡度，再加上 Adam 這類會記住過去坡度的最佳化器（optimizer）。</p>
+<p>玩具跟現實的差別：這條曲線是編的，兩個山谷是故意畫上去的。真正的損失地形根本畫不出來；你看到的那些圖都是壓扁後的切片。</p></details>
+<p class="description">一條為單一權重虛構的損失曲線。球完全照著上面的更新式移動。沒有連線到任何 AI。</p>
+<aside class="annotation">步子太小，Dog 就像星期一早上一樣慢吞吞地爬向晚餐。步子太大，她會一躍飛過碗、飛過山、飛出廚房。Dog 偏好中間那一檔，還有比較深的那個山谷，以及一條毯子。</aside></section>
+
+<section class="section" id="layers">
+<header class="section-head"><p class="kicker">05 / 層</p><h2>一個神經元做不到，兩層就行</h2><p>Daniel 在廚房，或是時鐘指著六點，就會開飯。但兩個不能同時成立。Daniel 六點整出現在廚房，那天就是看獸醫的日子：外出籠被拿出來，誰也別想吃。一個神經元只能在所有情況的地圖上畫一條直線：一邊是晚餐，另一邊不是。每一條線都試試看。然後給 Dog 一層隱藏層。</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/vet-day.webp" data-art-id="B4" aria-hidden="true"></div>
+<fieldset class="modes"><legend>Dog 的腦袋</legend>
+<label><input type="radio" name="brain" id="brainOne" checked> <span>一個神經元：一條直線</span></label>
+<label><input type="radio" name="brain" id="brainTwo"> <span>兩層：一層有兩個神經元的隱藏層</span></label></fieldset>
+<div class="controls" id="lineWrap"><label><span>線要畫在哪裡</span><select id="line"><option>只要有任一條線索就開飯</option><option>除非兩條線索都在，否則開飯</option><option>Daniel 在廚房就開飯</option><option>兩條線索都在才開飯</option></select></label></div>
+<p id="layerNote" class="description"></p>
+<div role="status"><p id="xorScore" class="score"></p></div></article>
+<article class="card"><div class="plot xorplot" dir="ltr"><svg id="xorPlot" viewBox="0 0 200 200" role="img" aria-label="一張畫著四種情況的方形地圖。橫軸：Daniel 在廚房。縱軸：時鐘指著六點。塗色的區域是模型判定為晚餐的地方。">
+<polygon id="xorShade" class="shade" points=""/><line id="xorLine1" class="cut" x1="0" y1="0" x2="0" y2="0"/><line id="xorLine2" class="cut" x1="0" y1="0" x2="0" y2="0"/>
+<circle class="pt nodinner" id="pt0" cx="40" cy="160" r="11"/><circle class="pt dinner" id="pt1" cx="160" cy="160" r="11"/><circle class="pt dinner" id="pt2" cx="40" cy="40" r="11"/><circle class="pt nodinner" id="pt3" cx="160" cy="40" r="11"/></svg></div>
+<p class="key">橫軸：Daniel 在廚房。縱軸：時鐘指著六點。<span class="expected">金色圓點</span>：應該開飯。空心圓點：不該開飯。虛線圈：模型判錯了。</p>
+<ul id="xorCases" class="cells"></ul></article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>這裡說的神經元，就是實驗 02 裡那個東西：輸入的加權總和加上偏置，再經過一次「壓」。它的決策邊界永遠是一條直線（輸入更多時是一張平面）。能用一條直線分開的情況，叫做「線性可分」。看獸醫的日子正是「不可分」的教科書範例，名叫 XOR，「互斥或」。1969 年，Marvin Minsky 和 Seymour Papert 在《Perceptrons》這本書裡仔細說明了單層網路做不到什麼。之後好幾年，大家對神經網路的熱情都冷了下來。</p>
+<p>解法是加一層隱藏層。這裡，一個隱藏神經元在「任一條線索」時觸發，另一個在「兩條線索都在」時觸發。輸出神經元在第一個觸發、第二個沒觸發時判定開飯。每個神經元仍然只畫一條直線；把它們疊起來，這些直線就能組合成一條帶狀區域。層與層之間的「壓」不可少。少了它，兩層加權總和會塌縮成一層加權總和，你又回到只有一條線。</p>
+<p>隱藏層一直很難訓練，直到 1986 年 Rumelhart、Hinton 和 Williams 讓反向傳播廣為人知，替每一層的每個權重都算出坡度。「深度學習」的意思就只是很多層。GPT-3 有 96 層，每一層對每個詞元都要處理好幾千個數字。</p>
+<p>玩具跟現實的差別：這裡的權重是我們手動挑的，好讓隱藏神經元代表某種整齊的意義。在訓練出來的網路裡，權重是學出來的，而單一神經元通常會對一堆毫不相干的東西起反應。弄清楚它們在做什麼，本身就是一個研究領域，叫做可解釋性（interpretability）。</p></details>
+<p class="description">四種虛構的情況。隱藏層的權重是手動挑的，不是訓練出來的。沒有連線到任何 AI。</p>
+<aside class="annotation">沒有任何一條直線能把看獸醫的日子跟晚餐分開。Dog 試過了。她用爪子在沙發上畫了那條線。</aside></section>
+
+<section class="section" id="grading">
+<header class="section-head"><p class="kicker">06 / 學習的種類</p><h2>誰來打分數？</h2><p>每一種學習都需要某種訊號告訴你「越來越近」還是「越來越遠」。不同的是，這個訊號從哪裡來。選一種。每一種都有個 Dog 尺寸的小例子讓你戳戳看。</p></header>
+<div class="grid two"><article class="card">
+<fieldset class="modes"><legend>誰替 Dog 打分數？</legend>
+<label><input type="radio" name="kind" id="kindSup" checked> <span>監督式：由人寫下答案</span></label>
+<label><input type="radio" name="kind" id="kindSelf"> <span>自監督式：資料自己藏著答案</span></label>
+<label><input type="radio" name="kind" id="kindRl"> <span>強化式：做了動作之後才來獎勵</span></label></fieldset>
+<p class="description">誰打分數、例子長怎樣、代價是什麼：每個面板都會說明這三件事。</p></article>
+<article class="card">
+<div id="panelSup" class="panel"><h3>Daniel 寫標籤</h3><p>每個例子都附著一個人給的正確答案：這個聲音，晚餐；那個聲音，不是晚餐。實驗 02 就是監督式學習（supervised learning）。它準確，但很貴，因為每個例子都得有人來標。</p>
+<div class="controls"><button type="button" id="labelMore">再標一個聲音</button></div><p role="status" class="quote" id="supStatus"></p></div>
+<div id="panelSelf" class="panel" hidden><h3>文字自己打分數</h3><p>把一句話的下一個詞藏起來，叫 Dog 猜。答案本來就在文字裡，所以沒有人需要寫標籤。一句話就能變成好多個訓練例子。語言模型大部分的學習都是這樣來的，這叫做預訓練（pretraining）。</p>
+<p class="quote" id="ssShown"></p><p id="ssAnswer" class="hidden-word"></p>
+<div class="controls"><button type="button" id="ssNext">把遮罩往後移一個詞</button></div><p role="status" class="description" id="ssStatus"></p></div>
+<div id="panelRl" class="panel" hidden><h3>世界會發獎勵</h3><p>沒有人告訴 Dog 正確的動作是什麼。她先試一件事，之後獎勵才來：一份零食，或是一聲「不行」。她替每個動作記著一個「通常效果如何」的估計值，每試一次就更新一次。</p>
+<div class="controls"><button type="button" class="act" data-act="0">盯著碗看</button><button type="button" class="act" data-act="1">把杯子推下桌</button><button type="button" class="act" data-act="2">清晨 5 點嚎叫</button><button type="button" id="rlChoose">讓 Dog 自己選</button><button type="button" id="rlReset">全部忘掉</button></div>
+<div id="rlValues" class="weights"></div>
+<div class="formula" dir="ltr">Q ← Q + α (r − Q)</div>
+<p role="status" class="quote" id="rlStatus"></p></div>
+</article></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>監督式學習撐起了 2010 年代。ImageNet 收集了大約 1400 萬張照片，每張都由人工標上內容，它是深度網路在 2012 年超越舊方法的試煉場。標籤是瓶頸：每一個都要花掉一個人的注意力。</p>
+<p>自監督學習把資料的一部分藏起來再去預測它，因此拿掉了這個瓶頸。GPT 這類模型由左到右預測下一個詞元。2018 年的 BERT 則是把句子中間大約 15% 的詞藏起來，再把它們填回去。無論哪一種，文字都自帶解答本，這就是為什麼模型能從數千億個沒人標過的詞元裡學習。</p>
+<p>強化學習（reinforcement learning）從動作之後才來的獎勵中學習，有時獎勵隔了很久才到。弄清楚是之前哪一步換來了獎勵，叫做功勞分配（credit assignment）。上面的更新式是最簡單的版本：把估計值 Q 往獎勵 r 移動一個比例 α。Dog 也面臨「探索或利用」的選擇：繼續做她最愛的事，還是試點新的，萬一更好呢。「讓 Dog 自己選」大多數時候挑她的最愛，偶爾隨機挑別的。</p>
+<p>聊天助理三種全用上了。預訓練是自監督的。接著用人寫的對話範例做監督式微調。然後是基於人類回饋的強化學習，獎勵來自人的偏好，或來自一個被訓練來預測這些偏好的模型。<a href="../../manners/zh-hant/">好貓，壞貓</a>會講最後這一步。注意清晨 5 點的嚎叫教會了什麼：Dog 學到的是獎勵在獎賞什麼，而不是 Daniel 本來的意思。怎麼設計獎勵，才是最難的地方。</p></details>
+<p class="description">獎勵是編的，句子是編的，標記速度也是假的。強化學習面板是最簡單的情況，叫做「拉霸機問題」（bandit）：一個選擇、一個獎勵，沒有長遠後果。沒有連線到任何 AI。</p>
+<aside class="annotation">清晨 5 點嚎叫的回報最高。Daniel 為了讓她閉嘴開了罐頭。Dog 得出結論：Daniel 是一台附貪睡按鈕的自動販賣機。</aside></section>
+
+<section class="section" id="boxes">
+<header class="section-head"><p class="kicker">07 / 名詞</p><h2>AI 在哪個箱子裡？</h2><p>這些名詞一層套一層，就像箱子裡的貓。</p></header>
+<div class="nest">
+<div class="box"><h3>人工智慧</h3><p>任何會做出我們覺得「聰明」的事的電腦。包括 Daniel 手寫的規則。</p>
+<div class="box"><h3>機器學習</h3><p>電腦從例子裡找出規則。實驗 02。</p>
+<div class="box"><h3>深度學習</h3><p>很多層這種小小的加權總和，疊在一起。實驗 05。</p>
+<div class="box"><h3>語言模型</h3><p>被訓練來猜下一段文字的深度學習。Dog 的碗裡裝著……</p></div></div></div></div></div>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>「人工智慧」這個名字出自 1955 年的一份提案，提議在達特茅斯學院辦一場暑期研討會，研討會在 1956 年舉行。這個詞一直以來比較像是一個目標，而不是一種方法，所以它指涉的東西總在移動：一旦某樣東西真的能用，大家往往就不再叫它 AI，改叫它軟體。</p>
+<p>這些箱子比現實整齊。很多機器學習並不「深」：面對一張張數字表格，例如價格或病歷，由許多小決策樹組成的方法至今仍常常勝出。語言模型是「基礎模型」（foundation model）的一種，也就是先廣泛訓練、再加以調整的大型模型。圖像生成器也是深度學習，但它們不猜下一個詞；<a href="../../pictures/zh-hant/">先有雜訊，才有貓</a>會告訴你它們改做什麼。</p>
+<p>「生成式 AI」不是另一個箱子。它描述的是模型做什麼，也就是產生新的文字、圖片或聲音，而不是模型怎麼做出來的。</p></details>
+</section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">模型就是一份裡面有數字的食譜</h2></header>
+<article class="card"><p class="quote">Daniel 問 Dog 怎麼知道開飯了。她看了一眼櫥櫃。解釋完畢。</p>
+<p>模型是一份固定的食譜，負責把輸入變成輸出，裡面有些空格要填數字。這些數字就是權重，也叫做參數（parameter）。訓練就是把空格填上。你蒐集資料，替每個例子附上正確答案（標籤），讓模型猜，量它錯得多離譜（損失），再把權重推一推，讓它少錯一點。重複很多很多次。最後那些數字不是任何人打進去的，它們是所有那些推動留下的殘渣。</p>
+<p>這一推有個名字，叫梯度下降，而且歷史悠久。Frank Rosenblatt 的<a href="https://doi.org/10.1037/h0042519">感知器</a>在 1958 年學會了一層權重。Arthur Samuel 的<a href="https://doi.org/10.1147/rd.33.0210">西洋跳棋程式</a>在 1959 年替這個領域取了名字。單層只能畫直線，所以敗給了看獸醫的日子；而訓練多層網路的訣竅<a href="https://doi.org/10.1038/323533a0">反向傳播</a>，在 1986 年廣為人知。接下來，這些點子就等著資料和夠快的晶片。2012 年，一個用顯示卡訓練的深度網路 <a href="https://doi.org/10.1145/3065386">AlexNet</a>，在 ImageNet 競賽中大幅領先所有其他參賽者，「深度學習」從此成了預設選項。</p>
+<p>使用一個已經訓練好的模型，是另一個步驟，叫做推論（inference）。權重固定不動。你的聲音送進去，食譜跑一遍，吐出一個猜測。今晚 Dog 聽到零食袋時，她不是在學習，而是在運用她學過的東西。問聊天機器人問題也是一樣：你的訊息不會改變它的權重。那些會「記得」你的 App，是把筆記存在模型旁邊，之後的對話再把筆記貼回去；權重完全沒被碰過。</p>
+<p>猜測是機率，不是事實。模型可以很有信心卻錯了，尤其是遇到跟它的例子不像的東西時。這就是為什麼大家要留一份測試集，也是為什麼「它在訓練資料上表現很好」是關於一個模型最無聊的一句話。模型也會學到任何能預測標籤的線索，而不是你心裡想的那條。如果訓練集裡每張晚餐照片剛好都是在暖色燈光下拍的，模型學到的可能就是暖色燈光。</p>
+<p>大型語言模型就是同一個想法放到超級大。輸入是目前為止的文字，切成一塊塊叫做詞元（token）的小片段。標籤就是下一個詞元，這代表一大堆經過整理的文字，本身就附贈了答案。<a href="https://arxiv.org/abs/2005.14165">GPT-3</a> 就是這樣從大約 3000 億個詞元裡學出 1750 億個權重。食譜是一種叫做 <a href="https://arxiv.org/abs/1706.03762">Transformer</a> 的深度網路。推法依然是梯度下降。預訓練過的模型只會接著把文字寫下去，所以助理接下來還要用對話範例微調，並透過<a href="https://arxiv.org/abs/2203.02155">人類回饋</a>訓練，學會聽從指示。</p>
+<p>所以當有人說某個 AI「決定」了什麼，請把它翻譯回來：一份食譜，帶著從例子裡學來的數字，針對收到的輸入，產生了看起來最有可能的輸出。有時候這非常有用。有時候它是一台釘書機。<a href="../../math/?reading=zh-Hant">淘氣的數學</a>從這裡接著講下去。</p>
+<p class="description">範圍說明：這一頁簡化了很多。五條線索是手挑的「是或否」特徵；真正的模型通常從原始資料裡學出自己的特徵。實驗 02 是步長固定、一次訓練一個例子的<a href="https://developers.google.com/machine-learning/crash-course">邏輯斯迴歸</a>。實驗 03 的曲線是模擬的，真實行為可能包括<a href="https://arxiv.org/abs/1812.11118">雙重下降</a>。實驗 04 只有一個權重；真正的最佳化器例如 <a href="https://arxiv.org/abs/1412.6980">Adam</a> 是在數十億個維度裡運作，而高維地形裡主要的障礙是<a href="https://arxiv.org/abs/1406.2572">鞍點</a>，不是糟糕的山谷。實驗 05 用的是手挑的權重和硬門檻。實驗 06 略過了非監督式學習（完全沒有評分者，只找出分群）、遷移學習，以及完整<a href="http://incompleteideas.net/book/the-book-2nd.html">強化學習</a>裡的狀態與延遲獎勵。預訓練也有遮罩式的版本，例如 <a href="https://arxiv.org/abs/1810.04805">BERT</a>。訓練一個現代模型，每個權重每個詞元大約要做六次算術運算，<a href="https://arxiv.org/abs/2001.08361">縮放定律研究</a>就用這個來估算成本；電費帳單的事，我們之後絕口不提。</p></article>
+</section>
+
+<section class="section fish"><div class="vignette art-slot" data-art="basics/peas.webp" data-art-id="B5" aria-hidden="true"></div><div><h2>開罐器問題</h2><p>Dog 學會了開罐器代表開飯。接著她學會了 Daniel 拿著開罐器代表開飯。現在 Daniel 手上拿著任何東西都代表開飯。一台釘書機。一支手機。一封銀行寄來的信。模型找到的每一個規律，都是在猜哪條線索才真正重要。要檢查它學到了什麼，而不只是它答對了什麼。</p></div></section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">在家試試看</p><h2>用真正的 AI 工具做五個小實驗</h2><p>這些都不用升級帳號，也不用寫程式。每一個都用到上面實驗裡的一個概念。</p></header>
+<ol class="home">
+<li><strong>當場抓到推論。</strong>告訴聊天機器人一個你編的事實（「我的貓叫 Dog」）。關掉記憶功能，開一個全新的對話，問它你的貓叫什麼。它不會知道。你的訊息沒有改變權重；如果它在新對話裡真的想起了什麼，那是來自存起來的筆記，通常可以在設定裡查看和刪除。</li>
+<li><strong>測試是背的還是懂的。</strong>問聊天機器人一個有名的謎題，再問一個改過細節的版本，讓那個有名的答案不再成立（對調誰是誰、改一個數字）。如果它還是給出有名的答案，那它是在比對模式，而不是在讀題目。這就是野外版的實驗 03。</li>
+<li><strong>找出你的開罐器。</strong>在手機相簿裡搜尋「貓」、「狗」或「海灘」。看看那些搜錯的結果，問問它們有什麼共同點：一種顏色、一種質感、一種形狀。那條共同的線索，才是模型真正學會去找的東西。</li>
+<li><strong>當一次監督者。</strong>下次你把一封信標為垃圾郵件，或標為不是垃圾郵件時，留意一下：你正在寫一個標籤。垃圾郵件過濾器就是從這些點擊裡學習的。認真標一個星期，算是送給未來收件匣的一份小禮物。</li>
+<li><strong>看獎勵怎麼運作。</strong>在任何一個有無限動態牆的 App 上，花五分鐘只在某個無害的主題上停留，例如雲。然後看看動態牆有多少變成了雲。有個系統正把你的動作當成獎勵在學習。如果 App 允許，事後記得重設或清除紀錄。</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">Dog 的隨堂小考</p><h2>五個問題，不打分數</h2><p>Dog 不記分。她只是記得。</p></header>
+<details class="quiz"><summary>你跟模型聊天的時候，它的權重在改變嗎？</summary><p><strong>沒有。</strong>那是推論：權重固定，食譜只是跑一遍。學習發生在另一個獨立的訓練步驟。</p></details>
+<details class="quiz"><summary>模型在訓練例子上拿 99 分，在新例子上只拿 60 分。發生了什麼事？</summary><p><strong>它過度擬合了。</strong>它把讀過的例子背了下來，而不是學到一個能套用到新例子的規律。</p></details>
+<details class="quiz"><summary>學習率大得太誇張。球會怎樣？</summary><p><strong>它會衝過頭。</strong>每一步都跳過谷底，所以它在兩面山壁之間彈來彈去，或乾脆飛出去。</p></details>
+<details class="quiz"><summary>為什麼一個神經元學不會看獸醫的日子？</summary><p><strong>它只能畫一條直線。</strong>開飯的情況位在對角兩端，沒有一條直線能把它們放在同一邊，又不把另外兩個之一也一起框進去。</p></details>
+<details class="quiz"><summary>語言模型預訓練時，標籤是誰寫的？</summary><p><strong>沒有人；是文字自己。</strong>下一個詞元就是答案，所以每句話都會替自己打分數。這就是自監督學習。</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">該認識的詞</p><h2>Dog 沒要求的名詞解釋</h2></header>
+<dl class="glossary">
+<dt><dfn>模型</dfn></dt><dd>一份把輸入變成輸出的固定食譜，裡面有些數字要填。</dd>
+<dt><dfn>權重</dfn>（參數）</dt><dd>那些數字之一，是在訓練中學到的，不是人打進去的。</dd>
+<dt><dfn>偏置</dfn></dt><dd>一個永遠都會被加上的權重，是模型在算任何線索之前的起始傾向。</dd>
+<dt><dfn>標籤</dfn></dt><dd>附在訓練例子上的正確答案。</dd>
+<dt><dfn>訓練</dfn></dt><dd>一個例子接一個例子地調整權重，讓模型錯得越來越少。</dd>
+<dt><dfn>推論</dfn></dt><dd>用已經訓練好的模型做出猜測，權重保持不變。</dd>
+<dt><dfn>損失</dfn></dt><dd>一個說明模型猜得有多錯的數字；訓練就是想把它降低。</dd>
+<dt><dfn>梯度下降</dfn></dt><dd>讓每個權重往自己的下坡方向走一小步，藉此降低損失。</dd>
+<dt><dfn>學習率</dfn></dt><dd>每一小步有多大，也就是上面公式裡的 η。</dd>
+<dt><dfn>過度擬合</dfn></dt><dd>因為模型死背而不是舉一反三，所以在讀過的例子上表現很好，在新例子上卻很差。</dd>
+<dt><dfn>隱藏層</dfn></dt><dd>位在輸入和輸出之間的一排神經元，讓網路能把簡單的直線組合成複雜的形狀。</dd>
+<dt><dfn>自監督學習</dfn></dt><dd>藉由預測資料中被藏起來的部分來學習，所以資料會自己提供標籤。</dd>
+</dl>
+</section>
+
+<nav class="series" aria-label="田野筆記" data-series><a href="../../numbers/zh-hant/" rel="prev"><span class="series-dir">上一篇</span> <span class="series-num">01</span> <span class="series-title">一切都是數字</span></a><a href="../../?reading=zh-Hant" rel="next"><span class="series-dir">下一篇</span> <span class="series-num">03</span> <span class="series-title">Dog 在想什麼</span></a></nav>
+
+<section class="section"><h3>資料來源</h3><div class="controls">
+<a href="https://doi.org/10.1037/h0042519">Rosenblatt · 感知器 · 1958</a>
+<a href="https://doi.org/10.1147/rd.33.0210">Samuel · 西洋跳棋 · 1959</a>
+<a href="https://doi.org/10.1038/323533a0">Rumelhart、Hinton、Williams · 反向傳播 · 1986</a>
+<a href="https://doi.org/10.1109/CVPR.2009.5206848">Deng 等人 · ImageNet · 2009</a>
+<a href="https://doi.org/10.1145/3065386">Krizhevsky 等人 · AlexNet</a>
+<a href="https://arxiv.org/abs/1412.6980">Kingma、Ba · Adam · 2014</a>
+<a href="https://arxiv.org/abs/1406.2572">Dauphin 等人 · 鞍點 · 2014</a>
+<a href="https://arxiv.org/abs/1810.04805">Devlin 等人 · BERT · 2018</a>
+<a href="https://arxiv.org/abs/1812.11118">Belkin 等人 · 雙重下降 · 2019</a>
+<a href="https://arxiv.org/abs/2001.08361">Kaplan 等人 · 縮放定律 · 2020</a>
+<a href="https://arxiv.org/abs/2005.14165">Brown 等人 · GPT-3 · 2020</a>
+<a href="https://arxiv.org/abs/2203.02155">Ouyang 等人 · 人類回饋 · 2022</a>
+<a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton、Barto · Reinforcement Learning</a>
+<a href="https://www.deeplearningbook.org/">Goodfellow 等人 · Deep Learning · 2016</a>
+<a href="https://developers.google.com/machine-learning/crash-course">Google 機器學習速成課程</a>
+<a href="https://developers.google.com/machine-learning/crash-course/overfitting">過度擬合 · Google</a></div></section>
+<footer><a href="../../?reading=zh-Hant">Dog 在想什麼</a><span>開飯之前</span></footer>
+<template id="copy">{"verdict": ["不是晚餐", "晚餐"], "mark": ["錯", "對"], "clues": ["金屬叮噹聲", "在廚房", "晚上", "袋子沙沙聲", "Daniel 在櫥櫃前", "偏置（起始傾向）"], "train": ["開罐器，晚上 6:30", "冰箱門，晚上 6:45", "零食袋，晚上 7 點", "腳步聲，早上 7 點", "門鈴，晚上 6 點", "吸塵器，中午", "回收袋，早上 10 點", "鑰匙開門聲，晚上 6 點"], "evening": ["開罐器，晚上 6:30", "冰箱門，晚上 6:45", "零食袋，晚上 7 點", "回收袋，早上 10 點", "開罐器，早上 8 點", "腳步聲，早上 7 點", "門鈴，晚上 6 點", "吸塵器，中午"], "tests": ["實際情況：不是晚餐。Daniel 在替自己開一罐豆子。", "實際情況：晚餐。真的是晚餐。", "實際情況：不是晚餐。Daniel 在吃宵夜。Dog 沒被邀請。"], "rules": {"method": ["如果開罐器叮噹響，或袋子沙沙響，就開飯。", "Dog 研究了八個貼好標籤的晚上和早上，然後同時權衡每一條線索。"], "score": ["這條規則答對了 {total} 個裡的 {right} 個。", "學到的規律答對了 {total} 個裡的 {right} 個。"]}, "learn": {"start": "Dog 什麼都還不知道。每個猜測都是 {p}。", "toward": "學了「{name}」，標籤是晚餐。她猜 {p}，所以裡面的每條線索都往晚餐那邊移動了。", "away": "學了「{name}」，標籤是不是晚餐。她猜 {p}，所以裡面的每條線索都往遠離晚餐的方向移動了。", "all": "每個例子都再學了一遍。目前共學了 {n} 輪。", "guessYes": "Dog 的猜測：開飯的機率是 {p}。她衝向碗。", "guessNo": "Dog 的猜測：開飯的機率是 {p}。她繼續賴在沙發上。"}, "gen": {"notes": ["權重很少，所以背不起來。它學到大致的規律，很早就不再進步。", "空間夠學一些有用的例外。需要更多例子才會穩定。", "空間大到能把每個例子原封不動存起來。看過的全答對。"], "right": "答對 {p}", "verdict": ["背起來了。舊聲音和新聲音差很多。", "快了。對聽過的聲音還是比較拿手。", "大致懂了。新聲音的分數跟舊的很接近。"]}, "loss": {"lrNotes": ["小得太誇張。Dog 用爬的。她下星期才會到。", "小。穩，但慢。", "剛好。夠快，而且會停下來。", "偏大，但在這裡還行。很快，有一點點晃。", "太大。每一步都衝過谷底，所以她彈來彈去，可能還會跳過山頭。", "大得太誇張。每一步都比山谷還寬。等著看她飛出去吧。"], "start": "Dog 從 w = {w} 出發。損失 {loss}。坡度 {slope}。", "step": "第 {step} 步。w = {w}。損失 {loss}。坡度 {slope}。", "deep": "第 {step} 步。停在 w = {w}，損失 {loss}。這是比較深的山谷。", "shallow": "第 {step} 步。停在 w = {w}，損失 {loss}。這是比較淺的山谷。下坡法只知道自己腳下的地，所以她從沒看見那個更深的。", "gone": "第 {step} 步。Dog 飛出圖表了。步長比山谷還大。請按「重來」。"}, "xor": {"cases": ["Daniel 不在，不是六點", "Daniel 在廚房，不是六點", "Daniel 不在，六點整", "Daniel 六點在廚房"], "truth": ["不是晚餐", "晚餐", "晚餐", "看獸醫的日子，所以不是晚餐"], "should": "應該是：{v}", "says": "模型說：{v}", "hidden": "隱藏神經元：「任一」{a}，「兩者」{b}", "notes": ["任一條線索出現就開飯。很接近，但它會在看獸醫那天餵 Dog。", "除非兩條線索都在，否則開飯。很接近，但中午沒人在家時它也會餵 Dog。", "只要 Daniel 在廚房就開飯。一半的時候是錯的。", "只有兩條線索都在才開飯。那正是看獸醫的日子。錯得離譜。"], "twoNote": "隱藏神經元一號在「任一條線索」時觸發。隱藏神經元二號在「兩條線索都在」時觸發。第一個觸發、第二個沒觸發時，輸出就說開飯。兩條線，一條帶。", "scoreOne": "這條線答對了 {total} 個裡的 {right} 個。沒有任何直線能四個全對。", "scoreTwo": "兩層答對了 {total} 個裡的 {right} 個。隱藏層把地圖摺了起來。"}, "kinds": {"labelled": "Daniel 已經手動標了 {n} 個聲音，花了 {minutes} 分鐘。ImageNet 大約有 1400 萬張標好的照片。", "ss": [{"shown": "Dog …", "answer": "把"}, {"shown": "Dog 把 …", "answer": "桌上"}, {"shown": "Dog 把桌上 …", "answer": "的"}, {"shown": "Dog 把桌上的 …", "answer": "杯子"}, {"shown": "Dog 把桌上的杯子 …", "answer": "推了"}, {"shown": "Dog 把桌上的杯子推了 …", "answer": "下去"}, {"shown": "Dog 把桌上的杯子推了下去 …", "answer": "故意的"}], "ssAnswer": "藏起來的下一個詞：{answer}", "ssCount": "第 {n} 個訓練例子，共 {total} 個，全部來自同一句話。這個標籤沒有人寫過。", "actions": ["盯著碗看", "把杯子推下桌", "清晨 5 點嚎叫"], "rlStart": "Dog 還什麼都沒試過。每個估計值都是零。", "tried": "Dog 試了「{action}」。獎勵 {reward}。她對它的估計值現在是 {value}。", "chose": "Dog 選了她目前的最愛「{action}」。獎勵 {reward}。估計值現在是 {value}。", "explored": "Dog 隨便試了一個「{action}」，只是想看看會怎樣。獎勵 {reward}。估計值現在是 {value}。"}}</template>
+</main></body></html>

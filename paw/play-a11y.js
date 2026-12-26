@@ -17,13 +17,16 @@
     if (panel) panel.hidden = !menu.open;
   }
   function placeMenu(menu) {
-    if (!menu.open || innerWidth > 540) return;
+    if (!menu.open) return;
     const summary = menu.querySelector('summary');
     menu.style.setProperty(
       '--paw-menu-top',
-      `${Math.round(summary.getBoundingClientRect().bottom + 6)}px`
+      `${Math.max(8, Math.round(summary.getBoundingClientRect().bottom + 6))}px`
     );
   }
+  const repositionMenus = () => menus.forEach(placeMenu);
+  window.addEventListener('resize', repositionMenus, { passive: true });
+  window.addEventListener('scroll', repositionMenus, { passive: true });
   menus.forEach(menu => {
     const panel = menu.querySelector(':scope > div');
     menu.querySelector('summary')?.addEventListener('click', () => {

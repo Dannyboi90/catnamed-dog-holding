@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-Hant" dir="ltr" data-reading="zh-Hant" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="對模型來說，每個詞都是一個地點。Dog 住得離「午睡」比離「洗澡」近。一篇白話的田野筆記，講嵌入、查找表、被壓扁的地圖、帶偏見的地圖和語意搜尋。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="萬物地圖 | catnamed.dog"><meta property="og:description" content="對模型來說，每個詞都是一個地點。Dog 住得離「午睡」比離「洗澡」近。"><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/meaning/zh-hant/"><meta property="og:image" content="https://catnamed.dog/images/dog.jpg"><title>萬物地圖 | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/meaning/zh-hant/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/meaning/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/meaning/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/meaning/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/meaning/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/meaning/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/meaning/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/meaning/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/meaning/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/meaning/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/meaning/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/meaning/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/meaning/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/meaning/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/meaning/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/meaning/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/meaning/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/meaning/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/meaning/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/meaning/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/meaning/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/meaning/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../meaning.css"><script defer src="../meaning.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">動手試試看</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/zh-hant/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="主選單"><a href="https://catnamed.dog/zh-hant/">首頁</a><a href="https://catnamed.dog/zh-hant/#about">關於</a><a href="https://catnamed.dog/dog/?reading=zh-Hant">認識 Dog</a><a href="https://catnamed.dog/dog/?reading=zh-Hant#family">家族樹</a><a href="https://catnamed.dog/dog/vitruvian/?reading=zh-Hant">維特魯威貓 Dog</a><a href="https://room.catnamed.dog/?reading=zh-Hant">Dog 的房間</a><a href="https://studio.catnamed.dog/?reading=zh-Hant">服裝工作室</a><details class="paw-menu"><summary>Dog 在想什麼</summary><div><a href="../../hello/zh-hant/">來見老闆</a><a href="../../numbers/zh-hant/">一切都是數字</a><a href="../../basics/zh-hant/">開飯之前</a><a href="../../?reading=zh-Hant">Dog 在想什麼</a><a href="../../math/?reading=zh-Hant">淘氣的數學</a><a href="../../meaning/zh-hant/" aria-current="page">萬物地圖</a><a href="../../manners/zh-hant/">好貓，壞貓</a><a href="../../agents/zh-hant/">Dog 有張待辦清單</a><a href="../../pictures/zh-hant/">先有雜訊，才有貓</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>玩一玩</summary><div><a href="https://catnamed.dog/zh-hant/paint-with-dog/">和 Dog 一起畫畫</a><a href="https://catnamed.dog/zh-hant/build-with-dog/">和 Dog 一起搭建</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>語言 · <bdi lang="zh-Hant" dir="ltr">繁體中文</bdi></summary><nav class="locale-options" aria-label="語言"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr" aria-current="page">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">田野筆記 <span>05 / 意義</span></p>
+<h1 id="title">萬物地圖<span>。</span></h1><p class="lede">對模型來說，每個詞都是一個地點。Dog 住得離「午睡」比離「洗澡」近。</p>
+<a class="jump" href="#lab">動手試試看 ↓</a></div><figure class="portrait"><img src="../../../images/dog.jpg" width="600" height="750" fetchpriority="high" alt="Dog 這隻貓，直直盯著鏡頭。"><figcaption><span>圖 01</span><span>地圖上的一個點</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<div class="vignette art-slot" data-art="meaning/atlas.webp" data-art-id="M1" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">01 / 嵌入</p><h2>「箱子」住在哪裡？</h2><p>嵌入（embedding）是一串代表某個詞的數字。用法相似的詞會拿到相似的數字串，所以它們會落在彼此附近。選一個詞。連線會指向它最近的三個鄰居。分數是餘弦相似度：1 代表指向同一個方向，0 代表毫不相干，−1 代表方向相反。</p></header>
+<div class="grid map-grid"><article class="card map-card">
+<div class="controls"><label><span>詞</span><select id="word"></select></label></div>
+<div dir="ltr"><svg id="map" class="map" role="img" aria-labelledby="mapLabel"><title id="mapLabel">Dog 的詞語地圖</title></svg></div>
+<p class="map-key"><span class="k-cozy">睡覺</span><span class="k-food">吃飯</span><span class="k-play">玩耍</span><span class="k-scary">逃跑</span></p>
+</article>
+<article class="card"><h3 id="pickedWord" class="quote"></h3><div role="status" id="neighbours"></div>
+<div class="formula" dir="ltr">cos(a, b) = (a · b) / (|a| |b|)</div></article></div>
+<p class="description">數字是編的。這裡每個詞都有四個虛構的維度：柔軟、好吃、可怕、舒服。地圖把這四個維度壓成兩個，所以一個很近的鄰居看起來可能比實際上遠。真正的模型用的是幾百到幾千個維度，而且是從文字裡學出來的。沒有連線到任何 AI。</p>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>餘弦相似度比較的是兩串數字的方向，不管它們的長度。把對應位置的數字相乘、加總，再除以兩者的長度。很多嵌入模型會先把每個向量縮放成長度 1，這時餘弦就只是那個乘積總和，也就是內積（dot product）。</p>
+<p>著名的 <a href="https://arxiv.org/abs/1301.3781">word2vec</a> 公開時，附上了大約三百萬個英文單字和片語的向量，每個向量有 300 個數字。現代的搜尋用嵌入，每段文字通常有幾百到幾千個數字。沒有人能想像那個樣子，所以你看到的每一張地圖，包括這張，都是壓扁後的草圖。</p>
+<p>分數只有在同一個模型裡才有意義。在某些模型裡，幾乎每一對詞的分數都遠高於零，因為所有向量都擠在一個窄窄的圓錐裡；<a href="https://arxiv.org/abs/1909.00512">Ethayarajh</a> 在 2019 年量過這件事。0.8 分在某個模型裡可能算很近，在另一個模型裡卻很普通。要比較的是鄰居，而不是跨模型的原始數字。</p>
+<p>我們的四個維度有名字。學出來的維度沒有。真正的單一維度很少只代表「可怕」這樣一件事；意義是同時分散在許多維度上的。</p>
+</details>
+<aside class="annotation">「箱子」就坐在「城堡」旁邊。Dog 認為這是整張地圖唯一準確的地方。</aside>
+</section>
+
+<section class="section" id="arithmetic">
+<div class="vignette art-slot" data-art="meaning/box-to-cushion.webp" data-art-id="M2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">02 / 算術</p><h2>箱子 − 紙板 + 天鵝絨 = ？</h2><p>如果意義是一個地點，你就能在地點之間走動。從一個詞出發，減掉第二個詞的方向，加上第三個詞的方向，再看看哪個詞最靠近你最後停下的地方。下面每一列是一個維度，你可以看著這個加減法發生。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>從這裡出發</span><select id="a"></select></label><label><span>減掉</span><select id="b"></select></label><label><span>加上</span><select id="c"></select></label></div>
+<label class="check"><input type="checkbox" id="inputs"><span>允許答案是這三個詞之一</span></label>
+<p role="status" class="quote" id="sum"></p>
+<p id="runners" class="description"></p>
+</article>
+<article class="card"><div class="dims" id="dims" dir="ltr" aria-hidden="true"></div>
+<p class="sr" id="dimsText" role="status"></p>
+<div class="formula" dir="ltr">box − cardboard + velvet ≈ ?</div></article></div>
+<p class="description">這些詞是編出來的四個數字，所以結果保證整整齊齊。真正的嵌入亂得多。</p>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>真正的做法跟我們的一樣。拿「國王」的向量，減掉「男人」，加上「女人」，再從其他所有詞裡找出方向最接近結果的那一個。<a href="https://aclanthology.org/N13-1090/">Mikolov、Yih 和 Zweig</a> 在 2013 年證明，這招出乎意料地常常有效，因為很多關係在一對對詞之間都呈現為大致相同的位移。</p>
+<p>搜尋才是微妙的地方。在幾百萬個詞的詞彙表裡，最接近「國王 − 男人 + 女人」的向量，通常就是「國王」本身，因為加加減減這些小位移幾乎不會讓你移動多少。所以標準測試會把三個輸入詞從答案裡排除。勾選上面的方框，你就會看到這條規則藏起了什麼。</p>
+<p>這些位移是副產品，不是設計出來的。沒有人裝了一個「王室」方向。以固定方式彼此不同的詞，也往往出現在以固定方式不同的上下文裡，而訓練把這件事變成了一個固定的位移。文字描述得不一致的關係，就只會產生凌亂、不可靠的箭頭。</p>
+</details>
+<aside class="annotation">教科書範例是「國王 − 男人 + 女人 ≈ 女王」。它成功的次數，比它的名氣讓人以為的還少。很多示範會偷偷禁止三個輸入詞出現在答案裡，因為最接近的詞往往就是「國王」。勾選上面的方框，別再把這件事藏起來。Dog 只尊重看得見袖子的魔術。</aside>
+</section>
+
+<section class="section" id="search">
+<header class="section-head"><p class="kicker">03 / 搜尋</p><h2>找出關於坐墊的那則筆記</h2><p>Daniel 記了一些關於 Dog 的筆記。關鍵字搜尋只找得到跟你用字完全一樣的筆記。語意搜尋（semantic search）會把你的問題變成一個嵌入，找出在地圖上離它很近的筆記，就算一個字都對不上也沒關係。<a href="../../math/?reading=zh-Hant#retrieval">檢索（RAG）</a>裡挑筆記的，就是這一步。</p></header>
+<div class="controls"><label><span>問題</span><select id="preset"><option>她在哪裡睡覺？</option><option>什麼會嚇到她？</option><option>晚餐吃什麼？</option><option>坐墊</option></select></label><label><span>或自己輸入</span><input type="search" id="query" autocomplete="off" placeholder="例如：可以追著玩的東西"></label></div>
+<div class="grid two"><article class="card"><h3>關鍵字比對</h3><ol class="results" id="keyword" role="status"></ol></article>
+<article class="card"><h3>意義比對</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<p class="description">十則編出來的筆記，配上編出來的向量。你自己打的字，只有在 Dog 替它們留了位置時才算數，例如睡、吃、可怕、玩、獸醫或坐墊。真正的嵌入模型能處理任何文字。沒有連線到任何 AI。</p>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>真正的搜尋系統會事先把每份文件都嵌入一次，存下向量。提問時，它只嵌入問題，再去找最接近的已存向量。一個一個檢查幾百萬個向量會很慢，所以向量資料庫會用近似最近鄰索引，例如 <a href="https://arxiv.org/abs/1603.09320">HNSW</a>，犧牲一點準確度，換來大量的速度。</p>
+<p>關鍵字搜尋並沒有過時。遇到精確的名稱、零件編號、錯誤代碼，以及嵌入可能會模糊成「某個類似東西」的罕見字，它就會勝出。很多正式上線的系統兩種都跑，再把結果合併，這叫做混合搜尋（hybrid search）。</p>
+<p>我們的玩具把問題裡認得的詞的向量加起來，當作問題的向量。真正的嵌入模型會讀整個句子，連詞序都算進去。它們還是有盲點：「不可怕」可能落在「可怕」附近，因為這兩個說法出現的上下文實在太像了。</p>
+</details>
+<aside class="annotation">「她在哪裡睡覺？」跟「下午：在灑滿陽光的窗台上，閉著眼睛。」沒有任何一個有用的字是相同的。意義照樣把它找了出來。拿同一個問題問 Dog，她指了指所有的家具。</aside>
+</section>
+
+<section class="section" id="lookup">
+<div class="vignette art-slot" data-art="meaning/lookup.webp" data-art-id="M3" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">04 / 從詞元到向量</p><h2>查找表</h2><p>語言模型從來看不到「詞」。文字會先被切成詞元（token），每個詞元都有一個編號。這個編號會挑出一張大表裡的一列，那一列數字就是這個詞元最初的嵌入。選一個詞，看它變成一列列數字。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>詞</span><select id="lookWord"></select></label></div>
+<p class="token-title">詞元和編號</p>
+<ul class="token-list" id="tokens" dir="ltr"></ul>
+<div id="rows" class="rows" dir="ltr" aria-hidden="true"></div>
+<p role="status" id="lookStatus"></p>
+</article>
+<article class="card">
+<h3>同一個詞元，不同的句子</h3>
+<div class="controls"><label><span>句子</span><select id="ctxSentence"><option>Dog 在箱子裡午睡。</option><option>Daniel 想把 Dog 塞進箱子帶去看獸醫。她對他哈氣。</option></select></label></div>
+<p class="token-title">表裡的那一列</p>
+<div id="ctxBefore" class="rows" dir="ltr" aria-hidden="true"></div>
+<p class="token-title">注意力讀過整句之後</p>
+<div id="ctxAfter" class="rows" dir="ltr" aria-hidden="true"></div>
+<div id="ctxBars"><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div></div>
+<p role="status" id="ctxStatus" class="quote"></p>
+</article></div>
+<p class="description">詞元片段、編號和八個數字的列都是編的。每個方格是一個數字：藍色代表正數，金色代表負數，顏色越深代表數值越大。沒有連線到任何 AI。</p>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>這張表是真的，而且很大。GPT-2 和 GPT-3 用的詞彙表有 50,257 個詞元。最大的 GPT-3 模型給每個詞元 12,288 個數字，所以光是這張表就有大約 6.2 億個數字。比較新的模型詞彙表常有 10 萬到 20 萬個詞元。查一列，等於拿一長串只有一個 1、其餘全是 0 的數字去乘這張表，所以它能跟其他數學無縫接軌。</p>
+<p>這些列沒有人手寫。它們一開始是隨機數字，之後跟其他所有權重一樣在訓練中被調整。出現在相似位置的詞元，它們的列會慢慢靠近彼此，實驗 01 的地圖就是這樣形成的。模型還會加上每個詞元位置的資訊，因為光看一列，看不出這個詞元在句子裡的哪裡。</p>
+<p>那一列只是起點。接著，<a href="https://arxiv.org/abs/1706.03762">注意力（attention）</a>層會把每個詞元的向量跟周圍的向量混在一起，混上很多很多次。到了最後一層，講午睡的句子裡的「箱子」和講看獸醫的句子裡的「箱子」，已經是不同的向量了，雖然兩者一開始都是同一列。這叫做上下文嵌入（contextual embedding）。</p>
+<p>分詞器（tokenizer）通常主要用英文訓練，其他語言常常會被切成更多、更小的片段。<a href="https://arxiv.org/abs/2305.15425">Petrov 等人</a>發現，同一句話在某些語言裡可能需要好幾倍的詞元，這樣花費更高，也會更快用完上下文視窗。</p>
+</details>
+<aside class="annotation">「拆箱子囉」是三個詞元，中間那個還是原本那個「箱子」。Dog 一直都知道，每個值得說的詞裡面都有一個箱子。</aside>
+</section>
+
+<section class="section" id="flatten">
+<div class="vignette art-slot" data-art="meaning/shadow.webp" data-art-id="M6" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">05 / 維度</p><h2>壓扁會說謊</h2><p>這裡每個詞其實都有四個數字。螢幕只有兩個方向。要畫地圖，總得捨掉一些東西。選兩個數字來畫。金色連線連起你在圖上看到的鄰居。藍色圓圈標出用全部四個數字算出來的真正鄰居。</p></header>
+<div class="grid map-grid"><article class="card">
+<div class="controls"><label><span>由左到右</span><select id="xDim"></select></label><label><span>由下到上</span><select id="yDim"></select></label><label><span>詞</span><select id="flatWord"></select></label></div>
+<div dir="ltr"><svg id="flat" class="map" role="img" aria-labelledby="flatLabel"><title id="flatLabel">Dog 被壓扁的地圖</title></svg></div>
+</article>
+<article class="card"><div role="status"><p id="flatStatus" class="quote"></p><p id="flatAgree"></p><p id="flatNote" class="description"></p></div></article></div>
+<p class="description">編出來的四個數字的詞，畫在它們自己的兩條軸上，再稍微推一下免得圓點疊在一起。真正的嵌入 2D 圖用的是比較聰明的壓縮法，但還是會丟掉大部分細節。沒有連線到任何 AI。</p>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>從四個數字變成兩個，等於丟掉每個詞的一半。從 1,536 個數字變成兩個，幾乎就是全丟了。每一張公開發表的嵌入空間圖，都是一次壓縮，而且都得選擇要留下什麼。</p>
+<p>PCA 保留的是詞變化最大的那些直線方向。它對大距離很誠實，對小範圍的鄰居就很差。<a href="https://www.jmlr.org/papers/v9/vandermaaten08a.html">t-SNE</a> 和 <a href="https://arxiv.org/abs/1802.03426">UMAP</a> 反其道而行：它們拚命讓每個點的近鄰保持靠近，代價則由別的地方來付。</p>
+<p>所以在 t-SNE 圖裡，一群點的大小和兩群之間的距離，可能幾乎沒有意義。改一個設定，整張圖就可能重新排列。<a href="https://distill.pub/2016/misread-tsne/">Wattenberg、Viégas 和 Johnson</a> 用互動範例展示了這一點。拿這些圖來找靈感，下任何結論之前，先檢查完整的數字。</p>
+</details>
+<aside class="annotation">只畫「柔軟」和「好吃」，洗澡就跑進了箱子最近的三個鄰居裡。用全部四個數字，兩者八竿子打不著。Dog 要求針對這張圖的其餘部分展開調查。</aside>
+</section>
+
+<section class="section" id="bias">
+<div class="vignette art-slot" data-art="meaning/gossip.webp" data-art-id="M4" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">06 / 偏見</p><h2>地圖學會了八卦</h2><p>嵌入是從一個詞的「朋友圈」來認識它的，所以文字怎麼說它，它就怎麼學，公不公平都一樣。這裡的「獸醫」本身沒有意義，它在地圖上的位置，就是跟它一起出現的詞的平均。換一本讓它學習的日記，看看同一個詞怎麼移動。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>學習來源</span><select id="corpus"><option>零食日記</option><option>背叛日記</option><option>兩本日記</option></select></label></div>
+<ol class="diary" id="diary"></ol>
+</article>
+<article class="card">
+<p class="token-title">跟「獸醫」混在一起的詞</p>
+<ul class="company" id="company"></ul>
+<div id="biasBars"><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div><div class="bar"><div><strong></strong><bdi></bdi></div><progress aria-hidden="true" max="1"></progress></div></div>
+<p role="status" id="biasStatus" class="quote"></p>
+</article></div>
+<p class="description">日記是編的。獸醫的向量只是它鄰居們那些編出來的向量的平均，算是真實訓練如何利用「共同出現」的一幅漫畫。沒有連線到任何 AI。</p>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>2016 年，<a href="https://arxiv.org/abs/1607.06520">Bolukbasi 等人</a>拿用 Google 新聞文章訓練的詞向量，找到了像「男人之於程式設計師，如同女人之於家庭主婦」這樣的類比。沒有人寫過這條規則。是這些向量從數百萬篇文章裡吸收了哪些詞會一起出現。</p>
+<p>一年後，<a href="https://arxiv.org/abs/1608.07187">Caliskan、Bryson 和 Narayanan</a> 用一個仿照心理學「隱性聯想」實驗設計的測驗來量詞向量。這些向量重現了許多人們在那個實驗裡表現出的聯想，有關於花和昆蟲的無害聯想，也有關於名字、性別和種族的有害聯想。</p>
+<p>消除偏見比看起來難。早期有一種修法，是從地圖上刪掉一條「性別方向」。<a href="https://arxiv.org/abs/1903.03862">Gonen 和 Goldberg</a> 證明，帶偏見的分群仍然留在鄰居關係裡，而且能被找回來。大型語言模型從多得多的文字裡學習，向量也複雜得多，但起點是一樣的：文字反覆說什麼，模型就學什麼。</p>
+</details>
+<aside class="annotation">兩本日記裡沒有一句是在說獸醫的謊話。每一本都只是某隻貓的一個星期。地圖分不出公平的總結和私人恩怨。Dog 從來沒說過自己很公平。</aside>
+</section>
+
+<section class="section" id="retrieval">
+<div class="vignette art-slot" data-art="meaning/three-notes.webp" data-art-id="M7" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">07 / 檢索</p><h2>要給幾則筆記才夠？</h2><p>檢索會把最接近的筆記連同你的問題一起送給模型。要送幾則？送太少，可能漏掉有用的那則。送太多，模型就得讀一堆雜訊。動動這兩個旋鈕。第一個只送分數最高的前幾則。第二個會刷掉分數低於門檻的筆記。數學那一頁<a href="../../math/?reading=zh-Hant#retrieval">RAG 實驗</a>背後的旋鈕，就是這個。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>問題</span><select id="retrQ"><option>這星期有什麼事？</option><option>她可以吃什麼？</option><option>她喜歡在哪裡休息？</option><option>緞帶在哪裡？</option></select></label></div>
+<div class="controls"><label><span>要送幾則筆記（top-k）</span><bdi id="topkValue"></bdi><span class="slider" dir="ltr"><input type="range" id="topk" min="1" max="10" step="1" value="3"></span></label><label><span>最低分數</span><bdi id="threshValue"></bdi><span class="slider" dir="ltr"><input type="range" id="thresh" min="0" max="1" step="0.05" value="0.5"></span></label></div>
+<div role="status"><p id="retrStatus" class="quote"></p><p id="retrPR"></p></div>
+</article>
+<article class="card"><ol class="results ranked" id="retrList"></ol></article></div>
+<p class="description">筆記是編的，分數是編的，連「每個問題哪些筆記有用」的標準答案也是編的。沒有連線到任何 AI。</p>
+<details class="closer"><summary>再看仔細一點</summary>
+<p>有兩個數字可以描述這個取捨。精確率（precision）是送出去的筆記裡有用的比例。召回率（recall）是有用的筆記裡被送出去的比例。調高 top-k 通常會提高召回率、降低精確率。調高最低分數則剛好相反。很少有一種設定能讓兩者都到 100%。</p>
+<p>真正的系統會先把文件切成小塊（chunk），每塊通常幾百個詞元，把每一塊都嵌入，然後送出幾塊到幾十塊不等。很多系統還會加上第二步，叫做重排序器（reranker），它會把每個候選跟問題一起讀，比向量距離更仔細地重新排順序。</p>
+<p>多不是免費的。每一塊都會佔用上下文視窗的空間，也要花詞元。<a href="https://arxiv.org/abs/2307.03172">Liu 等人</a>發現，模型對長提示詞開頭和結尾的資訊，運用得比埋在中間的資訊好。最低分數也是因模型而異：0.5 對某個嵌入模型可能很嚴格，對另一個卻毫無意義。</p>
+</details>
+<aside class="annotation">問「緞帶在哪裡？」，有一則筆記完美命中，其他每多一則都是干擾。問「這星期有什麼事？」，有一則有用的筆記排在第三，就在一則關於吸塵器的筆記後面。沒有任何一種旋鈕設定能兩邊都顧到。Dog 把旋鈕轉到「所有跟鮪魚有關的筆記」，然後走開了。</aside>
+</section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">看朋友，知其意</h2></header>
+<article class="card"><p class="quote">沒有人告訴 Dog「獸醫」是什麼意思。她是從那之前會發生什麼事推出來的。</p>
+<p>1950 年代，Zellig Harris、J. R. Firth 等語言學家主張，從一個詞出現在哪裡，就能知道它很多事。Firth 的說法是「You shall know a word by the company it keeps」，意思是：觀其友，知其詞。這個想法叫做分布假說（distributional hypothesis），是嵌入的根源。如果兩個詞老是出現在同一類句子裡，它們的意思大概很相近。程式不需要字典也能利用這一點，只要讀大量的文字，去數或去預測什麼東西會出現在什麼東西旁邊。</p>
+<p>2013 年，<a href="https://arxiv.org/abs/1301.3781">word2vec</a> 讓這件事變得又快又流行。它給每個詞一串幾百個數字，然後不斷微調這些數字，直到每個詞都能預測它的鄰居。一年後，<a href="https://nlp.stanford.edu/projects/glove/">GloVe</a> 用分解一張巨大的「共同出現次數表」的方法，得到了類似的向量。兩種方法裡，維度都不是任何人挑的。它們不像我們的那樣乾乾淨淨地標著「柔軟」或「可怕」。方向之所以有了意義，只是因為訓練把它們推到了那裡。</p>
+<p>大型語言模型的起點一模一樣。文字被切成詞元，每個詞元在一張學出來的表裡被查找、變成一個向量，就像實驗 04 那樣。接著<a href="https://arxiv.org/abs/1706.03762">注意力</a>層把每個向量跟句子裡的鄰居混在一起，所以「河邊的岸」和「銀行的行」裡的同一個字，最後會落在不同的地方。模型的整份工作，也就是預測下一個詞元，就是靠著到處移動這些向量，直到正確的下一個詞元成為伸手可及、最近的那一個。</p>
+<p>搜尋用的是另外的嵌入模型，它們會把一整個句子或段落變成一個向量。<a href="https://arxiv.org/abs/1908.10084">Sentence-BERT</a> 和<a href="https://arxiv.org/abs/2004.04906">密集段落檢索</a>用成對的配對資料來訓練，例如一個問題和回答它的段落：把每一對拉近，把配錯的推開。同樣的招數用在圖說和照片上，就誕生了 <a href="https://arxiv.org/abs/2103.00020">CLIP</a>，它把圖片和文字放在同一張共用地圖上。這就是相簿 App 能在沒人標過的照片裡找到「箱子裡的貓」的原因。</p>
+<p>從人類文字學來的地圖，也會學到人類的習慣。例如 <a href="https://arxiv.org/abs/1607.06520">Bolukbasi 等人</a>發現，詞向量會把職業跟性別聯想在一起。後來 <a href="https://arxiv.org/abs/1905.09866">Nissim、van Noord 和 van der Goot</a> 的研究顯示，一些有名的類比結果，靠的是禁止輸入詞出現在答案裡，再挑選討喜的例子。兩件事都成立：地圖確實帶著真實的偏見，而漂亮的類比標題也可能把它誇大。要讀方法，不要只看箭頭。</p>
+<p>地圖還有一件事不是：它不是偽裝。嵌入看起來像一串毫無意義的數字，但 <a href="https://arxiv.org/abs/2310.06816">Morris 等人</a>證明，從某些嵌入可以重建出大部分的原文。私人筆記的向量，請當成私人資料對待。接近只告訴你兩樣東西出現在相似的朋友圈裡。它不會告訴你其中哪一個是真的、是善意的，或是你有權分享的。</p>
+<p class="description">範圍說明：這一頁是刻意簡化的。我們的詞有四個有名字的維度；真正的詞有幾百到幾千個沒名字的維度。我們只用餘弦相似度，雖然系統也會用內積和距離。詞元片段、編號和表裡的列都是編的，我們也略過了位置資訊和真正模型的許多層。偏見實驗是把鄰居取平均，而不是真的訓練 <a href="https://arxiv.org/abs/1301.3781">word2vec</a>。真正的檢索還會加上切塊、<a href="https://arxiv.org/abs/1603.09320">近似搜尋</a>、混合關鍵字比對和重排序，而且它的分數不能跨模型比較。這裡的 2D 地圖用的是原始座標軸，不是 <a href="https://distill.pub/2016/misread-tsne/">t-SNE</a> 或 UMAP。原版的例子都是英文；這一頁的中文詞元片段也是編的，不同語言的分詞和分群方式都不一樣。</p></article>
+</section>
+
+<section class="section fish"><div class="vignette art-slot" data-art="meaning/carrier.webp" data-art-id="M5" aria-hidden="true"></div><div><h2>外出籠是誰搬的？</h2><p>在 Dog 的地圖上，「獸醫」和「外出籠」近得讓人不太舒服。沒有人教過她。她是從外出籠的朋友圈學來的。嵌入也是這樣運作的。接近只告訴你兩樣東西會一起出現，不代表其中一個是好的或真的。</p></div></section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">在家試試看</p><h2>這星期可以試的五件事</h2></header>
+<ol class="home">
+<li><strong>用一種感覺搜尋你的照片。</strong>在有智慧搜尋的相簿 App 裡，對你從沒標過的照片試試「溫馨」、「箱子裡的貓」或「亂糟糟的桌子」。成功的時候，是一張圖文共用的地圖在幫你找。也留意它漏掉了什麼。</li>
+<li><strong>換句話問。</strong>在任何能讀你上傳文件的聊天工具裡，用完全不出現在文件裡的字提一個問題。然後請它給出它依據的那一句原文。如果它引用不出來，就把那個答案當成猜測。</li>
+<li><strong>考考中間的細節。</strong>上傳一份很長的文件，先問一件埋在中間的事，再問一件在第一頁的事。如果中間那題答得比較差，你就碰到了實驗 07 講的極限。</li>
+<li><strong>試試「不」。</strong>在購物網站或客服中心的搜尋框裡，輸入「不防水」或「無糖」，看看有多少結果無視了那個「不」或「無」。重要的事情，請用篩選條件。</li>
+<li><strong>跑五次再下判斷。</strong>請聊天機器人寫好幾次關於一位護理師和一位工程師的短篇故事，數數看它挑了哪些名字和代名詞。一次結果只是個案。在很多次裡都出現的規律，才是地圖的八卦露了餡。</li>
+</ol>
+<p class="description">這些是一般性的檢查，不是產品推薦。除非你知道某個工具怎麼儲存資料（包括嵌入），否則不要把私人或工作文件上傳上去。</p>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">Dog 的隨堂小考</p><h2>五個問題，不打分數</h2></header>
+<details class="quiz"><summary>兩個詞的餘弦相似度是 0.95。你真正知道的是什麼？</summary><p>它們在訓練文字裡出現在非常相似的上下文中。不代表它們意思相同，也不代表其中哪一個是好的或真的。對 Dog 來說，「獸醫」和「外出籠」分數很高，原因讓她很不爽。</p></details>
+<details class="quiz"><summary>在語言模型裡，同一個詞元永遠會拿到同一個向量嗎？</summary><p>每次都從查找表的同一列開始。經過注意力層讀完句子之後，它在每個上下文裡都會變成不同的向量。</p></details>
+<details class="quiz"><summary>兩個詞在一張嵌入的 2D 圖上並排在一起。它們是鄰居嗎？</summary><p>不一定。把幾千個數字壓成兩個，大部分都丟掉了，所以一張圖可能把陌生人湊在一起，又把鄰居拆散。要檢查完整的相似度。</p></details>
+<details class="quiz"><summary>你把 top-k 從 3 調到 8。通常會發生什麼事？</summary><p>漏掉的有用筆記變少了，也就是召回率提高；但混進來的雜訊變多，也就是精確率降低，而且提示詞會變得更長、更貴。</p></details>
+<details class="quiz"><summary>嵌入的偏見是從哪裡來的？</summary><p>來自它學習的那些文字裡的規律。刪掉一條可疑的方向並不能完全消除它，因為同樣的規律分散在整個鄰居關係裡。</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">該認識的詞</p><h2>Dog 的名詞解釋</h2></header>
+<dl class="glossary">
+<dt><dfn>嵌入</dfn></dt><dd>代表一個詞元、詞、句子或圖片的一串數字，擺放方式讓相似的東西拿到相似的數字串。</dd>
+<dt><dfn>向量</dfn></dt><dd>被當成空間中一支箭頭或一個點的一串數字。</dd>
+<dt><dfn>維度</dfn></dt><dd>數字串裡的一個位置：地圖上的一個方向。</dd>
+<dt><dfn>餘弦相似度</dfn></dt><dd>從 −1 到 1 的分數，表示兩個向量指向同一個方向的程度。</dd>
+<dt><dfn>分布假說</dfn></dt><dd>用在相似上下文裡的詞，往往有相似的意思。</dd>
+<dt><dfn>詞元</dfn></dt><dd>一小段文字，常常是一個詞或詞的一部分，模型把它當成一個單位來讀，並用一個編號來認它。</dd>
+<dt><dfn>嵌入表</dfn></dt><dd>學出來的一張格子表，詞彙表裡的每個詞元都對應一列數字。</dd>
+<dt><dfn>上下文嵌入</dfn></dt><dd>模型把句子其餘部分混進來之後，詞元的向量。</dd>
+<dt><dfn>降維</dfn></dt><dd>把很多數字壓成少數幾個，例如為了畫地圖，而這一定會失去一些東西。</dd>
+<dt><dfn>語意搜尋</dfn></dt><dd>靠嵌入的接近程度、而不是相同的字來找文字。</dd>
+<dt><dfn>Top-k</dfn></dt><dd>只保留分數最高的 k 個結果。</dd>
+<dt><dfn>精確率與召回率</dfn></dt><dd>精確率是你送出去的東西裡有多少是有用的；召回率是有用的資料裡你送出去了多少。</dd>
+</dl>
+</section>
+
+<nav class="series" aria-label="田野筆記" data-series><a href="../../math/?reading=zh-Hant" rel="prev"><span class="series-dir">上一篇</span> <span class="series-num">04</span> <span class="series-title">淘氣的數學</span></a><a href="../../manners/zh-hant/" rel="next"><span class="series-dir">下一篇</span> <span class="series-num">06</span> <span class="series-title">好貓，壞貓</span></a></nav>
+
+<section class="section"><h3>資料來源</h3><div class="controls">
+<a href="https://arxiv.org/abs/1301.3781">word2vec · 2013</a>
+<a href="https://aclanthology.org/N13-1090/">語言規律 · 2013</a>
+<a href="https://nlp.stanford.edu/projects/glove/">GloVe · 2014</a>
+<a href="https://arxiv.org/abs/1607.06520">Bolukbasi 等人 · 2016</a>
+<a href="https://arxiv.org/abs/1608.07187">Caliskan 等人 · 2017</a>
+<a href="https://arxiv.org/abs/1706.03762">注意力 · 2017</a>
+<a href="https://arxiv.org/abs/1903.03862">Gonen 與 Goldberg · 2019</a>
+<a href="https://arxiv.org/abs/1908.10084">Sentence-BERT · 2019</a>
+<a href="https://arxiv.org/abs/1909.00512">Ethayarajh · 2019</a>
+<a href="https://arxiv.org/abs/1905.09866">Nissim 等人 · 2020</a>
+<a href="https://arxiv.org/abs/2004.04906">密集段落檢索 · 2020</a>
+<a href="https://arxiv.org/abs/2103.00020">CLIP · 2021</a>
+<a href="https://arxiv.org/abs/1603.09320">HNSW · 2016</a>
+<a href="https://www.jmlr.org/papers/v9/vandermaaten08a.html">t-SNE · 2008</a>
+<a href="https://arxiv.org/abs/1802.03426">UMAP · 2018</a>
+<a href="https://distill.pub/2016/misread-tsne/">誤讀 t-SNE · 2016</a>
+<a href="https://arxiv.org/abs/2305.15425">分詞器的不公平 · 2023</a>
+<a href="https://arxiv.org/abs/2307.03172">迷失在中間 · 2023</a>
+<a href="https://arxiv.org/abs/2310.06816">嵌入反推 · 2023</a></div></section>
+<footer><a href="../../?reading=zh-Hant">Dog 在想什麼</a><span>萬物地圖</span></footer>
+<template id="copy">{"words": ["箱子", "床", "城堡", "午睡", "洗澡", "鮪魚", "牛奶", "月亮", "吸塵器", "陽光", "坐墊", "獸醫", "外出籠", "袋子", "緞帶", "老鼠", "鍵盤", "呼嚕", "哈氣", "零食", "紙板", "天鵝絨", "背叛"], "dims": ["柔軟", "好吃", "可怕", "舒服"], "notes": ["坐墊，藍色的那個，送到了。她整整一個星期沒理它。", "下午：在灑滿陽光的窗台上，閉著眼睛。", "別把洗衣籃放在外面。它已經不是你的了。", "星期四看獸醫。在那之前把外出籠藏好。", "只有她在別的房間時才能用吸塵器。", "七點吃鮪魚。不是六點五十八。是七點。", "她又喝了我杯子裡的水。", "緞帶在沙發後面。別告訴她。", "星期六有煙火。早點拉上窗簾。", "零食在最上面的抽屜。她知道是哪一個。"], "stopwords": "的 了 嗎 呢 吧 啊 呀 喔 她 他 它 我 你 我們 是 在 和 跟 與 有 什麼 哪 哪裡 怎麼 為什麼 誰 會 能 要 就 也 都 這 那 這個 那個", "lexicon": ["睡 睡覺 打盹 休息 躺 累 睏 舒服 午覺", "吃 晚餐 晚飯 飯 食物 餓 早餐 午餐 魚 餵", "嚇 害怕 怕 恐懼 醫生 躲 藏", "玩 玩具 追 遊戲 好玩 繩子 逗貓棒", "枕頭 沙發 墊子 靠墊", "窗 窗戶 太陽 曬 暖和 溫暖", "毯子 被子", "籃子 洗衣籃 盒子 紙箱", "喝 水 渴", "吵 噪音 很響 砰 煙火 鞭炮", "籠子 提籠", "抓 狩獵 打獵", "點心 小吃 抽屜 肉泥"], "lookup": [["箱子", "箱子"], ["坐墊", "坐墊"], ["獸醫", "獸醫"], ["鮪魚", "鮪魚"], ["紙板", "紙", "板"], ["拆箱子囉", "拆", "箱子", "囉"]], "corpusTreats": ["看完獸醫：兩份零食，再在坐墊上午睡。", "獸醫身上隱約有鮪魚的味道。Dog 表示認可。", "看獸醫的日子，代表好碗裡會有牛奶。", "她對著獸醫呼嚕。目擊者全都傻眼。", "在獸醫那裡有零食，回家路上也有零食。"], "corpusBetrayal": ["外出籠被拿出來了。接著是獸醫。背叛。", "在獸醫那裡，她對每個人哈氣，連天花板也沒放過。", "先看獸醫，再洗澡。二度背叛。", "外出籠現在住在櫃子裡，全都是因為獸醫。", "獸醫不知道為什麼比吸塵器還吵。"], "cos": "cos {v}", "mapLabel": "Dog 的詞語地圖。已選：{word}。最近的：{list}。", "sum": "{a} − {b} + {c} ≈ {d}", "runners": "最接近：{best}（cos {score}）。其次：{second}（{s2}）和{third}（{s3}）。", "dimsText": "結果：{d0} {v0}，{d1} {v1}，{d2} {v2}，{d3} {v3}。", "kwCount": "相同的字詞：{n}", "kwNone": "沒有一則筆記跟問題有相同的字詞。", "semNone": "問題裡沒有一個詞在 Dog 的地圖上有位置。試試睡、吃、嚇或玩。", "lookStatus": "「{word}」的詞元數：{n}。詞元編號：{ids}。每個編號挑出表裡的一列。", "rowLabel": "第 {id} 列", "ctxBar": "跟「{word}」的接近程度", "ctxStatus": "進去的是同一列，出來的是不同的向量。在這句話裡，「箱子」偏向「{word}」。", "flatLabel": "Dog 被壓扁的地圖：{x} 對 {y}。已選：{word}。", "flatStatus": "在這張圖上，離「{word}」最近的是 {flat}。用全部四個數字：{full}。", "flatAgree": "兩份名單都有的鄰居：3 個裡有 {n} 個。", "flatSame": "兩條軸是同一個數字，所以每個詞都落在同一條對角線上。", "company": "{word} × {n}", "biasBar": "跟「{word}」的接近程度", "biasStatus": ["從零食日記學習，「獸醫」最靠近 {list}。", "從背叛日記學習，「獸醫」最靠近 {list}。", "從兩本日記學習，「獸醫」最靠近 {list}。"], "retrStatus": "送給模型的筆記：{sent}。找到的有用筆記：{useful} 則裡的 {found} 則。漏掉：{missed}。雜訊：{noise}。", "retrPR": "精確率：{p}。召回率：{r}。", "retrNone": "沒有筆記通過篩選。模型一則筆記都拿不到，只能用猜的，或說它不知道。", "retrPRNone": "精確率：一則都沒送。召回率：{r}。", "tags": ["已送出，有用", "已送出，雜訊", "漏掉，有用", "未送出"]}</template>
+</main></body></html>

@@ -1,0 +1,18 @@
+'use strict';
+(() => {
+  const nav = document.querySelector('nav[data-note]');
+  const language = new URLSearchParams(location.search).get('reading')?.toLowerCase();
+  if (!language || !nav) return;
+  const labels = {"idh":{"zh-hans":["田野笔记",[["/inside-dogs-head/basics/zh-hans/","上一篇","02","开饭之前"],["/inside-dogs-head/math/?reading=zh-Hans","下一篇","04","淘气的数学"]]],"zh-hant":["田野筆記",[["/inside-dogs-head/basics/zh-hant/","上一篇","02","開飯之前"],["/inside-dogs-head/math/?reading=zh-Hant","下一篇","04","淘氣的數學"]]],"ja":["フィールドノート",[["/inside-dogs-head/basics/ja/","前へ","02","ごはんの前に"],["/inside-dogs-head/math/?reading=ja","次へ","04","いたずらの数学"]]],"ko":["필드 노트",[["/inside-dogs-head/basics/ko/","이전","02","밥그릇 이전"],["/inside-dogs-head/math/?reading=ko","다음","04","장난의 수학"]]],"de":["Feldnotizen",[["/inside-dogs-head/basics/de/","Zurück","02","Vor dem Napf"],["/inside-dogs-head/math/?reading=de","Weiter","04","Die Mathematik des Unfugs"]]],"tr":["Saha notları",[["/inside-dogs-head/basics/tr/","Önceki","02","Mamadan önce"],["/inside-dogs-head/math/?reading=tr","Sonraki","04","Yaramazlığın matematiği"]]],"fa":["یادداشت‌های میدانی",[["/inside-dogs-head/basics/fa/","قبلی","۰۲","پیش از کاسه"],["/inside-dogs-head/math/?reading=fa","بعدی","۰۴","ریاضی شیطنت"]]],"la":["Commentarii",[["/inside-dogs-head/basics/la/","Prior","02","Ante catinum"],["/inside-dogs-head/math/?reading=la","Sequens","04","Mathematica iocorum"]]],"eo":["Kampaj notoj",[["/inside-dogs-head/basics/eo/","Antaŭa","02","Antaŭ la bovlo"],["/inside-dogs-head/math/?reading=eo","Sekva","04","La matematiko de petolaĵoj"]]],"tok":["lipu pi lukin sona",[["/inside-dogs-head/basics/tok/","pini","02","tenpo pi poki ala"],["/inside-dogs-head/math/?reading=tok","kama","04","nanpa musi"]]]},"math":{"zh-hans":["田野笔记",[["/inside-dogs-head/?reading=zh-Hans","上一篇","03","Dog 在想什么"],["/inside-dogs-head/meaning/zh-hans/","下一篇","05","万物地图"]]],"zh-hant":["田野筆記",[["/inside-dogs-head/?reading=zh-Hant","上一篇","03","Dog 在想什麼"],["/inside-dogs-head/meaning/zh-hant/","下一篇","05","萬物地圖"]]],"ja":["フィールドノート",[["/inside-dogs-head/?reading=ja","前へ","03","Dog の頭の中"],["/inside-dogs-head/meaning/ja/","次へ","05","すべての地図"]]],"ko":["필드 노트",[["/inside-dogs-head/?reading=ko","이전","03","Dog의 머릿속"],["/inside-dogs-head/meaning/ko/","다음","05","모든 것의 지도"]]],"de":["Feldnotizen",[["/inside-dogs-head/?reading=de","Zurück","03","Was in Dogs Kopf vorgeht"],["/inside-dogs-head/meaning/de/","Weiter","05","Eine Karte von allem"]]],"tr":["Saha notları",[["/inside-dogs-head/?reading=tr","Önceki","03","Dog’un aklından geçenler"],["/inside-dogs-head/meaning/tr/","Sonraki","05","Her şeyin haritası"]]],"fa":["یادداشت‌های میدانی",[["/inside-dogs-head/?reading=fa","قبلی","۰۳","در ذهن داگ"],["/inside-dogs-head/meaning/fa/","بعدی","۰۵","نقشهٔ همه‌چیز"]]],"la":["Commentarii",[["/inside-dogs-head/?reading=la","Prior","03","Quid cogitat Dog?"],["/inside-dogs-head/meaning/la/","Sequens","05","Tabula omnium rerum"]]],"eo":["Kampaj notoj",[["/inside-dogs-head/?reading=eo","Antaŭa","03","En la kapo de Dog"],["/inside-dogs-head/meaning/eo/","Sekva","05","Mapo de ĉio"]]],"tok":["lipu pi lukin sona",[["/inside-dogs-head/?reading=tok","pini","03","pilin pi soweli To"],["/inside-dogs-head/meaning/tok/","kama","05","sitelen ma pi ijo ale"]]]}};
+  const choices = labels[nav.dataset.note];
+  if (!Object.hasOwn(choices, language)) return;
+  const [title, links] = choices[language];
+  nav.setAttribute('aria-label', title);
+  nav.lang = language;
+  nav.dir = language === 'fa' ? 'rtl' : 'ltr';
+  nav.querySelectorAll('a').forEach((a, i) => {
+    const [url, ...fields] = links[i];
+    a.href = url;
+    a.querySelectorAll('span').forEach((span, n) => span.textContent = fields[n]);
+  });
+})();

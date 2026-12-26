@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko" dir="ltr" data-reading="ko" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="아무도 Dog에게 저녁밥 규칙을 써 준 적이 없어요. Dog는 소리에서 배웠어요. AI, 모델, 학습, 손실, 층, 레이블이 실제로 무슨 뜻인지 알아봐요.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="밥그릇 이전 | catnamed.dog"><meta property="og:description" content="아무도 Dog에게 저녁밥 규칙을 써 준 적이 없어요. Dog는 소리에서 배웠어요."><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/basics/ko/"><meta property="og:image" content="https://catnamed.dog/field/kitten.webp"><title>밥그릇 이전 | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/basics/ko/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/basics/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/basics/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/basics/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/basics/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/basics/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/basics/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/basics/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/basics/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/basics/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/basics/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/basics/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/basics/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/basics/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/basics/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/basics/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/basics/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/basics/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/basics/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/basics/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/basics/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/basics/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../basics.css"><script defer src="../basics.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">실험해 보기</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/ko/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="주 메뉴"><a href="https://catnamed.dog/ko/">홈</a><a href="https://catnamed.dog/ko/#about">소개</a><a href="https://catnamed.dog/dog/?reading=ko">Dog를 소개합니다</a><a href="https://catnamed.dog/dog/?reading=ko#family">가계도</a><a href="https://catnamed.dog/dog/vitruvian/?reading=ko">비트루비우스 고양이 Dog</a><a href="https://room.catnamed.dog/?reading=ko">Dog의 방</a><a href="https://studio.catnamed.dog/?reading=ko">아틀리에</a><details class="paw-menu"><summary>Dog의 머릿속</summary><div><a href="../../hello/ko/">보스와 인사하기</a><a href="../../numbers/ko/">모든 것은 숫자</a><a href="../../basics/ko/" aria-current="page">밥그릇 이전</a><a href="../../?reading=ko">Dog의 머릿속</a><a href="../../math/?reading=ko">장난의 수학</a><a href="../../meaning/ko/">모든 것의 지도</a><a href="../../manners/ko/">착한 고양이, 나쁜 고양이</a><a href="../../agents/ko/">Dog의 할 일 목록</a><a href="../../pictures/ko/">잡음, 그리고 고양이</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>놀기</summary><div><a href="https://catnamed.dog/ko/paint-with-dog/">도그와 그림 그리기</a><a href="https://catnamed.dog/ko/build-with-dog/">도그와 세계 만들기</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>언어 · <bdi lang="ko" dir="ltr">한국어</bdi></summary><nav class="locale-options" aria-label="언어"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr" aria-current="page">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">필드 노트 <span>02 / 기초</span></p>
+<h1 id="title">밥그릇 이전<span>.</span></h1><p class="lede">아무도 Dog에게 저녁밥 규칙을 써 준 적이 없어요. Dog는 소리에서 배웠어요.</p>
+<a class="jump" href="#lab">실험해 보기 ↓</a></div><figure class="portrait"><img src="../../../field/kitten.webp" width="640" height="800" fetchpriority="high" alt="아직 저녁밥이 뭔지도 모르던 아기 고양이 시절의 Dog."><figcaption><span>그림 01</span><span>밥그릇 이전</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<header class="section-head"><p class="kicker">01 / 규칙 대 예시</p><h2>저녁밥 시간인지는 누가 정할까요?</h2><p>컴퓨터가 “저녁밥”이라고 말하게 만드는 방법은 두 가지예요. 규칙을 직접 써 줄 수도 있고, 정답이 붙은 예시를 보여 주고 컴퓨터가 패턴을 찾게 할 수도 있어요. 사람들이 말하는 머신러닝(machine learning)은 두 번째 방법이에요. 두 방식을 바꿔 가며 어느 저녁과 아침에 들린 소리 여덟 개를 들어 보세요.</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/can-opener.webp" data-art-id="B1" aria-hidden="true"></div>
+<fieldset class="modes"><legend>누가 정하나요?</legend>
+<label><input type="radio" name="mode" id="modeRules" value="rules" checked> <span>Daniel이 쓴 규칙</span></label>
+<label><input type="radio" name="mode" id="modeLearned" value="learned"> <span>예시에서 배운 패턴</span></label></fieldset>
+<p class="quote" id="method"></p>
+<div role="status"><p id="rulesScore" class="score"></p></div></article>
+<article class="card"><p class="key">소리 · <span class="expected">실제로는</span> · <span class="actual">판정</span></p><ul id="cases" class="cases"></ul></article></div>
+<details class="closer"><summary>더 자세히</summary>
+<p>규칙을 손으로 쓰는 건 바보 같은 생각이 아니에요. 그 방식으로 AI의 한 시대가 통째로 돌아갔거든요. 1970~80년대의 “전문가 시스템”, 예를 들어 의료 프로그램 MYCIN에는 의사들을 인터뷰한 사람들이 직접 입력한 if-then 규칙이 수백 개 들어 있었어요. 이런 시스템은 자기만의 작은 세계 안에서는 잘 돌아갔지만 그 경계에서는 무너졌어요. 모든 예외를 나열할 수 있는 사람은 없으니까요. 재활용 봉투도 예외예요. 이웃집 캔 따개도요.</p>
+<p>“머신러닝”이라는 말은 아서 새뮤얼에게서 나왔어요. 그는 1959년에 자기 자신과 대국하면서 실력이 느는 체커 프로그램을 만들었어요. 이 실험실과 같은 발상이에요. 컴퓨터에게 규칙을 알려 주지 말고, 자기 추측에 점수를 매기는 방법과 스스로 고치는 방법을 주는 거예요.</p>
+<p>장난감과 다른 점: 여기서는 Daniel이 Dog를 위해 단서 다섯 개를 골랐어요. 실제 시스템은 소리 녹음처럼 날것의 데이터를 받는 경우가 많고, 심층 신경망이 단서를 스스로 찾아내야 해요. 그렇다고 규칙이 사라진 것도 아니에요. 실제 제품은 둘을 섞어 써요. 학습된 모델이 추측하고, 절대 틀리면 안 되는 부분은 손으로 쓴 규칙이 확인해요.</p></details>
+<p class="description">소리 여덟 개는 지어낸 거예요. 학습된 패턴은 다음 실험실의 정답 붙은 예시 여덟 개로, 여러분이 오기 전에 브라우저에서 미리 학습했어요. 실시간 AI는 없어요.</p>
+<aside class="annotation">Daniel의 규칙은 “바스락거리는 봉투 = 저녁밥”이었어요. 그러다 Daniel이 재활용 쓰레기를 내놓았죠. Dog가 달려왔어요. Dog는 재활용 봉투에 대해 정식으로 항의서를 제출했어요.</aside></section>
+
+<section class="section" id="learning">
+<div class="vignette art-slot" data-art="basics/flashcards.webp" data-art-id="B2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">02 / 학습</p><h2>Dog에게 저녁밥 소리를 가르쳐 주세요</h2><p>각 소리는 예/아니요로 답하는 단서 다섯 개로 설명돼요. 모델은 단서마다 숫자 하나, 즉 가중치(weight)를 가지고 있고, 여기에 편향(bias)이라는 출발점 기울기가 하나 더 있어요. 추측할 때는 지금 들린 단서들의 가중치를 더한 뒤, 그 합을 0%에서 100% 사이의 확률로 눌러 담아요. 배울 때는 그 추측을 여러분이 붙인 레이블과 비교해서 가중치를 정답 쪽으로 조금씩 밀어요. 이 살짝 미는 것이 비법의 전부예요.</p></header>
+<div class="grid two"><article class="card">
+<h3>여러분의 레이블</h3><p>레이블을 바꿔서 일부러 Dog에게 틀린 걸 가르쳐 보세요. Dog는 믿을 거예요.</p>
+<div id="examples" class="examples"></div>
+<div class="controls"><button type="button" id="one">예시 하나 배우기</button><button type="button" id="all">여덟 개 모두 배우기</button><button type="button" id="reset">초기화</button></div>
+<div role="status"><p id="studied" class="quote"></p></div></article>
+<article class="card"><h3>Dog가 믿는 것</h3><p class="key">단서별 가중치 · 왼쪽은 “저녁밥 아님”, 오른쪽은 “저녁밥”</p><div id="weights" class="weights"></div>
+<div class="controls"><label><span>처음 듣는 새 소리</span><select id="test"><option>캔 따개, 오전 8시</option><option>간식 봉지, 오후 6시 30분</option><option>냉장고 문, 자정</option></select></label></div>
+<div role="status"><p id="guess" class="quote"></p><p id="truth" class="description"></p></div>
+<div class="formula" dir="ltr">w ← w + η (y − p) x</div>
+<p class="description">w는 가중치, η(에타)는 보폭, y는 여러분의 레이블(1 또는 0), p는 Dog의 추측, x는 단서가 있었으면 1이에요.</p></article></div>
+<details class="closer"><summary>더 자세히</summary>
+<p>눌러 담는 함수는 로지스틱 함수 1 ÷ (1 + e<sup>−z</sup>)이고, z는 가중합이에요. 어떤 숫자든 0과 1 사이의 확률로 바꿔 줘요. 미는 방향도 즉흥적으로 정한 게 아니에요. 로그 손실(log loss)이라는 표준 오차 척도에서 정확히 내리막 방향이에요. 04번 실험실에서 공을 굴리는 바로 그 비탈이죠. Dog가 90%라고 추측했는데 레이블이 “저녁밥 아님”이면 크게 밀고, 52%로 추측해서 맞았으면 아주 조금만 밀어요.</p>
+<p>로젠블랫의 1958년 퍼셉트론은 더 투박한 버전을 썼어요. 출력은 딱 잘라 예 아니면 아니요였고, 틀렸을 때만 밀었죠. 여기 있는 매끄러운 버전은 로지스틱 회귀라고 하는데, 누가 이걸 AI라고 부르기 훨씬 전부터 통계학자들이 쓰던 방법이에요.</p>
+<p>실제 규모에서는 같은 밀기를 훨씬 많은 숫자에 적용해요. 2020년에 발표된 GPT-3는 가중치가 1,750억 개였고 약 3,000억 개의 토큰(token)으로 학습했어요. 이 규모에서는 예시를 하나씩 밀지 않아요. 한 단계마다 예시 묶음(배치)에서 나온 밀기를 평균 내고(GPT-3는 한 단계에 토큰 수백만 개), 보폭도 학습 도중에 바뀌는 게 보통이에요. 처음엔 작게, 그다음 크게, 다시 작게요.</p>
+<p>장난감과 다른 점: 우리 예시 여덟 개는 깔끔하고 손으로 레이블을 붙였어요. 실제 데이터는 지저분하고, 레이블이 틀릴 때도 있어요. 자신 있게 틀린 레이블 하나가 모델에게 자신 있게 틀린 것을 가르칠 수 있어요. 위에서 직접 해 보세요.</p></details>
+<p class="description">로지스틱 회귀라는 뉴런 하나짜리 모델로, 로젠블랫의 1958년 퍼셉트론과 가까워요. 실제 모델도 경사 하강법(gradient descent)이라는 같은 밀기를 수십억 개의 가중치에 한꺼번에 적용해요.</p>
+<aside class="annotation">“여덟 개 모두 배우기”를 몇 번 눌러 보세요. “저녁” 가중치가 커지는 게 보일 거예요. Dog는 시계를 읽은 적이 없어요. 어두워지면 좋은 일이 생긴다는 걸 알아챘을 뿐이에요.</aside></section>
+
+<section class="section" id="generalising">
+<header class="section-head"><p class="kicker">03 / 일반화</p><h2>외웠을까, 이해했을까?</h2><p>공부한 예시에서 좋은 점수를 받는 건 쉬워요. 그냥 외우면 되니까요. 진짜 시험은 한 번도 들어 보지 못한 소리예요. 머신러닝 하는 사람들은 바로 이걸 위해 테스트 세트를 따로 떼어 둬요. 모델에게 예시를 더 주거나 외울 공간을 더 주고 두 점수를 지켜보세요.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>본 예시 수</span> <bdi id="nValue"></bdi><input type="range" id="n" min="5" max="200" step="5" value="20"></label>
+<label><span>학습자 유형</span><select id="kind"><option>단순형: 가중치 다섯 개</option><option>중간형: 경험칙 몇 개</option><option>암기형: 모든 저녁을 기억함</option></select></label></div>
+<p id="kindNote" class="description"></p></article>
+<article class="card"><div id="scores"><div class="bar"><p><strong>공부한 소리</strong> <bdi></bdi></p><progress aria-hidden="true" max="1"></progress></div><div class="bar"><p><strong>새 소리</strong> <bdi></bdi></p><progress aria-hidden="true" max="1" class="observed"></progress></div></div>
+<p role="status" class="quote" id="verdict"></p></article></div>
+<details class="closer"><summary>더 자세히</summary>
+<p>실제로는 데이터를 세 갈래로 나눠요. 학습 세트는 모델이 배우는 데이터예요. 검증 세트는 학습을 얼마나 오래 할지처럼 설정을 조정하는 동안 써요. 테스트 세트는 마지막에 딱 한 번 열어요. 그래야 최종 점수가 모델이 정말로 들어 본 적 없는 소리에 대한 점수가 되거든요. 테스트 세트를 너무 자주 엿보면 자기도 모르게 거기에 맞추기 시작해요.</p>
+<p>암기를 막는 고전적인 처방은 데이터 늘리기, 모델 줄이기, 학습 일찍 멈추기, 그리고 극단적인 가중치에 살짝 벌점을 주는 “정규화(regularization)”예요. 커다란 신경망은 이야기를 복잡하게 만들어요. 모든 걸 외울 만큼 공간이 넉넉한데도 일반화를 잘할 수 있고, 학습 데이터를 완벽하게 맞추는 지점을 넘어 모델이 더 커지면 테스트 오차가 다시 떨어지기도 해요. 연구자들은 이걸 “이중 하강(double descent)”이라고 부르는데, 아직 연구가 진행 중이에요.</p>
+<p>언어 모델에는 새로운 함정이 하나 더 있어요. 바로 오염(contamination)이에요. 벤치마크 문제가 웹에 공개되고, 웹은 학습 데이터에 들어가고, 그러면 모델이 시험 전에 시험지를 봤을 수도 있어요. 그럼 높은 점수는 실력이 아니라 기억력을 잰 거예요. 그래서 평가하는 사람들은 비공개 테스트 세트를 두고 새 문제를 직접 써요.</p></details>
+<p class="description">실제 곡선과 모양이 비슷하게 만든 시뮬레이션이지 측정값이 아니에요. 실제 결과는 데이터와 모델에 따라 달라요.</p>
+<aside class="annotation">암기형은 공부한 저녁을 전부 맞혀요. 3월 14일 6시 31분이 저녁밥이었다는 건 알아요. 3월 15일은 전혀 몰라요. 이걸 과적합(overfitting)이라고 해요. Dog는 “커피 마시기 전의 Daniel”이라고 불러요.</aside></section>
+
+<section class="section" id="loss">
+<header class="section-head"><p class="kicker">04 / 손실</p><h2>내리막을 굴러가요</h2><p>모델은 어느 쪽으로 밀어야 할지 어떻게 알까요? 자기가 얼마나 틀렸는지를 손실(loss)이라는 숫자 하나로 재고, 어느 쪽이 내리막인지 물어요. 여기에는 가중치가 w 하나뿐이에요. Dog가 캔 따개를 얼마나 믿는지예요. w 값마다 손실이 하나씩 나오니, 손실들이 하나의 지형을 이뤄요. 학습은 그 지형을 굴러 내려가는 공이에요. 한 걸음마다 w를 기울기 반대 방향으로 움직이고, 그 크기는 학습률(learning rate)이라고도 하는 보폭 η로 조절해요.</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/downhill.webp" data-art-id="B3" aria-hidden="true"></div>
+<div class="controls"><label><span>보폭 η</span> <bdi id="lrValue"></bdi><input type="range" id="lr" min="0" max="5" step="1" value="2"></label>
+<label><span>Dog의 출발점</span><select id="start"><option>맨 오른쪽</option><option>맨 왼쪽</option><option>언덕 꼭대기 근처</option></select></label></div>
+<p id="lrNote" class="description"></p>
+<div class="controls"><button type="button" id="lossStep">한 걸음</button><button type="button" id="lossRun">20걸음</button><button type="button" id="lossReset">처음으로</button></div>
+<div class="formula" dir="ltr">w ← w − η · slope</div></article>
+<article class="card"><div class="plot" dir="ltr"><svg id="lossPlot" viewBox="0 0 320 200" role="img" aria-label="골짜기가 두 개인 곡선. 왼쪽은 깊고 오른쪽은 얕아요. 금색 공이 Dog의 현재 가중치를 표시해요.">
+<line class="axis" x1="20" y1="185" x2="300" y2="185"/><line class="axis" x1="20" y1="20" x2="20" y2="185"/>
+<path id="lossCurve" class="curve" d=""/><g id="lossTrail"></g><circle id="lossBall" class="ball" r="7" cx="0" cy="0"/></svg></div>
+<p class="key">가로: 가중치 w. 세로: 손실. 낮을수록 덜 틀린 거예요.</p>
+<p role="status" class="quote" id="lossStatus"></p></article></div>
+<details class="closer"><summary>더 자세히</summary>
+<p>이 기울기를 그래디언트(gradient)라고 해요. 가중치가 하나면 숫자도 하나예요. 실제 모델은 가중치마다 기울기가 하나씩 있으니, 그래디언트는 모델만큼 긴 목록이 돼요. GPT-3라면 기울기 1,750억 개를 매 단계마다 다시 계산해요. 역전파(backpropagation)라는 방법은 신경망을 거꾸로 한 번 훑어서 그걸 전부 구하는데, 처음에 추측을 만드는 데 드는 일의 대략 두 배면 돼요.</p>
+<p>언어 모델의 손실은 보통 교차 엔트로피(cross-entropy)예요. 실제로 다음에 나온 토큰에 모델이 준 확률의 로그에 마이너스를 붙인 값이에요. 맞는 단어를 90% 확신으로 맞히면 손실은 약 0.1이고, 1%만 줬다면 약 4.6이에요. <a href="../../math/?reading=ko#training">장난의 수학</a>에서 이걸로 직접 학습시켜 볼 수 있어요.</p>
+<p>“내리막”이 국소적인 이유: 기울기는 공 바로 밑의 땅만 알려 줘요. 오른쪽에서 출발하면 깊은 골짜기가 있다는 걸 끝내 모른 채 얕은 골짜기에 자리를 잡아요. 방향이 수십억 개인 지형에서는 이게 생각만큼 큰 문제는 아니에요. 모든 방향에서 동시에 골짜기인 지점은 드물거든요. 대개 공은 말안장 같은 곳에 있고, 어느 방향으로든 아직 내려갈 길이 있어요. 실제 학습은 작은 무작위 배치에서 잰, 잡음 섞인 기울기를 쓰고, 지난 기울기를 계속 기억하는 Adam 같은 옵티마이저(optimizer)도 써요.</p>
+<p>장난감과 다른 점: 이 곡선은 지어낸 거고, 골짜기 두 개도 일부러 그렸어요. 실제 손실 지형은 아예 그릴 수가 없어요. 그런 그림들은 납작하게 자른 단면이에요.</p></details>
+<p class="description">가중치 하나에 대한 지어낸 손실 곡선이에요. 공은 화면에 나온 업데이트 식을 그대로 따라가요. 실시간 AI는 없어요.</p>
+<aside class="annotation">보폭이 너무 작으면 Dog는 월요일 아침처럼 저녁밥을 향해 기어가요. 너무 크면 밥그릇도, 언덕도, 부엌도 훌쩍 뛰어넘어요. Dog는 중간 설정을 좋아해요. 그리고 더 깊은 골짜기와 담요도요.</aside></section>
+
+<section class="section" id="layers">
+<header class="section-head"><p class="kicker">05 / 층</p><h2>뉴런 하나로는 안 되고, 층 두 개면 돼요</h2><p>Daniel이 부엌에 있거나, 시계가 6시를 가리키면 저녁밥이에요. 하지만 둘 다는 아니에요. Daniel이 6시에 부엌에 있으면 동물병원 가는 날이거든요. 이동장이 나오고 아무도 밥을 못 먹어요. 뉴런 하나는 경우들의 지도 위에 곧은 선 하나만 그을 수 있어요. 한쪽은 저녁밥, 다른 쪽은 저녁밥 아님. 모든 선을 다 그어 보세요. 그런 다음 Dog에게 은닉층을 줘 보세요.</p></header>
+<div class="grid two"><article class="card">
+<div class="vignette art-slot" data-art="basics/vet-day.webp" data-art-id="B4" aria-hidden="true"></div>
+<fieldset class="modes"><legend>Dog의 뇌</legend>
+<label><input type="radio" name="brain" id="brainOne" checked> <span>뉴런 하나: 곧은 선 하나</span></label>
+<label><input type="radio" name="brain" id="brainTwo"> <span>층 두 개: 뉴런 두 개짜리 은닉층</span></label></fieldset>
+<div class="controls" id="lineWrap"><label><span>선을 어디에 그을까요</span><select id="line"><option>단서가 하나라도 있으면 저녁밥</option><option>단서가 둘 다 있지만 않으면 저녁밥</option><option>Daniel이 부엌에 있으면 저녁밥</option><option>단서가 둘 다 있을 때만 저녁밥</option></select></label></div>
+<p id="layerNote" class="description"></p>
+<div role="status"><p id="xorScore" class="score"></p></div></article>
+<article class="card"><div class="plot xorplot" dir="ltr"><svg id="xorPlot" viewBox="0 0 200 200" role="img" aria-label="네 가지 경우를 나타낸 정사각형 지도. 가로: Daniel이 부엌에 있음. 세로: 시계가 6시. 색칠한 영역은 모델이 저녁밥이라고 하는 곳이에요.">
+<polygon id="xorShade" class="shade" points=""/><line id="xorLine1" class="cut" x1="0" y1="0" x2="0" y2="0"/><line id="xorLine2" class="cut" x1="0" y1="0" x2="0" y2="0"/>
+<circle class="pt nodinner" id="pt0" cx="40" cy="160" r="11"/><circle class="pt dinner" id="pt1" cx="160" cy="160" r="11"/><circle class="pt dinner" id="pt2" cx="40" cy="40" r="11"/><circle class="pt nodinner" id="pt3" cx="160" cy="40" r="11"/></svg></div>
+<p class="key">가로: Daniel이 부엌에 있음. 세로: 시계가 6시. <span class="expected">금색 점</span>: 저녁밥이어야 함. 빈 점: 아니어야 함. 점선 고리: 모델이 틀림.</p>
+<ul id="xorCases" class="cells"></ul></article></div>
+<details class="closer"><summary>더 자세히</summary>
+<p>여기서 말하는 뉴런은 02번 실험실의 그것이에요. 입력의 가중합에 편향을 더해 눌러 담는 함수에 통과시킨 것이죠. 뉴런의 결정 경계는 언제나 곧은 선이에요(입력이 많아지면 평평한 판). 선 하나로 나눌 수 있는 경우를 “선형 분리 가능”하다고 해요. 동물병원 가는 날은 그렇지 않은 교과서적인 사례예요. XOR, 즉 “배타적 논리합”이라고 불리고, 1969년 마빈 민스키와 시모어 페퍼트는 책 Perceptrons에서 층 하나로는 무엇을 못 하는지 꼼꼼하게 짚었어요. 그 뒤로 몇 년 동안 신경망에 대한 관심이 식었어요.</p>
+<p>해결책은 은닉층이에요. 여기서는 은닉 뉴런 하나는 “둘 중 하나라도”에, 다른 하나는 “둘 다”에 반응해요. 출력 뉴런은 첫 번째가 켜지고 두 번째는 꺼졌을 때 저녁밥이라고 말해요. 뉴런 하나하나는 여전히 곧은 선을 긋지만, 쌓으면 선들이 합쳐져 띠가 돼요. 층 사이의 눌러 담는 함수가 핵심이에요. 그게 없으면 가중합 두 층이 가중합 하나로 합쳐져 버리고, 다시 선 하나로 돌아가요.</p>
+<p>은닉층은 학습시키기가 어려웠어요. 그러다 1986년 러멜하트, 힌턴, 윌리엄스가 널리 알린 역전파가 모든 층의 모든 가중치에 기울기를 줬죠. “딥러닝(deep learning)”은 그냥 층이 많다는 뜻이에요. GPT-3에는 층이 96개 있고, 각 층은 토큰 하나마다 숫자 수천 개를 다뤄요.</p>
+<p>장난감과 다른 점: 은닉 뉴런이 깔끔한 의미를 갖도록 가중치를 손으로 골랐어요. 학습된 신경망에서는 가중치를 배우고, 뉴런 하나가 서로 상관없는 여러 가지에 섞여서 반응하는 게 보통이에요. 그 뉴런들이 무슨 일을 하는지 밝히는 건 해석 가능성(interpretability)이라는 독립된 연구 분야예요.</p></details>
+<p class="description">지어낸 경우 네 가지예요. 은닉층 가중치는 학습한 게 아니라 손으로 골랐어요. 실시간 AI는 없어요.</p>
+<aside class="annotation">곧은 선 하나로는 동물병원 가는 날과 저녁밥을 나눌 수 없어요. Dog도 해 봤어요. 발톱으로 소파를 가로질러 그었어요.</aside></section>
+
+<section class="section" id="grading">
+<header class="section-head"><p class="kicker">06 / 학습의 종류</p><h2>채점은 누가 하나요?</h2><p>어떤 학습이든 “따뜻해, 차가워” 하고 알려 주는 신호가 필요해요. 달라지는 건 그 신호가 어디서 오느냐예요. 하나 골라 보세요. 각각 직접 건드려 볼 수 있는 Dog 크기의 작은 예시가 있어요.</p></header>
+<div class="grid two"><article class="card">
+<fieldset class="modes"><legend>Dog는 누가 채점하나요?</legend>
+<label><input type="radio" name="kind" id="kindSup" checked> <span>지도 학습: 사람이 정답을 써 줌</span></label>
+<label><input type="radio" name="kind" id="kindSelf"> <span>자기지도 학습: 데이터가 스스로 정답을 숨기고 있음</span></label>
+<label><input type="radio" name="kind" id="kindRl"> <span>강화 학습: 행동 뒤에 보상이 옴</span></label></fieldset>
+<p class="description">채점자, 예시, 비용: 패널마다 이 세 가지를 보여 줘요.</p></article>
+<article class="card">
+<div id="panelSup" class="panel"><h3>Daniel이 레이블을 써요</h3><p>예시마다 사람이 붙인 정답이 딸려 있어요. 이 소리는 저녁밥, 저 소리는 저녁밥 아님. 02번 실험실이 지도 학습이었어요. 정확하지만 비싸요. 누군가 예시 하나하나에 레이블을 붙여야 하니까요.</p>
+<div class="controls"><button type="button" id="labelMore">소리 하나 더 레이블 붙이기</button></div><p role="status" class="quote" id="supStatus"></p></div>
+<div id="panelSelf" class="panel" hidden><h3>텍스트가 스스로 채점해요</h3><p>문장의 다음 단어를 가리고 Dog에게 맞혀 보라고 해요. 정답은 이미 텍스트 안에 있으니 아무도 레이블을 쓸 필요가 없어요. 문장 하나가 학습 예시 여러 개가 돼요. 언어 모델은 학습의 대부분을 이렇게 하는데, 이걸 사전 학습(pretraining)이라고 해요.</p>
+<p class="quote" id="ssShown"></p><p id="ssAnswer" class="hidden-word"></p>
+<div class="controls"><button type="button" id="ssNext">가림막을 한 단어 밀기</button></div><p role="status" class="description" id="ssStatus"></p></div>
+<div id="panelRl" class="panel" hidden><h3>세상이 보상을 나눠 줘요</h3><p>아무도 Dog에게 옳은 행동을 알려 주지 않아요. Dog가 뭔가를 해 보면, 그 뒤에 보상이 와요. 간식이거나, “안 돼”거나요. Dog는 각 행동이 대체로 얼마나 잘 풀리는지 어림값을 가지고 있다가, 해 볼 때마다 고쳐 나가요.</p>
+<div class="controls"><button type="button" class="act" data-act="0">밥그릇 노려보기</button><button type="button" class="act" data-act="1">식탁에서 컵 떨어뜨리기</button><button type="button" class="act" data-act="2">새벽 5시에 울부짖기</button><button type="button" id="rlChoose">Dog가 고르게 하기</button><button type="button" id="rlReset">잊어버리기</button></div>
+<div id="rlValues" class="weights"></div>
+<div class="formula" dir="ltr">Q ← Q + α (r − Q)</div>
+<p role="status" class="quote" id="rlStatus"></p></div>
+</article></div>
+<details class="closer"><summary>더 자세히</summary>
+<p>2010년대를 이끈 건 지도 학습이었어요. 사진 약 1,400만 장에 무엇이 찍혔는지 사람이 손으로 레이블을 붙인 ImageNet은, 2012년에 심층 신경망이 예전 방법들을 앞지른 시험장이었어요. 병목은 레이블이에요. 하나하나에 사람의 주의력이 들어가요.</p>
+<p>자기지도 학습은 데이터 일부를 숨기고 그걸 예측하게 해서 이 병목을 없애요. GPT 계열 모델은 왼쪽에서 오른쪽으로 다음 토큰을 예측해요. 2018년에 나온 BERT는 대신 문장 중간의 단어 약 15%를 가리고 채워 넣었어요. 어느 쪽이든 텍스트가 자기 답안지를 내놓는 셈이라, 아무도 레이블을 붙이지 않은 수천억 개의 토큰으로 모델이 배울 수 있어요.</p>
+<p>강화 학습은 행동 뒤에, 때로는 한참 뒤에 오는 보상으로 배워요. 앞선 어떤 수가 보상을 벌어들였는지 따져 내는 걸 신용 할당(credit assignment)이라고 해요. 위의 업데이트는 가장 단순한 버전이에요. 어림값 Q를 보상 r 쪽으로 α만큼 옮기는 거죠. Dog는 탐색이냐 활용이냐의 선택도 마주해요. 제일 좋아하는 걸 계속할지, 더 나을지도 모르니 새로운 걸 해 볼지요. “Dog가 고르게 하기”는 대부분 제일 좋아하는 걸 고르고, 가끔은 아무거나 골라요.</p>
+<p>채팅 어시스턴트는 세 가지를 모두 써요. 사전 학습은 자기지도 학습이에요. 그다음 사람이 쓴 예시 대화로 지도 미세 조정(fine-tuning)을 하고, 그다음 사람의 선호, 혹은 그 선호를 예측하도록 학습한 모델이 보상을 주는 인간 피드백 기반 강화 학습(RLHF)을 해요. 마지막 단계는 <a href="../../manners/ko/">착한 고양이, 나쁜 고양이</a>에서 다뤄요. 새벽 5시 울부짖기가 무엇을 가르치는지 보세요. Dog는 Daniel이 뜻한 게 아니라 보상이 돈을 쳐주는 걸 배워요. 보상을 고르는 게 어려운 부분이에요.</p></details>
+<p class="description">보상도, 문장 하나도, 레이블 붙이는 속도도 지어낸 거예요. 강화 학습 패널은 가장 단순한 경우인 “밴딧(bandit)”이에요. 선택 하나, 보상 하나, 오래가는 결과는 없음. 실시간 AI는 없어요.</p>
+<aside class="annotation">새벽 5시 울부짖기가 보상이 제일 커요. 그만 좀 하라고 Daniel이 캔을 땄거든요. Dog는 Daniel이 스누즈 버튼 달린 자판기라고 결론 내렸어요.</aside></section>
+
+<section class="section" id="boxes">
+<header class="section-head"><p class="kicker">07 / 용어</p><h2>AI는 어느 상자에 들어 있을까요?</h2><p>이 말들은 상자 속 고양이처럼 서로 안에 겹쳐 들어가 있어요.</p></header>
+<div class="nest">
+<div class="box"><h3>인공지능</h3><p>우리가 영리하다고 부를 만한 일을 하는 컴퓨터라면 다 해당해요. Daniel이 손으로 쓴 규칙도 포함이에요.</p>
+<div class="box"><h3>머신러닝</h3><p>컴퓨터가 예시에서 규칙을 찾아내요. 02번 실험실.</p>
+<div class="box"><h3>딥러닝</h3><p>작은 가중합을 여러 층 쌓은 것. 05번 실험실.</p>
+<div class="box"><h3>언어 모델</h3><p>다음 텍스트 조각을 맞히도록 학습한 딥러닝. Dog의 밥그릇에는…</p></div></div></div></div></div>
+<details class="closer"><summary>더 자세히</summary>
+<p>“인공지능”이라는 이름은 1956년 다트머스 대학교에서 열린 여름 워크숍을 위한 1955년 제안서에서 붙었어요. 이 말은 언제나 방법이라기보다 목표를 뜻했고, 그래서 그 범위가 계속 움직여요. 뭔가가 제대로 돌아가기 시작하면 사람들은 그걸 AI라고 부르지 않고 소프트웨어라고 부르거든요.</p>
+<p>상자들은 현실보다 깔끔해요. 딥러닝이 아닌 머신러닝도 많아요. 가격이나 의료 기록처럼 숫자로 된 표에서는 작은 결정 트리를 여러 개 쌓은 방법이 여전히 이기는 경우가 많아요. 언어 모델은 “기반 모델(foundation model)”의 한 종류예요. 폭넓게 학습한 뒤 용도에 맞게 다듬는 큰 모델이죠. 이미지 생성기도 딥러닝이지만 다음 단어를 맞히지는 않아요. 대신 무엇을 하는지는 <a href="../../pictures/ko/">잡음, 그리고 고양이</a>에서 보여 줘요.</p>
+<p>“생성형 AI”는 따로 있는 상자가 아니에요. 모델을 어떻게 만들었는지가 아니라, 새로운 텍스트나 그림이나 소리를 만들어 낸다는, 모델이 하는 일을 가리키는 말이에요.</p></details>
+</section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">모델은 숫자가 들어간 레시피예요</h2></header>
+<article class="card"><p class="quote">Daniel이 Dog에게 저녁밥인 걸 어떻게 아느냐고 물었어요. Dog는 찬장을 쳐다봤어요. 그게 설명의 전부였어요.</p>
+<p>모델은 입력을 출력으로 바꾸는 정해진 레시피인데, 숫자가 들어갈 자리가 비어 있어요. 그 숫자들이 가중치, 다른 말로 매개변수(parameter)예요. 학습은 그 빈칸을 채우는 일이에요. 데이터를 모으고, 예시마다 정답(레이블)을 붙이고, 모델이 추측하게 하고, 얼마나 틀렸는지(손실) 재고, 가중치를 조금 덜 틀리게 밀어요. 이걸 아주 많이 반복해요. 최종 숫자를 직접 입력하는 사람은 없어요. 그 숫자들은 그 모든 밀기가 남긴 흔적이에요.</p>
+<p>이 밀기에는 경사 하강법이라는 이름과 긴 역사가 있어요. 프랭크 로젠블랫의 <a href="https://doi.org/10.1037/h0042519">퍼셉트론</a>은 1958년에 가중치 한 층을 배웠어요. 아서 새뮤얼의 <a href="https://doi.org/10.1147/rd.33.0210">체커 프로그램</a>은 1959년에 이 분야에 이름을 붙여 줬고요. 층 하나로는 곧은 선밖에 못 그어서 동물병원 가는 날에 졌고, 여러 층을 학습시키는 요령인 <a href="https://doi.org/10.1038/323533a0">역전파</a>는 1986년에 널리 알려졌어요. 그 뒤로 아이디어들은 데이터와 빠른 칩을 기다렸어요. 2012년, 그래픽 카드로 학습한 심층 신경망 <a href="https://doi.org/10.1145/3065386">AlexNet</a>이 ImageNet 대회에서 다른 모든 참가작을 큰 차이로 이겼고, “딥러닝”이 기본이 됐어요.</p>
+<p>완성된 모델을 쓰는 건 추론(inference)이라는 별개의 단계예요. 가중치는 그대로 있어요. 소리가 들어가고, 레시피가 돌고, 추측이 나와요. 오늘 밤 Dog가 간식 봉지 소리를 들을 때 Dog는 배우는 게 아니에요. 배운 걸 써먹는 거예요. 챗봇에게 질문하는 것도 똑같아요. 여러분의 메시지가 가중치를 바꾸지 않아요. 여러분을 “기억하는” 앱은 모델 옆에 메모를 저장해 뒀다가 나중 대화에 다시 붙여 넣는 거고, 가중치는 손대지 않아요.</p>
+<p>추측은 사실이 아니라 확률이에요. 모델은 자신만만하면서도 틀릴 수 있어요. 특히 예시와 닮지 않은 것 앞에서요. 그래서 사람들이 테스트 세트를 따로 떼어 두는 거고, “학습한 데이터에서는 잘했어요”는 모델에 대해 할 수 있는 말 중 가장 재미없는 말이에요. 모델은 또 여러분이 의도한 단서가 아니라 레이블을 예측하는 단서라면 뭐든 배워요. 학습 세트의 저녁밥 사진이 우연히 전부 따뜻한 조명에서 찍혔다면, 모델은 따뜻한 조명을 배울지도 몰라요.</p>
+<p>대규모 언어 모델(LLM)은 이 아이디어를 어마어마하게 키운 거예요. 입력은 지금까지의 텍스트를 토큰이라는 조각으로 나눈 것이고, 레이블은 그냥 다음 토큰이에요. 그러니 잘 골라 모은 방대한 텍스트 더미에는 정답이 공짜로 딸려 오는 셈이에요. <a href="https://arxiv.org/abs/2005.14165">GPT-3</a>는 이렇게 약 3,000억 개의 토큰에서 가중치 1,750억 개를 배웠어요. 레시피는 <a href="https://arxiv.org/abs/1706.03762">트랜스포머(transformer)</a>라는 심층 신경망이고, 밀기는 여전히 경사 하강법이에요. 사전 학습만 한 모델은 텍스트를 이어 쓰기만 해서, 어시스턴트는 그다음 예시 대화로 미세 조정하고 <a href="https://arxiv.org/abs/2203.02155">인간 피드백</a>으로 학습해서 지시를 따르게 만들어요.</p>
+<p>그러니 누가 AI가 뭔가를 “결정했다”고 하면 다시 번역해 보세요. 예시에서 배운 숫자가 든 레시피가, 주어진 입력에 대해 가장 그럴듯해 보이는 출력을 냈다는 뜻이에요. 그게 아주 쓸모 있을 때도 있고, 스테이플러일 때도 있어요. 이어지는 이야기는 <a href="../../math/?reading=ko">장난의 수학</a>에서 시작해요.</p>
+<p class="description">범위에 대한 메모: 이 페이지는 많은 걸 단순화했어요. 단서 다섯 개는 손으로 고른 예/아니요 특징이고, 실제 모델은 보통 날것의 데이터에서 특징을 스스로 배워요. 02번 실험실은 보폭이 고정된 <a href="https://developers.google.com/machine-learning/crash-course">로지스틱 회귀</a>를 예시 하나씩 학습시킨 거예요. 03번 실험실의 곡선은 시뮬레이션이고, 실제 동작에는 <a href="https://arxiv.org/abs/1812.11118">이중 하강</a>이 나타날 수 있어요. 04번 실험실은 가중치 하나만 보여 주지만, <a href="https://arxiv.org/abs/1412.6980">Adam</a> 같은 실제 옵티마이저는 수십억 차원에서 움직이고, 고차원 지형은 나쁜 골짜기보다 <a href="https://arxiv.org/abs/1406.2572">안장점</a>이 훨씬 많아요. 05번 실험실은 손으로 고른 가중치와 딱 잘린 문턱값을 써요. 06번 실험실은 비지도 학습(채점자 없이 무리를 찾는 것), 전이 학습, 그리고 본격적인 <a href="http://incompleteideas.net/book/the-book-2nd.html">강화 학습</a>의 상태와 지연된 보상을 뺐어요. 사전 학습에는 <a href="https://arxiv.org/abs/1810.04805">BERT</a>처럼 가리는(masked) 방식도 있어요. 요즘 모델을 학습시키려면 토큰 하나, 가중치 하나당 대략 여섯 번의 산술 연산이 들고, <a href="https://arxiv.org/abs/2001.08361">스케일링 법칙 연구</a>는 이걸로 비용을 어림해요. 전기 요금 얘기는 다시는 꺼내지 않을게요.</p></article>
+</section>
+
+<section class="section fish"><div class="vignette art-slot" data-art="basics/peas.webp" data-art-id="B5" aria-hidden="true"></div><div><h2>캔 따개 문제</h2><p>Dog는 캔 따개가 저녁밥이라는 걸 배웠어요. 그다음엔 Daniel이 캔 따개를 들고 있으면 저녁밥이라는 걸 배웠어요. 이제는 Daniel이 뭐든 들고 있으면 저녁밥이에요. 스테이플러도. 휴대폰도. 은행에서 온 편지도. 모델이 찾는 패턴은 모두 어떤 단서가 정말 중요한지에 대한 추측이에요. 무엇을 맞히는지만 보지 말고, 무엇을 배웠는지 확인하세요.</p></div></section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">집에서 해 보세요</p><h2>실제 AI 도구로 해 보는 작은 실험 다섯 가지</h2><p>유료 업그레이드도, 코드도 필요 없어요. 하나하나가 위 실험실의 아이디어를 써요.</p></header>
+<ol class="home">
+<li><strong>추론하는 현장을 잡아 보세요.</strong> 챗봇에게 지어낸 사실을 말해 주세요(“우리 고양이 이름은 Dog예요”). 기억 기능을 끈 채로 완전히 새 채팅을 열고 고양이 이름이 뭐냐고 물어보세요. 모를 거예요. 여러분의 메시지는 가중치를 바꾸지 않았어요. 새 채팅에서 뭔가를 기억해 낸다면 그건 저장된 메모에서 온 거고, 보통 설정에서 보고 지울 수 있어요.</li>
+<li><strong>외운 건지 이해한 건지 시험해 보세요.</strong> 챗봇에게 유명한 수수께끼를 물어보고, 이어서 유명한 답이 더는 맞지 않게 세부를 바꾼 버전을 물어보세요(누가 누군지 바꾸거나, 숫자를 바꾸거나). 그래도 유명한 답을 내놓는다면 질문을 읽은 게 아니라 패턴을 맞춘 거예요. 야생에서 만난 03번 실험실이죠.</li>
+<li><strong>캔 따개를 찾아보세요.</strong> 휴대폰 사진 앱에서 “고양이”, “강아지”, “해변”을 검색해 보세요. 틀린 결과들을 보고 공통점이 뭔지 생각해 보세요. 색깔, 질감, 모양. 그 공통 단서가 모델이 실제로 찾도록 배운 거예요.</li>
+<li><strong>지도하는 사람이 되어 보세요.</strong> 다음에 이메일을 스팸으로, 또는 스팸 아님으로 표시할 때, 지금 레이블을 쓰고 있다는 걸 알아차려 보세요. 스팸 필터는 바로 그런 클릭에서 배워요. 일주일 동안 꼼꼼하게 레이블을 붙이면 미래의 받은편지함에 작은 선물이 돼요.</li>
+<li><strong>보상이 일하는 걸 지켜보세요.</strong> 끝없이 이어지는 피드가 있는 앱에서 5분 동안 구름처럼 무해한 주제 하나에서만 멈춰 보세요. 그런 다음 피드가 얼마나 구름으로 바뀌었는지 보세요. 시스템이 여러분의 행동을 보상 삼아 배우고 있는 거예요. 앱이 허락한다면 끝난 뒤에 기록을 초기화하거나 지우세요.</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">Dog의 깜짝 퀴즈</p><h2>문제 다섯 개, 점수는 없어요</h2><p>Dog는 점수를 매기지 않아요. 그냥 기억할 뿐이에요.</p></header>
+<details class="quiz"><summary>모델과 채팅할 때 모델의 가중치가 바뀔까요?</summary><p><strong>아니요.</strong> 그건 추론이에요. 가중치는 고정돼 있고 레시피가 돌 뿐이에요. 학습은 별도의 학습 단계에서 일어나요.</p></details>
+<details class="quiz"><summary>모델이 학습 예시에서는 99%, 새 예시에서는 60%를 받았어요. 무슨 일이 있었던 걸까요?</summary><p><strong>과적합됐어요.</strong> 새 예시에도 통하는 패턴을 배우는 대신 공부한 예시를 외워 버렸어요.</p></details>
+<details class="quiz"><summary>학습률이 너무 커요. 공은 어떻게 될까요?</summary><p><strong>지나쳐 버려요.</strong> 한 걸음마다 바닥을 건너뛰니까 양쪽 벽 사이를 튕겨 다니거나 아예 날아가 버려요.</p></details>
+<details class="quiz"><summary>뉴런 하나는 왜 동물병원 가는 날을 배우지 못할까요?</summary><p><strong>곧은 선 하나밖에 못 그으니까요.</strong> 저녁밥인 경우들이 서로 반대쪽 모서리에 있어서, 다른 경우 하나를 끌어들이지 않고 둘을 같은 쪽에 놓는 직선은 없어요.</p></details>
+<details class="quiz"><summary>언어 모델을 사전 학습할 때 레이블은 누가 쓸까요?</summary><p><strong>아무도요. 텍스트가 써요.</strong> 다음 토큰이 정답이니까 모든 문장이 스스로를 채점해요. 그게 자기지도 학습이에요.</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">알아 둘 말</p><h2>Dog가 부탁한 적 없는 용어집</h2></header>
+<dl class="glossary">
+<dt><dfn>모델</dfn></dt><dd>입력을 출력으로 바꾸는 정해진 레시피로, 채워 넣을 숫자들이 있어요.</dd>
+<dt><dfn>가중치</dfn> (매개변수)</dt><dd>그 숫자들 중 하나. 직접 입력하는 게 아니라 학습하면서 배워요.</dd>
+<dt><dfn>편향</dfn></dt><dd>항상 더해지는 가중치. 단서를 하나도 세기 전에 모델이 기울어 있는 출발점이에요.</dd>
+<dt><dfn>레이블</dfn></dt><dd>학습 예시에 붙은 정답.</dd>
+<dt><dfn>학습</dfn></dt><dd>예시를 하나하나 거치며 가중치를 조정해서 모델이 덜 틀리게 만드는 것.</dd>
+<dt><dfn>추론</dfn></dt><dd>가중치는 그대로 둔 채 완성된 모델로 추측하는 것.</dd>
+<dt><dfn>손실</dfn></dt><dd>모델의 추측이 얼마나 틀렸는지 말해 주는 숫자 하나. 학습은 이걸 낮추려고 해요.</dd>
+<dt><dfn>경사 하강법</dfn></dt><dd>모든 가중치를 각자의 내리막 방향으로 조금씩 움직여 손실을 낮추는 것.</dd>
+<dt><dfn>학습률</dfn></dt><dd>그 한 걸음의 크기. 위 식들에 나온 η예요.</dd>
+<dt><dfn>과적합</dfn></dt><dd>모델이 일반화 대신 암기를 해서, 공부한 예시에서는 잘하고 새 예시에서는 못하는 것.</dd>
+<dt><dfn>은닉층</dfn></dt><dd>입력과 출력 사이에 있는 뉴런 한 줄. 신경망이 단순한 선들을 합쳐 복잡한 모양을 만들게 해 줘요.</dd>
+<dt><dfn>자기지도 학습</dfn></dt><dd>데이터의 숨겨진 부분을 예측하며 배우는 것. 데이터가 스스로 레이블을 제공해요.</dd>
+</dl>
+</section>
+
+<nav class="series" aria-label="필드 노트" data-series><a href="../../numbers/ko/" rel="prev"><span class="series-dir">이전</span> <span class="series-num">01</span> <span class="series-title">모든 것은 숫자</span></a><a href="../../?reading=ko" rel="next"><span class="series-dir">다음</span> <span class="series-num">03</span> <span class="series-title">Dog의 머릿속</span></a></nav>
+
+<section class="section"><h3>출처</h3><div class="controls">
+<a href="https://doi.org/10.1037/h0042519">Rosenblatt · 퍼셉트론 · 1958</a>
+<a href="https://doi.org/10.1147/rd.33.0210">Samuel · 체커 · 1959</a>
+<a href="https://doi.org/10.1038/323533a0">Rumelhart, Hinton, Williams · 역전파 · 1986</a>
+<a href="https://doi.org/10.1109/CVPR.2009.5206848">Deng 외 · ImageNet · 2009</a>
+<a href="https://doi.org/10.1145/3065386">Krizhevsky 외 · AlexNet</a>
+<a href="https://arxiv.org/abs/1412.6980">Kingma, Ba · Adam · 2014</a>
+<a href="https://arxiv.org/abs/1406.2572">Dauphin 외 · 안장점 · 2014</a>
+<a href="https://arxiv.org/abs/1810.04805">Devlin 외 · BERT · 2018</a>
+<a href="https://arxiv.org/abs/1812.11118">Belkin 외 · 이중 하강 · 2019</a>
+<a href="https://arxiv.org/abs/2001.08361">Kaplan 외 · 스케일링 법칙 · 2020</a>
+<a href="https://arxiv.org/abs/2005.14165">Brown 외 · GPT-3 · 2020</a>
+<a href="https://arxiv.org/abs/2203.02155">Ouyang 외 · 인간 피드백 · 2022</a>
+<a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton, Barto · Reinforcement Learning</a>
+<a href="https://www.deeplearningbook.org/">Goodfellow 외 · Deep Learning · 2016</a>
+<a href="https://developers.google.com/machine-learning/crash-course">Google 머신러닝 단기 집중 과정</a>
+<a href="https://developers.google.com/machine-learning/crash-course/overfitting">과적합 · Google</a></div></section>
+<footer><a href="../../?reading=ko">Dog의 머릿속</a><span>밥그릇 이전</span></footer>
+<template id="copy">{"verdict": ["저녁밥 아님", "저녁밥"], "mark": ["틀림", "맞음"], "clues": ["금속 딸깍", "부엌에서", "저녁", "봉투 바스락", "찬장 앞 Daniel", "편향 (출발점)"], "train": ["캔 따개, 오후 6시 30분", "냉장고 문, 오후 6시 45분", "간식 봉지, 오후 7시", "발소리, 오전 7시", "초인종, 오후 6시", "청소기, 정오", "재활용 봉투, 오전 10시", "문에 꽂히는 열쇠, 오후 6시"], "evening": ["캔 따개, 오후 6시 30분", "냉장고 문, 오후 6시 45분", "간식 봉지, 오후 7시", "재활용 봉투, 오전 10시", "캔 따개, 오전 8시", "발소리, 오전 7시", "초인종, 오후 6시", "청소기, 정오"], "tests": ["실제로는: 저녁밥 아님. Daniel이 자기 먹을 콩 통조림을 따고 있었어요.", "실제로는: 저녁밥. 진짜 저녁밥이었어요.", "실제로는: 저녁밥 아님. Daniel이 야식을 먹고 있었어요. Dog는 초대받지 못했어요."], "rules": {"method": ["만약 캔 따개가 딸깍거리거나 봉투가 바스락거리면, 저녁밥.", "Dog는 레이블이 붙은 저녁과 아침 여덟 번을 공부한 다음, 모든 단서를 한꺼번에 따져 봤어요."], "score": ["규칙은 {total}개 중 {right}개를 맞혔어요.", "학습된 패턴은 {total}개 중 {right}개를 맞혔어요."]}, "learn": {"start": "Dog는 아직 아무것도 몰라요. 모든 추측이 {p}예요.", "toward": "“{name}” 예시를 공부했어요. 레이블은 저녁밥. Dog의 추측은 {p}였으니, 여기 있던 단서가 모두 저녁밥 쪽으로 움직였어요.", "away": "“{name}” 예시를 공부했어요. 레이블은 저녁밥 아님. Dog의 추측은 {p}였으니, 여기 있던 단서가 모두 저녁밥에서 멀어졌어요.", "all": "모든 예시를 한 번 더 공부했어요. 지금까지 {n}바퀴.", "guessYes": "Dog의 추측: 저녁밥일 확률 {p}. 밥그릇으로 달려가요.", "guessNo": "Dog의 추측: 저녁밥일 확률 {p}. 소파에 그대로 있어요."}, "gen": {"notes": ["가중치가 적어서 외울 수가 없어요. 큰 패턴을 배우고 일찍 성장을 멈춰요.", "쓸모 있는 예외를 배울 만한 공간이 있어요. 자리를 잡으려면 예시가 더 필요해요.", "모든 예시를 그대로 저장할 공간이 있어요. 본 것에 대해서는 완벽해요."], "right": "{p} 맞음", "verdict": ["외웠어요. 들어 본 소리와 새 소리 사이에 큰 격차가 있어요.", "거의 다 왔어요. 아직은 들어 본 소리를 더 잘 맞혀요.", "대체로 이해했어요. 새 소리 점수가 들어 본 소리와 비슷해요."]}, "loss": {"lrNotes": ["너무너무 작아요. Dog가 기어가요. 다음 주에나 도착할 거예요.", "작아요. 꾸준하지만 느려요.", "좋아요. 충분히 빠르고, 자리를 잡아요.", "크지만 여기서는 괜찮아요. 빠르고, 살짝 흔들려요.", "너무 커요. 걸음마다 바닥을 지나쳐서 튕겨 다니고, 언덕을 넘어갈 수도 있어요.", "너무너무 커요. 한 걸음이 골짜기보다 커요. 날아가 버릴 거예요."], "start": "Dog는 w = {w}에서 출발해요. 손실 {loss}. 기울기 {slope}.", "step": "{step}걸음. w = {w}. 손실 {loss}. 기울기 {slope}.", "deep": "{step}걸음. w = {w}, 손실 {loss}에서 자리를 잡았어요. 여기가 더 깊은 골짜기예요.", "shallow": "{step}걸음. w = {w}, 손실 {loss}에서 자리를 잡았어요. 여기는 더 얕은 골짜기예요. 내리막은 자기가 선 자리밖에 모르니까, Dog는 더 깊은 골짜기를 끝내 보지 못했어요.", "gone": "{step}걸음. Dog가 그래프 밖으로 날아갔어요. 보폭이 골짜기보다 컸어요. “처음으로”를 누르세요."}, "xor": {"cases": ["Daniel은 딴 데, 6시 아님", "Daniel은 부엌, 6시 아님", "Daniel은 딴 데, 6시", "Daniel이 6시에 부엌"], "truth": ["저녁밥 아님", "저녁밥", "저녁밥", "동물병원 가는 날, 그러니까 저녁밥 아님"], "should": "정답: {v}", "says": "모델의 답: {v}", "hidden": "은닉 뉴런: “하나라도” {a}, “둘 다” {b}", "notes": ["단서가 하나라도 있으면 언제나 저녁밥. 아깝지만, 동물병원 가는 날에 Dog에게 밥을 줘 버려요.", "단서가 둘 다 있지만 않으면 저녁밥. 아깝지만, 정오에 아무도 없을 때 Dog에게 밥을 줘 버려요.", "Daniel이 부엌에 있으면 언제나 저녁밥. 절반은 틀려요.", "단서가 둘 다 있을 때만 저녁밥. 그건 동물병원 가는 날이에요. 완전히 틀렸어요."], "twoNote": "은닉 뉴런 1은 “단서가 하나라도”에 반응해요. 은닉 뉴런 2는 “단서가 둘 다”에 반응해요. 출력은 첫 번째가 켜지고 두 번째는 꺼졌을 때 저녁밥이라고 해요. 선 두 개, 띠 하나.", "scoreOne": "이 선은 {total}개 중 {right}개를 맞혀요. 넷을 다 맞히는 직선은 없어요.", "scoreTwo": "층 두 개로 {total}개 중 {right}개를 맞혔어요. 은닉층이 지도를 접었어요."}, "kinds": {"labelled": "Daniel이 소리 {n}개에 손으로 레이블을 붙였어요. {minutes}분 걸렸어요. ImageNet에는 레이블 붙은 사진이 약 1,400만 장 있어요.", "ss": [{"shown": "Dog가 …", "answer": "식탁"}, {"shown": "Dog가 식탁 …", "answer": "위의"}, {"shown": "Dog가 식탁 위의 …", "answer": "유리컵을"}, {"shown": "Dog가 식탁 위의 유리컵을 …", "answer": "바닥으로"}, {"shown": "Dog가 식탁 위의 유리컵을 바닥으로 …", "answer": "밀어"}, {"shown": "Dog가 식탁 위의 유리컵을 바닥으로 밀어 …", "answer": "떨어뜨렸다."}, {"shown": "Dog가 식탁 위의 유리컵을 바닥으로 밀어 떨어뜨렸다. …", "answer": "일부러."}], "ssAnswer": "숨겨진 다음 단어: {answer}", "ssCount": "문장 하나로 만든 학습 예시 {total}개 중 {n}번째. 이 레이블은 아무도 쓰지 않았어요.", "actions": ["밥그릇 노려보기", "식탁에서 컵 떨어뜨리기", "새벽 5시에 울부짖기"], "rlStart": "Dog는 아직 아무것도 해 보지 않았어요. 모든 어림값이 0이에요.", "tried": "Dog가 “{action}”를 해 봤어요. 보상 {reward}. 이 행동의 어림값은 이제 {value}예요.", "chose": "Dog가 지금 제일 좋아하는 “{action}”를 골랐어요. 보상 {reward}. 어림값은 이제 {value}.", "explored": "Dog가 그냥 궁금해서 아무거나 “{action}”를 해 봤어요. 보상 {reward}. 어림값은 이제 {value}."}}</template>
+</main></body></html>

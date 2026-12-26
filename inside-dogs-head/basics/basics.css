@@ -1,0 +1,167 @@
+.hero .intro, .controls label, .grid > * { min-width: 0 }
+html .hero h1, html[dir=rtl] .hero h1 {
+  font-size: clamp(2.2rem,6vw,5.6rem);
+  line-height: 1.09;
+  overflow-wrap: anywhere;
+}
+html[lang^=hi] .hero h1, html[dir=rtl] .hero h1, html[lang^=hi] h2 { letter-spacing: normal; line-height: 1.4 }
+.jump { display:inline-block; margin-top:1rem }
+.portrait img { object-position: 50% 30% }
+[hidden] { display:none !important }
+
+button {
+  background:var(--navy); color:var(--white); font-weight:700;
+  border:1px solid var(--muted); padding:.65rem 1rem; min-height:2.85rem; cursor:pointer;
+}
+button:hover, #reset, #lossReset, #rlReset { background:var(--wash); color:var(--ink) }
+button:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.controls label { max-width:100%; flex:1 1 14rem }
+.controls label:has(input) { grid-template-columns:1fr auto }
+.controls input { grid-column:1/-1; width:100%; min-height:2rem; margin:0 }
+select { width:100%; min-width:0; text-overflow:ellipsis }
+progress, input { accent-color:var(--accent) }
+progress { width:100%; display:block; height:1rem }
+progress.observed { accent-color:var(--gold) }
+.bar { margin-block:1.15rem }
+.bar p { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem; margin:0 0 .2rem }
+.bar bdi, .key, .formula { font-variant-numeric:tabular-nums; color:var(--muted) }
+.formula { background:var(--wash); padding:.65rem; text-align:center; font:1.1rem var(--serif); clear:both }
+.card h3 { font: bold 1.5rem/1.35 var(--serif) }
+.expected, .actual { border-bottom:3px solid var(--accent); padding-bottom:.1rem }
+.actual { border-color:var(--gold) }
+#method, #studied, #guess, #verdict, #lossStatus, #supStatus, #rlStatus, #ssShown { border-inline-start:3px solid var(--gold); padding-inline-start:1rem }
+
+/* 01 rules vs examples, and radio groups elsewhere */
+.modes { border:0; padding:0; margin:0 0 .5rem; display:grid; gap:.3rem; clear:both }
+.modes legend { font-weight:750; margin-bottom:.4rem }
+.modes label { display:flex; align-items:center; gap:.55rem; min-height:2.85rem; cursor:pointer; font-weight:600 }
+.modes input { width:1.25rem; height:1.25rem; accent-color:var(--accent); flex:none }
+.score { font-weight:750; margin:0 }
+.cases { list-style:none; padding:0; margin:.5rem 0 0 }
+.cases li {
+  display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);
+  gap:.4rem .8rem; padding:.55rem 0; border-bottom:1px solid var(--rule); align-items:baseline;
+}
+.cases strong { font-weight:600 }
+.cases .truth, .cells .truth { color:var(--muted); border-bottom:3px solid var(--accent); justify-self:start }
+.cases .said, .cells .said { font-weight:750; border-bottom:3px solid var(--gold); justify-self:start }
+.wrong .said { color:#9a301a }
+@media(prefers-color-scheme:dark) { .wrong .said { color:#ffb39c } button { border-color:var(--rule) } }
+
+/* 02 learning (also used for the reward estimates in 06) */
+.examples { display:grid; gap:.35rem }
+.example { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,9rem); gap:.6rem; align-items:center; font-size:.95rem }
+.weights { margin-block:1rem }
+.weight { margin-block:.8rem }
+.weight > p { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem; font-size:.94rem; margin:0 }
+.weight bdi { font-variant-numeric:tabular-nums; color:var(--muted) }
+.track { position:relative; height:1rem; background:var(--wash); border:1px solid var(--rule); margin-top:.25rem }
+.track::after { content:""; position:absolute; inset-inline-start:50%; top:-.3rem; bottom:-.3rem; border-inline-start:2px solid var(--muted) }
+.fill { position:absolute; top:0; bottom:0; inset-inline-start:50%; width:0; background:var(--accent); transition:inset-inline-start .35s, width .35s }
+.fill.neg { background:var(--gold) }
+
+/* 04 loss and 05 layers: plots are always drawn left to right */
+.plot { margin-block:.5rem 1rem }
+.plot svg { display:block; width:100%; height:auto; background:var(--wash); border:1px solid var(--rule) }
+.xorplot { max-width:20rem; margin-inline:auto }
+.axis { stroke:var(--muted); stroke-width:1 }
+.curve { fill:none; stroke:var(--accent); stroke-width:2.5 }
+.ball { fill:var(--gold); stroke:var(--ink); stroke-width:1.5; transition:cx .08s, cy .08s }
+.ball.gone { fill:none; stroke:var(--gold); stroke-dasharray:3 3 }
+.dot { fill:var(--gold); opacity:.45 }
+.shade { fill:var(--gold); opacity:.22 }
+.cut { stroke:var(--accent); stroke-width:2.5 }
+.cut.off { display:none }
+.pt { stroke:var(--ink); stroke-width:2 }
+.pt.dinner { fill:var(--gold) }
+.pt.nodinner { fill:var(--panel) }
+.pt.miss { stroke:var(--accent); stroke-width:3.5; stroke-dasharray:4 3 }
+.cells { list-style:none; padding:0; margin:.5rem 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem }
+.cells li { display:grid; gap:.25rem; align-content:start; padding:.6rem; border-top:2px solid var(--rule) }
+.cells li.wrong { border-top-color:var(--gold) }
+.cells strong { font-weight:650 }
+.cells .hid { font-size:.9rem; color:var(--muted) }
+
+/* 06 kinds of learning */
+.panel h3 { margin-top:0 }
+.hidden-word { font-weight:700; color:var(--muted); margin:0 }
+.hidden-word::before { content:""; display:inline-block; width:2.4rem; height:.9rem; background:var(--ink); opacity:.75; margin-inline-end:.6rem; vertical-align:middle }
+
+/* 07 nested words */
+.nest .box { border:1px solid var(--rule); background:var(--panel); padding:1rem 1rem .4rem; margin-top:.8rem }
+.nest > .box { margin-top:0 }
+.nest .box .box { background:var(--wash) }
+.nest .box .box .box { background:var(--panel) }
+.nest .box .box .box .box { background:var(--navy); color:var(--white); border-color:var(--navy) }
+.nest h3 { font: 400 clamp(1.2rem,2vw,1.5rem)/1.3 var(--serif); margin:0 }
+.nest p { margin:.25rem 0 .6rem }
+
+/* Look closer, quiz, glossary, series: quiet, editorial */
+.closer { margin-block:1.4rem; border-block:1px solid var(--rule); padding-block:.2rem; max-width:52rem }
+.closer summary, .quiz summary { min-height:2.85rem; display:flex; align-items:center; gap:.6rem; list-style:none }
+.closer summary::-webkit-details-marker, .quiz summary::-webkit-details-marker { display:none }
+.closer summary { font:italic 400 1.2rem/1.3 var(--serif); color:var(--accent) }
+.closer summary::before, .quiz summary::before { content:"+"; font:400 1.3rem/1 var(--serif); color:var(--gold); flex:none; inline-size:1rem }
+.closer[open] summary::before, .quiz[open] summary::before { content:"−" }
+.closer p { margin-block:.2rem .9rem; padding-inline-start:1.6rem }
+.home { max-width:52rem; padding-inline-start:1.4rem; margin:0 }
+.home li { margin-block:.9rem; padding-inline-start:.4rem }
+.home li::marker { font:1.1rem var(--serif); color:var(--gold) }
+.quiz { max-width:52rem; border-bottom:1px solid var(--rule) }
+.quiz summary { font:400 clamp(1.1rem,1.8vw,1.3rem)/1.35 var(--serif); padding-block:.55rem }
+.quiz p { margin:0 0 1rem; padding-inline-start:1.6rem }
+.glossary { max-width:52rem; margin:0; display:grid; grid-template-columns:minmax(9rem,14rem) minmax(0,1fr); gap:0 1.4rem }
+.glossary dt, .glossary dd { padding-block:.6rem; border-bottom:1px solid var(--rule); margin:0 }
+.glossary dfn { font:italic 400 1.15rem var(--serif); color:var(--ink) }
+.glossary dt { color:var(--muted) }
+.series { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:1rem; padding-block:1.6rem; border-bottom:1px solid var(--rule) }
+.series a { display:grid; grid-template-columns:auto 1fr; gap:.1rem .8rem; text-decoration:none; text-align:end; padding:.4rem 0; min-height:2.85rem; border-block-start:2px solid var(--gold); padding-block-start:.7rem }
+.series-dir { grid-column:1/-1; font-size:.84rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted) }
+.series-num { color:var(--gold); font-weight:800 }
+.series-title { font:400 1.35rem/1.2 var(--serif); color:var(--ink) }
+.series a:hover .series-title { text-decoration:underline }
+html[dir=rtl] .series-dir, html[lang^=ja] .series-dir, html[lang^=zh] .series-dir, html[lang^=ko] .series-dir { letter-spacing:normal }
+
+/* Sprite illustrations, shared with the math page. */
+.vignette {
+  width: min(46%, 13rem);
+  aspect-ratio: 1;
+  float: inline-end;
+  margin: 0 0 1rem;
+  margin-inline-start: 1.2rem;
+  background: var(--navy) url("../math/scenes.webp") no-repeat;
+  background-size: 301% 201%;
+  border: 1px solid var(--rule);
+}
+.v0 {background-position: 0 0}
+.v1 {background-position: 50% 0}
+.v2 {background-position: 100% 0}
+.v4 {background-position: 50% 100%}
+.v5 {background-position: 100% 100%}
+.card .controls { clear:both }
+.fish {display:grid; grid-template-columns:minmax(12rem,20rem) 1fr; gap:clamp(1rem,5vw,4rem); align-items:center}
+.fish .vignette {margin:0; width:100%; float:none}
+
+@media(max-width:960px) and (min-width:761px), (max-width:540px) {
+  .vignette {float:none;width:min(100%,18rem);margin:0 auto 1.4rem}
+}
+@media(max-width: 760px) {
+  .grid.two { grid-template-columns: minmax(0,1fr) }
+  .hero .intro { width:100% }
+  .card { padding:1rem }
+}
+@media(max-width:640px) {
+  .fish {grid-template-columns:1fr}
+  .fish .vignette {max-width:18rem;margin:auto}
+  .glossary { grid-template-columns:minmax(0,1fr) }
+  .glossary dt { border-bottom:0; padding-block-end:0 }
+}
+@media(max-width:420px) {
+  .cases li { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+  .cases strong { grid-column:1/-1 }
+  .example { grid-template-columns:minmax(0,1fr) }
+  .nest .box { padding-inline:.7rem }
+  .cells { grid-template-columns:minmax(0,1fr) }
+  .closer p, .quiz p { padding-inline-start:0 }
+}
+@media(prefers-reduced-motion:reduce) { .fill, .ball { transition:none } }

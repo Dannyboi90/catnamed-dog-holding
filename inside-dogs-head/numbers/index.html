@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Dog’s photo, her can opener and her name all reach a computer as numbers. Pixels, colour, sound, Unicode, and a tiny model that guesses what Dog does next.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="Everything is numbers | Cat Named Dog"><meta property="og:description" content="Dog’s photo, her yowl and her name all reach a computer the same way: as numbers."><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/numbers/"><meta property="og:image" content="https://catnamed.dog/images/dog.jpg"><title>Everything is numbers | Cat Named Dog</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/numbers/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/numbers/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/numbers/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/numbers/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/numbers/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/numbers/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/numbers/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/numbers/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/numbers/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/numbers/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/numbers/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/numbers/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/numbers/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/numbers/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/numbers/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/numbers/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/numbers/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/numbers/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/numbers/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/numbers/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/numbers/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/numbers/">
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="../notes.css">
+<link rel="stylesheet" href="./numbers.css"><script defer src="./numbers.js"></script>
+<script defer src="../notes.js"></script><link rel="stylesheet" href="../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">Try the experiments</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/" class="brand" dir="ltr">Her name is Dog.</a><nav aria-label="Main navigation"><a href="https://catnamed.dog/">Home</a><a href="https://catnamed.dog/#about">About</a><a href="https://catnamed.dog/dog/">Meet Dog</a><a href="https://catnamed.dog/dog/#family">Family Tree</a><a href="https://catnamed.dog/dog/vitruvian/">Vitruvian Dog</a><a href="https://room.catnamed.dog/">Dog’s Room</a><a href="https://studio.catnamed.dog/">Atelier</a><details class="paw-menu"><summary>Inside Dog’s Head</summary><div><a href="../hello/">Meet the boss</a><a href="../numbers/" aria-current="page">Everything is numbers</a><a href="../basics/">Before the bowl</a><a href="../">Inside Dog’s Head</a><a href="../math/">The math of mischief</a><a href="../meaning/">A map of everything</a><a href="../manners/">Good cat, bad cat</a><a href="../agents/">Dog has a to-do list</a><a href="../pictures/">Noise, then a cat</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>Play</summary><div><a href="https://catnamed.dog/paint-with-dog/">Paint with Dog</a><a href="https://catnamed.dog/build-with-dog/">Build with Dog</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>Language · <bdi lang="en-US" dir="ltr">English</bdi></summary><nav class="locale-options" aria-label="Language"><a data-page-lang href="./" lang="en-US" dir="ltr" aria-current="page">English</a><a data-page-lang href="./ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="./es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="./fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="./it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="./cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="./hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="./ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="./ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="./pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="./zh-hans/" lang="zh-Hans" dir="ltr">简体中文</a><a data-page-lang href="./zh-hant/" lang="zh-Hant" dir="ltr">繁體中文</a><a data-page-lang href="./ja/" lang="ja" dir="ltr">日本語</a><a data-page-lang href="./ko/" lang="ko" dir="ltr">한국어</a><a data-page-lang href="./de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="./tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="./fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="./la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="./eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="./tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">THE FIELD NOTES <span>01 / NUMBERS</span></p>
+<h1 id="title">Everything is numbers<span>.</span></h1><p class="lede">Dog’s face, her can opener and her name all reach a computer the same way: as a long list of numbers.</p>
+<a class="jump" href="#lab">Try the experiments ↓</a></div><figure class="portrait"><div class="art-slot hero-slot" data-art="numbers/hero.webp" data-art-id="D1" aria-hidden="true"></div><figcaption><span>FIG. 01</span><span>Dog, in 1,350,000 numbers</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<div class="vignette art-slot" data-art="numbers/magnifier.webp" data-art-id="D2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">01 / Pixels</p><h2>What does the computer see?</h2><p>You see a cat. The computer sees a grid. A photo is cut into tiny squares called pixels, and each pixel is stored as three numbers: how much red, how much green and how much blue, each from 0 to 255. Slide the zoom toward Dog’s face until the squares show. Keep going until the numbers do. At the last step, choose a pixel and change it.</p></header>
+<img id="srcDog" src="../../images/dog.jpg" width="600" height="750" hidden alt="">
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>Zoom</span> <bdi id="zoomValue"></bdi><input type="range" id="zoom" min="0" max="6" step="1" value="0"></label>
+<label><span>Where to look</span><select id="focus"><option>An eye</option><option>Her nose</option><option>The fur on her chest</option><option>The dark corner</option></select></label></div>
+<div class="pixview" dir="ltr"><canvas id="pixCanvas" width="400" height="500" role="img" aria-label="The photo of Dog, enlarged until its square pixels show."></canvas>
+<div id="pixGrid" class="pixgrid" role="group" aria-label="Twenty pixels from the photo, each showing its red, green and blue numbers." hidden></div></div>
+<p class="key">At the last zoom step each square shows its three numbers: red, green, blue.</p>
+<div role="status"><p id="pixView" class="description"></p></div></article>
+<article class="card"><h3>One pixel, three numbers</h3>
+<p id="pixHint" class="description"></p>
+<div class="controls rgb" dir="ltr"><label><span>Red</span> <bdi id="pxRv"></bdi><input type="range" id="pxR" min="0" max="255" step="1" value="0" disabled></label>
+<label><span>Green</span> <bdi id="pxGv"></bdi><input type="range" id="pxG" min="0" max="255" step="1" value="0" disabled></label>
+<label><span>Blue</span> <bdi id="pxBv"></bdi><input type="range" id="pxB" min="0" max="255" step="1" value="0" disabled></label></div>
+<div role="status"><p id="pixPicked" class="quote"></p><p id="pixEdits" class="description"></p></div>
+<div class="controls"><button type="button" id="pixReset">Put the photo back</button></div>
+<p id="pixSize" class="description"></p>
+<p class="formula" dir="ltr">600 × 750 × 3 = 1,350,000</p>
+<p class="description">Width times height gives the pixels. Times three, for red, green and blue, gives the numbers.</p></article></div>
+<details class="closer"><summary>Look closer</summary>
+<p>A pixel, short for “picture element”, is not a little square of paint. It is a sample: one measurement of colour at one spot. Your screen shows each one as a dot of light built from even tinier red, green and blue lights, which is why three numbers are enough to describe it. Zoom far enough into any photo and the squares appear.</p>
+<p>The numbers add up quickly. This photo is 600 pixels wide and 750 tall, so it is 1,350,000 numbers. A 12-megapixel phone photo is 4,000 by 3,000 pixels: 36 million numbers. Each number fits in one byte, which is 8 bits, and that is exactly why the range stops at 255. Eight bits can count from 0 to 255 and no further.</p>
+<p>The file on disk is not stored like this. A JPEG file throws away detail your eye is unlikely to miss and packs the rest far more tightly; the story below explains how. When a program opens the file, it unpacks it back into this grid, and the grid is what software, including AI models, actually works with. A model never sees “a JPEG”. It sees the numbers.</p>
+<p>Where the toy differs: image models rarely take pixels one at a time. A vision transformer, for example, shrinks a photo to something like 224 by 224 pixels and cuts it into 196 patches of 16 by 16 pixels. Each patch becomes one list of 768 numbers (16 × 16 × 3). Lists of numbers all the way down.</p></details>
+<p class="description">The real photo of Dog, read pixel by pixel in your browser. Nothing is uploaded, and your edits vanish when you leave. No live AI.</p>
+<aside class="annotation">Daniel changed one pixel of Dog’s nose to bright green, then zoomed out. Nobody could find it, Daniel included. Dog found it at once. She has asked for the original.</aside></section>
+
+<section class="section" id="colour">
+<header class="section-head"><p class="kicker">02 / Colour</p><h2>How do three numbers make a colour?</h2><p>Every colour on your screen is a mix of red, green and blue light. All three at 0 is black. All three at 255 is white. In between there are 256 × 256 × 256 possible mixes, which is 16,777,216 colours, and every one of them is just three numbers. Pick a target from Dog’s world and match it with the sliders. The distance tells you how far off you are.</p></header>
+<div class="grid two"><article class="card">
+<fieldset class="modes"><legend>Match this</legend>
+<label><input type="radio" name="target" id="tgt0" checked> <span>Dog’s fur</span></label>
+<label><input type="radio" name="target" id="tgt1"> <span>Her ice-blue eyes</span></label>
+<label><input type="radio" name="target" id="tgt2"> <span>The navy night</span></label>
+<label><input type="radio" name="target" id="tgt3"> <span>The gold moon</span></label></fieldset>
+<div class="controls rgb" dir="ltr"><label><span>Red</span> <bdi id="cRv"></bdi><input type="range" id="cR" min="0" max="255" step="1" value="128"></label>
+<label><span>Green</span> <bdi id="cGv"></bdi><input type="range" id="cG" min="0" max="255" step="1" value="128"></label>
+<label><span>Blue</span> <bdi id="cBv"></bdi><input type="range" id="cB" min="0" max="255" step="1" value="128"></label></div>
+<div class="controls"><button type="button" id="cAnswer">Show me the answer</button></div></article>
+<article class="card"><div class="swatches" dir="ltr"><figure><div id="swTarget" class="swatch"></div><figcaption>Target</figcaption></figure><figure><div id="swMix" class="swatch"></div><figcaption>Your mix</figcaption></figure></div>
+<p id="hex" class="formula" dir="ltr"></p>
+<div role="status"><p id="cStatus" class="quote"></p></div>
+<p class="formula" dir="ltr">d = √((R₁ − R₂)² + (G₁ − G₂)² + (B₁ − B₂)²)</p>
+<p class="description">The distance d is how far apart the two mixes are if you picture every colour as a point in a box, with black in one corner and white in the opposite one. The furthest two colours can be is about 442.</p></article></div>
+<details class="closer"><summary>Look closer</summary>
+<p>Why red, green and blue? Because of your eyes. Most people have three kinds of colour-sensing cells, called cones, tuned roughly to long, medium and short wavelengths of light. Three numbers are enough to fool three kinds of cell. Dogs (the animal) have two kinds and many birds have four, so a screen built for human eyes is a slightly different illusion for them.</p>
+<p>The distance in the formula is the plain straight-line distance between two points in that box. It is easy to compute and only roughly matches what eyes notice: we are far more sensitive to some changes, especially in green, than to others. Colour scientists use other arrangements, such as one called CIELAB, where equal distances look more like equal differences.</p>
+<p>The same colour can be written in other ways. Web pages write the three numbers in hexadecimal, counting in sixteens: #172A52 is red 23, green 42, blue 82, the navy behind this page’s title. Printers mix cyan, magenta, yellow and black ink instead of light. JPEG files store one brightness number and two colour-difference numbers. All of them describe a colour as a handful of numbers.</p>
+<p>Where the toy differs: the same three numbers do not promise the same colour on every screen. “Red 255” means “as much red as this display has”, and displays differ. Colour profiles, the most common being sRGB, pin the numbers to real-world colours so that a photo looks roughly the same everywhere.</p></details>
+<p class="description">Target colours taken from this site’s palette. The distance is the plain straight-line one, not how different the colours look to you. No live AI.</p>
+<aside class="annotation">Daniel matched the navy night in four seconds. He has been trying to match Dog’s fur for an hour. Dog’s fur is about twelve colours, and she rotates them.</aside></section>
+
+<section class="section" id="sound">
+<div class="vignette art-slot" data-art="numbers/can-opener-wave.webp" data-art-id="D3" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">03 / Sound</p><h2>How do you write down a sound?</h2><p>A sound is air pushing back and forth against your ear. A microphone turns that push into a wiggle, and the computer writes down how high the wiggle is, thousands of times a second. Each measurement is called a sample. How often you measure is the sample rate. How finely you measure is the bit depth. Here are four thousandths of a second of a can opener, invented in your browser. Turn both sliders down and watch the smooth wiggle turn into stairs.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>Samples per second</span> <bdi id="rateValue"></bdi><input type="range" id="rate" min="0" max="7" step="1" value="5"></label>
+<label><span>Bits per sample</span> <bdi id="bitsValue"></bdi><input type="range" id="bits" min="0" max="7" step="1" value="3"></label></div>
+<div role="status"><p id="soundStatus" class="quote"></p><p id="soundSize" class="description"></p></div>
+<div class="controls"><button type="button" id="playLow">Play at these settings</button><button type="button" id="playHigh">Play the smooth original</button></div>
+<p id="soundPlay" class="description" role="status"></p>
+<p class="formula" dir="ltr">bytes per second = samples per second × bits per sample ÷ 8</p></article>
+<article class="card"><div class="wave" dir="ltr"><canvas id="waveCanvas" width="640" height="260" role="img" aria-label="A smooth wavy line, and over it a gold staircase that follows the samples the computer stores."></canvas></div>
+<p class="key">Thin line: the sound itself. Gold steps: what gets stored. Faint lines: the levels a sample is allowed to take.</p>
+<p class="key">The first numbers stored, in order:</p>
+<div id="samples" class="strip" dir="ltr"></div></article></div>
+<details class="closer"><summary>Look closer</summary>
+<p>The sample rate sets the highest pitch you can capture. To record a wiggle you need at least two samples for each one, one near the top and one near the bottom, so the highest frequency a recording can hold is half its sample rate. This is called the Nyquist limit, after Harry Nyquist, and Claude Shannon proved in 1949 that below it, samples keep everything: the smooth curve can be rebuilt exactly. Above it, high pitches do not simply vanish. They fold back and pretend to be lower ones, a fault called aliasing. Drop the rate to 1,000 and listen to the can opener lose its ring and gain a growl.</p>
+<p>Young people hear up to about 20,000 hertz, which means 20,000 vibrations a second. That is why CDs use 44,100 samples a second, a little more than twice 20,000, with 16 bits per sample, which allows 65,536 levels. Two channels for stereo makes 1,411,200 bits every second, about 10 megabytes a minute. Old telephone lines used 8,000 samples a second, enough for speech, and the reason voices on the phone sounded thin.</p>
+<p>Bit depth sets how finely each sample is measured. With 1 bit, every sample is just “up” or “down”. Each extra bit doubles the number of levels. The gap between the true wiggle and the nearest allowed level is heard as a faint hiss, called quantisation noise. At 16 bits it is quiet enough to ignore.</p>
+<p>Speech models start from these same numbers. OpenAI’s Whisper, for example, converts all audio to 16,000 samples a second, then turns each 25-thousandths-of-a-second slice into a list of 80 numbers describing how much energy sits at each pitch. Where the toy differs: our can opener is three steady tones and a clicking rhythm, invented in code. A real one is messier, and so is the kitchen.</p></details>
+<p class="description">An invented can opener: three tones and a clicking rhythm, generated in your browser. No recording, no microphone. Sound plays only when you press a button.</p>
+<aside class="annotation">At 1,000 samples a second, the can opener sounds like a distant motorbike. Dog came running anyway. Dog does not need high fidelity. Dog needs dinner.</aside></section>
+
+<section class="section" id="letters">
+<div class="vignette art-slot" data-art="numbers/type-case.webp" data-art-id="D4" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">04 / Text</p><h2>Is “Dog” a number?</h2><p>Yes. Every character has a number of its own, called its code point, given to it by a standard called Unicode. “D” is 68, “o” is 111 and “g” is 103. To store or send text, those numbers are packed into bytes, numbers from 0 to 255, by a recipe called UTF-8. Type anything. Try another alphabet or an emoji, and watch some characters need more than one byte.</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>Type something</span><input type="text" id="textIn" value="Dog" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
+<p class="key">Or try one of these:</p>
+<div class="controls samples"><button type="button" class="sample" data-sample="Dog">Dog</button><button type="button" class="sample" data-sample="دوغ" dir="ltr">Dog · <bdi lang="ar">دوغ</bdi></button><button type="button" class="sample" data-sample="كلب">The word “dog” in Arabic</button><button type="button" class="sample" data-sample="狗">The word “dog” in Chinese</button><button type="button" class="sample" data-sample="Café">A word with an accent</button><button type="button" class="sample" data-sample="🐈‍⬛">A black cat emoji</button></div>
+<div role="status"><p id="textSummary" class="quote"></p></div>
+<p class="key">The first byte, as the computer stores it, in bits:</p>
+<p id="firstBits" class="formula" dir="ltr"></p></article>
+<article class="card"><div class="tablewrap"><table class="codes"><caption>One row for each code point</caption>
+<thead><tr><th scope="col">Character</th><th scope="col">Code point</th><th scope="col">Number</th><th scope="col">UTF-8 bytes</th></tr></thead>
+<tbody id="codeRows"></tbody></table></div></article></div>
+<p class="section-note">One more twist. Language models do not read letters, and they do not read whole words either. They read pieces of text called tokens, and each token has a number of its own. <a href="../">Inside Dog’s Head</a>, note 03, shows how a sentence gets chopped up.</p>
+<details class="closer"><summary>Look closer</summary>
+<p>Before Unicode there was ASCII, published in 1963: 128 codes for English letters, digits, punctuation and a few instructions for machines. “A” was 65 then, and it is 65 now. Everyone else built their own tables for their own alphabets, often reusing the same numbers, so a file written in one country could turn into nonsense in another.</p>
+<p>Unicode, first published in 1991, gives every character in every writing system one number that is its alone. There is room for 1,114,112 code points, and more than 150,000 are in use, covering scripts from Arabic to cuneiform, plus a few thousand emoji. Every new version adds more.</p>
+<p>UTF-8 uses one to four bytes per code point. The letter “g” takes one byte. A symbol that looks like one character can contain several code points.</p>
+<p>What you see as one character can be several code points. The black cat emoji is a cat (U+1F408), an invisible joiner (U+200D) and a black square (U+2B1B), drawn together as one picture. An “é” can be one code point, or an “e” followed by a separate accent. Counting “characters” is harder than it looks.</p></details>
+<p class="description">Real code points and real UTF-8 bytes, worked out by your browser. Up to 24 characters at a time. Nothing you type leaves the page. No live AI.</p>
+<aside class="annotation">Dog’s name is three bytes: 68, 111, 103. Daniel’s is six. Dog considers this a fair summary of their relative importance.</aside></section>
+
+<section class="section" id="next">
+<div class="vignette art-slot" data-art="numbers/tally.webp" data-art-id="D5" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">05 / Prediction</p><h2>Can counting guess what Dog does next?</h2><p>Once everything is numbers, guessing becomes arithmetic. Dog’s day is a chain of moves: wake, stretch, demand, eat, groom, nap, judge. Guess her next move. A tiny model guesses too. It does nothing clever. It counts what Dog did after each move so far, and picks the move it has seen most often. Because it looks at pairs of moves, it is called a bigram model.</p></header>
+<div class="grid two"><article class="card">
+<p id="nowMove" class="quote"></p>
+<p class="key">Her last few moves, oldest first:</p>
+<ol id="trail" class="trail"></ol>
+<h3 id="guessHead">Your guess</h3>
+<div id="guesses" class="moves" role="group" aria-labelledby="guessHead"></div>
+<div role="status"><p id="nextResult" class="description"></p><p id="nextShrug" class="description"></p><p id="nextScore" class="score"></p></div>
+<div class="controls"><button type="button" id="nextFast">Let Dog live 50 more moves</button><button type="button" id="nextReset">Start a new day</button></div></article>
+<article class="card"><h3>What the model counted</h3>
+<p id="modelHead" class="description"></p>
+<div id="modelBars" class="modelbars"></div>
+<p class="formula" dir="ltr">P(next | now) = count(now → next) ÷ count(now)</p>
+<p class="description">The chance of each next move is how often it followed the current move, divided by how often the current move has happened at all.</p></article></div>
+<p class="section-note">A language model is this idea at enormous scale. Instead of seven moves it has tens of thousands of tokens. Instead of counting pairs, it learns billions of numbers that look at the whole text so far. The job is the same: given what came before, put a number on every possible next piece. <a href="../math/">The math of mischief</a>, note 04, opens one up.</p>
+<details class="closer"><summary>Look closer</summary>
+<p>This is one of the oldest ideas in the field. In 1913 the mathematician Andrey Markov counted vowels and consonants in a Russian poem to show that each letter’s chances depend on the letter before it. In 1948 Claude Shannon used the same kind of counting, with a book and a great deal of patience, to generate fake English: first letter by letter, then word by word. His word-pair version already produced runs like “the head and in frontal attack on an English writer”.</p>
+<p>Counting stops working at scale. With 50,000 tokens, a table of pairs has 2.5 billion cells. A table of what follows every three-token phrase has 6.25 quintillion cells (6.25 × 10¹⁸), almost all of them empty forever. A model that only counts has never seen most of the sentences you will ever write, so it has nothing to say about them.</p>
+<p>Neural language models learn instead of counting. Each token becomes a list of numbers, similar tokens get similar lists, and a network with billions of weights turns the whole text so far into a chance for every possible next token. It can give a sensible answer for a sentence nobody has written before, because it learned patterns rather than just pairs. <a href="../meaning/">A map of everything</a>, note 05, shows those lists.</p>
+<p>Where the toy differs: Dog’s day here is generated from fixed, invented chances, so the counts settle on them and stop improving. Real text has no hidden table to find. And this model only remembers one move back. It cannot tell a demand at dawn from a demand at dusk, though Dog certainly can.</p></details>
+<p class="description">Dog’s day is generated from invented chances. The model knows only the moves that have happened on this page since you arrived. No live AI.</p>
+<aside class="annotation">After twenty rounds the model was right more often than Daniel. Daniel pointed out that he has known Dog for years. The model pointed out nothing. It does not talk. It counts.</aside></section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">Why numbers?</h2></header>
+<article class="card"><p class="quote">Daniel asked what the computer sees when it looks at Dog. The answer was 1,350,000 numbers and no opinions.</p>
+<p>A computer is a machine for doing arithmetic very fast. Inside, everything is stored as bits: tiny switches that are either off or on, written 0 and 1. Eight bits make a byte, which has 256 possible patterns, the numbers 0 to 255. That is all there is. There is no special drawer for photos, songs or words. Whatever goes into a computer has to be turned into numbers first, and whatever comes out was numbers until the last moment.</p>
+<p>The person who made the bit a unit of measurement was Claude Shannon. His 1948 paper, <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">A Mathematical Theory of Communication</a>, showed that any message, whatever it is about, can be measured in bits and sent as bits, and that its meaning is irrelevant to the machinery that carries it. He credited the word “bit” to his colleague John Tukey. The same paper counted letter pairs and word pairs in English to produce fake text, the very trick in lab 05.</p>
+<p>Pictures became numbers by sampling space. Lay a grid over the scene and record the colour in each square as red, green and blue. That is a great many numbers, so image files are compressed. The <a href="https://jpeg.org/jpeg/">JPEG</a> standard, published in 1992 as <a href="https://www.itu.int/rec/T-REC-T.81">ITU T.81</a>, cuts the picture into blocks of 8 by 8 pixels, describes each block as a mix of smooth patterns, and rounds away the fine patterns the eye barely notices. It is “lossy”: some numbers are gone for good, which is why a photo saved over and over turns blocky. Open the file, though, and you are back to a plain grid.</p>
+<p>Sounds became numbers by sampling time. Harry Nyquist’s <a href="https://doi.org/10.1109/T-AIEE.1928.5055024">1928 work on telegraph signals</a> pointed the way, and Shannon showed in 1949, in <a href="https://doi.org/10.1109/JRPROC.1949.232969">Communication in the Presence of Noise</a>, that samples taken more than twice as often as the highest pitch hold the whole sound. Text took longer to agree on. Every country had its own table until <a href="https://www.unicode.org/versions/latest/">Unicode</a> gave every character one number, and <a href="https://www.rfc-editor.org/rfc/rfc3629">UTF-8</a> packed those numbers into bytes in a way that let old English text survive unchanged.</p>
+<p>This is why one kind of machine can learn from all of them. A neural network does not know what a photo or a song is. It takes in a long list of numbers and puts out another one, and the same training recipe works wherever the numbers came from. The <a href="https://arxiv.org/abs/2010.11929">vision transformer</a> cuts a photo into 16 by 16 patches and treats them much like words. <a href="https://arxiv.org/abs/2212.04356">Whisper</a> turns 16,000 samples a second into slices of pitch. Language models break text into pieces called <a href="https://arxiv.org/abs/1508.07909">subword tokens</a>; <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">GPT-2</a> built its 50,257 tokens on top of UTF-8 bytes, so it could read any text at all. Different doors, same room.</p>
+<p>The catch is that numbers keep everything except what things mean. The grid does not know there is a cat in it. The bytes 68, 111, 103 do not know they are a name. Whatever meaning a model ends up with comes from patterns across enormous numbers of examples: which numbers tend to appear together, and which tend to come next. The rest of these notes are about how those patterns are found. <a href="../basics/">Before the bowl</a>, note 02, starts with how a machine learns from examples at all.</p>
+<p class="description">Scope notes: the page simplifies. Lab 01 shows 8-bit pixels in the common sRGB colour space; cameras capture more levels (often 12 or 14 bits) and many phones now save 10-bit HDR photos. Lab 02 uses straight-line distance between mixes, not a measure of how different colours look. Lab 03 draws stored samples as stairs, which is how they are kept, not how a speaker plays them: real converters smooth the steps, and real recorders filter out pitches above half the sample rate before sampling, so aliasing never gets in. Lab 04 shows code points and UTF-8 and leaves out normalisation, byte order marks and other encodings such as UTF-16, which JavaScript uses internally (see the <a href="https://www.unicode.org/faq/utf_bom.html">Unicode FAQ</a>). Lab 05 is a bigram model over seven invented moves; real language models are neural networks over tens of thousands of tokens and long stretches of text. Compressed sound formats such as MP3, video, and the older <a href="https://www.rfc-editor.org/rfc/rfc20">ASCII</a> details are left out.</p></article>
+</section>
+
+<section class="section coda"><h2>68, 111, 103</h2><p>Daniel typed Dog’s name into the computer so that it would know her. It now knows three numbers. It does not know that she is fluffy, that she judges, or that it is nearly six o’clock. Everything a computer handles is numbers. Everything it seems to understand, it had to learn from how the numbers fall together. Dog would like it noted that she was never a number. She was, at most, a strongly worded series of them.</p></section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">TRY THIS AT HOME</p><h2>Five small experiments with real numbers</h2><p>No accounts, no code, nothing to buy. Each one uses an idea from the labs above.</p></header>
+<ol class="home">
+<li><strong>Find the pixels.</strong> Open a photo and zoom in as far as your phone allows. Somewhere past the point where the cat stops looking like a cat, squares appear. If your phone stops too early, an image editor on a computer will go further. Each square is three numbers.</li>
+<li><strong>Make JPEG blocks on purpose.</strong> Save a screenshot as a JPEG at the lowest quality your editor offers, then zoom into an edge or a patch of plain sky. The faint 8 by 8 squares are the blocks from the story, with the fine detail rounded away.</li>
+<li><strong>Look up your own name.</strong> Use lab 04, or the character viewer built into your computer, to find the code points of the letters in your name. If your name has accents or uses another alphabet, count its bytes too. The number of bytes is not always the number of letters.</li>
+<li><strong>Weigh a song.</strong> Many music apps let you choose a lower download quality. Download the same song at two settings and compare the file sizes, then listen to both on good headphones. The difference in size is numbers that were thrown away. Whether you can hear them is the interesting part.</li>
+<li><strong>Ask a chatbot to spell.</strong> Ask one to count the letters in a long, unusual word, or to write a word backwards one letter at a time, then check. Models read tokens, not letters, so small tasks like these can trip them up, though newer ones often manage. When one stumbles, you have seen the tokens through the cracks.</li>
+</ol>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">DOG’S POP QUIZ</p><h2>Five questions, no grades</h2><p>Dog does not keep score. She simply remembers.</p></header>
+<details class="quiz"><summary>Why do colour values stop at 255?</summary><p><strong>Because each one is stored in a single byte.</strong> A byte is 8 bits, and 8 bits make 256 patterns, numbered 0 to 255.</p></details>
+<details class="quiz"><summary>How many numbers describe a photo 100 pixels wide and 100 pixels tall?</summary><p><strong>30,000.</strong> That is 10,000 pixels, with three numbers each: red, green and blue.</p></details>
+<details class="quiz"><summary>A recording takes 8,000 samples a second. What is the highest pitch it can hold?</summary><p><strong>4,000 hertz.</strong> Half the sample rate, the Nyquist limit. Higher pitches either get filtered out or fold back as false lower ones.</p></details>
+<details class="quiz"><summary>How many bytes does UTF-8 use for “g” and for the black cat 🐈‍⬛?</summary><p><strong>One byte for “g” and ten for the black cat.</strong> The cat takes four, the invisible joiner takes three, and the black square takes three. Dog insists she is still one cat.</p></details>
+<details class="quiz"><summary>What does the counting model in lab 05 actually know about Dog?</summary><p><strong>Only pairs.</strong> It knows how often each move followed each other move, and nothing about why, or about anything more than one move back.</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">WORDS TO KNOW</p><h2>The glossary Dog did not ask for</h2></header>
+<dl class="glossary">
+<dt><dfn>Bit</dfn></dt><dd>The smallest piece of information: a single 0 or 1.</dd>
+<dt><dfn>Byte</dfn></dt><dd>Eight bits together, enough to store one number from 0 to 255.</dd>
+<dt><dfn>Pixel</dfn></dt><dd>One tiny square of a picture, stored as a few numbers for its colour.</dd>
+<dt><dfn>RGB</dfn></dt><dd>Describing a colour as three amounts of light: red, green and blue.</dd>
+<dt><dfn>Sample rate</dfn></dt><dd>How many times a second a sound is measured.</dd>
+<dt><dfn>Bit depth</dfn></dt><dd>How many bits each measurement gets, which sets how many levels it can take.</dd>
+<dt><dfn>Aliasing</dfn></dt><dd>A pitch too high for the sample rate folding back and pretending to be a lower one.</dd>
+<dt><dfn>Lossy compression</dfn></dt><dd>Making a file smaller by throwing away detail people are unlikely to notice, as JPEG and MP3 do.</dd>
+<dt><dfn>Code point</dfn></dt><dd>The number Unicode gives to one character, such as 68 for “D”.</dd>
+<dt><dfn>UTF-8</dfn></dt><dd>The usual recipe for storing code points as one to four bytes each.</dd>
+<dt><dfn>Token</dfn></dt><dd>A piece of text, often part of a word, that a language model reads as one number.</dd>
+<dt><dfn>Bigram model</dfn></dt><dd>A model that predicts the next item only from the one before it, by counting pairs.</dd>
+</dl>
+</section>
+
+<nav class="series" aria-label="Field notes" data-series><a href="../hello/" rel="prev"><span class="series-dir">Previous</span> <span class="series-num">00</span> <span class="series-title">Meet the boss</span></a><a href="../basics/" rel="next"><span class="series-dir">Next</span> <span class="series-num">02</span> <span class="series-title">Before the bowl</span></a></nav>
+
+<section class="section"><h3>Sources</h3><div class="controls">
+<a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">Shannon · A Mathematical Theory of Communication · 1948</a>
+<a href="https://doi.org/10.1109/JRPROC.1949.232969">Shannon · Communication in the Presence of Noise · 1949</a>
+<a href="https://doi.org/10.1109/T-AIEE.1928.5055024">Nyquist · Telegraph transmission theory · 1928</a>
+<a href="https://www.itu.int/rec/T-REC-T.81">ITU-T T.81 · JPEG · 1992</a>
+<a href="https://jpeg.org/jpeg/">JPEG committee · Overview</a>
+<a href="https://www.unicode.org/versions/latest/">The Unicode Standard</a>
+<a href="https://www.unicode.org/faq/utf_bom.html">Unicode · UTF FAQ</a>
+<a href="https://www.rfc-editor.org/rfc/rfc20">RFC 20 · ASCII · 1969</a>
+<a href="https://www.rfc-editor.org/rfc/rfc3629">RFC 3629 · UTF-8 · 2003</a>
+<a href="https://arxiv.org/abs/1508.07909">Sennrich et al. · Subword units · 2016</a>
+<a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">Radford et al. · GPT-2 · 2019</a>
+<a href="https://arxiv.org/abs/2010.11929">Dosovitskiy et al. · Vision transformer · 2020</a>
+<a href="https://arxiv.org/abs/2212.04356">Radford et al. · Whisper · 2022</a></div></section>
+<footer><a href="../">Inside Dog’s Head</a><span>Everything is numbers</span></footer>
+<template id="copy">{"pix": {"zoomValue": "{w} × {h}", "size": "This photo is {w} pixels wide and {h} pixels tall: {px} pixels. At three numbers each, the whole photo is {n} numbers.", "view": "Showing {w} by {h} pixels of the photo: {px} pixels, {n} numbers.", "grid": "Showing {w} by {h} pixels: {px} pixels, {n} numbers. Every one of them is written on its square.", "cell": "Pixel at column {x}, row {y}. Red {r}, green {g}, blue {b}.", "picked": "Column {x}, row {y}: red {r}, green {g}, blue {b}.", "hintZoom": "Move the zoom all the way to the end. Then choose a square to see its numbers and change them.", "hintPick": "Choose any square. These three sliders are its numbers.", "nonePicked": "No pixel chosen yet.", "edits": "Numbers you have changed: {n} of {total}.", "loading": "Fetching the photo of Dog."}, "colour": {"verdicts": ["Distance {d}. That is it exactly. Dog approves.", "Distance {d}. Very close. Dog squints and allows it.", "Distance {d}. Warm. Same family, wrong cousin.", "Distance {d}. Cold. Dog has left the room."]}, "sound": {"rateValue": "{n} a second", "bitsValue": "{n}", "status": "Sample rate: {rate} a second. Bit depth: {bits}. Every sample is one of {levels} levels, and the highest pitch this can hold is {nyq} hertz.", "size": "One second of this sound, one channel, is {bytes} bytes.", "playingLow": "Playing a second and a half of can opener with a sample rate of {rate} a second and a bit depth of {bits}.", "playingHigh": "Playing a second and a half of the smooth original.", "noAudio": "This browser cannot play sound here, but the picture above is the same idea."}, "text": {"summary": "What you see: {shown}. Code points: {points}. UTF-8 bytes: {bytes}.", "empty": "Type something. Dog is waiting.", "noBits": "—"}, "next": {"moves": ["wake", "stretch", "demand", "eat", "groom", "nap", "judge"], "now": "Dog just did: {move}. What does she do next?", "result": ["Dog chose {actual}. You said {you} and the model said {model}. You were both right.", "Dog chose {actual}. You said {you} and the model said {model}. Only you were right.", "Dog chose {actual}. You said {you} and the model said {model}. Only the model was right.", "Dog chose {actual}. You said {you} and the model said {model}. Neither of you was right."], "shrug": "The model had never seen anything after {prev}, so it picked at random.", "score": "Rounds: {n}. You: {you} right. The model: {model} right.", "start": "Rounds: 0. Make a guess.", "headRound": "When Dog had just done {move}, the model had counted these next moves. The one she actually chose is marked.", "headNow": "Dog has just done {move}. After {move}, the model has counted these next moves so far.", "empty": "After {move}, the model has seen nothing at all yet. Every move gets the same chance.", "bar": "{count} · {p}", "actual": "Dog’s actual choice", "fast": "Dog lived {n} more moves while you watched. The model has now counted {total} moves in all."}}</template>
+</main></body></html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja" dir="ltr" data-reading="ja" data-edition-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="画像生成 AI は、どうやって猫を描くのでしょう？ 砂嵐から始めて、少しずつ取りのぞいていくのです。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="ノイズ、それから猫 | catnamed.dog"><meta property="og:description" content="画像生成 AI は、どうやって猫を描くのでしょう？ 砂嵐から始めて、少しずつ取りのぞいていくのです。"><meta property="og:url" content="https://catnamed.dog/inside-dogs-head/pictures/ja/"><meta property="og:image" content="https://catnamed.dog/inside-dogs-head/math/moon.webp"><title>ノイズ、それから猫 | catnamed.dog</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://catnamed.dog/inside-dogs-head/pictures/ja/"><link rel="alternate" hreflang="en-US" href="https://catnamed.dog/inside-dogs-head/pictures/"><link rel="alternate" hreflang="ar-SA" href="https://catnamed.dog/inside-dogs-head/pictures/ar/"><link rel="alternate" hreflang="es-ES" href="https://catnamed.dog/inside-dogs-head/pictures/es/"><link rel="alternate" hreflang="fr-FR" href="https://catnamed.dog/inside-dogs-head/pictures/fr/"><link rel="alternate" hreflang="it-IT" href="https://catnamed.dog/inside-dogs-head/pictures/it/"><link rel="alternate" hreflang="cs-CZ" href="https://catnamed.dog/inside-dogs-head/pictures/cs/"><link rel="alternate" hreflang="hi-IN" href="https://catnamed.dog/inside-dogs-head/pictures/hi/"><link rel="alternate" hreflang="ur-PK" href="https://catnamed.dog/inside-dogs-head/pictures/ur/"><link rel="alternate" hreflang="ru-RU" href="https://catnamed.dog/inside-dogs-head/pictures/ru/"><link rel="alternate" hreflang="pt-BR" href="https://catnamed.dog/inside-dogs-head/pictures/pt/"><link rel="alternate" hreflang="zh-Hans" href="https://catnamed.dog/inside-dogs-head/pictures/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://catnamed.dog/inside-dogs-head/pictures/zh-hant/"><link rel="alternate" hreflang="ja" href="https://catnamed.dog/inside-dogs-head/pictures/ja/"><link rel="alternate" hreflang="ko" href="https://catnamed.dog/inside-dogs-head/pictures/ko/"><link rel="alternate" hreflang="de" href="https://catnamed.dog/inside-dogs-head/pictures/de/"><link rel="alternate" hreflang="tr" href="https://catnamed.dog/inside-dogs-head/pictures/tr/"><link rel="alternate" hreflang="fa" href="https://catnamed.dog/inside-dogs-head/pictures/fa/"><link rel="alternate" hreflang="la" href="https://catnamed.dog/inside-dogs-head/pictures/la/"><link rel="alternate" hreflang="eo" href="https://catnamed.dog/inside-dogs-head/pictures/eo/"><link rel="alternate" hreflang="tok" href="https://catnamed.dog/inside-dogs-head/pictures/tok/"><link rel="alternate" hreflang="x-default" href="https://catnamed.dog/inside-dogs-head/pictures/">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../../notes.css">
+<link rel="stylesheet" href="../pictures.css"><script defer src="../pictures.js"></script>
+<script defer src="../../notes.js"></script><link rel="stylesheet" href="../../../field/site.css"><link rel="stylesheet" href="/paw/play.css"><link rel="stylesheet" href="/paw/play-a11y.css"><script defer src="/paw/play.js"></script><script defer src="/paw/play-a11y.js"></script></head>
+<body>
+<a class="skip" href="#lab">実験してみる</a>
+<header class="mast"><div class="shell mast-inner"><a href="https://catnamed.dog/ja/" class="brand" dir="ltr">catnamed.dog</a><nav aria-label="メインメニュー"><a href="https://catnamed.dog/ja/">ホーム</a><a href="https://catnamed.dog/ja/#about">このサイトについて</a><a href="https://catnamed.dog/dog/?reading=ja">Dog を紹介します</a><a href="https://catnamed.dog/dog/?reading=ja#family">家系図</a><a href="https://catnamed.dog/dog/vitruvian/?reading=ja">ウィトルウィウスの猫 Dog</a><a href="https://room.catnamed.dog/?reading=ja">Dog の部屋</a><a href="https://studio.catnamed.dog/?reading=ja">アトリエ</a><details class="paw-menu"><summary>Dog の頭の中</summary><div><a href="../../hello/ja/">ボスにごあいさつ</a><a href="../../numbers/ja/">すべては数字</a><a href="../../basics/ja/">ごはんの前に</a><a href="../../?reading=ja">Dog の頭の中</a><a href="../../math/?reading=ja">いたずらの数学</a><a href="../../meaning/ja/">すべての地図</a><a href="../../manners/ja/">いい猫、わるい猫</a><a href="../../agents/ja/">Dog のやることリスト</a><a href="../../pictures/ja/" aria-current="page">ノイズ、それから猫</a></div></details><!-- play:nav --><details class="paw-menu box-menu"><summary>遊ぶ</summary><div><a href="https://catnamed.dog/ja/paint-with-dog/">ドッグとお絵かき</a><a href="https://catnamed.dog/ja/build-with-dog/">ドッグと世界づくり</a></div></details><!-- /play:nav --></nav><details class="locale-picker"><summary>言語 · <bdi lang="ja" dir="ltr">日本語</bdi></summary><nav class="locale-options" aria-label="言語"><a data-page-lang href="../" lang="en-US" dir="ltr">English</a><a data-page-lang href="../ar/" lang="ar-SA" dir="rtl">العربية</a><a data-page-lang href="../es/" lang="es-ES" dir="ltr">Español</a><a data-page-lang href="../fr/" lang="fr-FR" dir="ltr">Français</a><a data-page-lang href="../it/" lang="it-IT" dir="ltr">Italiano</a><a data-page-lang href="../cs/" lang="cs-CZ" dir="ltr">Čeština</a><a data-page-lang href="../hi/" lang="hi-IN" dir="ltr">हिंदी</a><a data-page-lang href="../ur/" lang="ur-PK" dir="rtl">اردو</a><a data-page-lang href="../ru/" lang="ru-RU" dir="ltr">Русский</a><a data-page-lang href="../pt/" lang="pt-BR" dir="ltr">Português</a><a data-page-lang href="../zh-hans/" lang="zh-Hans" dir="ltr">简体中文</a><a data-page-lang href="../zh-hant/" lang="zh-Hant" dir="ltr">繁體中文</a><a data-page-lang href="../ja/" lang="ja" dir="ltr" aria-current="page">日本語</a><a data-page-lang href="../ko/" lang="ko" dir="ltr">한국어</a><a data-page-lang href="../de/" lang="de" dir="ltr">Deutsch</a><a data-page-lang href="../tr/" lang="tr" dir="ltr">Türkçe</a><a data-page-lang href="../fa/" lang="fa" dir="rtl">فارسی</a><a data-page-lang href="../la/" lang="la" dir="ltr">Latina</a><a data-page-lang href="../eo/" lang="eo" dir="ltr">Esperanto</a><a data-page-lang href="../tok/" lang="tok" dir="ltr">Toki Pona</a></nav></details></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">フィールドノート <span>08 / 絵</span></p>
+<h1 id="title">ノイズ、それから猫<span>.</span></h1><p class="lede">砂嵐から始める。少しずつ取りのぞく。朝ごはんを待っている猫に見えたら、そこでおしまい。</p>
+<a class="jump" href="#lab">実験してみる ↓</a></div><figure class="portrait"><div class="art-slot hero-slot" data-art="pictures/hero.webp" data-art-id="P1" aria-hidden="true"></div><figcaption><span>FIG. 01</span><span>これも、もとは砂嵐でした</span></figcaption></figure></section>
+
+<section class="section" id="lab" tabindex="-1">
+<header class="section-head"><p class="kicker">01 / 順方向</p><h2>お月さまを砂嵐に埋める</h2><p>画像生成 AI は、わざと絵をだいなしにすることで学びます。一枚の絵に少しランダムなノイズを足し、もう少し足し、それを千回の小さなステップでくり返す。最後には砂嵐しか残りません。スライダーを動かしてみてください。モデルはこの部分を学ぶ必要がありません。ただの計算です。</p></header>
+<div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
+<canvas id="fwd" width="160" height="160" role="img" aria-label="The moon painting, clean."></canvas></div></article>
+<article class="card"><div class="controls"><label><span>ノイズのステップ</span> <bdi id="tValue"></bdi><input type="range" id="t" min="0" max="1000" step="1" value="0" dir="ltr"></label></div>
+<div class="bar"><p><span>残っている絵</span> <bdi id="signalValue" dir="ltr"></bdi></p><progress id="signal" max="1" value="1" aria-hidden="true"></progress></div>
+<div class="bar"><p><span>砂嵐</span> <bdi id="noiseValue" dir="ltr"></bdi></p><progress id="noise" max="1" value="0" aria-hidden="true" class="observed"></progress></div>
+<p role="status" id="fwdStatus" class="quote"></p>
+<div class="formula" dir="ltr">xₜ = √ᾱₜ · x₀ + √(1 − ᾱₜ) · ε</div></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>ここのスケジュールは 2020年の <a href="https://arxiv.org/abs/2006.11239">DDPM の論文</a>のものです。1,000 ステップで、それぞれが少しずつノイズを増やし、1 ステップあたりの量（<i>βₜ</i>）は 0.0001 から 0.02 まで上がっていきます。生き残る割合をかけ合わせると、ステップ 1,000 での絵の強さ <bdi dir="ltr">√ᾱₜ</bdi> は約 0.0064。お月さまは 1% も残っていません。</p>
+<p>役に立つのは、カードに書いた式の仕掛けです。ノイズを 1,000 回続けて足す必要はありません。どのステップへも一気に飛べるのです。学習ではまさにそれを何百万回も行います。絵を一枚、ランダムなステップを一つ、ランダムなノイズを少し選び、ノイズまじりの版を一瞬で作って、ネットワークにそのノイズを言い当てさせるのです。</p>
+<p>どのピクセルのどの色チャンネルにも、それぞれ独立したガウスノイズがかかります。たいていは小さな数で、ときどき大きな数。のちの研究では、<a href="https://arxiv.org/abs/2102.09672">Nichol と Dhariwal のコサインスケジュール</a>のような、もっとおだやかなスケジュールが見つかりました。すでに完全な砂嵐になった絵でステップを無駄にしないのです。</p>
+<p>おもちゃとの違い：本物のシステムの多くは、これをピクセルではなく圧縮した潜在表現（実験 04）の上で行います。それに、ここでは描けるように値を見える範囲に切りつめています。本物の計算では、その範囲をはみ出してもかまいません。</p></details>
+<p class="description">x₀ はきれいな絵、ε はランダムなノイズ、ᾱₜ はステップ t まで絵がどれだけ生き残るか。ここでは標準的な線形スケジュールで、160 ピクセルのコピーに対して 1,000 ステップをブラウザ内で計算しています。砂嵐はシード固定なので、ドラッグしても動きません。本物の AI は動いていません。</p>
+<aside class="annotation">ステップ 1,000 で、お月さまは消え、砂嵐は何にでもなりえます。Dog によれば、あなたが片づけたあとの Dog の部屋もそんな感じだそうです。</aside></section>
+
+<section class="section" id="reverse">
+<div class="vignette art-slot" data-art="pictures/brushing.webp" data-art-id="P2" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">02 / 逆方向</p><h2>猫を掘り出す</h2><p>学習でネットワークに教えるのは一つの仕事です。ノイズまじりの絵を見て、どんなノイズが足されたかを当てること。その推測を少しだけ引くと、絵がほんの少しきれいになります。それをくり返す。画像を生成するとは、まっさらな砂嵐から始めて、ステップを逆向きにたどることです。</p></header>
+<div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
+<canvas id="rev" width="160" height="160" role="img" aria-label="Pure static."></canvas></div></article>
+<article class="card"><div class="controls"><button type="button" id="one">1 ステップ除去</button><button type="button" id="all">50 ステップ実行</button><button type="button" id="restart" class="quiet">砂嵐から始める</button></div>
+<p role="status" id="revStatus" class="quote"></p>
+<p class="key">途中のコマ</p>
+<div class="film" id="film" dir="ltr"><canvas width="48" height="48" aria-hidden="true"></canvas><canvas width="48" height="48" aria-hidden="true"></canvas><canvas width="48" height="48" aria-hidden="true"></canvas><canvas width="48" height="48" aria-hidden="true"></canvas><canvas width="48" height="48" aria-hidden="true"></canvas><canvas width="48" height="48" aria-hidden="true"></canvas></div>
+<div class="formula" dir="ltr">ε̂ = network(xₜ, t) · x̂₀ = (xₜ − √(1 − ᾱₜ) · ε̂) / √ᾱₜ</div></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>学習の目標は、気恥ずかしいほど単純です。本物のノイズとネットワークの推測の差の二乗、<bdi dir="ltr">‖ε − ε̂‖²</bdi>。それを何百万もの絵、ステップ、ノイズで平均し、勾配降下法で下げる。<a href="../../math/?reading=ja#training">数学のページ</a>と同じループです。</p>
+<p>最初のほうのコマがぼやけているのはなぜでしょう？ 濃い砂嵐からだと、ものすごくたくさんの違う絵が同じくらいありえるので、平均していちばん間違いの少ない推測は、それらを混ぜたものになります。おもちゃの推測役もそれをまねています。入力がノイズまみれなほど、きれいな絵の推測はぼやける。ステップごとに、もう少しだけ細部を決めていきます。</p>
+<p>ネットワークはよく U-Net です。絵をいくつもの大きさで見る、砂時計型の画像フィルターの集まり。そして最近ますます増えているのが、<a href="https://arxiv.org/abs/2212.09748">絵をパッチのマス目として扱うトランスフォーマー</a>です。ネットワークにはステップ番号 t も知らされるので、どれくらいのノイズを予想すればいいかがわかります。</p>
+<p>おもちゃとの違い：ここの推測役は答えを持っているので、いつもまさにこのお月さまを見つけます。本物は学習で覚えたパターンしか持っていません。だから見つけるのは<em>どこかの</em>お月さまで、ときどきお魚です。元祖 DDPM のサンプラーは、ステップごとに新しいノイズも少し足します。ここのサンプラーは、人気の DDIM サンプラーと同じく、足しません。</p></details>
+<p class="description">本物のモデルはノイズを推測しなければなりません。ここでは答えを使ってずるをしています。にせの推測役は絵を知っていますが、入力がひどくノイズまみれだと、本物のモデルと同じように推測がぼやけます。それに、わざと小さな誤差を入れてあります。50 ステップは、速いサンプラーと同じように、1,000 ステップのスケジュールを飛ばし飛ばし進みます。</p>
+<aside class="annotation">50 ステップで、お月さまが戻ってきます。本物のモデルは、まさにこの絵を一度も見たことがありません。ほかの何百万枚を見ただけです。だから掘り出すのは<em>どこかの</em>お月さまで、<em>この</em>お月さまではありません。Dog は代用品を認めません。</aside></section>
+
+<section class="section" id="guidance">
+<header class="section-head"><p class="kicker">03 / ガイダンス</p><h2>お月さまを頼めば、お月さまが来る</h2><p>あなたのことばが、すべてのステップのハンドルを握ります。モデルはノイズを二回推測します。プロンプトありで一回、なしで一回。そして、ありきたりな推測から離れ、プロンプトありの推測のほうへ押します。ガイダンススケールは、どれくらい強く押すかを表します。弱すぎると、あらゆるものを平均したベージュ色のなにか。強すぎると、絵がうるさくなります。</p></header>
+<div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
+<canvas id="cfg" width="160" height="160" role="img" aria-label="Guided result."></canvas></div></article>
+<article class="card"><div class="controls"><label><span>プロンプト</span><select id="prompt"><option>お皿の中のお月さま</option><option>ボートに乗った猫</option><option>特になにも</option></select></label>
+<label><span>ガイダンス</span> <bdi id="wValue"></bdi><input type="range" id="w" min="0" max="12" step="0.5" value="3" dir="ltr"></label></div>
+<p role="status" id="cfgStatus" class="quote"></p>
+<div class="formula" dir="ltr">ε̂ = ε̂_none + w · (ε̂_prompt − ε̂_none)</div></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p><a href="https://arxiv.org/abs/2207.12598">分類器なしガイダンス（classifier-free guidance）</a>は、一つのネットワークに両方の仕事を覚えさせます。学習中、説明文をランダムに、だいたい十回に一回落とすので、同じネットワークがことばなしで推測することも覚えます。生成するときは、ステップごとにプロンプトありとなしの二回動かし、その差を外側へ延ばします。</p>
+<p>よく使われる設定は 5 から 10 あたりで、Stable Diffusion のツールの多くは 7.5 が初期値です。スケールの数え方はツールや論文によって違うので、あるツールの 3 が別のツールの 3 とは限りません。このカードでは、1 は「プロンプトありの推測をそのまま使う」という意味で、1 より上はそれを越えて押します。</p>
+<p>ガイダンスを上げると、多様性と引きかえに素直さが手に入ります。絵はプロンプトによりぴったり従いますが、似たものばかりになり、値がとても高いと色が飽和しすぎて輪郭がかたくなります。古い方法の<a href="https://arxiv.org/abs/2105.05233">分類器ガイダンス</a>には、絵を見分ける別のネットワークが必要でした。分類器なしの版でそれがいらなくなったので、ほとんどだれもがこちらを使っています。</p>
+<p>おもちゃとの違い：ここの「プロンプトなし」の推測は、二枚の絵をぼかして平均したものです。本物のモデルのプロンプトなしの推測は、そもそも絵というものがどんな見た目でありえるかという、全般的な感覚です。</p></details>
+<p class="description">おもちゃです。「プロンプトなし」はこのページの二枚の絵をぼかした平均で、プロンプトはそれぞれ一枚の決まった絵を指しています。本物のモデルは、画像と説明文の組から両方の推測を学びます。式は分類器なしガイダンスで、ふつうはこのやり方をします。</p>
+<aside class="annotation">「特になにも」を頼むと、ガイダンスには押す相手がありません。どのスケールでも同じどろどろ。Dog はこれを「火曜日」と呼んでいます。</aside></section>
+
+<section class="section" id="latent">
+<div class="vignette art-slot" data-art="pictures/latent.webp" data-art-id="P3" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">04 / 潜在空間</p><h2>小さなキャンバスに描く</h2><p>ピクセル一つずつノイズを足したり取ったりするのは遅いのです。そこで画像生成 AI の多くは、まず絵を、潜在表現（latent）と呼ばれるずっと小さな数のマス目に押しこみます。押しこむのはエンコーダー。デコーダーがそのマス目をピクセルに描き戻します。さっき見たノイズの追加と除去は、すべてこの小さなマス目の上で起きているのです。どれくらい強く押しこむか選んでください。</p></header>
+<div class="grid two"><article class="card stage"><div class="pair" dir="ltr">
+<figure><canvas id="latIn" width="160" height="160" role="img" aria-label="The original moon painting in full pixels."></canvas><figcaption>元のピクセル</figcaption></figure>
+<figure><canvas id="latOut" width="160" height="160" role="img" aria-label="The picture decoded from the latent."></canvas><figcaption>潜在表現からデコードしたもの</figcaption></figure></div></article>
+<article class="card"><div class="controls"><label><span>圧縮</span><select id="factor"><option value="4">一辺 4 分の 1</option><option value="8" selected>一辺 8 分の 1</option><option value="16">一辺 16 分の 1</option></select></label></div>
+<p class="key">潜在表現：四つのチャンネル</p>
+<div class="tiles" dir="ltr">
+<figure><canvas id="ch0" width="20" height="20" role="img" aria-label="Latent channel for brightness."></canvas><figcaption>明るさ</figcaption></figure>
+<figure><canvas id="ch1" width="20" height="20" role="img" aria-label="Latent channel for blue or yellow."></canvas><figcaption>青か黄か</figcaption></figure>
+<figure><canvas id="ch2" width="20" height="20" role="img" aria-label="Latent channel for red or green."></canvas><figcaption>赤か緑か</figcaption></figure>
+<figure><canvas id="ch3" width="20" height="20" role="img" aria-label="Latent channel for busy or smooth texture."></canvas><figcaption>ごちゃごちゃか、なめらかか</figcaption></figure></div>
+<p role="status" id="latStatus" class="quote"></p>
+<div class="formula" dir="ltr">z = encoder(x) · x̂ = decoder(z)</div></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>Stable Diffusion のもとになった設計、<a href="https://arxiv.org/abs/2112.10752">潜在拡散（latent diffusion）</a>は、512 × 512 のカラーの絵（786,432 個の数）を、64 × 64 で 4 チャンネルのマス目（16,384 個の数）に押しこみます。数は 48 分の 1。ここの「8 分の 1」の設定と同じ比率です。ノイズ除去役が見るのは、いつもこの小さなマス目だけです。</p>
+<p>位置が減ると、比率以上に効きます。アテンションは位置どうしを二つずつ比べるので、262,144 か所ではなく 4,096 か所なら、比べる組はおよそ 4,096 分の 1 になります。数秒で終わるか、長いコーヒー休憩になるかの違いです。</p>
+<p>エンコーダーとデコーダーは先に学習させます。入力をできるだけ忠実に組み立て直すように、そしてくっきりした質感には特別なごほうびを出して。<a href="https://arxiv.org/abs/1312.6114">変分オートエンコーダー</a>の近い親戚です。チャンネルは学習で決まるので、名前をつけられるような意味はゆるくしかありません。ここのチャンネルに名前があるのは、手で作ったからです。新しいモデルには、小さな文字のような細部を残すために <a href="https://arxiv.org/abs/2403.03206">4 ではなく 16 チャンネル</a>を使うものもあります。</p>
+<p>おもちゃとの違い：ここのデコーダーは、マス目をなめらかに引きのばし、元がごちゃごちゃしていたところにざらつきをまぶすだけです。学習したデコーダーは、保存されてもいなかった毛並みや星を、それらしく描き直します。その描き直しは、つぶれた小さな文字のような、おかしなアーティファクトの原因の一つでもあります。</p></details>
+<p class="description">おもちゃのエンコーダー：明るさと二つの色の方向をブロックごとに平均し、各ブロックがどれだけごちゃごちゃしていたかを足したもの。おもちゃのデコーダー：なめらかな引きのばしとざらつき。本物のエンコーダーとデコーダーは学習したネットワークで、デコーダーはこれよりはるかにうまく細部を取り戻します。本物の AI は動いていません。</p>
+<aside class="annotation">16 分の 1 では、お月さまはほのめかし程度です。Dog はもっと小さなキャンバスに座っても、ちゃんと言いたいことを伝えてきました。</aside></section>
+
+<section class="section" id="steps">
+<div class="vignette art-slot" data-art="pictures/two-easels.webp" data-art-id="P6" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">05 / ステップとサンプラー</p><h2>速く、それとも丁寧に</h2><p>ノイズ除去のステップは、一回ごとに大きなネットワークを一周します。ステップが多いほど間違いを直すチャンスが増え、時間もかかります。ステップが少ないと、一回ごとに遠くまで跳ばなければなりません。ステップの選び方のレシピをサンプラーといいます。1 ステップから 250 ステップまでスライドさせて、品質とコストが逆方向に引っぱり合うのを見てください。</p></header>
+<div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
+<canvas id="stepsOut" width="160" height="160" role="img" aria-label="The cat in the boat, denoised."></canvas></div></article>
+<article class="card"><div class="controls"><label><span>ステップ</span> <bdi id="nValue"></bdi><input type="range" id="n" min="0" max="5" step="1" value="3" dir="ltr"></label></div>
+<div class="bar"><p><span>絵への似かた</span> <bdi id="qValue"></bdi></p><progress id="quality" max="1" value="0" aria-hidden="true"></progress></div>
+<div class="bar"><p><span>時間</span> <bdi id="timeValue"></bdi></p><progress id="time" max="500" value="0" aria-hidden="true" class="observed"></progress></div>
+<p role="status" id="stepsStatus" class="quote"></p>
+<div class="formula" dir="ltr">time ≈ n · 2 · t_call</div></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>2020年の DDPM のレシピは、1,000 ステップ全部を使ってサンプリングしました。<a href="https://arxiv.org/abs/2010.02502">DDIM</a> は、同じ学習済みネットワークが新しいノイズを足さずに、50 回ほどの大きなステップで飛ばし飛ばし進めることを示しました。<a href="https://arxiv.org/abs/2206.00927">DPM-Solver</a> のようなもっと賢い数値解法なら、10 から 20 ステップほどでいい絵ができます。</p>
+<p>1 ステップだとなぜ失敗するのでしょう？ ノイズが濃いとき、きれいな絵のいちばんいい推測は、当てはまるものすべての平均で、平均はぼやけています。小さなステップをたくさん踏めば、モデルは少しずつ細部を決めていけます。一回の大ジャンプは、平均に着地します。</p>
+<p>蒸留（distillation）は、速い生徒に遅い先生をまねさせる学習です。<a href="https://arxiv.org/abs/2202.00512">段階的蒸留</a>はステップ数を何度も半分にし、<a href="https://arxiv.org/abs/2303.01469">一貫性モデル</a>は一、二ステップを目指し、<a href="https://arxiv.org/abs/2311.17042">敵対的拡散蒸留</a>は一から四ステップのモデルのいくつかを支えています。代償はたいてい、多様性と細かな制御が少し減ることです。</p>
+<p>コストはステップ数に比例してまっすぐ増えます。一回ごとに、数億から数十億のパラメーターを持つネットワークを丸ごと一周し、ガイダンスを使うとたいてい二倍になります。ここのおもちゃの推測役はタダなので、このカードの時間は作り物です。</p></details>
+<p class="description">実験 02 と同じ、答えを持った推測役が、ボートに乗った猫を描きます。濃いノイズから出したきれいな絵の推測は、本物のモデルと同じようにぼやけるので、一回の大ステップではにじみが返ってきます。時間は作り物。本物の AI は動いていません。</p>
+<aside class="annotation">1 ステップ：野心だけはあるにじみ。250 ステップ：遅れて届いた猫。Dog は、朝ごはん以外なら 50 ステップは妥当な待ち時間だと考えています。</aside></section>
+
+<section class="section" id="seeds">
+<div class="vignette art-slot" data-art="pictures/seeds.webp" data-art-id="P4" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">06 / シード</p><h2>同じことば、違う猫</h2><p>どの絵も砂嵐から始まり、砂嵐は乱数生成器から来ます。シードは、それをスタートさせる数です。同じプロンプト、同じシード、同じ設定なら、同じ絵。シードだけを変えると砂嵐が変わるので、同じアイデアの違う絵になります。</p></header>
+<div class="grid two"><article class="card stage"><div class="canvas-box" dir="ltr">
+<canvas id="seedOut" width="160" height="160" role="img" aria-label="A cat in a boat, generated from a seed."></canvas></div></article>
+<article class="card"><div class="controls"><label><span>シード</span><input type="number" id="seed" min="0" max="99999" step="1" value="7" inputmode="numeric" dir="ltr"></label></div>
+<div class="controls"><button type="button" id="seedRun">このシードで実行</button><button type="button" id="seedRoll" class="quiet">新しいシードを振る</button></div>
+<p role="status" id="seedStatus" class="quote"></p>
+<p class="key">直近の四回</p>
+<ol class="film gallery" id="seedFilm" dir="ltr"><li><canvas width="48" height="48" aria-hidden="true"></canvas><span></span></li><li><canvas width="48" height="48" aria-hidden="true"></canvas><span></span></li><li><canvas width="48" height="48" aria-hidden="true"></canvas><span></span></li><li><canvas width="48" height="48" aria-hidden="true"></canvas><span></span></li></ol>
+<div class="formula" dir="ltr">seed → PRNG → ε ~ 𝒩(0, I) → x₀</div></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p>シードに絵が入っているわけではありません。シードは擬似乱数生成器をスタートさせます。ランダムに見える数の長いリストを、くり返し同じように作り出す小さな計算です。ここのは 32 ビットの生成器なので、シードは 4,294,967,296 通りあり、それぞれが 76,800 個の砂嵐の数に展開されます。</p>
+<p>絵を再現するには、ほかのすべても一致している必要があります。モデルとそのバージョン、プロンプトとネガティブプロンプト、サンプラー、ステップ数、ガイダンス、サイズ、そしてソフトウェア。グラフィックスチップは、厳密に決定的に動くよう指示しない限り、実行ごとにごくわずかな違いを生むことがあります。だから「ピクセル単位で同じ」は目標であって、約束ではありません。</p>
+<p>シードは公平な比較に役立ちます。シードを固定して、ことばを一つ、あるいは設定を一つだけ変えれば、見える違いはその変更から来たものです。チャットアプリの多くは毎回新しいシードを勝手に選んで見せないので、二回頼むと二枚の違う絵が出てくるのです。</p>
+<p>おもちゃとの違い：ここの砂嵐は、一枚の決まった絵を動かし、大きさを変え、あたたかくするだけです。本物のモデルには動かす絵がありません。砂嵐は、絵全体がそこから育つ原材料で、そのおおまかな模様がレイアウトやポーズを決めがちです。</p></details>
+<p class="description">おもちゃ：ここでは砂嵐のおおまかな模様が、猫の座る位置、大きさ、光のあたたかさを少し動かし、それから答えを持った推測役がその版を描きます。本物のモデルでは、だれもそうした効果を選びません。最初のノイズは、試してみて初めてわかるやり方で、レイアウト、ポーズ、色を形づくります。本物の AI は動いていません。</p>
+<aside class="annotation">シード 7 は Dog の写りのいい角度です。Daniel が冷蔵庫に書いておきました。</aside></section>
+
+<section class="section" id="prompt-in">
+<div class="vignette art-slot" data-art="pictures/threads.webp" data-art-id="P5" aria-hidden="true"></div>
+<header class="section-head"><p class="kicker">07 / ことばから絵へ</p><h2>プロンプトはどうやって入るのか</h2><p>ノイズ除去役は字が読めません。あなたのプロンプトはトークンと呼ばれるかけらに切られ、テキストエンコーダーがそれをベクトルに変えます。文脈の中での意味を運ぶ、長い数のリストです。すべてのステップで、ノイズまじりの絵の各パッチがそのベクトルを見て、必要なものを取っていきます。この「見る」ことをクロスアテンションといいます。</p></header>
+<div class="grid two"><article class="card">
+<div class="controls"><label><span>プロンプト</span><select id="clipPrompt"><option>お皿の中のお月さま</option><option>ボートに乗った猫</option><option>ふわふわの子猫、写真</option></select></label></div>
+<h3>かけら</h3>
+<ol class="pieces" id="pieces"></ol>
+<h3>ベクトル</h3>
+<div class="canvas-box strip" dir="ltr"><canvas id="embed" width="320" height="40" aria-hidden="true"></canvas></div>
+<p id="embedText" class="key"></p>
+<h3>クロスアテンション</h3>
+<p id="attendText" role="status"></p></article>
+<article class="card"><div class="table-wrap"><table class="scores" id="scores">
+<caption>一致スコアは作り物です。行がプロンプト、列が絵。各マスに確率と生のスコアを表示しています。</caption>
+<thead><tr><td></td><th scope="col"><img src="../../math/moon.webp" width="64" height="64" alt="お月さまの絵。"></th><th scope="col"><img src="../../../field/ship.webp" width="64" height="64" alt="ボートに乗った猫。"></th><th scope="col"><img src="../../../field/kitten.webp" width="64" height="64" alt="子猫の写真。"></th></tr></thead>
+<tbody><tr><th scope="row">お皿の中のお月さま</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">ボートに乗った猫</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">ふわふわの子猫、写真</th><td></td><td></td><td></td></tr></tbody></table></div>
+<div class="controls"><button type="button" id="clipStep">1 ステップ学習</button><button type="button" id="clipReset" class="quiet">学習を戻す</button></div>
+<p role="status" id="clipStatus" class="quote"></p>
+<div class="formula" dir="ltr">sᵢⱼ = cos(textᵢ, imageⱼ) · pᵢⱼ = exp(100 sᵢⱼ) / Σₖ exp(100 sᵢₖ)</div></article></div>
+<details class="closer"><summary>もっと詳しく</summary>
+<p><a href="https://arxiv.org/abs/2103.00020">CLIP</a> は約4億組の画像と説明文から学びました。バッチごとにすべての絵をすべての説明文と照らして採点し、本物の組がどの不一致よりも高い点になるように、二つのエンコーダーをちょっとずつ動かしたのです。これが対照学習です。ここのボタンはおもちゃ版で、スコアを生み出すエンコーダーではなく、スコアを直接調整します。</p>
+<p>Stable Diffusion 1.x は CLIP のテキストエンコーダーでプロンプトを読みます。最大 77 トークンで、それぞれが 768 個の数のベクトルになります。<a href="https://arxiv.org/abs/2205.11487">Imagen</a> は、文章だけで学習した大きな言語モデル（T5）でもうまくいき、構図や綴りの助けになることを示しました。ツールの上限を超えたことばは黙って捨てられることがあるので、大事なことは先に書きましょう。</p>
+<p>クロスアテンションは<a href="../../math/?reading=ja#attention">数学のページ</a>のアテンションと同じように働きますが、ひとひねりあります。クエリは絵のパッチから、キーとバリューはことばから来るのです。毛並みになりつつあるパッチは、主に「猫」や「ふわふわ」から引っぱってきます。ことばを一つ変えれば、すべてのパッチが引っぱれるものが変わります。</p>
+<p>ネガティブプロンプトは、実験 03 のガイダンスの仕掛けを使い回します。プロンプトなしの推測のかわりに、ほしくないことばで作った推測から離れるように押すのです。メインのプロンプトに「魚なし」と書くと裏目に出ることがあります。それでも「魚」がベクトルに入ってしまうからです。</p></details>
+<p class="description">数字は作り物です。トークン ID は各かけらの綴りから作ったもので、ベクトルとスコアは手書きです。本物のエンコーダーから取ったものではありません。本物の AI は動いていません。</p>
+<aside class="annotation">学習前は、子猫の写真もお月さまの絵も、同じくらい「ボートに乗った猫」っぽく見えます。何ステップか進むと、正しい組が光りはじめます。Dog によれば、自分のことはすぐにわかったそうです。</aside></section>
+
+<section id="story" class="section" aria-labelledby="story-title">
+<header class="section-head"><h2 id="story-title">絵はどこから来るのか</h2></header>
+<article class="card"><div class="vignette art-slot" data-art="pictures/frames.webp" data-art-id="P7" aria-hidden="true"></div><p class="quote">Dog は、ものすごくたくさんの猫の絵を見せられました。一枚を除いて、どれにも感心していません。</p>
+<p>画像生成 AI は、説明文とペアになった大量の絵で学習します。ペアごとにランダムなステップでノイズを足し、説明文をヒントにそのノイズを予測できるように学ぶのです。このアイデアは <a href="https://arxiv.org/abs/1503.03585">2015年の Sohl-Dickstein ら</a>にさかのぼり、<a href="https://arxiv.org/abs/2006.11239">2020年に Ho, Jain, Abbeel</a> が実用的なものにしました。初期の Stable Diffusion のような公開モデルは、ウェブから集めた約58億5000万件の画像リンクと説明文の公開リスト <a href="https://arxiv.org/abs/2210.08402">LAION-5B</a> の一部から学びました。商用サービスの多くは、モデルが何を見たかを公開していません。</p>
+<p>いまのシステムの多くは、ピクセルを直接扱いません。別のネットワークが、画像を潜在表現と呼ばれるもっと小さな符号に押しこみます。ノイズの追加と除去はその圧縮された空間で行われ、デコーダーが結果をピクセルに戻します。これが<a href="https://arxiv.org/abs/2112.10752">潜在拡散</a>で、大きな絵が何時間ではなく数秒でできるのはそのためです。ことばはテキストエンコーダーを通って画像に届きます。初期から広く使われている選択肢の一つが <a href="https://arxiv.org/abs/2103.00020">CLIP</a> で、画像と説明文を近くに置くように学びました。ガイダンスは <a href="https://arxiv.org/abs/2207.12598">Ho と Salimans</a> によるもので、上で試した「押し」のことです。それぞれの会社がこれらの部品を独自に組み合わせています。細部を公開していないところも多くあります。</p>
+<p>名前は変わり続けても、考え方は変わりません。最近のモデルの多くは、<a href="https://arxiv.org/abs/2210.02747">フローマッチング</a>や<a href="https://arxiv.org/abs/2209.03003">整流フロー（rectified flow）</a>で学習しています。砂嵐から絵へのもっとまっすぐな道を学ぶので、ステップが少なくてすみます。U-Net を<a href="https://arxiv.org/abs/2212.09748">トランスフォーマー</a>に取りかえたモデルも多くあります。動画の生成 AI は同じレシピを時間方向に引きのばし、ひとかたまりのコマをまとめてノイズ除去します。その下にあるのは、やっぱり同じ三つの動きです。ノイズから始める、学習したステップで絵へ向かう、ことばでハンドルを切る。</p>
+<p>出てくるものは新しいけれど、何もないところから作られるわけではありません。生成 AI が主に学ぶのは、毛並み、月明かり、箱にどう影が落ちるか、といった一般的なパターンです。まれに、特に学習データに何度も出てきた絵では、ほとんどそっくりそのまま再現してしまうことがあります。<a href="https://arxiv.org/abs/2301.13188">Carlini ら</a>は、この方法で拡散モデルから学習画像のほぼコピーを取り出しました。どの画風がだれのものか、どんな条件で絵を学習に使っていいのかは、いまも法廷やスタジオで議論が続いています。</p>
+<p>生成 AI は、絵のくせも覚えます。ある職業の説明つき写真の多くが一種類の人を写していたら、プロンプトがそれ以上何も言わないとき、モデルはその種類の人を描きがちです。<a href="https://arxiv.org/abs/2211.03759">Bianchi ら</a>は、人気のある画像生成モデルが、人の属性にまったく触れないプロンプトでさえ、そうしたステレオタイプを増幅していることを見つけました。直し方は、よりよいプロンプトだけではありません。よりよいデータ、テスト、そしてモデルが何を間違えがちかをはっきり言うことです。</p>
+<p>このサイトの絵は、Daniel の指示のもとで作られ、選ばれ、直され、また選ばれました。絵の来歴が大事なときは、ラベルが役立ちます。<a href="https://c2pa.org/">コンテンツクレデンシャル（C2PA）</a>は、ファイルがどう作られ編集されたかの署名つき記録を添付するためのオープンな規格です。クレデンシャルがあれば確認できます。なくても、どちらとも言えません。Dog は何にも署名しておらず、何も後悔していません。</p>
+<p class="description">実験ではAIの助けを借りて描いた保存済みの絵を使い、計算はブラウザーで行います。 オートエンコーダーの「変分」の部分や、ノイズ・きれいな絵・その混合である <a href="https://arxiv.org/abs/2202.00512">v 予測</a>のどれを予測するかという選択は省いています。ステップごとに新しいノイズを足すサンプラー、大きな絵のためのスケジュール変更、既存の画像の編集、そしてポーズや輪郭を操る <a href="https://arxiv.org/abs/2302.05543">ControlNet</a> のような追加の制御も省きました。フローマッチングのモデルは、カードの式とは少し違う式を使います。本物のパイプラインは会社によって違い、多くは公開されていません。</p></article>
+</section>
+
+<section class="section" id="at-home">
+<header class="section-head"><p class="kicker">08 / 実践</p><h2>おうちで試してみよう</h2><p>実験室で見たことを使って、今週、本物の画像ツールでできる五つのこと。</p></header>
+<ol class="practice">
+<li><strong>一度に一つだけ変える。</strong>シードが表示されるツールで、シードを固定してことばを一つ変えます。次に、ことばはそのままでシードだけを変えます。絵のどの部分があなたのことばから来て、どの部分が砂嵐から来るのかがわかります。</li>
+<li><strong>ほしくないものではなく、ほしいものを言う。</strong>「魚なし」と書いても、「魚」ということばはプロンプトに入ります。ネガティブプロンプト用の別の欄があるツールなら、いらないものはそこに。なければ、ほしい場面をもっと詳しく描写しましょう。</li>
+<li><strong>願いではなく、説明文を書く。</strong>このモデルたちは説明文から学んだので、説明文のように絵を描写しましょう。主題、場所、光、それに「油絵」「スマホで撮った写真」のような画材。長いプロンプトは切られることがあるので、大事なことばを先に。</li>
+<li><strong>ラベルを見て、それから出どころを。</strong>目を引く絵をシェアする前に、<a href="https://contentcredentials.org/verify">contentcredentials.org/verify</a> のようなチェッカーでコンテンツクレデンシャルを探し、逆画像検索でいちばん古いコピーを見つけましょう。クレデンシャルがなくても何の証明にもなりません。変な手やつぶれた文字はヒントであって証拠ではなく、新しいモデルほど減っています。</li>
+<li><strong>アップロードの規約を読む。</strong>自分や子ども、友だちの写真を画像ツールに入れる前に、そのサービスがアップロードを学習に使っていいことになっているか、どうすれば拒否できるかを確かめましょう。だれかの顔を使う前には、本人に聞きましょう。</li></ol>
+</section>
+
+<section class="section" id="quiz">
+<header class="section-head"><p class="kicker">09 / クイズ</p><h2>Dog の抜き打ちテスト</h2><p>頭の中で答えてから、カードを開いてください。だれも数えていません。Dog はちょっとだけ数えています。</p></header>
+<details class="quiz"><summary>学ばなければならないのはどっち？ ノイズを足すほう、取るほう？</summary><p><strong>取るほう。</strong>ノイズを足すのは、決まったスケジュールでのただの計算です。ネットワークが学ぶのは、取りのぞけるようにノイズを推測することだけ。</p></details>
+<details class="quiz"><summary>同じプロンプトで二回頼んだら、違う猫が二匹出てきました。なぜ？</summary><p><strong>シードが違うから。</strong>シードが違えば、最初の砂嵐が違います。同じシード、設定、ツールなら、同じ猫が出てきます。</p></details>
+<details class="quiz"><summary>ガイダンススケールをうんと上げると、何を失う？</summary><p><strong>多様性、そしてそのうち自然な色。</strong>絵はプロンプトにより強く従いますが、結果は似たものばかりになり、どぎつく、色が飽和しすぎることもあります。</p></details>
+<details class="quiz"><summary>画像生成 AI の多くが、ピクセルではなく潜在表現の上で動くのはなぜ？</summary><p><strong>速さのため。</strong>潜在表現は何十分の一も小さいので、どのステップもずっと安くすみます。細部は最後にデコーダーが描き戻します。</p></details>
+<details class="quiz"><summary>プロンプトのことばは、どうやって絵に届く？</summary><p><strong>クロスアテンションを通って。</strong>テキストエンコーダーがトークンをベクトルに変え、すべてのステップで絵の各パッチがそのベクトルを見て、必要なものを取っていきます。</p></details>
+</section>
+
+<section class="section" id="words">
+<header class="section-head"><p class="kicker">10 / 用語集</p><h2>知っておきたいことば</h2></header>
+<dl class="glossary">
+<dt><dfn>拡散モデル</dfn></dt><dd>ノイズを一ステップずつ取り消すことで、砂嵐を絵に変えることを学ぶ生成 AI。</dd>
+<dt><dfn>ノイズスケジュール</dfn></dt><dd>順方向の過程で、各ステップにどれだけノイズを足すかの決まった計画。</dd>
+<dt><dfn>ノイズ除去役（デノイザー）</dfn></dt><dd>ノイズまじりの絵を見て、どんなノイズが足されたかを推測する、学習済みのネットワーク。</dd>
+<dt><dfn>サンプラー</dfn></dt><dd>砂嵐を絵に変えるとき、どのステップをどれくらいの大きさで踏むかのレシピ。</dd>
+<dt><dfn>分類器なしガイダンス</dfn></dt><dd>プロンプトありの推測となしの推測を比べて、各ステップのハンドルを切ること。</dd>
+<dt><dfn>潜在表現</dfn></dt><dd>エンコーダーが絵を押しこみ、デコーダーが描き戻す、小さな数のマス目。</dd>
+<dt><dfn>シード</dfn></dt><dd>乱数生成器をスタートさせ、それによって最初の砂嵐を決める数。</dd>
+<dt><dfn>テキストエンコーダー</dfn></dt><dd>プロンプトのトークンを、ノイズ除去役が使えるベクトルに変えるネットワーク。</dd>
+<dt><dfn>クロスアテンション</dfn></dt><dd>絵の各パッチがことばのベクトルを調べ、必要なものを取りこむステップ。</dd>
+<dt><dfn>対照学習</dfn></dt><dd>本物の絵と説明文の組が、どの不一致の組よりも高い点になるように学習すること。</dd>
+<dt><dfn>蒸留</dfn></dt><dd>遅いモデルがたくさんのステップでやることを、速いモデルにほんの数ステップでまねさせる学習。</dd>
+<dt><dfn>コンテンツクレデンシャル</dfn></dt><dd>ファイルに添付された、それがどう作られ編集されたかの署名つき記録。</dd>
+</dl>
+</section>
+
+<section class="section fish"><div class="vignette art-slot" data-art="pictures/painted-fish.webp" data-art-id="P8" aria-hidden="true"></div><div><h2>金魚は砂嵐の中にいなかった</h2><p>家にいる猫を生成 AI に頼むと、金魚を足してくることがあります。金魚と猫は、ものすごくたくさんの絵で隣り合っているからです。細部が生き生きしているので、本当のことのように感じられます。でもそれは、見栄えのよかった推測です。Dog はそんな金魚に会ったことがありません。絵が「実際に起きたこと」を見せていると言うなら、元の写真を探しましょう。</p></div></section>
+
+<nav class="series" aria-label="フィールドノート" data-series><a href="../../agents/ja/" rel="prev"><span class="series-dir">前へ</span> <span class="series-num">07</span> <span class="series-title">Dog のやることリスト</span></a></nav>
+
+<section class="section"><h3>参考文献</h3><div class="controls">
+<a href="https://arxiv.org/abs/1503.03585">拡散 · 2015</a>
+<a href="https://arxiv.org/abs/2006.11239">DDPM · 2020</a>
+<a href="https://arxiv.org/abs/2010.02502">DDIM · 2020</a>
+<a href="https://arxiv.org/abs/2102.09672">Improved DDPM · 2021</a>
+<a href="https://arxiv.org/abs/2105.05233">分類器ガイダンス · 2021</a>
+<a href="https://arxiv.org/abs/2112.10752">潜在拡散 · 2021</a>
+<a href="https://arxiv.org/abs/2103.00020">CLIP · 2021</a>
+<a href="https://arxiv.org/abs/2207.12598">分類器なしガイダンス · 2022</a>
+<a href="https://arxiv.org/abs/2205.11487">Imagen · 2022</a>
+<a href="https://arxiv.org/abs/2206.00927">DPM-Solver · 2022</a>
+<a href="https://arxiv.org/abs/2202.00512">段階的蒸留 · 2022</a>
+<a href="https://arxiv.org/abs/2210.08402">LAION-5B · 2022</a>
+<a href="https://arxiv.org/abs/2210.02747">フローマッチング · 2022</a>
+<a href="https://arxiv.org/abs/2212.09748">拡散トランスフォーマー · 2022</a>
+<a href="https://arxiv.org/abs/2303.01469">一貫性モデル · 2023</a>
+<a href="https://arxiv.org/abs/2311.17042">敵対的蒸留 · 2023</a>
+<a href="https://arxiv.org/abs/2211.03759">画像生成のステレオタイプ · 2023</a>
+<a href="https://arxiv.org/abs/2301.13188">学習データの抽出 · 2023</a>
+<a href="https://arxiv.org/abs/2403.03206">整流フロー・トランスフォーマー · 2024</a>
+<a href="https://c2pa.org/">C2PA</a></div></section>
+<footer><a href="../../?reading=ja">Dog の頭の中</a><span>ノイズ、それから猫</span></footer>
+<img id="srcMoon" src="../../math/moon.webp" hidden alt="">
+<img id="srcShip" src="../../../field/ship.webp" hidden alt="">
+<template id="copy">{"fwd": {"s0": "ステップ {t}。きれいなお月さま。", "s1": "ステップ {t}。ざらざらだけど、どう見てもお月さま。", "s2": "ステップ {t}。お月さまは、うわさ程度。", "s3": "ステップ {t}。ほぼ砂嵐。お月さまがいたとわかるのは、見ていたから。", "s4": "ステップ {t}。砂嵐。何だったとしてもおかしくない。", "aria": "ノイズのステップ {t}/{total} のお月さまの絵。絵の強さは {signal} 残っています。"}, "rev": {"start": "ステップ {t}。完全な砂嵐。ボタンを押してください。", "mid": "ステップ {t}。残りのノイズ除去ステップ：{total} 中 {left}。絵への似かた {q}。", "done": "ステップ 0。お月さま、掘り出し完了。使ったノイズ除去ステップ：{total}。", "ariaStart": "完全な砂嵐。", "aria": "ノイズ除去中の絵。ノイズのステップ {t}/{max}。"}, "cfg": {"none": "押す相手がいません。どのスケールでも同じどろどろ。", "w0": "スケール {w}。プロンプトは無視。あらゆるものを平均したベージュ色。", "w1": "スケール {w}。ぼんやり。たぶん、方向は合っている何か。", "w3": "スケール {w}。プロンプトに近く、まだ自然。", "w7": "スケール {w}。くっきり、パンチがあって、ちょっとうるさい。", "w12": "スケール {w}。焼きすぎ。色は飛び、輪郭は叫んでいる。", "aria": "プロンプト「{prompt}」、ガイダンス {w} でのおもちゃの結果。{verdict}"}, "lat": {"status": "絵：{pixels} 個の数。潜在表現：{latent} 個の数、{ratio} 分の 1。デコードしたコピーの元の絵への似かた {q}。{verdict}", "verdicts": {"4": "余裕たっぷり。お月さまは輪郭がやわらかくなるだけで生き残ります。", "8": "いちばんよく使われる設定。ここではぼやけますが、学習したデコーダーなら細部を描き直すでしょう。", "16": "きつすぎ。いいデコーダーでも当てずっぽうになります。"}, "ariaIn": "元のお月さまの絵、{n} × {n} ピクセル。", "ariaOut": "{m} × {m} の潜在表現のマス目からデコードしたお月さまの絵。{verdict}"}, "steps": {"value": "ステップ：{n}", "status": "ステップ：{n}。ガイダンスありでのネットワーク呼び出し：{calls}。絵への似かた {q}。{verdict}", "time": "{secs} 秒", "verdicts": ["一回の大ジャンプは、あらゆるものの平均に着地します。にじみです。", "4 ステップ：形と色が届き、輪郭はやわらか。", "10 ステップ：もう少し。スケッチなら十分。", "25 ステップ：50 との見分けは難しい。", "50 ステップ：よくある初期値。猫、ご帰宅。", "250 ステップ：五倍待って、上乗せはほぼゼロ。"], "aria": "ボートに乗った猫。ノイズ除去ステップ：{n}。{verdict}"}, "seed": {"first": "シード {seed}。指紋 {hash}。新しい実行。", "same": "シード {seed}。指紋 {hash}。前回と同じシードなので、同じ砂嵐、ピクセル単位で同じ絵。", "new": "シード {seed}。指紋 {hash}。新しいシードは新しい砂嵐。つまり、同じボートに違う猫。", "thumb": "シード {seed}", "aria": "シード {seed} から生成した、ボートに乗った猫。"}, "clip": {"prompts": [{"text": "お皿の中のお月さま", "pieces": ["お皿", "の", "中", "の", "お月さま"]}, {"text": "ボートに乗った猫", "pieces": ["ボート", "に", "乗っ", "た", "猫"]}, {"text": "ふわふわの子猫、写真", "pieces": ["ふわふわ", "の", "子猫", "、", "写真"]}], "images": ["お月さまの絵", "ボートに乗った猫", "子猫の写真"], "embed": "「{word}」のベクトルの、何百個もある数のうち最初の 8 個：{list}。", "attend": "ノイズまじりの絵のどのパッチも、自分が何になるべきかをこのベクトルたちに聞きます。真ん中のパッチがいちばん耳を傾けているのは「{word}」です。", "status": "学習ステップ {n}。平均損失 {loss}。「{prompt}」にいちばん合うのは{image}で、確率は {p}。", "cell": "確率 {p}、スコア {s}"}}</template>
+</main></body></html>
