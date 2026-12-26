@@ -21,37 +21,40 @@ for (const locale of locales) {
       await expectNoHorizontalOverflow(page);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       if (locale === 'ru' && viewport.width === 320) {
-        const menu = page.locator('details.paw-menu');
-        const summary = menu.locator('summary');
-        const panel = menu.locator(':scope > div');
-        await expect(panel).toHaveJSProperty('hidden', true);
-        await expect(panel).toHaveCSS('display', 'none');
-        await summary.focus();
-        await page.keyboard.press('Enter');
-        await expect(menu).toHaveAttribute('open', '');
-        await expect(panel).toHaveJSProperty('hidden', false);
-        await expect(panel).not.toHaveCSS('display', 'none');
-        const box = await panel.boundingBox();
-        expect(box).not.toBeNull();
-        expect(box!.x).toBeGreaterThanOrEqual(8);
-        expect(box!.x + box!.width).toBeLessThanOrEqual(312);
-        await expectNoHorizontalOverflow(page);
-        await page.keyboard.press('Escape');
-        await expect(menu).not.toHaveAttribute('open');
-        await expect(panel).toHaveJSProperty('hidden', true);
-        await expect(panel).toHaveCSS('display', 'none');
-        await expect(summary).toBeFocused();
-        await expectNoHorizontalOverflow(page);
+        const menus = page.locator('details.paw-menu');
+        await expect(menus).toHaveCount(2);
+        for (const menu of await menus.all()) {
+          const summary = menu.locator('summary');
+          const panel = menu.locator(':scope > div');
+          await expect(panel).toHaveJSProperty('hidden', true);
+          await expect(panel).toHaveCSS('display', 'none');
+          await summary.focus();
+          await page.keyboard.press('Enter');
+          await expect(menu).toHaveAttribute('open', '');
+          await expect(panel).toHaveJSProperty('hidden', false);
+          await expect(panel).not.toHaveCSS('display', 'none');
+          const box = await panel.boundingBox();
+          expect(box).not.toBeNull();
+          expect(box!.x).toBeGreaterThanOrEqual(8);
+          expect(box!.x + box!.width).toBeLessThanOrEqual(312);
+          await expectNoHorizontalOverflow(page);
+          await page.keyboard.press('Escape');
+          await expect(menu).not.toHaveAttribute('open');
+          await expect(panel).toHaveJSProperty('hidden', true);
+          await expect(panel).toHaveCSS('display', 'none');
+          await expect(summary).toBeFocused();
+          await expectNoHorizontalOverflow(page);
 
-        await menu.evaluate(element => { element.open = true; });
-        await expect(panel).toHaveJSProperty('hidden', false);
-        await expect(panel).not.toHaveCSS('display', 'none');
-        await expectNoHorizontalOverflow(page);
-        await page.keyboard.press('Escape');
-        await expect(menu).not.toHaveAttribute('open');
-        await expect(panel).toHaveJSProperty('hidden', true);
-        await expect(summary).toBeFocused();
-        await expectNoHorizontalOverflow(page);
+          await menu.evaluate(element => { element.open = true; });
+          await expect(panel).toHaveJSProperty('hidden', false);
+          await expect(panel).not.toHaveCSS('display', 'none');
+          await expectNoHorizontalOverflow(page);
+          await page.keyboard.press('Escape');
+          await expect(menu).not.toHaveAttribute('open');
+          await expect(panel).toHaveJSProperty('hidden', true);
+          await expect(summary).toBeFocused();
+          await expectNoHorizontalOverflow(page);
+        }
       }
     });
   }
