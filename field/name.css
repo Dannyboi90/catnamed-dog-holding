@@ -82,3 +82,26 @@ html:is([dir=rtl],:lang(hi)) .name-main h1{font-size:clamp(2.6rem,5vw,5rem)}
 @media(prefers-reduced-motion:reduce){html .name-page,html .name-page *{scroll-behavior:auto}}
 
 @media(min-width:960px){html body #family{scroll-margin-top:6.2rem}}
+
+/* Keep the two stories together in the homepage reading order. */
+body.field-home .story-pair{
+ display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch;
+ gap:1.25rem;margin:clamp(1.4rem,3vw,2.25rem) 0
+}
+html body.field-home .story-pair a.name-ribbon{margin:0}
+html body.field-home .story-pair a.inspection-ribbon{
+ display:flex;align-items:center;gap:1rem;padding-inline:clamp(1rem,3vw,2.5rem) 1rem;
+ color:var(--field-ink);text-decoration:none;border-inline-start:1px solid var(--field-rule);
+ font:400 1rem/1.5 var(--dog-copy);overflow-wrap:anywhere
+}
+.inspection-ribbon strong{display:block;font:700 clamp(1.5rem,2.6vw,2.35rem)/1.3 var(--dog-title);text-wrap:balance}
+.inspection-ribbon strong+span{display:block;color:var(--field-dim);margin-block-start:.25rem}
+.inspection-ribbon .turn-arrow{margin-inline-start:auto;color:var(--field-link)}
+.inspection-ribbon:is(:hover,:focus-visible) strong{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.15em}
+html:is([dir=rtl],:lang(hi)) .inspection-ribbon strong{line-height:1.6}
+@media(max-width:850px){
+ body.field-home .story-pair{grid-template-columns:minmax(0,1fr);gap:1rem}
+ html body.field-home .story-pair a.inspection-ribbon{border-inline-start:none;border-block-start:1px solid var(--field-rule);padding:1rem 0 .25rem}
+ .inspection-ribbon strong{font-size:1.4rem}
+ .inspection-ribbon strong+span{font-size:.94rem}
+}

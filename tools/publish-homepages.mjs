@@ -86,3 +86,5 @@ for(const [path,content] of Object.entries(results)){
 }
 
 await import('./build-name.mjs');
+
+await import('./build-inspection.mjs');

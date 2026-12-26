@@ -115,7 +115,7 @@ test('HTML assets resolve and Math has a local favicon', async () => {
       assert.match(source, /src="\/paw\/play\.js"><\/script><script defer src="\/paw\/play-a11y\.js">/, file);
     }
   }
-  assert.equal(companionRoutes, 93);
+  assert.equal(companionRoutes, 93 + 20);
   for (const locale of editions) {
     const source = await text(mathPath(locale));
     assert.match(source, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/, locale);
@@ -272,5 +272,27 @@ test('translated homepages work before scripts load', async () => {
     assert.ok(source.includes('sha256-' + createHash('sha256').update(data).digest('base64')));
     assert.ok(source.includes('https://room.catnamed.dog/?reading='+id+'"'));
     assert.ok(source.includes('https://studio.catnamed.dog/?reading='+id+'"'));
+  }
+});
+
+test('the annual inspection has complete, linked static editions', async () => {
+  const data = JSON.parse(await text('tools/inspection.json'));
+  const ids = Object.keys(data);
+  assert.equal(ids.length, 20);
+  const prefix = id => id === 'en' ? '' : id.toLowerCase() + '/';
+  const url = id => 'https://catnamed.dog/' + prefix(id) + 'department-of-small-projects/';
+  for (const id of ids) {
+    const home = await text(prefix(id) + 'index.html');
+    const story = await text(prefix(id) + 'department-of-small-projects/index.html');
+    assert.ok(home.includes('class="inspection-ribbon" href="' + url(id) + '"'), id);
+    assert.ok(home.includes('class="name-ribbon"'), id);
+    assert.ok(story.includes('rel="canonical" href="' + url(id) + '"'), id);
+    assert.match(story, /<img src="\/field\/dog-crane.png" [^>]*alt="[^"]+">/, id);
+    assert.equal((story.match(/<h2>/g) || []).length, 5, id);
+    const menu = story.match(/<details class="cnd-lang cnd-language-picker"[\s\S]*?<\/details>/)[0];
+    for (const language of ids) {
+      assert.ok(story.includes('hreflang="' + language + '" href="' + url(language) + '"'), id);
+      assert.ok(menu.includes('href="' + url(language) + '"'), id);
+    }
   }
 });
