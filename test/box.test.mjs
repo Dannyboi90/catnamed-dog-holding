@@ -16,7 +16,7 @@ test('Every homepage links both games in the menu and gallery', () => {
     const env = {window:{}};
     vm.runInNewContext(read('box/lang/'+locale+'.js'), env);
     assert.equal(JSON.stringify(env.window.BOX_TEXT), JSON.stringify(rows));
-    assert.deepEqual(rows.map(row => row.length), [13,13,20,18,10,26,12,21,5,58,25,25,12]);
+    assert.deepEqual(rows.map(row => row.length), [13,21,20,18,10,26,12,21,5,58,25,25,12]);
     assert(rows.flat().every(text => typeof text === 'string' && text.trim()));
     for (const slug of games) {
       const path = prefix + slug + '/';
@@ -40,16 +40,23 @@ test('Every homepage links both games in the menu and gallery', () => {
       assert(page.includes('<link rel="canonical" href="'+url+'">'),path);
       assert.equal((page.match(/rel="alternate"/g)||[]).length,21);
       assert(page.includes('src="/box/lang/'+locale+'.js?'));
+      assert(page.includes('id="quietTune"'));
+      assert(page.includes('id="songVolume"'));
+      const audioTag = page.match(/<audio[^>]*>/)[0];
+      assert.match(audioTag,/\bloop\b/);
+      assert.match(audioTag,/\bhidden\b/);
+      assert.doesNotMatch(audioTag,/\bcontrols\b/);
+      assert.doesNotMatch(page,/<a [^>]+(?:download|\.mp3)/i);
       assert(!/Private play edition|autoplay|\/tmp\//.test(page));
     }
   }
 });
-test('Both tracks, 25 numbered pictures and notices ship with the games', () => {
+test('Both soundtracks, 25 numbered pictures and notices ship with the games', () => {
   const env = {window:{}};
   vm.runInNewContext(read('box/plates.js'),env);
   const {plates,songs} = env.window;
   assert.equal(plates.length,25);
-  assert.equal(songs.length,2);
+  assert.equal(songs.length,8);
   for (const plate of plates) {
     assert.equal(plate.palette.length,14);
     assert(plate.parts.length);

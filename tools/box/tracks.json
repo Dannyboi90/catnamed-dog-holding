@@ -1,0 +1,58 @@
+[
+  {
+    "name": "The Night Shift",
+    "src": "/box/night.mp3",
+    "time": "1:21",
+    "cover": 0,
+    "caption": 3
+  },
+  {
+    "name": "Clockwork Harbor",
+    "src": "/box/harbor.mp3",
+    "time": "1:24",
+    "cover": 15,
+    "caption": 4
+  },
+  {
+    "name": "Please Mind the Architect",
+    "src": "/box/architect.mp3",
+    "time": "1:53",
+    "cover": 24,
+    "caption": 15
+  },
+  {
+    "name": "Glass Rooftops After Dark",
+    "src": "/box/rooftops.mp3",
+    "time": "2:26",
+    "cover": 16,
+    "caption": 16
+  },
+  {
+    "name": "The Rooftop Parade",
+    "src": "/box/parade.mp3",
+    "time": "2:05",
+    "cover": 12,
+    "caption": 17
+  },
+  {
+    "name": "Blueprint Bounce",
+    "src": "/box/mallets.mp3",
+    "time": "2:00",
+    "cover": 21,
+    "caption": 18
+  },
+  {
+    "name": "Windows in Motion",
+    "src": "/box/midnight.mp3",
+    "time": "2:23",
+    "cover": 19,
+    "caption": 19
+  },
+  {
+    "name": "Confetti on the Stairs",
+    "src": "/box/confetti.mp3",
+    "time": "2:06",
+    "cover": 8,
+    "caption": 20
+  }
+]

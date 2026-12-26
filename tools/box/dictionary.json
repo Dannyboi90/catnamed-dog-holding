@@ -28,7 +28,15 @@
    "Playing",
    "Selected",
    "This track repeats. You can switch anytime.",
-   "Unavailable"
+   "Unavailable",
+   "No music",
+   "Volume",
+   "Bouncy synths",
+   "Late-night sax",
+   "The dancing rooftops",
+   "Mallets and bass",
+   "A midnight pulse",
+   "Bright percussion"
   ],
   [
    "Pick a little adventure",
@@ -314,7 +322,15 @@
    "يعمل الآن",
    "اختيارك",
    "يتكرر اللحن وتقدر تغيّره بأي وقت.",
-   "غير متاح"
+   "غير متاح",
+   "بدون موسيقى",
+   "مستوى الصوت",
+   "نغمات إلكترونية مرحة",
+   "ساكسفون آخر الليل",
+   "أسطح ترقص",
+   "نقرات خشبية وباص",
+   "نبض منتصف الليل",
+   "إيقاع مشرق"
   ],
   [
    "اختر مغامرة صغيرة",
@@ -600,7 +616,15 @@
    "Sonando",
    "Selección",
    "La pista se repite. Puedes cambiarla cuando quieras.",
-   "No disponible"
+   "No disponible",
+   "Sin música",
+   "Volumen",
+   "Sintetizadores juguetones",
+   "Saxo nocturno",
+   "Tejados que bailan",
+   "Baquetas y bajo",
+   "Pulso de medianoche",
+   "Percusión alegre"
   ],
   [
    "Elige una aventura",
@@ -886,7 +910,15 @@
    "En écoute",
    "Sélection",
    "La musique tourne en boucle. Change quand tu veux.",
-   "Indisponible"
+   "Indisponible",
+   "Sans musique",
+   "Volume",
+   "Synthés espiègles",
+   "Saxo de nuit",
+   "Les toits dansent",
+   "Mailloches et basse",
+   "Pulsation de minuit",
+   "Percussions joyeuses"
   ],
   [
    "Choisis une aventure",
@@ -1172,7 +1204,15 @@
    "In ascolto",
    "Selezione",
    "Il brano si ripete. Cambialo quando vuoi.",
-   "Non disponibile"
+   "Non disponibile",
+   "Senza musica",
+   "Volume",
+   "Synth vivaci",
+   "Sax di notte",
+   "Tetti danzanti",
+   "Bacchette e basso",
+   "Battito di mezzanotte",
+   "Percussioni vivaci"
   ],
   [
    "Scegli un’avventura",
@@ -1458,7 +1498,15 @@
    "Hraje",
    "Vybráno",
    "Skladba se opakuje. Kdykoli ji můžeš změnit.",
-   "Nedostupné"
+   "Nedostupné",
+   "Bez hudby",
+   "Hlasitost",
+   "Hravé syntezátory",
+   "Noční saxofon",
+   "Tančící střechy",
+   "Paličky a basa",
+   "Půlnoční tep",
+   "Veselé perkuse"
   ],
   [
    "Vyber si dobrodružství",
@@ -1744,7 +1792,15 @@
    "बज रहा है",
    "चयन",
    "धुन दोहराई जाएगी। कभी भी बदलें।",
-   "उपलब्ध नहीं"
+   "उपलब्ध नहीं",
+   "बिना संगीत",
+   "आवाज़",
+   "चंचल सिंथ",
+   "रात का सैक्सोफ़ोन",
+   "नाचती छतें",
+   "थाप और बास",
+   "आधी रात की धड़कन",
+   "खुशनुमा ताल"
   ],
   [
    "रोमांच चुनें",
@@ -2030,7 +2086,15 @@
    "جاری ہے",
    "منتخب",
    "دھن دہراتی رہے گی۔ جب چاہیں بدلیں۔",
-   "دستیاب نہیں"
+   "دستیاب نہیں",
+   "بغیر موسیقی",
+   "آواز",
+   "شوخ برقی دھن",
+   "رات کا سیکسوفون",
+   "تھرتھراتی چھتیں",
+   "تھاپ اور بیس",
+   "آدھی رات کی دھڑکن",
+   "شوخ تال"
   ],
   [
    "ایک مہم چنیں",
@@ -2316,7 +2380,15 @@
    "Играет",
    "Выбрано",
    "Мелодия повторяется. Её можно сменить в любой момент.",
-   "Недоступно"
+   "Недоступно",
+   "Без музыки",
+   "Громкость",
+   "Игривые синтезаторы",
+   "Ночной саксофон",
+   "Танцующие крыши",
+   "Палочки и бас",
+   "Пульс полуночи",
+   "Звонкая перкуссия"
   ],
   [
    "Выбери приключение",
@@ -2602,7 +2674,15 @@
    "Tocando",
    "Seleção",
    "A faixa se repete. Troque quando quiser.",
-   "Indisponível"
+   "Indisponível",
+   "Sem música",
+   "Volume",
+   "Sintetizadores animados",
+   "Sax da madrugada",
+   "Telhados dançantes",
+   "Baquetas e baixo",
+   "Pulso da meia-noite",
+   "Percussão alegre"
   ],
   [
    "Escolha uma aventura",
@@ -2888,7 +2968,15 @@
    "正在播放",
    "已选",
    "单曲循环，随时可切换。",
-   "暂不可用"
+   "暂不可用",
+   "关闭音乐",
+   "音量",
+   "轻快的合成器",
+   "深夜萨克斯",
+   "跳舞的屋顶",
+   "木槌和贝斯",
+   "午夜脉动",
+   "明快的打击乐"
   ],
   [
    "选一场小冒险",
@@ -3174,7 +3262,15 @@
    "播放中",
    "已選",
    "單曲循環，隨時可切換。",
-   "暫時無法使用"
+   "暫時無法使用",
+   "關閉音樂",
+   "音量",
+   "輕快的合成器",
+   "深夜薩克斯風",
+   "跳舞的屋頂",
+   "木槌與貝斯",
+   "午夜脈動",
+   "明快的打擊樂"
   ],
   [
    "選一場小冒險",
@@ -3460,7 +3556,15 @@
    "再生中",
    "選択中",
    "曲は繰り返し流れます。いつでも変更できます。",
-   "利用できません"
+   "利用できません",
+   "音楽なし",
+   "音量",
+   "弾むシンセ",
+   "夜更けのサックス",
+   "踊る屋根",
+   "マレットとベース",
+   "真夜中の鼓動",
+   "軽快な打楽器"
   ],
   [
    "小さな冒険を選ぼう",
@@ -3746,7 +3850,15 @@
    "재생 중",
    "선택됨",
    "반복 재생돼요. 언제든 바꿀 수 있어요.",
-   "사용 불가"
+   "사용 불가",
+   "음악 끄기",
+   "음량",
+   "통통 튀는 신스",
+   "늦은 밤의 색소폰",
+   "춤추는 지붕",
+   "말렛과 베이스",
+   "한밤의 맥박",
+   "경쾌한 타악기"
   ],
   [
    "작은 모험을 골라 보세요",
@@ -4032,7 +4144,15 @@
    "Läuft",
    "Auswahl",
    "Das Stück wiederholt sich. Du kannst jederzeit wechseln.",
-   "Nicht verfügbar"
+   "Nicht verfügbar",
+   "Keine Musik",
+   "Lautstärke",
+   "Verspielte Synths",
+   "Saxofon bei Nacht",
+   "Tanzende Dächer",
+   "Schlägel und Bass",
+   "Mitternachtspuls",
+   "Helle Percussion"
   ],
   [
    "Wähle ein Abenteuer",
@@ -4318,7 +4438,15 @@
    "Çalıyor",
    "Seçilen",
    "Parça tekrarlanır. İstediğin zaman değiştir.",
-   "Kullanılamıyor"
+   "Kullanılamıyor",
+   "Müzik kapalı",
+   "Ses düzeyi",
+   "Neşeli elektronik ezgi",
+   "Gece saksafonu",
+   "Dans eden çatılar",
+   "Tokmaklar ve bas",
+   "Gece yarısı nabzı",
+   "Canlı perküsyon"
   ],
   [
    "Bir macera seç",
@@ -4604,7 +4732,15 @@
    "در حال پخش",
    "انتخاب‌شده",
    "آهنگ تکرار می‌شود. هر وقت خواستی عوضش کن.",
-   "در دسترس نیست"
+   "در دسترس نیست",
+   "بدون موسیقی",
+   "بلندی صدا",
+   "نوای شاد الکترونیک",
+   "ساکسوفون شبانه",
+   "بام‌های رقصان",
+   "ضربه‌های چوبی و باس",
+   "نبض نیمه‌شب",
+   "ضرب‌های شاد"
   ],
   [
    "یک ماجرا انتخاب کن",
@@ -4890,7 +5026,15 @@
    "Canitur",
    "Electum",
    "Melodia repetitur. Muta cum vis.",
-   "Non praesto"
+   "Non praesto",
+   "Sine musica",
+   "Vis soni",
+   "Soni electrici laeti",
+   "Saxophonum nocturnum",
+   "Tecta saltantia",
+   "Malleoli et soni graves",
+   "Pulsus mediae noctis",
+   "Tympana laeta"
   ],
   [
    "Elige iter",
@@ -5176,7 +5320,15 @@
    "Ludata",
    "Elektita",
    "La melodio ripetiĝas. Ŝanĝu ĝin kiam ajn.",
-   "Nedisponebla"
+   "Nedisponebla",
+   "Sen muziko",
+   "Laŭteco",
+   "Gajaj sinteziloj",
+   "Nokta saksofono",
+   "Dancantaj tegmentoj",
+   "Maleoj kaj baso",
+   "Noktomeza pulso",
+   "Vigla perkutado"
   ],
   [
    "Elektu aventuron",
@@ -5462,7 +5614,15 @@
    "kalama li lon",
    "sina anu",
    "kalama li open sin. sina ken ante e ona.",
-   "ken ala"
+   "ken ala",
+   "kalama musi ala",
+   "wawa kalama",
+   "kalama ilo musi",
+   "kalama pi tenpo pimeja",
+   "sewi tomo li tawa",
+   "kalama anpa en palisa",
+   "pilin pi tenpo pimeja",
+   "kalama musi wawa"
   ],
   [
    "o anu e musi",

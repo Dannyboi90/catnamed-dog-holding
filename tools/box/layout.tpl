@@ -46,15 +46,16 @@ nav{gap:5px}header .tools>button{color:var(--paper);background:#ffffff0b;border-
 <div class="tools"><button id="music" aria-expanded="false" aria-controls="musicPanel">♫ Music</button></div>
 <div id="musicPanel" hidden role="region" aria-label="Box Radio">
 <div class="between"><h3>Box Radio</h3><button id="mute" class="quiet" style="color:var(--ink)">Close</button></div>
-<div class="mini">The Box That Grew a Sail · Two instrumentals</div>
+<div id="album" class="mini"></div>
 <fieldset id="tunes"><legend class="kicker">Choose a tune</legend>
-<label class="tune"><input type="radio" name="tune" value="0"><img alt=""><span><b>The Night Shift</b><small>Gentle plucked strings</small></span><small>1:21</small></label>
-<label class="tune"><input type="radio" name="tune" value="1"><img alt=""><span><b>Clockwork Harbor</b><small>A playful, bouncy rhythm</small></span><small>1:24</small></label>
-<label id="localTune" class="tune" hidden><input type="radio" name="tune" value="2"><span><b>From this device</b><small id="localTitle"></small></span></label>
+<label class="tune" id="quietTune"><input type="radio" name="tune" value="-1" checked><span><b>No music</b></span></label>
+<div id="radioList"></div>
+<label id="localTune" class="tune" hidden><input type="radio" name="tune" value="-2"><span><b>From this device</b><small id="localTitle" dir="auto"></small></span></label>
 </fieldset>
-<div class="row"><button id="toggleSong" class="primary">Play</button><span id="musicText" class="mini" role="status" aria-live="polite"></span></div>
-<audio id="player" controls loop preload="metadata" aria-label="Box Radio playback"></audio>
-<div class="mini" id="musicHelp">The selected track repeats. Change it anytime.</div>
+<div id="playRow" class="row" hidden><button id="toggleSong" class="primary">Play</button><span id="musicText" class="mini" role="status" aria-live="polite"></span></div>
+<label id="volumeRow" hidden><span id="volumeName">Volume</span><input type="range" id="songVolume" min="0" max="100" value="52"><span id="volumeValue" dir="ltr">52%</span></label>
+<audio id="player" hidden loop preload="none" controlslist="nodownload"></audio>
+<div class="mini" id="musicHelp" hidden>The selected track repeats. Change it anytime.</div>
 <hr class="rule">
 <div class="between"><button id="effects" aria-pressed="false">Sound effects off</button><button id="loadSong" class="link">My music</button><input id="localSound" type="file" hidden accept="audio/*"></div>
 </div></div></header>

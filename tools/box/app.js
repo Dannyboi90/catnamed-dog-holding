@@ -30,7 +30,7 @@ function save(name,blob){if(!blob)return say(R[12]);let a=document.createElement
 on('download',()=>save('Dogs-Box.json',new Blob([JSON.stringify(state)],{type:'application/json'})))
 on('upload',()=>$('import').click())
 $('import').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>15000000)throw 0;let n=JSON.parse(await f.text());if(!check(n))throw 0;ask(F[1],F[5],()=>{state=n;persist();history.length=0;future.length=0;world?.reload();home();say(F[1]+' ✓')},F[1])}catch{say(F[6])}}
-on('help',()=>ask(F[2],(english?'<b>'+L[1]+'</b><br>Select a pot, then a matching number. Use Find a section for tiny areas. The arrow keys on the canvas move between sections. Enter fills the selected one. Free color changes a whole section. Brush adds detail. Eraser removes a fill, or a brush stroke in Brush mode.<br><br><b>'+L[2]+'</b><br>Drag the view. Tap a square to place the selected piece. Stack building blocks, then put a roof or prop on top. Move Dog and Daniel by placing them again. Start a visit to play. Turn off motion with Pause.<br><br><b>Your work</b><br>Keep a backup before changing browsers. This edition stores your work here and has no account or upload service.<br><br>Story and characters by Daniel Nader. Illustrations made with OpenAI image generation from the catnamed.dog art direction. Three.js (MIT), Fraunces and Inter (OFL). Both music choices are original Suno takes of The Box That Grew a Sail. Open Music to switch tracks, play or pause. The last built-in track and volume stay in this browser. Local audio files stay in the current tab. ':['<b>'+L[1]+'</b>',H[0],H[1],H[2],H[3],H[5],H[4],'<br><b>'+L[2]+'</b>',V[0],V[2],V[3],V[11],V[1],V[6],'<br>'+F[4],R[11],'<br>Daniel Nader · OpenAI · Suno'].join('<br>'))+'<br><br><a href="/box/NOTICES.txt" target="_blank" rel="noopener">Three.js (MIT) · Fraunces / Inter (OFL)</a>',null,R[1]))
+on('help',()=>ask(F[2],(english?'<b>'+L[1]+'</b><br>Select a pot, then a matching number. Use Find a section for tiny areas. The arrow keys on the canvas move between sections. Enter fills the selected one. Free color changes a whole section. Brush adds detail. Eraser removes a fill, or a brush stroke in Brush mode.<br><br><b>'+L[2]+'</b><br>Drag the view. Tap a square to place the selected piece. Stack building blocks, then put a roof or prop on top. Move Dog and Daniel by placing them again. Start a visit to play. Turn off motion with Pause.<br><br><b>Your work</b><br>Keep a backup before changing browsers. This edition stores your work here and has no account or upload service.<br><br>Story and characters by Daniel Nader. Illustrations made with OpenAI image generation from the catnamed.dog art direction. Three.js (MIT), Fraunces and Inter (OFL). Paint with Dog features two versions of The Box That Grew a Sail. Build with Dog has its own original Suno collection. Open Music to choose a track. Each track repeats until you pause it or select No music. Your choices and volume stay in this browser. Local audio files stay in the current tab. ':['<b>'+L[1]+'</b>',H[0],H[1],H[2],H[3],H[5],H[4],'<br><b>'+L[2]+'</b>',V[0],V[2],V[3],V[11],V[1],V[6],'<br>'+F[4],R[11],'<br>Daniel Nader · OpenAI · Suno'].join('<br>'))+'<br><br><a href="/box/NOTICES.txt" target="_blank" rel="noopener">Three.js (MIT) · Fraunces / Inter (OFL)</a>',null,R[1]))
 // Optional, locally synthesized Foley. Short filtered noise, no music samples.
 let soundContext,foley=false
 function fx(kind){
@@ -51,58 +51,94 @@ function fx(kind){
 }
 on('effects',()=>{foley=!foley;txt('effects',(foley?'✓ ':'')+R[8]);$('effects').setAttribute('aria-pressed',foley);fx('tap')})
 const player=$('player'),radioKey='catnamed.dog:box:radio:1',choices=all('#tunes input')
-let tune=0,local=null,playRequest=0,volume=.52
+const favorites=[-1,-1]
+let collection=-1,tune=-1,local=null,playRequest=0,volume=.52
+const radioChoice=i=>choices.find(el=>Number(el.value)===i)
 try{
  const saved=JSON.parse(localStorage.getItem(radioKey))
- if(saved?.tune===1)tune=1
+ if([0,1].includes(saved?.tune))favorites[0]=saved.tune
+ if(Number.isInteger(saved?.build)&&saved.build>=0&&saved.build<songs.length-2)favorites[1]=saved.build
  if(typeof saved?.volume==='number'&&saved.volume>=0&&saved.volume<=1)volume=saved.volume
 }catch{}
-let favorite=tune
 function rememberTune(){
- try{localStorage.setItem(radioKey,JSON.stringify({tune:favorite,volume:player.volume}))}catch{}
+ try{localStorage.setItem(radioKey,JSON.stringify({tune:favorites[0],build:favorites[1],volume}))}catch{}
 }
 function panel(v,focus=false){
  show('musicPanel',v);$('music').setAttribute('aria-expanded',String(v))
- if(focus)(v?choices[tune]:$('music')).focus({preventScroll:true})
+ if(focus)(v?radioChoice(tune):$('music')).focus({preventScroll:true})
+ if(v&&tune>=0)radioChoice(tune).closest('label').scrollIntoView({block:'nearest'})
 }
 on('music',()=>panel($('musicPanel').hidden,true))
 on('mute',()=>panel(false,true))
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('musicPanel').hidden)panel(false,true)})
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#musicPanel,#music'))panel(false)})
 document.addEventListener('focusin',e=>{if(!e.target.closest('#musicPanel,#music'))panel(false)})
-all('#tunes img').forEach((img,i)=>img.src=plates[i?15:0].src)
-function label(){return tune===2?R[5]:songs[tune].name}
+function label(){return tune===-1?R[13]:tune===-2?R[5]:songs[collection*2+tune].name}
 function syncRadio(){
- const playing=!player.paused
+ const playing=tune!==-1&&!player.paused
  txt('music','♫ '+(playing?R[9]:R[0]))
  txt('toggleSong',playing?R[7]:R[6])
- txt('musicText',(playing?R[9]:R[10])+' · '+label())
+ txt('musicText',tune===-1?R[13]:(playing?R[9]:R[10])+' · '+label())
  $('music').title=$('musicText').textContent
+ show('playRow',tune!==-1)
+ show('volumeRow',tune!==-1)
+ show('musicHelp',tune!==-1)
 }
 function play(){
+ if(tune===-1)return
  const id=++playRequest
+ if(!player.hasAttribute('src'))player.src=tune===-2?local:songs[collection*2+tune].src
  player.play().catch(()=>{if(playRequest===id){syncRadio();txt('musicText',R[12])}})
 }
-function selectTune(i,playNow=!player.paused){
- if(i===2&&!local)return
+function selectTune(i,playNow,savePreference=true){
+ if(i===-2&&!local)return
  ++playRequest
- tune=i;choices[i].checked=true
- if(i!==2){favorite=tune;rememberTune()}
- player.src=i===2?local:songs[i].src
- syncRadio();if(playNow)play()
+ player.pause()
+ if(player.hasAttribute('src')){player.removeAttribute('src');player.load()}
+ tune=i;radioChoice(i).checked=true
+ if(savePreference&&i!==-2){favorites[collection]=i;rememberTune()}
+ syncRadio()
+ if(playNow&&tune!==-1)play()
 }
-choices.forEach((input,i)=>input.onchange=()=>{if(input.checked)selectTune(i)})
+function musicFor(section){
+ const next=section==='world'?1:0
+ if(collection===next)return
+ const playing=!player.paused
+ collection=next
+ txt('album',collection?L[2]:'The Box That Grew a Sail')
+ $('album').lang=collection?document.documentElement.lang:'en-US'
+ for(let i=0;i<songs.length-2;i++){
+  const row=radioChoice(i).closest('label')
+  row.hidden=!collection&&i>=2
+  radioChoice(i).disabled=row.hidden
+  if(row.hidden)continue
+  const track=songs[collection*2+i]
+  row.querySelector('img').src=plates[track.cover].src
+  row.querySelector('b').textContent=track.name
+  row.querySelector('small').textContent=R[track.caption]
+  row.lastElementChild.textContent=track.time
+ }
+ // A visitor's own local file follows them without being uploaded or saved.
+ $('radioList').scrollTop=0
+ if(tune!==-2)selectTune(favorites[collection],playing,false)
+}
+choices.forEach(input=>input.onchange=()=>{if(input.checked)selectTune(Number(input.value),true)})
 on('toggleSong',()=>{if(player.paused)play();else{++playRequest;player.pause()}})
 player.onplay=player.onpause=player.onplaying=syncRadio
-player.onerror=()=>{syncRadio();txt('musicText',R[12])}
-player.onvolumechange=rememberTune
-player.volume=volume
-selectTune(tune,false)
+player.onerror=()=>{if(player.hasAttribute('src')){syncRadio();txt('musicText',R[12])}}
+function adjustVolume(){
+ const amount=Math.round(volume*100)
+ $('songVolume').value=amount
+ txt('volumeValue',amount+'%')
+ try{player.volume=volume}catch{}
+}
+$('songVolume').oninput=e=>{volume=Number(e.target.value)/100;adjustVolume();rememberTune()}
+adjustVolume()
 on('loadSong',()=>$('localSound').click())
 $('localSound').onchange=e=>{
  let file=e.target.files[0];if(!file)return
  const previous=local;local=URL.createObjectURL(file)
- txt('localTitle',file.name);show('localTune',true);selectTune(2)
+ txt('localTitle',file.name);show('localTune',true);selectTune(-2,true)
  if(previous)URL.revokeObjectURL(previous)
  e.target.value=''
 }
@@ -119,7 +155,7 @@ function gallery(){
  });if(!g.children.length)g.textContent='0 · '+G[1]+' ↑'
 }
 $('filter').onchange=gallery
-function page(s){section=s;if(view()!==s)window.history.pushState({},'',route(s));document.title=L[s==='world'?2:1]+' | catnamed.dog';for(let v of ['home','paint','world']){show(v,s===v);$(v+'Nav').setAttribute('aria-current',s===v?'page':'false')}if(s!=='world')world?.stop();window.scrollTo(0,0)}
+function page(s){section=s;musicFor(s);if(view()!==s)window.history.pushState({},'',route(s));document.title=L[s==='world'?2:1]+' | catnamed.dog';for(let v of ['home','paint','world']){show(v,s===v);$(v+'Nav').setAttribute('aria-current',s===v?'page':'false')}if(s!=='world')world?.stop();window.scrollTo(0,0)}
 function home(shelf=false){page('home');gallery();if(shelf)$('shelf').scrollIntoView()}
 on('homeNav',()=>home())
 on('all',()=>{$('filter').selectedIndex=0;home(true)})

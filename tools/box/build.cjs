@@ -12,6 +12,9 @@ write('box/box.css',css+read(__dirname+'/site.css'))
 buildSync({entryPoints:[__dirname+'/app.js'],bundle:true,minify:true,outfile:'box/game.js',target:'es2020',legalComments:'inline'})
 // Omit trailing spaces in generated GLSL source lines.
 write('box/game.js',read('box/game.js').replace(/[ \t]+$/gm,''))
+const tracks=require('./tracks.json')
+const plates=read('box/plates.js').split('window.songs=')[0]
+write('box/plates.js',plates+'window.songs='+JSON.stringify(tracks)+';\n')
 for(const locale of codes){
  const [L,R,G,P,H,B,V,F,T,K,N]=dict[locale]
  if(!dict[locale].every((r,i)=>r.length===dict.en[i].length&&r.every(s=>!!s)))throw Error(locale)
@@ -23,8 +26,7 @@ for(const locale of codes){
  aria('nav',L[0]);aria('#player',R[0]);aria('#musicPanel',R[0])
  q('#player').setAttribute('preload','none')
  t('#musicPanel h3',R[0]);t('#musicPanel .mini','The Box That Grew a Sail');t('#tunes legend',R[2])
- qs('.tune small')[0].textContent=R[3];qs('.tune small')[2].textContent=R[4]
- qs('.tune b').slice(0,2).forEach(el=>el.lang='en-US')
+ t('#quietTune b',R[13]);t('#volumeName',R[14]);aria('#songVolume',R[14])
  t('#localTune b',R[5]);t('.eyebrow',L[12])
  q('#cover').setAttribute('alt',N[24]);t('.copy p',L[6])
  if(locale!=='en'){
@@ -53,13 +55,20 @@ for(const locale of codes){
  const title=escape(L[n])+' | catnamed.dog',desc=escape(L[n+2])
  q('#home').hidden=n===2;q('#world').hidden=n===1
  t('#worldName',T[0])
+ t('#album',n===1?'The Box That Grew a Sail':L[2])
+ q('#album').lang=n===1?'en-US':lang
+ q('#radioList').innerHTML=tracks.slice(2).map((_,i)=>{
+  const song=tracks[(n===1?0:2)+i]
+  const hidden=n===1&&i>=2
+  return '<label class="tune"'+(hidden?' hidden':'')+'><input type="radio" name="tune" value="'+i+'"'+(hidden?' disabled':'')+'><img alt=""><span><b lang="en-US" dir="ltr">'+(hidden?'':escape(song.name))+'</b><small>'+(hidden?'':escape(R[song.caption]))+'</small></span><small dir="ltr">'+(hidden?'':song.time)+'</small></label>'
+ }).join('')
  const page='<!doctype html>\n<html lang="'+lang+'" dir="'+dir+'" data-locale="'+locale+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
  '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; media-src \'self\' blob:; font-src \'self\'; connect-src \'none\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'">'+
  '<title>'+title+'</title><meta name="description" content="'+desc+'"><link rel="canonical" href="'+url+'">'+
  '<meta property="og:title" content="'+title+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+site+'/box/pictures/'+(n===1?'01':'25')+'.webp">'+
  codes.map(c=>'<link rel="alternate" hreflang="'+tags[c]+'" href="'+site+home(c)+slug+'">').join('')+
- '<link rel="alternate" hreflang="x-default" href="'+site+'/'+slug+'"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/box/box.css">'+
- ['lang/'+locale,'plates','game'].map(s=>'<script defer src="/box/'+s+'.js?v=with-dog-1"></script>').join('')+'</head>'+d.body.outerHTML+'</html>\n'
+ '<link rel="alternate" hreflang="x-default" href="'+site+'/'+slug+'"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/box/box.css?v=radio-2">'+
+ ['lang/'+locale,'plates','game'].map(s=>'<script defer src="/box/'+s+'.js?v=with-dog-radio-2"></script>').join('')+'</head>'+d.body.outerHTML+'</html>\n'
  write('.'+home(locale)+slug+'index.html',page)
  // Older bookmarks share this origin, including saved paintings, worlds and radio preferences.
  const legacy = n===1?'paintbox/':'pocket-worlds/'
