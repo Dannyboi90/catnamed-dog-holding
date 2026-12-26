@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const locales = JSON.parse(read('tools/box/dictionary.json'));
-const games = ['paintbox', 'pocket-worlds'];
+const games = ['paint-with-dog', 'build-with-dog'];
 const site = 'https://catnamed.dog/';
 test('Every homepage links both games in the menu and gallery', () => {
   assert.equal(Object.keys(locales).length,20);
@@ -25,11 +25,21 @@ test('Every homepage links both games in the menu and gallery', () => {
         const fragment = home.split('<!-- play:'+block+' -->')[1].split('<!-- /play:')[0];
         assert.equal(fragment.split('href="'+url+'"').length,2,path+' '+block);
       }
+      const old = slug === 'paint-with-dog' ? 'paintbox/' : 'pocket-worlds/';
+      const forward = read(prefix + old + 'index.html');
+      assert(forward.includes('<link rel="canonical" href="'+url+'">'));
+      assert(forward.includes('id="next" href="/'+path+'"'));
+      assert(forward.includes('noindex,follow'));
+      assert(forward.includes('url=/'+path+'"'));
+      assert(forward.includes('src="/box/forward.js"'));
       const page = read(path + 'index.html');
+      const name = rows[0][games.indexOf(slug)+1];
+      assert(page.includes('<title>'+name+' | catnamed.dog</title>'));
+      assert(page.includes('property="og:title" content="'+name+' | catnamed.dog"'));
       assert(page.includes('<html lang="'+lang+'" dir="'+(['ar','ur','fa'].includes(locale)?'rtl':'ltr')+'"'),path);
       assert(page.includes('<link rel="canonical" href="'+url+'">'),path);
       assert.equal((page.match(/rel="alternate"/g)||[]).length,21);
-      assert(page.includes('src="/box/lang/'+locale+'.js"'));
+      assert(page.includes('src="/box/lang/'+locale+'.js?'));
       assert(!/Private play edition|autoplay|\/tmp\//.test(page));
     }
   }

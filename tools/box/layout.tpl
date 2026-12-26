@@ -42,7 +42,7 @@ nav{gap:5px}header .tools>button{color:var(--paper);background:#ffffff0b;border-
 @media(max-width:390px){.tune{gap:7px;padding-inline:8px}.tune img{width:36px;height:36px}.tune span{font-size:13px}.tune small{font-size:11px}#musicPanel{padding:13px}}
 </style></head><body>
 <header><div class="wrap between"><button class="logo quiet" id="logo"><i>✦</i> catnamed.dog</button>
-<nav aria-label="The box"><button id="homeNav">The box</button><button id="paintNav">Paintbox</button><button id="worldNav">Pocket Worlds</button></nav>
+<nav aria-label="The box"><button id="homeNav">The box</button><button id="paintNav">Paint with Dog</button><button id="worldNav">Build with Dog</button></nav>
 <div class="tools"><button id="music" aria-expanded="false" aria-controls="musicPanel">♫ Music</button></div>
 <div id="musicPanel" hidden role="region" aria-label="Box Radio">
 <div class="between"><h3>Box Radio</h3><button id="mute" class="quiet" style="color:var(--ink)">Close</button></div>
@@ -65,7 +65,7 @@ nav{gap:5px}header .tools>button{color:var(--paper);background:#ffffff0b;border-
 <p>I left Dog alone with a paintbrush and an empty box. By the time I got back, the harbor had a lighthouse.</p>
 <div class="row"><button class="gold" id="openPaint">Start painting <span>→</span></button><button class="outline" id="openWorld">Build a world</button></div>
 </div></div></div>
-<div id="shelf" class="wrap"><div class="between"><div><div class="kicker">The paintbox &nbsp; / &nbsp; 25 pictures</div><h2>Pick a little adventure</h2></div>
+<div id="shelf" class="wrap"><div class="between"><div><div class="kicker">Paint with Dog &nbsp; / &nbsp; 25 pictures</div><h2>Pick a little adventure</h2></div>
 <select id="filter" aria-label="Filter paintings"><option>All pictures</option><option>At sea</option><option>At home</option><option>Up and away</option><option>Out and about</option><option>The whole box</option><option>Started</option><option>Finished</option></select></div>
 <div class="gallery" id="gallery"></div></div></section>
 <main id="paint" hidden>
@@ -80,7 +80,7 @@ nav{gap:5px}header .tools>button{color:var(--paper);background:#ffffff0b;border-
 <details id="blender"><summary style="cursor:pointer;margin:10px 0;font-weight:bold;font-size:13px">Blend two colors</summary><div class="row compact"><input type="color" id="mixA" aria-label="First pigment" value="#3154be"><input type="range" min="0" max="100" value="50" id="amount" aria-label="Blend ratio"><input type="color" id="mixB" aria-label="Second pigment" value="#ffe086"></div><div class="row compact" style="margin:8px 0"><span class="current" id="result"></span><button id="takeMix">Use mix</button><button id="baseMix">Add current</button></div></details><div id="brushTools" hidden><label class="row">Size <input type="range" id="size" min="3" max="95" value="24"></label><label><input type="checkbox" id="clip" checked> Stay inside the section</label><p class="mini">Brush marks sit over the color fills.</p></div></div>
 <div class="row compact"><button id="backArt">Back to canvas</button><button id="match">Fill this number</button><button id="hint">Find a section</button><button id="erase">Eraser</button></div>
 <div class="welcome" id="note"></div><button id="sail" class="link">Take me to the sail</button><hr class="rule"><div class="between"><button class="primary" id="saveArt">Save picture</button><button id="clear" class="quiet">Start over</button></div></div></div></main>
-<main id="world" hidden><div class="topline between"><div><div class="kicker">Pocket Worlds &nbsp; / &nbsp; Dog’s collection</div><h2 id="worldName"></h2></div><div class="row"><button id="rename" class="quiet">Name it</button><select id="places" aria-label="World"></select><button id="visit" class="primary">Start a visit</button></div></div>
+<main id="world" hidden><div class="topline between"><div><div class="kicker">Build with Dog &nbsp; / &nbsp; Dog’s collection</div><h2 id="worldName"></h2></div><div class="row"><button id="rename" class="quiet">Name it</button><select id="places" aria-label="World"></select><button id="visit" class="primary">Start a visit</button></div></div>
 <div class="stage"><div class="frame"><div id="viewport"><div class="label" id="vlabel"></div><div id="story" aria-live="polite"><span id="line"></span></div></div>
 <div class="tools"><button id="left" aria-label="Turn camera left">↶</button><button id="right" aria-label="Turn camera right">↷</button><button id="far" aria-label="Zoom out">−</button><button id="near" aria-label="Zoom in">+</button><button id="center">Center</button><button id="day">Light</button><button id="pause">Pause</button><button id="snap">Save photo</button></div>
 <div id="worldHint">Drag to look around. Tap a square to build.</div></div>
@@ -90,7 +90,7 @@ nav{gap:5px}header .tools>button{color:var(--paper);background:#ffffff0b;border-
 <div class="row compact" style="margin-top:9px"><input type="color" id="dye" value="#3154be" aria-label="Custom piece color"><button id="recolor">Repaint</button><button id="rotate">Rotate new</button></div>
 <hr class="rule"><div class="row compact"><button id="wUndo">Undo</button><button id="wRedo">Redo</button><button id="reset">Restore scene</button></div><p class="mini" id="objCount"></p></div>
 <div id="guest" hidden><h3>Company’s here.</h3><p>Tap Dog or a piece of scenery to see what she makes of it.</p><div class="row"><button id="closeDog">Find Dog</button><button id="pet">Pet Dog</button><button id="fetch">Toss a star</button><button id="dance">Dance together</button><button id="tour">Tour the box</button></div><div class="welcome" id="report"></div><p class="mini">Your layout stays in place when the visit ends.</p></div>
-<hr class="rule"><div class="between"><button id="toEasel">Open paintbox</button><button class="link" id="newArt">Pick art</button></div><p class="mini">Each world keeps its own framed picture. Paint the sail in picture 01 to change the boat.</p></div></div></main>
+<hr class="rule"><div class="between"><button id="toEasel">Paint with Dog</button><button class="link" id="newArt">Pick art</button></div><p class="mini">Each world keeps its own framed picture. Paint the sail in picture 01 to change the boat.</p></div></div></main>
 <footer><div class="wrap between"><span>Daniel Nader ✦ catnamed.dog</span><div class="row"><span id="storage">Saved on this device</span><button class="link" id="download">Back up</button><button class="link" id="upload">Restore</button><input type="file" accept=".json" hidden id="import"><button class="link" id="help">Help & credits</button></div></div></footer>
 <div role="status" id="message"></div><dialog id="dialog"><h3 id="dTitle"></h3><div id="dBody"></div><input id="myName" type="text" maxlength="40" hidden style="width:100%;padding:12px;margin-bottom:15px;border:1px solid #ccbecb;border-radius:9px" aria-label="World name"><div class="row"><button id="yes" class="primary">Continue</button><button id="no">Cancel</button></div></dialog>
 <script>const plates=/*ART*/,songs=/*AUDIO*/;</script><script>/*APP*/</script></body></html>
