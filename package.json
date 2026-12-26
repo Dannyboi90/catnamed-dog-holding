@@ -7,7 +7,7 @@
     "test": "npm run test:static",
     "test:e2e": "playwright test",
     "test:e2e:visual": "playwright test e2e/visual.spec.ts",
-    "test:static": "node --test test/site.test.mjs"
+    "test:static": "node --test test/site.test.mjs test/box.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",

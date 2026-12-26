@@ -12,6 +12,7 @@ function buildHomePages(home, data, editionScript, hash) {
   const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const banners=JSON.parse(editionScript.match(/const badges=(.+);/)[1]);
   const menuRE=/<details class="cnd-lang cnd-language-picker"[^>]*>[\s\S]*?<\/details>/;
+  const playBlocks = home.match(/<!-- play:(nav|tiles) -->[\s\S]*?<!-- \/play:\1 -->/g) || [];
   const template=home
     .replace(/<!-- name-ribbon -->[\s\S]*?<!-- \/name-ribbon -->/g,'')
     .replace(/<!-- editions:start -->[\s\S]*?<!-- editions:end -->/g,'');
@@ -50,7 +51,13 @@ function buildHomePages(home, data, editionScript, hash) {
       .replace(/<summary.*?<\/summary>/,()=>'<summary aria-label="'+esc(v[2])+' · '+esc(name)+'"><span lang="'+id+'">'+esc(name)+'</span><span aria-hidden="true">▾</span></summary>')
       .replace('<ul aria-label="Language">','<ul aria-label="'+esc(v[2])+'">')
       .replace('</ul>',links(id)+'</ul>');
-    const translatedBody=body
+    const playSource = body.replace(/<!-- play:(nav|tiles) -->[\s\S]*?<!-- \/play:\1 -->/g,(_,k)=>'<!-- games-'+k+' -->');
+    const gameCopy=boxWords[id.toLowerCase()][0];
+    const translatePlay=html=>html.replace(/>([^<>]+)</g,(m,label)=>{
+      const i=boxWords.en[0].indexOf(label);
+      return i<0?m:'>'+esc(gameCopy[i])+'<';
+    }).replaceAll(site,url);
+    const translatedBody=playSource
       .replace(menuRE,'<!-- menu -->')
       .replace(/<h1 id="hero-title">.*?<\/h1>/,'<!-- title -->')
       .replace(/(alt|aria-label)="([^"]+)"/g,(m,k,s)=>strings.has(s)?k+'="'+esc(strings.get(s))+'"':m)
@@ -65,6 +72,8 @@ function buildHomePages(home, data, editionScript, hash) {
         const dest=path===site||path==='/'?url:path+'?reading='+id;
         return 'href="'+dest+(fragment?'#'+fragment:'')+'"';
       })
+      .replace('<!-- games-nav -->',()=>translatePlay(playBlocks[0]))
+      .replace('<!-- games-tiles -->',()=>translatePlay(playBlocks[1]))
       .replace('<!-- menu -->',()=>menu)
       .replace('<!-- title -->',()=>'<h1 id="hero-title">'+esc(v[212]).replace(/\bDog\b/,'<span>Dog</span>')+'</h1>')
       .replace('</nav>',()=>'<a class="cnd-link" data-lab-entry href="'+site+'language-lab/?lang='+id+'&amp;sample='+id+'">'+esc(words[id].split('|')[0])+'</a></nav>')
@@ -78,6 +87,7 @@ const read=path=>readFile(path,'utf8');
 const translations=await read('locale/readings-v1.js');
 const data=JSON.parse(translations.slice(translations.indexOf('=')+1).trim().replace(/;$/,''));
 const field=JSON.parse(await read('tools/field-home.json'));
+const boxWords=JSON.parse(await read('tools/box/dictionary.json'));
 const results=buildHomePages(await read('index.html'),data,await read('locale/editions.js'),
   s=>createHash('sha256').update(s).digest('base64'));
 for(const [path,content] of Object.entries(results)){

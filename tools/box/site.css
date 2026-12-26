@@ -1,0 +1,17 @@
+
+#logo{text-decoration:none;white-space:nowrap}
+#languages{max-width:124px;border-radius:24px;background:var(--night);border-color:#ffffff50;color:var(--paper);font-size:13px}
+#languages option{color:var(--ink);background:white}
+#musicPanel{inset-inline:auto 4%;max-height:80vh;overflow:auto}
+.between>*,.tabs button,.row>*,.stage>*,.plate,nav button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+button,select,.copy h1,.topline h2,label{overflow-wrap:anywhere;hyphens:auto}
+.tabs button{padding-inline:5px}
+:where([dir=rtl],:lang(hi)) :is(h1,h2,h3,button,.kicker,.eyebrow,#vlabel){letter-spacing:normal;line-height:1.45}
+[dir=rtl] .hero h1,:lang(hi) .hero h1{letter-spacing:normal;line-height:1.35}
+#paper,#viewport,.pots,#player{direction:ltr}
+#vlabel,#line{direction:inherit}
+html[dir=rtl] #line{direction:rtl}
+@media(min-width:781px){html[dir=rtl] .hero .wrap{justify-content:flex-end}nav{flex-wrap:wrap;justify-content:center}}
+@media(max-width:940px){header .wrap{padding-block:8px}header nav{order:3;width:100%;justify-content:center}header nav button{flex:1;padding-inline:5px}}
+@media(max-width:540px){header .wrap{justify-content:space-between;row-gap:5px}header #logo{font-size:19px}header #languages{max-width:94px;padding-inline:5px}header .tools{gap:4px}header .tools button{font-size:12px;padding-inline:8px}.gallery,.pieces{grid-auto-rows:auto}.hero h1{font-size:clamp(34px,10vw,48px)}.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:410px){header .wrap{justify-content:center;column-gap:10px}header .tools{margin:0}}
