@@ -1,0 +1,27 @@
+
+(()=>{"use strict";
+const r=document.getElementById("philosophy");if(!r)return;
+const q=s=>r.querySelector(s),qa=s=>[...r.querySelectorAll(s)];
+function reset(lab){lab.querySelectorAll("[data-choice]").forEach(x=>x.setAttribute("aria-pressed","false"));lab.querySelector("[data-feedback-target='1']").textContent="Elektu respondon. Ĉi tio ne estas poentata testo.";lab.querySelector("[data-feedback-target='2']").textContent="Elektu respondon kaj komparu ĝin kun via unua respondo.";lab.querySelector("[data-stage-two]").hidden=true;}
+qa(".pv2-lab").forEach(lab=>{lab.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!lab.contains(b))return;if(b.hasAttribute("data-reset")){reset(lab);lab.querySelector("[data-step='1']").focus();return;}if(!b.hasAttribute("data-choice"))return;const step=b.dataset.step;if(step==="1"&&b.getAttribute("aria-pressed")==="true")return;lab.querySelectorAll("[data-step='"+step+"']").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));lab.querySelector("[data-feedback-target='"+step+"']").textContent=b.dataset.feedback;if(step==="1"){lab.querySelector("[data-stage-two]").hidden=false;lab.querySelectorAll("[data-step='2']").forEach(x=>x.setAttribute("aria-pressed","false"));lab.querySelector("[data-feedback-target='2']").textContent="La nova situacio nun estas malfermita. Elektu respondon.";}});});
+window.addEventListener("pagehide",()=>qa(".pv2-reflect textarea").forEach(t=>t.value=""));window.addEventListener("pageshow",e=>{if(e.persisted)qa(".pv2-reflect textarea").forEach(t=>t.value="")});qa("[data-clear-note]").forEach(b=>b.addEventListener("click",()=>{const t=b.parentElement.querySelector("textarea");t.value="";t.focus();}));
+const lamp=q("#pv2-lamp");
+function shadow(){let d=Number(lamp.value),h=2*(d+12)/d,x=228-d*13.5,y=h*5;
+q("#pv2-lamp-distance").textContent=d+(d===1?" unuo":" unuoj");q("#pv2-light-dot").setAttribute("cx",String(x));for(const [id,end] of [["#pv2-ray-top",110-y],["#pv2-ray-bottom",110+y]]){q(id).setAttribute("x1",String(x));q(id).setAttribute("y2",String(end));}
+q("#pv2-shadow-bar").setAttribute("y",String(110-y));q("#pv2-shadow-bar").setAttribute("height",String(2*y));q("#pv2-shadow-result").textContent="Ombroalto: "+String(Math.round(h*100)/100).replace(".",",")+" unuoj. La objekto ankoraŭ altas 2 unuojn.";}
+if(lamp){lamp.addEventListener("input",shadow);shadow();}
+const habits=qa(".pv2-habit");
+function habit(){let v=habits.map(x=>x.value),n=v.filter(Boolean).length;let c=v.filter(x=>x==="considered").length,b=v.filter(x=>x==="rigid").length,u=v.filter(x=>x==="unbounded").length;q("#pv2-habit-result").textContent=n+"/3 decidoj: "+c+" konsideritaj, "+b+" rigidaj, "+u+" senlimaj. Ĉi tiuj kategorioj priskribas la antaŭdifinitajn respondojn, ne virtopoentaron. Kiu kialo daŭrigus vian praktikon dum pli longa periodo?";}
+habits.forEach(x=>x.addEventListener("change",habit));
+const senses=qa(".pv2-sense");
+function sense(){const n=senses.filter(x=>x.checked).length;q("#pv2-sense-result").textContent=n===0?"Neniuj sensaj kanaloj estas montrataj. Tio kongruas kun la simpligita imagita premiso. Ibn Sina proponas, ke memkonscio restas; la diagramo ne pruvas tion.":n+(n===1?" sensa kanalo montrata. Forigu ĝin":" sensaj kanaloj montrataj. Forigu ilin")+" por alproksimiĝi al la simpligita imagita premiso.";}
+senses.forEach(x=>x.addEventListener("change",sense));
+const king=qa(".pv2-king-input");
+function kingdom(){const [c,p,s]=king.map(x=>Number(x.value)),delta=(c-p)*3-s*2+4;let vals=[50];for(let i=0;i<4;i++)vals.push(Math.max(0,Math.min(100,vals.at(-1)+delta)));for(const [id,v] of [["#pv2-coop-value",c],["#pv2-priv-value",p],["#pv2-pressure-value",s]])q(id).textContent=String(v);q("#pv2-king-result").textContent="Ŝanĝo en ĉiu rondo: "+delta+". "+vals.map((v,i)=>(i?"Rondo "+i:"Komenco")+": "+v).join(". ")+". Nur fikcia modelo.";qa("#pv2-king-bars li").forEach((x,i)=>{x.querySelector("meter").value=vals[i];x.querySelector("meter").textContent=String(vals[i]);x.lastElementChild.textContent=String(vals[i]);});}
+king.forEach(x=>x.addEventListener("input",kingdom));if(king.length)kingdom();
+const studio=qa(".pv2-studio"),prereq=["formala permeso","aliro al pordo kaj ekipaĵo","uzebla tempo","alirebla laborspaco"];
+function freedom(){const missing=studio.flatMap((x,i)=>x.checked?[]:[prereq[i]]);q("#pv2-studio-result").textContent=missing.length?"Mankas: "+missing.join(", ")+". La ŝanco ankoraŭ ne estas uzebla en ĉi tiu simpligita scenaro.":"Ĉiuj kvar fikciaj kondiĉoj nun ĉeestas. La artistino havas eblon krei, ne devon. Konsideru realajn barojn kaj konsultu la koncernatajn homojn.";}
+studio.forEach(x=>x.addEventListener("change",freedom));
+const gallery=q("#pv2-gallery-select"),g={record:"Foto povas rilati al reala momento; kontrolu daton, fonton kaj redaktojn. Ĝi ankoraŭ estas unu vidpunkto, ne la tuta besto.",portrait:"Klare etikedita idealigita portreto estas artaĵo, ne per si mem pruvo de aparta evento. Ĝia populareco povas formi atendojn.",icon:"Grafika maskoto estas reprezentaĵo destinita al rekoneblo. Ĝi ne bezonas esti fotografia por influi perceptojn de la originalo.",event:"Sinteza prezento de neekzistanta evento ne povas esti pruvo de tiu evento. Distingu la devenon de la enhavo disde la filozofia demando pri atendoj."};
+if(gallery)gallery.addEventListener("change",()=>q("#pv2-gallery-result").textContent=g[gallery.value]??"Elektu unu priskribitan galerian eron.");
+})();
