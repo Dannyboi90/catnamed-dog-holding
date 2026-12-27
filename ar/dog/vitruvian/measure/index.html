@@ -29,6 +29,9 @@ html[dir=rtl] body{font-family:system-ui,sans-serif}html[dir=rtl] h1,html[dir=rt
 .cnd-structured-group,.cnd-structured-nav>.paw-menu{position:relative;max-width:100%;margin:0;color:var(--field-link,var(--cnd-blue-dark,var(--blue,#3154be)));font:inherit}
 html .cnd-structured-nav>details:is(.cnd-structured-group,.paw-menu),html .cnd-footer-nav>details.cnd-structured-group{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .cnd-structured-group>summary,.cnd-structured-nav>.paw-menu>summary{cursor:pointer;display:flex;align-items:center;gap:.4rem;padding:.4rem 0;min-height:44px;box-sizing:border-box;font:inherit;font-weight:600;list-style:none;overflow-wrap:anywhere;color:inherit}
+.cnd-structured-nav>details>summary,.cnd-footer-nav>details>summary,.cnd-structured-nav>a,.cnd-footer-nav>a{min-inline-size:44px;min-block-size:44px;box-sizing:border-box}
+.cnd-structured-nav>a,.cnd-footer-nav>a{display:inline-flex;align-items:center}
+html :is(.cnd-header,.mast) .cnd-structured-nav>a{min-width:44px;min-height:44px}
 .cnd-structured-group>summary:is(:hover,:focus-visible),.cnd-structured-nav>.paw-menu>summary:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:2px}
 .cnd-structured-group>summary::after{content:"▾";font-size:.8em;color:inherit}.cnd-structured-group[open]>summary::after{content:"▴"}
 .cnd-structured-group>summary::-webkit-details-marker{display:none}

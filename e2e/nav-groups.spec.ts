@@ -37,6 +37,8 @@ for (const locale of editions) {
  for (const width of [320,390,1440]) {
   test(locale+' companion dock controls retain minimum hit targets at '+width, async({page})=>{
    await page.setViewportSize({width,height:844});await page.goto(locale==='en'?'/':'/'+locale+'/');
+   const navTargets=await page.locator('header .cnd-structured-nav>details>summary,header .cnd-structured-nav>a,.cnd-footer-nav>details>summary,.cnd-footer-nav>a').evaluateAll(els=>els.filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {name:e.textContent,w:r.width,h:r.height}}));
+   for(const t of navTargets){expect(t.w,t.name||undefined).toBeGreaterThanOrEqual(44);expect(t.h,t.name||undefined).toBeGreaterThanOrEqual(44);}
    const menu=page.locator('#paw-menu');await menu.focus();await page.keyboard.press('Enter');
    const controls=page.locator('#paw-stage .tools>button,#paw-lab-link,#paw-menu');await expect(controls).toHaveCount(5);
    const targets=await controls.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {id:e.id,w:r.width,h:r.height,x:r.x,y:r.y,right:r.right,bottom:r.bottom,hit:e.contains(hit),label:e.getAttribute('aria-label')||e.textContent}}));
