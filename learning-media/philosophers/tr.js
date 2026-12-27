@@ -1,0 +1,27 @@
+
+(()=>{"use strict";
+const r=document.getElementById("philosophy");if(!r)return;
+const q=s=>r.querySelector(s),qa=s=>[...r.querySelectorAll(s)];
+function reset(lab){lab.querySelectorAll("[data-choice]").forEach(x=>x.setAttribute("aria-pressed","false"));lab.querySelector("[data-feedback-target='1']").textContent="Bir cevap seçin. Bu, puan verilen bir test değil.";lab.querySelector("[data-feedback-target='2']").textContent="Bir cevap seçin ve ilk cevabınızla karşılaştırın.";lab.querySelector("[data-stage-two]").hidden=true;}
+qa(".pv2-lab").forEach(lab=>{lab.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!lab.contains(b))return;if(b.hasAttribute("data-reset")){reset(lab);lab.querySelector("[data-step='1']").focus();return;}if(!b.hasAttribute("data-choice"))return;const step=b.dataset.step;if(step==="1"&&b.getAttribute("aria-pressed")==="true")return;lab.querySelectorAll("[data-step='"+step+"']").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));lab.querySelector("[data-feedback-target='"+step+"']").textContent=b.dataset.feedback;if(step==="1"){lab.querySelector("[data-stage-two]").hidden=false;lab.querySelectorAll("[data-step='2']").forEach(x=>x.setAttribute("aria-pressed","false"));lab.querySelector("[data-feedback-target='2']").textContent="Yeni durum şimdi açık. Bir cevap seçin.";}});});
+window.addEventListener("pagehide",()=>qa(".pv2-reflect textarea").forEach(t=>t.value=""));window.addEventListener("pageshow",e=>{if(e.persisted)qa(".pv2-reflect textarea").forEach(t=>t.value="")});qa("[data-clear-note]").forEach(b=>b.addEventListener("click",()=>{const t=b.parentElement.querySelector("textarea");t.value="";t.focus();}));
+const lamp=q("#pv2-lamp");
+function shadow(){let d=Number(lamp.value),h=2*(d+12)/d,x=228-d*13.5,y=h*5;
+q("#pv2-lamp-distance").textContent=d+" birim";q("#pv2-light-dot").setAttribute("cx",String(x));for(const [id,end] of [["#pv2-ray-top",110-y],["#pv2-ray-bottom",110+y]]){q(id).setAttribute("x1",String(x));q(id).setAttribute("y2",String(end));}
+q("#pv2-shadow-bar").setAttribute("y",String(110-y));q("#pv2-shadow-bar").setAttribute("height",String(2*y));q("#pv2-shadow-result").textContent="Gölge yüksekliği: "+(Math.round(h*100)/100).toLocaleString("tr-TR",{maximumFractionDigits:2})+" birim. Nesne hâlâ 2 birim yüksekliğinde.";}
+if(lamp){lamp.addEventListener("input",shadow);shadow();}
+const habits=qa(".pv2-habit");
+function habit(){let v=habits.map(x=>x.value),n=v.filter(Boolean).length;let c=v.filter(x=>x==="considered").length,b=v.filter(x=>x==="rigid").length,u=v.filter(x=>x==="unbounded").length;q("#pv2-habit-result").textContent=n+"/3 karar: "+c+" düşünülmüş, "+b+" katı, "+u+" sınırsız. Bu kategoriler tanımlı cevapları açıklar, erdem puanını değil. Uzun süre boyunca uygulamanızı hangi gerekçe sürdürür?";}
+habits.forEach(x=>x.addEventListener("change",habit));
+const senses=qa(".pv2-sense");
+function sense(){const n=senses.filter(x=>x.checked).length;q("#pv2-sense-result").textContent=n===0?"Hiç duyu kanalı gösterilmiyor. Bu, basitleştirilmiş hayalî öncüle uyuyor. İbn Sînâ, öz farkındalığın sürdüğünü ileri sürer; şema bunu kanıtlamaz.":n+" duyu kanalı gösteriliyor. Basitleştirilmiş hayalî öncüle yaklaşmak için "+(n===1?"bunu kaldırın.":"bunları kaldırın.");}
+senses.forEach(x=>x.addEventListener("change",sense));
+const king=qa(".pv2-king-input");
+function kingdom(){const [c,p,s]=king.map(x=>Number(x.value)),delta=(c-p)*3-s*2+4;let vals=[50];for(let i=0;i<4;i++)vals.push(Math.max(0,Math.min(100,vals.at(-1)+delta)));for(const [id,v] of [["#pv2-coop-value",c],["#pv2-priv-value",p],["#pv2-pressure-value",s]])q(id).textContent=String(v);q("#pv2-king-result").textContent="Tur başına değişim: "+delta+". "+vals.map((v,i)=>(i?"Tur "+i:"Başlangıç")+": "+v).join(". ")+". Yalnızca kurgusal bir model.";qa("#pv2-king-bars li").forEach((x,i)=>{x.querySelector("meter").value=vals[i];x.querySelector("meter").textContent=String(vals[i]);x.lastElementChild.textContent=String(vals[i]);});}
+king.forEach(x=>x.addEventListener("input",kingdom));if(king.length)kingdom();
+const studio=qa(".pv2-studio"),prereq=["biçimsel izin","kapı ve ekipmana erişim","kullanılabilir zaman","erişilebilir çalışma alanı"];
+function freedom(){const missing=studio.flatMap((x,i)=>x.checked?[]:[prereq[i]]);q("#pv2-studio-result").textContent=missing.length?"Eksik: "+missing.join(", ")+". Bu basitleştirilmiş senaryoda fırsat henüz kullanılabilir değil.":"Dört kurgusal koşulun hepsi artık mevcut. Sanatçının yaratma seçeneği var, zorunluluğu değil. Gerçek engelleri değerlendirin ve ilgili kişilere danışın.";}
+studio.forEach(x=>x.addEventListener("change",freedom));
+const gallery=q("#pv2-gallery-select"),g={record:"Fotoğraf gerçek bir ana gönderme yapabilir; tarihi, kaynağı ve düzenlemeleri kontrol edin. Yine de tek bir görünüştür, hayvanın bütünü değil.",portrait:"Açıkça etiketlenmiş idealleştirilmiş portre bir sanat eseridir, tek başına belirli bir olayın kanıtı değil. Popülerliği beklentileri şekillendirebilir.",icon:"Grafik maskot, tanınmak üzere tasarlanmış bir temsildir. Aslının nasıl algılandığını etkilemek için fotoğrafik olması gerekmez.",event:"Yaşanmamış bir olayın sentetik tasviri o olayın kanıtı olamaz. Medyanın kökenini beklentilerle ilgili felsefi sorudan ayırın."};
+if(gallery)gallery.addEventListener("change",()=>q("#pv2-gallery-result").textContent=g[gallery.value]??"Betimlenen galeri öğelerinden birini seçin.");
+})();
