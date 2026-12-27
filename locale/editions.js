@@ -73,6 +73,13 @@ const noteRoute=/^\/inside-dogs-head\/(hello|numbers|basics|meaning|manners|agen
 const fieldNote=noteRoute.test(location.pathname)&&!!document.querySelector('nav[data-series]');
 const visit=(base,id)=>{
  const x=new URL(base,location.href);
+ // Night Watch ships complete static pages for all twenty editions; never apply the legacy reading overlay.
+ const nightWatch=x.origin===site&&/^\/(?:[a-z-]+\/)?night-watch\/$/.test(x.pathname);
+ if(nightWatch&&['en','ar','cs','de','eo','es','fa','fr','hi','it','ja','ko','la','pt','ru','tok','tr','ur','zh-hans','zh-hant'].includes(id.toLowerCase())){
+  x.pathname='/'+(id==='en'?'':id.toLowerCase()+'/')+'night-watch/';
+  x.searchParams.delete('reading');
+  return x.href;
+ }
  const note=x.origin===site&&x.pathname.match(noteRoute);
  if(note&&Object.hasOwn(words,id)){
   x.pathname='/inside-dogs-head/'+note[1]+'/'+(id==='en'?'':id.toLowerCase()+'/');
