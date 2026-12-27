@@ -1,0 +1,32 @@
+name: Night Watch exact visual evidence
+on:
+  push:
+    branches: [review/night-watch-six-visuals-20261228]
+permissions:
+  contents: read
+jobs:
+  visuals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 36b29801a3335e482232ad7daf52d4be9965d58d
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify exact source and capture six film editions
+        run: |
+          test "$(git rev-parse HEAD)" = "36b29801a3335e482232ad7daf52d4be9965d58d"
+          npx playwright test e2e/night-watch.spec.ts --project=chromium --grep 'Night Watch (en|ar|ja|eo|la|tok):' --retries=0 --reporter=html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: night-watch-six-visuals
+          path: playwright-report/
+          if-no-files-found: error
+          retention-days: 7
