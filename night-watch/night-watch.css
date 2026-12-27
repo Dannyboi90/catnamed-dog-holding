@@ -1,0 +1,31 @@
+/* A self-contained cinematic page, with the standard Cat Named Dog header and footer. */
+.night-watch-page{background:#fbf5eb;color:#26222a}
+.night-watch{max-width:1120px;margin-inline:auto;padding:clamp(1rem,4vw,3.25rem);font-family:var(--dog-copy,system-ui,sans-serif);line-height:1.65}
+.night-watch *{box-sizing:border-box}
+.night-hero{padding:clamp(1.8rem,5vw,4.5rem);background:linear-gradient(125deg,#21182d,#392758);color:#fff8ef;border-radius:1.25rem 1.25rem 0 0}
+.night-eyebrow{font-size:.85rem;text-transform:uppercase;letter-spacing:.15em;font-weight:700;color:#e4cfff;margin:0 0 1.25rem}
+.night-watch h1{font:700 clamp(3rem,9.5vw,7.25rem)/1.02 var(--dog-title,Georgia,serif);margin:0;letter-spacing:-.035em;overflow-wrap:anywhere}
+.night-sub{font-size:clamp(1.35rem,3vw,2rem);color:#ddd0ff;font-style:italic;margin:.45rem 0 1.35rem}
+.night-lede{font-size:clamp(1.08rem,2vw,1.3rem);max-width:50ch;margin:0 0 1.3rem}
+.night-runtime{color:#f2e9de;font-weight:600;font-size:.95rem;margin:0}
+.night-watch h2{font:700 clamp(1.45rem,3vw,2.1rem)/1.3 var(--dog-title,Georgia,serif);margin:0 0 .75rem;overflow-wrap:anywhere}
+.night-player{padding:clamp(1rem,3vw,2.2rem);background:#f1e9e2;border-radius:0 0 1.25rem 1.25rem}
+.night-warning{border-inline-start:5px solid #8c3b24;background:#fff8ed;padding:.85rem 1rem;border-radius:.4rem;color:#472418;margin:0 0 .7rem;font-weight:600;overflow-wrap:anywhere}
+.night-read{margin:0 0 1rem}
+.night-watch a{color:#26483e;text-decoration:underline;text-underline-offset:.16em}
+.night-watch a:focus-visible,.night-watch video:focus-visible{outline:3px solid #235fa4;outline-offset:4px}
+.night-frame{background:#140f1e;border-radius:.75rem;overflow:hidden;line-height:0}
+.night-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#140f1e;max-width:100%}
+.night-caption-help{font-size:.9rem;color:#473e46;margin:.85rem 0 0}
+.night-description,.night-credits{max-width:850px;margin:clamp(2.75rem,6vw,5rem) auto 0}
+.night-timeline{padding:0;list-style:none;margin:1rem 0}
+.night-timeline li{display:grid;grid-template-columns:minmax(7.8rem,auto) 1fr;gap:1.4rem;padding:1rem 0;border-block-start:1px solid #bfb1aa;align-items:baseline}
+.night-time{font-variant-numeric:tabular-nums;font-weight:700;color:#5b3a72;white-space:nowrap}.night-timeline p{margin:0}
+.night-closing{font-size:1.15rem;font-style:italic;border-inline-start:3px solid #6b5180;padding-inline-start:1rem}
+.night-credits{padding-block-end:2rem}
+.night-back{display:inline-block;margin-top:1rem;font-weight:700}
+html[dir=rtl] .night-watch{font-family:var(--dog-copy,Tahoma,sans-serif)}
+html[dir=rtl] .night-watch h1{font-size:clamp(2.7rem,8vw,5.6rem);line-height:1.35;letter-spacing:normal}
+html[dir=rtl] .night-eyebrow{letter-spacing:normal}
+html[dir=rtl] .night-sub{font-style:normal}
+@media(max-width:540px){.night-watch{padding:1rem}.night-hero{padding:1.6rem 1.25rem}.night-player{padding:1rem}.night-timeline li{grid-template-columns:1fr;gap:.3rem}.night-player-label{margin-top:.1rem}}
