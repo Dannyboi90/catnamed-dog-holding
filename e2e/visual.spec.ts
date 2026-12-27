@@ -13,6 +13,14 @@ test.beforeEach(async ({}, testInfo) => {
 
 test('home visual baseline', async ({ page }) => {
   await page.goto('/');
+  // Full-page capture must include off-screen lazy photos after new tiles extend the page.
+  await page.locator('img[loading="lazy"]').evaluateAll(images =>
+    Promise.all(images.map(async image => {
+      const img = image as HTMLImageElement;
+      img.loading = 'eager';
+      await img.decode();
+    }))
+  );
   await prepareVisual(page);
   await expect(page).toHaveScreenshot('home.png', {
     fullPage: true,
