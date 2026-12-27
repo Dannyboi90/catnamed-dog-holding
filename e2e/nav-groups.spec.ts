@@ -80,13 +80,34 @@ for(const locale of editions) {
   const external:string[]=[];page.on('request',request=>{if(!/^(http:\/\/127\.0\.0\.1:4175\/|data:|blob:|file:)/.test(request.url()))external.push(request.url());});
   await page.goto((locale==='en'?'':'/'+locale)+'/dog/vitruvian/measure/');
   await expect(page.locator('#shelf button')).toHaveCount(14);
+  await expect(page.locator('.cnd-notebook-brand img')).toBeVisible();
+  await expect(page.locator('.cnd-notebook-brand img')).toHaveAttribute('src',/^data:image\/svg\+xml;base64,/);
+  expect(await page.locator('.cnd-notebook-brand img').evaluate((e:HTMLImageElement)=>e.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('script[src="/site-chrome/navigation-groups.js"],link[href="/site-chrome/navigation-groups.css"]')).toHaveCount(0);
   await expect(page.locator('.cnd-lab-fallback')).toHaveAttribute('href',new RegExp('lang='+code+'&sample='+code));
   expect(await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length}))).toEqual({local:0,session:0});
   const dl=page.waitForEvent('download');await page.locator('#copy').click();const download=await dl;
   const dest=testInfo.outputPath('measure-offline.html');await download.saveAs(dest);
   const {pathToFileURL}=await import('node:url');await page.goto(pathToFileURL(dest).href);
-  await expect(page.locator('#shelf button')).toHaveCount(14);await page.locator('#b12').click();await page.locator('#opt').click();await expect(page.locator('#proof')).not.toBeEmpty();
+  await expect(page.locator('#shelf button')).toHaveCount(14);await expect(page.locator('.cnd-notebook-brand img')).toBeVisible();expect(await page.locator('.cnd-notebook-brand img').evaluate((e:HTMLImageElement)=>e.naturalWidth)).toBeGreaterThan(0);await page.locator('#b12').click();await page.locator('#opt').click();await expect(page.locator('#proof')).not.toBeEmpty();
   expect(external).toEqual([]);
+ });
+}
+
+for(const [locale,width,theme] of [
+ ['en',1440,'light'],['en',390,'light'],['ar',1440,'light'],['ar',390,'light'],['ru',390,'light'],['ja',390,'light'],['en',390,'dark'],['ar',390,'dark']
+] as const){
+ test(locale+' brand navigation '+theme+' '+width,async({page},info)=>{
+  await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});await page.goto(locale==='en'?'/':'/'+locale+'/');
+  const nav=page.locator('header .cnd-structured-nav'),menu=nav.locator('[data-cnd-group=play]'),summary=menu.locator('summary'),panel=menu.locator('div');
+  const closed=await summary.evaluate(e=>{let c=getComputedStyle(e),d=getComputedStyle(e.parentElement!),n=getComputedStyle(e.closest('nav')!);return {font:c.fontFamily,navFont:n.fontFamily,size:c.fontSize,weight:c.fontWeight,ink:c.color,height:e.getBoundingClientRect().height,border:d.borderTopWidth,padding:d.paddingTop,bg:d.backgroundColor}});
+  expect(closed.font).toBe(closed.navFont);expect(closed.weight).toBe('600');expect(closed.height).toBeGreaterThanOrEqual(44);expect(closed.border).toBe('0px');expect(closed.padding).toBe('0px');expect(closed.bg).toBe('rgba(0, 0, 0, 0)');if(theme==='light')expect(closed.ink).toBe('rgb(49, 84, 190)');
+  if(info.project.name==='chromium')await info.attach('header-closed-'+locale+'-'+width+'-'+theme,{body:await page.screenshot(),contentType:'image/png'});
+  await summary.click();await expect(panel).toBeVisible();const pane=await panel.evaluate(e=>{let c=getComputedStyle(e),h=getComputedStyle(e.closest('header')!),r=e.getBoundingClientRect();return {bg:c.backgroundColor,headerBg:h.backgroundColor,color:c.color,radius:c.borderRadius,border:c.borderTopColor,width:r.width,left:r.left,right:r.right,inner:innerWidth,scroll:document.documentElement.scrollWidth}});
+  expect(pane.bg).toBe(pane.headerBg);expect(pane.color).toBe(closed.ink);expect(pane.radius).toBe('10px');if(theme==='light')expect(pane.border).toBe('rgb(83, 49, 117)');if(width>1090){expect(pane.width).toBeGreaterThanOrEqual(280);expect(pane.width).toBeLessThanOrEqual(320)}expect(pane.left).toBeGreaterThanOrEqual(0);expect(pane.right).toBeLessThanOrEqual(width);expect(pane.scroll).toBeLessThanOrEqual(width+1);
+  if(info.project.name==='chromium')await info.attach('header-open-'+locale+'-'+width+'-'+theme,{body:await page.screenshot(),contentType:'image/png'});
+  await page.keyboard.press('Escape');await expect(summary).toBeFocused();
+  const footer=page.locator('.cnd-footer-nav');await footer.scrollIntoViewIfNeeded();const f=footer.locator('[data-cnd-group=play]');await f.locator('summary').click();await expect(f.locator('div')).toBeVisible();const fbox=await f.locator('div').boundingBox();expect(fbox).not.toBeNull();expect(fbox!.x).toBeGreaterThanOrEqual(0);expect(fbox!.x+fbox!.width).toBeLessThanOrEqual(width+1);
+  if(info.project.name==='chromium')await info.attach('footer-open-'+locale+'-'+width+'-'+theme,{body:await page.screenshot(),contentType:'image/png'});
  });
 }

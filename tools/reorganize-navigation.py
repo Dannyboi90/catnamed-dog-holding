@@ -1,7 +1,7 @@
 from pathlib import Path
 from bs4 import BeautifulSoup as BS
 from urllib.parse import urlsplit, urljoin
-import sys,re,copy,json,collections
+import sys,re,copy,json,collections,base64
 root=Path(sys.argv[1]).resolve()
 locales='en ar es fr it pt cs hi ur ru tr de fa ko ja zh-hans zh-hant eo la tok'.split()
 labs=dict(zip(locales,['Language Lab','مختبر اللغة','Laboratorio de idiomas','Laboratoire de langues','Laboratorio linguistico','Laboratório de idiomas','Jazyková laboratoř','भाषा प्रयोगशाला','زبان کی تجربہ گاہ','Языковая лаборатория','Dil Laboratuvarı','Sprachlabor','آزمایشگاه زبان','언어 실험실','言語ラボ','语言实验室','語言實驗室','Lingva laboratorio','Laboratorium linguarum','tomo sona toki']))
@@ -56,9 +56,23 @@ def footer(n,l):
  for x in n.select('a'):x.attrs.pop('class',None);x.attrs.pop('aria-current',None)
  a=node('<a class="cnd-lab-fallback"></a>');code={'zh-hans':'zh-Hans','zh-hant':'zh-Hant'}.get(l,l);a['href']='https://catnamed.dog/language-lab/?lang='+code+'&sample='+code;a.string=labs[l];n.append(a)
  return '<div class="cnd-footer-directory">'+str(n).replace('class="paw-menu"','class="cnd-structured-group" data-cnd-group="notes"')+'</div>'
+def notebook_brand(s,p,l):
+ if '/measure/' not in str(p):return s
+ home=navs[l].find('a',recursive=False)['href']
+ logo=base64.b64encode((root/'field/light.svg').read_bytes()).decode('ascii')
+ desired='<a class="cnd-notebook-brand" href="'+home+'"><img src="data:image/svg+xml;base64,'+logo+'" width="2120" height="610" alt="catnamed.dog"></a>'
+ plain='<b>catnamed<i>.dog</i></b>'
+ if s.count(plain)==1:return s.replace(plain,desired,1)
+ if s.count(desired)==1:return s
+ raise ValueError(f'{p}: notebook wordmark does not match expected plain or approved asset')
 def patch(s,p):
- l=lang(s);n=navs[l]
- if 'data-cnd-reorganized' in s:return s,'already'
+ l=lang(s);n=navs[l];before=s;s=notebook_brand(s,p,l)
+ if 'data-cnd-reorganized' in s:
+  if '/measure/' in str(p):
+   inline='<style data-cnd-reorganized>'+(root/'site-chrome/navigation-groups.css').read_text()+'</style>'
+   if len(re.findall(r'<style data-cnd-reorganized>.*?</style>',s,re.S))!=1:raise ValueError(f'{p}: expected exactly one embedded navigation stylesheet')
+   s=re.sub(r'<style data-cnd-reorganized>.*?</style>',lambda _:inline,s,count=1,flags=re.S)
+  return s,'already' if before==s else 'updated'
  h=re.search(r'<header\b.*?</header>',s,re.S)
  if h:
   hx=h.group()
