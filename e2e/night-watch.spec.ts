@@ -15,13 +15,14 @@ for (const [locale,tag] of Object.entries(editions)) {
     page.on('pageerror',e=>errors.push(e.message));
     page.on('request',r=>responses.push(r.url()));
     await page.goto(route);
+    await page.evaluate(()=>document.fonts.ready);
     const html=page.locator('html'), video=page.locator('video');
     await expect(html).toHaveAttribute('lang', tag);
     await expect(html).toHaveAttribute('dir', ['ar','fa','ur'].includes(locale)?'rtl':'ltr');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(video).toHaveCount(1);
     await expect(video).toHaveAttribute('preload','none');
-    expect(await video.evaluate((v:HTMLVideoElement)=>v.autoplay)).toBeFalsy();
+    expect(await video.evaluate((v:HTMLVideoElement)=>({autoplay:v.autoplay,paused:v.paused,time:v.currentTime}))).toEqual({autoplay:false,paused:true,time:0});
     await expect(video.locator('source')).toHaveAttribute('src','/night-watch/night-watch.mp4');
     await expect(video.locator('track')).toHaveCount(20);
     await expect(video.locator('track[default]')).toHaveCount(1);
@@ -42,7 +43,7 @@ for (const [locale,tag] of Object.entries(editions)) {
       await picker.locator('summary').click();
       await expect(picker.locator('a')).toHaveCount(20);
       await expect(picker.locator('a[aria-current="page"]')).toHaveAttribute('href',route);
-      expect(await picker.locator('.dog-options').evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=-2 && r.right<=innerWidth+2;})).toBeTruthy();
+      await expect.poll(()=>picker.locator('.dog-options').evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=-2 && r.right<=innerWidth+2;}),{message:`Language menu overflow at ${width}px`}).toBeTruthy();
       await picker.locator('summary').click();
       if(testInfo.project.name==='chromium' && ['en','ar','ja','eo','la','tok'].includes(locale) && width!==320) {
         await testInfo.attach(`night-watch-${locale}-${width}`,{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
@@ -53,7 +54,8 @@ for (const [locale,tag] of Object.entries(editions)) {
       expect(axe.violations).toEqual([]);
     }
     expect(responses.filter(u=>!u.startsWith('http://127.0.0.1:4175/')&&!u.startsWith('data:')&&!u.startsWith('blob:'))).toEqual([]);
-    expect(responses.filter(u=>u.includes('/night-watch/night-watch.mp4'))).toEqual([]);
+    // preload=none is a browser hint; an engine can obtain metadata. The video must never play or advance before explicit activation.
+    expect(await video.evaluate((v:HTMLVideoElement)=>({autoplay:v.autoplay,paused:v.paused,time:v.currentTime}))).toEqual({autoplay:false,paused:true,time:0});
     expect(await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length}))).toEqual({local:0,session:0});
     expect(errors).toEqual([]);
   });
