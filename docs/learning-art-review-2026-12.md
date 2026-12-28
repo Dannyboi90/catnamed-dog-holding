@@ -29,3 +29,7 @@ Each edit was generated with Magnific (Google Nano Banana 3 model) on Daniel's e
 | /learning-media/public-speaking/adobe-webcam-comparison.jpg | 7af95ee3a1042be6c0a7f8c51c03d70ce897f8d5f03c1accddd61dee100c5954 | 2fdbca06e8dc8c69564589fc10fdd502b20938e0d898f228ecaef7d7dd4ec223 | Dog's ears are folded in both camera tiles; nothing else changed |
 
 The webcam row in the first table is superseded by the row above. Reference material and generation records are retained privately. No copyright-registration or ownership determination is made here. The earlier pictures remain preserved in repository history.
+
+## 28 December 2026 · Webcam comparison alt text
+
+The alt text of the webcam comparison figure still described an earlier picture ("a presenter in dim light"). It now describes the published picture, whose first view shows the presenter filmed from below against a bright window. The change is one clause of that figure's alt text on the public-speaking page in all 20 editions, approved by Daniel on 28 December 2026. The clause in the 19 other languages is an AI-assisted adaptation of the English and has not had native-speaker review. No picture, caption, script, or other text changed.
