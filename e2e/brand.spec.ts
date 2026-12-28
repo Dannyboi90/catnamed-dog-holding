@@ -6,9 +6,10 @@ const pages = [
   { route: 'paint-with-dog/', logo: '#logo', asset: '/field/dark.svg' },
   { route: 'build-with-dog/', logo: '#logo', asset: '/field/dark.svg' },
   { route: 'salon/', logo: '.learning-brand', asset: '/field/light.svg' },
-  { route: 'philosophers/', logo: '.learning-brand', asset: '/field/dark.svg' },
-  { route: 'negotiation/', logo: '.learning-brand', asset: '/field/dark.svg' },
-  { route: 'public-speaking/', logo: '.learning-brand', asset: '/field/dark.svg' }
+  // The learning-room brand layer gives all four rooms an ivory header, so each uses the light wordmark.
+  { route: 'philosophers/', logo: '.learning-brand', asset: '/field/light.svg' },
+  { route: 'negotiation/', logo: '.learning-brand', asset: '/field/light.svg' },
+  { route: 'public-speaking/', logo: '.learning-brand', asset: '/field/light.svg' }
 ];
 
 for (const { route, logo, asset } of pages) {
