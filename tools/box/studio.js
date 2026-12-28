@@ -216,7 +216,7 @@ export async function postcard(source,kind,title){
  }
  rect(cx-74,858,148,3,1,gold)
  type(V[9],cx,925,31,411,false,purple)
- g.direction='ltr';type('✦ catnamed.dog',cx,1016,43,427,true)
+ g.direction='ltr';type('catnamed.dog',cx,1016,43,427,true)
  return d
  function stampPaw(ctx){
   ctx.fillStyle=purple

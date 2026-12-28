@@ -1,7 +1,7 @@
 from pathlib import Path
 from bs4 import BeautifulSoup as BS
 from urllib.parse import urlsplit, urljoin
-import sys,re,copy,json,collections,base64
+import sys,re,copy,json,collections,base64,hashlib
 root=Path(sys.argv[1]).resolve()
 locales='en ar es fr it pt cs hi ur ru tr de fa ko ja zh-hans zh-hant eo la tok'.split()
 labs=dict(zip(locales,['Language Lab','مختبر اللغة','Laboratorio de idiomas','Laboratoire de langues','Laboratorio linguistico','Laboratório de idiomas','Jazyková laboratoř','भाषा प्रयोगशाला','زبان کی تجربہ گاہ','Языковая лаборатория','Dil Laboratuvarı','Sprachlabor','آزمایشگاه زبان','언어 실험실','言語ラボ','语言实验室','語言實驗室','Lingva laboratorio','Laboratorium linguarum','tomo sona toki']))
@@ -56,6 +56,10 @@ def footer(n,l):
  for x in n.select('a'):x.attrs.pop('class',None);x.attrs.pop('aria-current',None)
  a=node('<a class="cnd-lab-fallback"></a>');code={'zh-hans':'zh-Hans','zh-hant':'zh-Hant'}.get(l,l);a['href']='https://catnamed.dog/language-lab/?lang='+code+'&sample='+code;a.string=labs[l];n.append(a)
  return '<div class="cnd-footer-directory">'+str(n).replace('class="paw-menu"','class="cnd-structured-group" data-cnd-group="notes"')+'</div>'
+# Light wordmarks that shipped inside notebooks and have since been replaced. The first carried a gold star beside Dog.
+superseded_wordmarks={'d2d58fbe782de4acade576c559e80addce6352dc655088a70b9fbce6c1195a6e'}
+if hashlib.sha256((root/'field/light.svg').read_bytes()).hexdigest() in superseded_wordmarks:raise ValueError('field/light.svg is a superseded wordmark; restore the approved asset first')
+
 def notebook_brand(s,p,l):
  if '/measure/' not in str(p):return s
  home=navs[l].find('a',recursive=False)['href']
@@ -64,6 +68,8 @@ def notebook_brand(s,p,l):
  plain='<b>catnamed<i>.dog</i></b>'
  if s.count(plain)==1:return s.replace(plain,desired,1)
  if s.count(desired)==1:return s
+ embedded=re.findall(r'<a class="cnd-notebook-brand" href="'+re.escape(home)+r'"><img src="data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)" width="2120" height="610" alt="catnamed\.dog"></a>',s)
+ if len(embedded)==1 and hashlib.sha256(base64.b64decode(embedded[0])).hexdigest() in superseded_wordmarks:return s.replace(embedded[0],logo,1)
  raise ValueError(f'{p}: notebook wordmark does not match expected plain or approved asset')
 def patch(s,p):
  l=lang(s);n=navs[l];before=s;s=notebook_brand(s,p,l)

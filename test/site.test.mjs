@@ -356,3 +356,62 @@ test('field notes keep the math and language examples intact in reading overlays
     assert.match(greeting, /"secret":\s*"[^"]*\{n\}/);
   }
 });
+
+// Dog's head is the brand mark. The two wordmarks and the tab icon use the same bytes on all three sites.
+const brandHashes = new Map([
+  ['field/light.svg', '8bdc579d210ed9020f0dadf9f57fe33c1b1549000f75afbf78d06e6d2c6dfb97'],
+  ['field/dark.svg', '286a1b3f2683b41a1cfb36b4408e7da9bfad7aa9167d7307a2216f192ce4110c'],
+  ['favicon.svg', '4e82c6212797084ba0e40db66399e0bb35b1596dd8a23fec8bba03f2c537e7a1'],
+  ['field/tab.svg', '4e82c6212797084ba0e40db66399e0bb35b1596dd8a23fec8bba03f2c537e7a1']
+]);
+const obsoleteStarPath = 'M0 -44Q6 -9 41 0Q6 8 0 44Q-8 8 -41 0Q-8 -9 0 -44Z';
+
+test('brand assets are the approved Dog head artwork', async () => {
+  for (const [file, expected] of brandHashes) assert.equal(sha256(await text(file)), expected, file);
+});
+
+test('no logo, footer or embedded wordmark carries the old star', async () => {
+  const files = (await allFiles()).filter(file => /\.(css|html|js|mjs|cjs|py|svg|tpl)$/.test(file) && !/^(test|e2e)\//.test(file));
+  let embedded = 0;
+  for (const file of files) {
+    const source = await text(file);
+    assert.ok(!source.includes(obsoleteStarPath), `${file} contains the old star path`);
+    assert.doesNotMatch(source, /(?:✦|\\u2726)(?:<\/i>)?\s*catnamed\.dog/, `${file} puts a star beside the site name`);
+    for (const [, data] of source.matchAll(/data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)/g)) {
+      embedded += 1;
+      assert.equal(sha256(Buffer.from(data, 'base64')), brandHashes.get('field/light.svg'), `${file} embeds an outdated wordmark`);
+    }
+  }
+  assert.equal(embedded, 20, 'every Measure notebook embeds the wordmark once');
+});
+
+test('Paint, Build and the learning rooms use the shared wordmark files', async () => {
+  const box = await text('box/box.css');
+  assert.match(box, /header #logo\{[^}]*url\("\/field\/dark\.svg"\)/);
+  const learning = await text('learning-media/chrome.css');
+  assert.match(learning, /\.learning-brand\{[^}]*url\("\/field\/dark\.svg"\)/);
+  assert.match(learning, /\.learning-brand--light\{[^}]*url\("\/field\/light\.svg"\)/);
+  const files = (await allFiles()).filter(file => file.endsWith('index.html'));
+  const logos = files.filter(file => /(?:paint|build)-with-dog\/index\.html$/.test(file));
+  assert.equal(logos.length, 40);
+  for (const file of logos) {
+    const source = await text(file);
+    assert.match(source, /<a [^>]*id="logo"[^>]*aria-label="[^"]+catnamed\.dog"[^>]*>catnamed\.dog<\/a>/, file);
+    assert.match(source, /Daniel Nader · catnamed\.dog/, file);
+  }
+  const rooms = files.filter(file => /(?:^|\/)(?:salon|philosophers|negotiation|public-speaking)\/index\.html$/.test(file));
+  assert.equal(rooms.length, 80);
+  for (const file of rooms) {
+    assert.equal((await text(file)).includes('learning-brand--light'), /(?:^|\/)salon\//.test(file), file);
+  }
+});
+
+test('every page links the Dog head tab icon', async () => {
+  for (const file of (await allFiles()).filter(file => file.endsWith('.html'))) {
+    const source = await text(file);
+    if (source.includes('http-equiv="refresh"')) continue;
+    const icons = [...source.matchAll(/<link\b[^>]*rel="(?:shortcut )?icon"[^>]*>/g)];
+    assert.equal(icons.length, 1, file);
+    assert.match(icons[0][0], /href="(?:(?:\.\.\/)+|\/)(?:favicon|field\/tab)\.svg"/, file);
+  }
+});
