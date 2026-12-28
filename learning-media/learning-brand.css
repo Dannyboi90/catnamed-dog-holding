@@ -1,0 +1,190 @@
+/* Cat Named Dog · learning rooms brand layer · r4 · 2026-12-28
+   Author: The Cartographer (C2). Base: catnamed-dog-holding main 483dc55.
+   Load order on each room page, after the existing links:
+     /field/fonts.css, /field/brand.css, then this file.
+   Scope: the four learning rooms (negotiation, philosophers, public-speaking, salon) in every edition.
+   Changes presentation only: no markup, script, copy, route, or navigation-structure change. Light scheme only,
+   as the rooms are today. Section 9 (room chrome skin) is separable from the rest. */
+
+/* 1 · Tokens ------------------------------------------------------------------------------------------------ */
+:root{
+  --learn-ink:var(--dog-fig);
+  --learn-page:var(--dog-ivory);
+  --learn-surface:#fffdf6;
+  --learn-wash:#f7ecd9;
+  --learn-muted:#5b4d5e;            /* 7.5:1 on ivory */
+  --learn-rule:#53317531;           /* decorative hairlines only */
+  --learn-edge:#8f779f;             /* control boundaries: 3.4:1 or better on page, surface and wash */
+  --learn-link:var(--dog-sapphire);
+  --learn-voice:var(--dog-starlight);/* starlight marks Dog's voice */
+  --room-accent:var(--dog-dusk);
+  --room-rule:var(--dog-starlight);
+
+  /* re-map the rooms' own variables so their existing rules pick up the brand */
+  --ink:var(--learn-ink); --muted:var(--learn-muted); --cream:var(--learn-page); --paper:var(--learn-surface);
+  --indigo:var(--dog-fig); --plum:var(--dog-dusk); --gold:var(--dog-starlight); --line:var(--learn-rule); --focus:var(--dog-sapphire);
+
+  /* variables read by the shared navigation flyouts */
+  --field-paper:var(--dog-ivory); --field-ink:var(--dog-fig); --field-link:var(--dog-sapphire);
+  --field-dim:var(--dog-dusk); --field-rule:#53317531; --field-wash:#f7ecd9;
+}
+/* the salon names its page and card variables the other way round */
+:root:has(.salon-room){
+  --paper:var(--learn-page); --cream:var(--learn-surface); --cranberry:var(--dog-dusk); --olive:var(--dog-sapphire);
+  --gold:var(--dog-starlight); --rule:var(--learn-rule); --shade:var(--learn-wash);
+}
+/* one accent pair per room, all from the field palette */
+:root:has(#negotiation){--room-accent:var(--dog-seal);--room-rule:var(--dog-caramel)}      /* walnut and brass */
+:root:has(#philosophy){--room-accent:var(--dog-sapphire);--room-rule:var(--dog-ice)}       /* cabinet of questions */
+:root:has(#deep-sp-studio){--room-accent:var(--dog-dusk);--room-rule:var(--dog-starlight)} /* velvet and stage light */
+:root:has(.salon-room){--room-accent:var(--dog-dusk);--room-rule:var(--dog-starlight)}     /* boutique plum and gold */
+
+/* 2 · Script-aware type ------------------------------------------------------------------------------------- */
+:root:is(:lang(ar),:lang(fa),:lang(ur)){--dog-title:"Noto Kufi Arabic",Tahoma,sans-serif;--dog-copy:"Noto Sans Arabic",Tahoma,sans-serif}
+:root:lang(hi){--dog-title:"Kohinoor Devanagari","Noto Sans Devanagari",system-ui,sans-serif;--dog-copy:var(--dog-title)}
+:root:is(:lang(ja),:lang(ko),:lang(zh)){--dog-title:"Fraunces",system-ui,sans-serif;--dog-copy:"Inter",system-ui,sans-serif}
+
+body{font-family:var(--dog-copy);color:var(--learn-ink);background:var(--learn-page);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:var(--dog-title);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+#learning-main h1{font-size:clamp(2.2rem,4.4vw,4rem);line-height:1.04;letter-spacing:-.035em;margin-block:.15em .35em}
+#learning-main .salon-room h1{font-size:clamp(2.3rem,6vw,4.4rem)}
+.experience h3{font-family:var(--dog-title);font-size:1.2rem}
+p,li,dd,dt,label,figcaption,td,th,summary,legend,output{font-family:inherit}
+:root:is([dir=rtl],:lang(hi),:lang(ja),:lang(ko),:lang(zh)) :is(h1,h2,h3,blockquote,.eyebrow,.pv2-kicker,.dsp-kicker){letter-spacing:normal!important}
+:root:is([dir=rtl],:lang(hi)) :is(h2,h3){line-height:1.45}
+:root:is([dir=rtl],:lang(hi)) #learning-main h1{line-height:1.3;font-size:clamp(2rem,3.8vw,3.4rem)}
+
+/* 3 · Links and focus --------------------------------------------------------------------------------------- */
+a{color:var(--learn-link);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--dog-sapphire);outline-offset:3px}
+.experience header a{color:var(--learn-link)}
+
+/* 4 · Eyebrows: a short rule in the room's colour ----------------------------------------------------------- */
+#learning-main :is(.eyebrow,.pv2-kicker){font-family:var(--dog-copy);font-weight:700;color:var(--room-accent)}
+#learning-main .eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+#learning-main :is(.eyebrow,.pv2-kicker)::before{content:"";display:inline-block;inline-size:1.5rem;block-size:.2rem;margin-inline-end:.6rem;vertical-align:.22em;border-radius:99px;background:var(--room-rule)}
+
+/* 5 · Surfaces ---------------------------------------------------------------------------------------------- */
+.lab{background:var(--learn-surface)}
+.result{background:var(--learn-wash);border-inline-start:4px solid var(--learn-voice)}
+.pill{background:var(--dog-ruff);color:var(--learn-ink)}
+small,.muted,.note{color:var(--learn-muted)}
+.experience .lead,.intro p{color:var(--learn-ink)}
+:is(.cnd-learning-edition,.cnd-music,.cnd-salon-inspiration){background:var(--learn-surface);border-color:var(--learn-rule);color:var(--learn-ink);border-radius:.9rem}
+:is(.cnd-learning-edition,.cnd-music) p{color:var(--learn-ink)}
+.cnd-salon-inspiration figcaption{color:var(--learn-muted)}
+.cnd-music summary:focus-visible,.cnd-music audio:focus-visible{outline-color:var(--dog-sapphire)}
+.experience .experience-hero,.experience .experience-header{gap:clamp(1.25rem,3vw,2.75rem)}
+.experience .experience-hero img,.experience .experience-header img{border-radius:1.1rem;box-shadow:0 22px 44px -26px #24142e66}
+:is(.neg-case-art,.ph-review-media,.dsp-media) img{border-radius:1rem}
+:is(.neg-case-art,.ph-review-media) figcaption{color:var(--learn-muted);font-size:.9rem;margin-block-start:.5rem}
+
+/* 6 · Dog's voice ------------------------------------------------------------------------------------------- */
+blockquote{font:700 1.18rem/1.45 var(--dog-title);font-style:normal;letter-spacing:-.01em;color:var(--learn-ink);border-inline-start:4px solid var(--learn-voice);padding:.3rem 1.2rem;margin-block:1.1rem}
+:root:is([dir=rtl],:lang(hi)) blockquote{font-family:var(--dog-copy);line-height:1.75;font-size:1.08rem}
+@media(max-width:650px){blockquote{font-size:1.08rem;padding-inline:1rem .25rem}}
+#philosophy .pv2-dog{border-inline-start-color:var(--learn-voice);background:var(--learn-wash);font:400 1rem/1.62 var(--dog-copy);letter-spacing:normal}
+#philosophy .pv2-dog :is(strong,b){font-family:var(--dog-title);font-weight:700}
+.salon-room .quote{font-style:normal;font-family:var(--dog-title);font-weight:700}
+
+/* 7 · Controls ---------------------------------------------------------------------------------------------- */
+button,select,textarea,input:is([type=text],[type=number],[type=search],:not([type])){font-family:inherit;color:var(--learn-ink);background:var(--learn-surface);border:1px solid var(--learn-edge);border-radius:.65rem;min-block-size:44px;max-inline-size:100%}
+button{padding:.6rem 1rem;line-height:1.3}
+select,textarea,input:is([type=text],[type=number],[type=search],:not([type])){padding:.5rem .7rem}
+button:hover{background:var(--learn-wash)}
+button:is([aria-pressed=true],.active,.primary){background:var(--dog-sapphire);color:var(--dog-ivory);border-color:var(--dog-sapphire)}
+button:is([aria-pressed=true],.active,.primary):hover{background:#244293}
+input:is([type=checkbox],[type=radio],[type=range]),meter,progress{accent-color:var(--dog-sapphire)}
+input[type=file]::file-selector-button{font:inherit;color:var(--learn-ink);background:var(--learn-surface);border:1px solid var(--learn-edge);border-radius:.55rem;padding:.45rem .8rem;margin-inline-end:.6rem;min-block-size:44px;cursor:pointer}
+@media(pointer:coarse){input[type=range]{min-block-size:44px}.effect-option{min-block-size:44px;align-items:center}}
+
+/* 8 · Rooms ------------------------------------------------------------------------------------------------- */
+/* Negotiation: the case index becomes one set of cards; the duplicate list numbers go */
+#negotiation .neg-lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.55rem;list-style:none;list-style-type:"\200B";padding-inline-start:0;margin-block:1rem 2.25rem}
+#negotiation .neg-lessons a{display:flex;align-items:center;min-block-size:44px;padding:.55rem .8rem;color:var(--learn-ink);background:var(--learn-surface);border:1px solid var(--learn-rule);border-inline-start:3px solid var(--room-rule);border-radius:.65rem;text-decoration:none;font-weight:600;transition:background-color .15s,border-color .15s}
+#negotiation .neg-lessons a:is(:hover,:focus-visible){background:var(--learn-wash);border-color:var(--learn-edge);border-inline-start-color:var(--room-accent)}
+#negotiation .neg-track span{background:#3f6b59}
+#negotiation .neg-track i{background:var(--dog-seal)}
+#negotiation #neg-buyer-marker{background:var(--dog-sapphire)}
+
+/* Philosophers: one readable column until an approved cover image exists */
+#philosophy.pv2-root{--pv2-accent:var(--dog-sapphire);--pv2-muted:var(--learn-muted);--pv2-panel:var(--learn-surface);--pv2-border:var(--learn-rule)}
+#philosophy .pv2-hero:not(:has(> :nth-child(2))){grid-template-columns:minmax(0,1fr)}
+#philosophy .pv2-hero>*{max-inline-size:72ch}
+#philosophy .pv2-card{background:var(--learn-surface)}
+#philosophy :is(.pv2-lab,.pv2-widget,.pv2-reflect){background:var(--learn-page)}
+#philosophy .pv2-live{background:var(--learn-wash)}
+#philosophy .pv2-navigation a{display:flex;align-items:center;min-block-size:44px;font-weight:600;border-inline-start:3px solid var(--room-rule);transition:background-color .15s}
+#philosophy .pv2-navigation a:is(:hover,:focus-visible){background:var(--learn-wash)}
+#philosophy :is(button,select,textarea){background:var(--learn-surface);border-color:var(--learn-edge);border-radius:.65rem}
+#philosophy button:hover{background:var(--learn-wash)}
+#philosophy button[aria-pressed="true"]{background:var(--dog-sapphire);color:var(--dog-ivory);border-color:var(--dog-sapphire)}
+
+/* Public speaking: the dark studio keeps its own contrast rules, on brand colours */
+#deep-sp-studio{--dsp-bg:var(--dog-fig);--dsp-surface:#33203f;--dsp-ink:var(--dog-ivory);--dsp-accent:var(--dog-starlight);--dsp-muted:#e6d5f7;border-color:#7d6690}
+#deep-sp-studio a{color:var(--dog-ice)}
+#deep-sp-studio .dsp-kicker,#deep-sp-studio header .dsp-kicker{color:#e6d5f7}
+#deep-sp-studio :is(.dsp-lab,.dsp-card,.dsp-quiz){border-color:#7d6690}
+#deep-sp-studio .dsp-quiz,#deep-sp-studio .dsp-check{background:#33203f;color:var(--dog-ivory)}
+#deep-sp-studio legend,#deep-sp-studio .dsp-quiz legend,#deep-sp-studio .dsp-check legend{background:#33203f;color:var(--dog-starlight)}
+#deep-sp-studio .dsp-check label{color:var(--dog-ivory)}
+#deep-sp-studio button{background:#4a3559;color:var(--dog-ivory);border-color:#a58bbd;border-radius:.65rem}
+#deep-sp-studio button:hover{background:#5a4369}
+#deep-sp-studio button[aria-pressed=true]{background:var(--dog-starlight);color:var(--dog-fig);border-color:var(--dog-starlight);outline-color:var(--dog-ivory)}
+#deep-sp-studio .dsp-result{background:#1a0e22;color:var(--dog-ivory);border-inline-start-color:var(--dog-starlight)}
+#deep-sp-studio .dsp-bars{background:var(--dog-ivory);color:var(--dog-fig)}
+#deep-sp-studio .dsp-bars .dsp-bar{background:var(--dog-dusk);border-color:var(--dog-fig)}
+#deep-sp-studio .dsp-busy{background:var(--dog-ruff);color:var(--dog-fig);border-color:var(--dog-dusk)}
+#deep-sp-studio :is(select,textarea){color:var(--dog-fig);background:var(--dog-ivory);border-color:#a58bbd}
+#deep-sp-studio :is(blockquote,.dsp-hook){color:var(--dog-ivory)}
+#deep-sp-studio :is(small,.muted,.note){color:var(--dsp-muted)}
+#speaking .speaking-progress>div{background:var(--dog-sapphire)}
+
+/* Salon: boutique cream, plum and one touch of gold */
+.salon-room{font-family:var(--dog-copy)}
+.salon-room :is(figcaption,.note,.field,.effect-option){font-family:inherit}
+.salon-room .note{color:var(--learn-muted)}
+.salon-room .field{font-size:.85rem}
+.salon-room h2{font-size:1.4rem;line-height:1.2}
+.salon-room .controls legend{font:700 1.05rem/1.3 var(--dog-title);padding-block:.2rem .55rem;letter-spacing:-.01em}
+.salon-room .controls fieldset h3{font-family:var(--dog-copy);font-size:.92rem}
+.salon-room .controls fieldset+fieldset{border-block-start:1px solid var(--learn-rule);padding-block-start:.9rem;margin-block-start:1rem}
+.salon-room :is(.mirror,.controls,.learning){border-radius:1rem;border-color:var(--learn-rule)}
+.salon-room .styles button{border-radius:.65rem}
+.salon-room .colorchip{border-color:var(--learn-edge);border-radius:.4rem}
+.salon-room .controls input[type=color]{inline-size:44px;block-size:44px;padding:2px;border:1px solid var(--learn-edge);border-radius:.5rem;background:var(--learn-surface)}
+.salon-room #postcard-title{border-color:var(--learn-edge);border-radius:.65rem;padding:.5rem .7rem;min-block-size:44px}
+.salon-room .effects input:focus-visible,.salon-room #preview-pan:focus-visible{outline-color:var(--dog-sapphire)}
+/* the verdict uses the approved field icon in place of the generic drawn cat */
+.salon-room .quote svg{display:none}
+.salon-room .quote::before{content:"";flex:0 0 58px;block-size:58px;background:url("/field/curious.svg") center/contain no-repeat}
+
+/* 9 · Room chrome skin (separable): match the home header and footer --------------------------------------- */
+header.learning-chrome{background:var(--dog-ivory);color:var(--dog-fig);border-block-end:1px solid var(--learn-rule);padding:.45rem max(4vw,16px);gap:.2rem 1.2rem;justify-content:flex-start;font-family:var(--dog-copy);font-size:.9rem;line-height:1.4;position:relative}
+header.learning-chrome nav>a{color:var(--dog-fig);font-weight:600;text-decoration:none}
+header.learning-chrome nav{flex:1 1 auto;gap:.1rem .95rem}
+header.learning-chrome :is(a,summary){padding:.5rem .1rem}
+header.learning-chrome nav>a:is(:hover,:focus-visible){color:var(--dog-sapphire);text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:2px}
+header.learning-chrome :is(a,summary):focus-visible{outline:3px solid var(--dog-sapphire);outline-offset:2px}
+header.learning-chrome .learning-brand{display:block;flex:none;inline-size:clamp(10.25rem,14vw,12rem);block-size:3.5rem;padding:0;background:url("/field/light.svg") center/contain no-repeat;overflow:hidden;text-indent:-400vw;white-space:nowrap}
+header.learning-chrome .learning-skip{color:var(--dog-fig)}
+header.learning-chrome .learning-skip:focus{position:static;background:var(--dog-fig);color:var(--dog-ivory);padding:.6rem 1rem;border-radius:.5rem;flex:0 0 100%;grid-column:1/-1}
+/* language list: same flyout treatment as the navigation groups */
+header.learning-chrome>details:not(.cnd-structured-group):not(.paw-menu){position:relative;margin-inline-start:auto;color:var(--dog-sapphire)}
+header.learning-chrome>details:not(.cnd-structured-group):not(.paw-menu)>summary{display:inline-flex;align-items:center;min-block-size:44px;padding:.4rem .9rem;border:1px solid var(--learn-rule);border-radius:99px;font-weight:600;cursor:pointer}
+header.learning-chrome>details:not(.cnd-structured-group):not(.paw-menu)>ul{position:absolute;inset-inline-end:0;top:100%;z-index:10020;margin:.3rem 0 0;padding:.35rem;list-style:none;inline-size:min(19rem,calc(100vw - 2rem));max-block-size:min(60vh,26rem);overflow:auto;overscroll-behavior:contain;background:var(--dog-ivory);border:1px solid var(--dog-dusk);border-radius:10px;box-shadow:0 12px 28px #0b172630}
+header.learning-chrome>details:not(.cnd-structured-group):not(.paw-menu)>ul a{display:block;padding:.7rem .85rem;min-block-size:44px;color:var(--dog-sapphire);border-radius:6px}
+header.learning-chrome>details:not(.cnd-structured-group):not(.paw-menu)>ul a:is(:hover,:focus-visible,[aria-current]){background:var(--learn-wash)}
+@media(max-width:1090px){
+  header.learning-chrome{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  header.learning-chrome nav{grid-column:1/-1;grid-row:2;align-items:flex-start}
+  header.learning-chrome>details:not(.cnd-structured-group):not(.paw-menu){grid-column:2;grid-row:1}
+}
+@media(max-width:410px){header.learning-chrome .learning-brand{inline-size:160px}}
+@media(forced-colors:active){header.learning-chrome .learning-brand{background:none;text-indent:0;inline-size:auto;block-size:auto;padding:.5rem .1rem}.salon-room .quote svg{display:block}.salon-room .quote::before{content:none}}
+footer.cnd-generated-footer{background:var(--dog-ivory);color:var(--dog-fig);border-block-start:1px solid var(--learn-rule);padding:1rem max(4vw,16px) 1.5rem;max-width:none;font-family:var(--dog-copy)}
+footer.cnd-generated-footer :is(p,a){color:var(--dog-fig)}
+
+/* 10 · Motion ----------------------------------------------------------------------------------------------- */
+@media(prefers-reduced-motion:reduce){#learning-main *,header.learning-chrome *{transition:none!important;animation:none!important}}
