@@ -21,7 +21,7 @@ for(const locale of codes){
  write('box/lang/'+locale+'.js','window.BOX_TEXT='+JSON.stringify(dict[locale])+';\n')
  const {document:d}=parseHTML(layout)
  const q=s=>d.querySelector(s),qs=s=>[...d.querySelectorAll(s)],t=(s,v)=>q(s).textContent=v,aria=(s,v)=>q(s).setAttribute('aria-label',v)
- q('#logo').outerHTML='<a dir="ltr" class="logo" id="logo" href="'+home(locale)+'" aria-label="'+escape(L[11])+' · catnamed.dog"><i>✦</i> catnamed.dog</a>'
+ q('#logo').outerHTML='<a dir="ltr" class="logo" id="logo" href="'+home(locale)+'" aria-label="'+escape(L[11])+' · catnamed.dog">catnamed.dog</a>'
  q('header .tools').insertAdjacentHTML('afterbegin','<select id="languages" aria-label="'+escape(L[10])+'">'+codes.map(c=>'<option dir="auto" lang="'+tags[c]+'" value="'+c+'"'+(c===locale?' selected':'')+'>'+autonyms[c]+'</option>').join('')+'</select>')
  aria('nav',L[0]);aria('#player',R[0]);aria('#musicPanel',R[0])
  q('#player').setAttribute('preload','none')
@@ -42,7 +42,7 @@ for(const locale of codes){
  qs('#actions button').forEach((el,i)=>el.textContent=B[8+i])
  qs('#editor .between b')[1].textContent=B[12]
  t('#guest h3',L[0]);t('#guest p',V[1]);t('#guest p.mini',V[7]);t('#world .side > p',V[6]+' 01 · '+H[4])
- t('footer .wrap > span','Daniel Nader ✦ catnamed.dog')
+ t('footer .wrap > span','Daniel Nader · catnamed.dog')
  const buttons={paintCard:dict[locale][13][15],sceneCard:dict[locale][13][15],homeNav:L[7],paintNav:L[1],worldNav:L[2],music:'♫ '+R[0],mute:R[1],toggleSong:R[6],musicHelp:R[11],effects:R[8],loadSong:R[5],openPaint:L[8],openWorld:L[9],all:G[1],hang:G[13],numbers:G[16],peek:G[17],undo:G[18],redo:G[19],pick:P[4],takeMix:P[6],baseMix:P[7],backArt:P[10],match:P[11],hint:P[12],erase:P[13],sail:P[14],saveArt:P[15],clear:P[16],rename:B[0],visit:B[1],center:B[3],day:B[4],pause:R[7],snap:B[7],worldHint:V[0],chosen:K[0],normal:G[17],recolor:B[13],rotate:B[14],wUndo:G[18],wRedo:G[19],reset:B[15],closeDog:B[17],pet:B[18],fetch:B[19],dance:B[20],tour:B[21],toEasel:L[1],newArt:B[23],storage:F[3],download:F[0],upload:F[1],help:F[2],yes:F[7],no:F[8]}
  for(const [id,v] of Object.entries(buttons))t('#'+id,v)
  const labels={prev:G[11],next:G[12],art:H[5],less:G[14],more:G[15],mixA:F[10]+' A',mixB:F[10]+' B',amount:F[13],places:B[24],left:F[11],right:F[12],far:G[14],near:G[15],category:B[16],dye:B[12],myName:B[0]}
@@ -67,8 +67,8 @@ for(const locale of codes){
  '<title>'+title+'</title><meta name="description" content="'+desc+'"><link rel="canonical" href="'+url+'">'+
  '<meta property="og:title" content="'+title+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+site+'/box/pictures/'+(n===1?'01':'25')+'.webp">'+
  codes.map(c=>'<link rel="alternate" hreflang="'+tags[c]+'" href="'+site+home(c)+slug+'">').join('')+
- '<link rel="alternate" hreflang="x-default" href="'+site+'/'+slug+'"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/box/box.css?v=studio-3">'+
- ['lang/'+locale,'plates','game'].map(s=>'<script defer src="/box/'+s+'.js?v=with-dog-studio-3"></script>').join('')+'</head>'+d.body.outerHTML+'</html>\n'
+ '<link rel="alternate" hreflang="x-default" href="'+site+'/'+slug+'"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/box/box.css?v=studio-4">'+
+ ['lang/'+locale,'plates','game'].map(s=>'<script defer src="/box/'+s+'.js?v=with-dog-studio-4"></script>').join('')+'</head>'+d.body.outerHTML+'</html>\n'
  write('.'+home(locale)+slug+'index.html',page)
  // Older bookmarks share this origin, including saved paintings, worlds and radio preferences.
  const legacy = n===1?'paintbox/':'pocket-worlds/'
