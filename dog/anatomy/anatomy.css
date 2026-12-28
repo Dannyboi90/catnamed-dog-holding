@@ -1,0 +1,74 @@
+/* The Anatomy of One Dog. Builds on /dog/vitruvian/folio.css: the same plate,
+   notebook and comparison desk, with four more traits and three more breeds. */
+.anatomy [hidden]{display:none!important}
+.anatomy .issue a{color:inherit;text-decoration:underline;text-underline-offset:.22em}
+.anatomy .mast p{max-width:46rem}
+.anatomy .desk{margin-top:.4rem}
+
+/* Without the script every card is already on the page, so the plate shows no lettering. */
+.anatomy:not(.is-live) .trait-ink{display:none}
+
+.folio[data-trait=mask] [data-leader=mask],.folio[data-trait=seal] [data-leader=seal],.folio[data-trait=kitten] [data-leader=kitten],.folio[data-trait=ruff] [data-leader=ruff]{opacity:1;stroke-width:.65}
+.trait-pins [data-trait=mask]{left:32%;top:30%}
+.trait-pins [data-trait=seal]{left:89%;top:28%}
+.trait-pins [data-trait=kitten]{left:11%;top:28%}
+.trait-pins [data-trait=ruff]{left:50%;top:36%}
+
+.trait-card::after{content:"";display:block;clear:both}
+.trait-card h3{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.trait-letter{flex:none;display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;border:1px solid currentColor;font:700 1rem/1 var(--cnd-font,system-ui,sans-serif);letter-spacing:0}
+.loupe{float:inline-end;width:6.75rem;aspect-ratio:1;margin-block:0 .45rem;margin-inline-start:.85rem;border-radius:50%;border:1px solid var(--cnd-line,#a8b5c4);background:#fcfcfa url(/dog/vitruvian/assets/vitruvian-dog-watercolor.webp) no-repeat;box-shadow:0 0 0 3px var(--folio-surface,#fffdf8),0 0 0 4px var(--cnd-line,#a8b5c4)}
+.loupe[data-loupe=eyes]{background-size:640%;background-position:50.7% 7.6%}
+.loupe[data-loupe=ears]{background-size:430%;background-position:51.3% 0%}
+.loupe[data-loupe=coat]{background-size:300%;background-position:54.5% 47%}
+.loupe[data-loupe=points]{background-size:470%;background-position:8.7% 78.6%}
+.loupe[data-loupe=mask]{background-size:400%;background-position:51.3% 3.6%}
+.loupe[data-loupe=seal]{background-size:300%;background-position:86% .5%}
+.loupe[data-loupe=kitten]{background-size:470%;background-position:12.5% 3.4%}
+.loupe[data-loupe=ruff]{background-size:330%;background-position:51.4% 16.3%}
+.trait-card .proof{border-inline-start:3px solid var(--folio-button,#24427f);padding-inline-start:.7rem}
+.trait-card .trait-sources{clear:both;margin-bottom:0}
+.trait-sources a{display:block;padding-block:.18rem}
+.temperature-controls{margin-top:.7rem}
+.temperature-controls p{margin:.5rem 0 0;font-size:.94rem}
+.copy-plain{margin:.5rem .2rem;padding-inline-start:1.1rem;font-size:.94rem}
+.copy-plain li{margin-block:.4rem}
+.copy-plain span{display:block}
+
+.breed-bust{background-image:url(/dog/vitruvian/assets/dog-lookalikes-watercolor.webp);background-size:200% 200%;background-position:left top}
+.breed-bust[data-portrait=siamese]{background-position:right top}
+.breed-bust[data-portrait=himalayan]{background-position:left bottom}
+.breed-bust[data-portrait=fold]{background-position:right bottom}
+.breed-bust[data-portrait=birman],.breed-bust[data-portrait=balinese],.breed-bust[data-portrait=foldlong]{background-image:url(assets/breed-studies-2.webp);background-size:300% 100%;background-position:left center}
+.breed-bust[data-portrait=balinese]{background-position:center center}
+.breed-bust[data-portrait=foldlong]{background-position:right center}
+.anatomy:not(.is-live) .breed-card+.breed-card{margin-top:2.4rem;border-top:1px solid var(--cnd-line,#a8b5c4);padding-top:1.6rem}
+
+.all-title{font:700 clamp(1.35rem,2.6vw,1.9rem)/1.1 var(--cnd-font,system-ui,sans-serif);letter-spacing:-.03em;color:var(--cnd-ink,#202a39);margin:2rem 0 .6rem}
+.table-scroll{overflow-x:auto;margin-bottom:.7rem}
+.table-scroll:focus-visible{outline:3px solid var(--folio-button,#24427f);outline-offset:2px}
+.all-table{min-width:54rem;margin:0;table-layout:auto}
+.all-table th:first-child{width:auto}
+.all-table tbody th,.all-table thead th:first-child{position:sticky;inset-inline-start:0;z-index:1}
+.all-table tbody th{white-space:nowrap}
+.all-table tbody tr:first-child td{font-weight:650}
+
+.fold-note{margin-top:2.8rem;max-width:54rem;padding:1.1rem 1.3rem 1.2rem;border:1px solid var(--cnd-line,#a8b5c4);border-inline-start:4px solid var(--folio-button,#24427f);background:var(--folio-surface,#fffdf8)}
+.fold-note h2{font:700 clamp(1.6rem,3.4vw,2.35rem)/1.08 var(--cnd-font,system-ui,sans-serif);letter-spacing:-.04em;color:var(--cnd-ink,#202a39);margin:.35rem 0 .55rem}
+.fold-note p:not(.eyebrow){margin:.5rem 0}
+.fold-note .scope{font-weight:700}
+.fold-sources{margin:.7rem 0 0;padding:0;list-style:none;font:.9rem/1.45 var(--cnd-font,system-ui,sans-serif)}
+.fold-sources li{margin-block:.3rem}
+
+.onward{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.6rem;border-top:1px solid var(--cnd-line,#a8b5c4);margin:2.6rem 0 1.45rem;padding-top:1rem}
+.onward div{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;font-size:.97rem}
+
+@media (max-width:40rem){
+  .loupe{width:5.4rem}
+  .fold-note{padding:.9rem 1rem 1rem}
+  .all-table tbody th{white-space:normal;min-width:6.5rem}
+}
+/* Eight pins share a small plate: keep them clear of each other and of Dog. */
+@media (max-width:30rem){
+  .anatomy .trait-pins button{width:2.25rem;height:2.25rem;font-size:.92rem}
+}

@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 
 export const locales = ['ar', 'cs', 'es', 'fr', 'hi', 'it', 'pt', 'ru', 'ur'] as const;
-export const routeNames = ['home', 'story', '404', 'meet', 'vitruvian', 'lab', 'math'] as const;
+export const routeNames = ['home', 'story', '404', 'meet', 'vitruvian', 'anatomy', 'lab', 'math'] as const;
 
 export function routeFor(locale: string | null, route: typeof routeNames[number]) {
   const prefix = locale ? `/${locale}` : '';
@@ -16,6 +16,8 @@ export function routeFor(locale: string | null, route: typeof routeNames[number]
       return `${prefix}/dog/`;
     case 'vitruvian':
       return `${prefix}/dog/vitruvian/`;
+    case 'anatomy':
+      return `${prefix}/dog/anatomy/`;
     case 'lab':
       return `/inside-dogs-head${locale ? `/${locale}` : ''}/`;
     case 'math':

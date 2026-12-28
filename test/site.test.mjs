@@ -40,6 +40,10 @@ function vitruvianPath(locale) {
   return locale === 'en' ? 'dog/vitruvian/index.html' : `${locale}/dog/vitruvian/index.html`;
 }
 
+function anatomyPath(locale) {
+  return locale === 'en' ? 'dog/anatomy/index.html' : `${locale}/dog/anatomy/index.html`;
+}
+
 function labPath(locale) {
   return locale === 'en' ? 'inside-dogs-head/index.html' : `inside-dogs-head/${locale}/index.html`;
 }
@@ -115,7 +119,7 @@ test('HTML assets resolve and Math has a local favicon', async () => {
       assert.match(source, /src="\/paw\/play\.js"><\/script><script defer src="\/paw\/play-a11y\.js">/, file);
     }
   }
-  assert.equal(companionRoutes, 93 + 20 + 140);
+  assert.equal(companionRoutes, 93 + 20 + 140 + 10); // + The Anatomy of One Dog, ten editions
   for (const locale of editions) {
     const source = await text(mathPath(locale));
     assert.match(source, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/, locale);
@@ -124,7 +128,7 @@ test('HTML assets resolve and Math has a local favicon', async () => {
 
 test('metadata, indexing and locale tags stay complete', async () => {
   for (const locale of editions) {
-    for (const file of [meetPath(locale), vitruvianPath(locale), labPath(locale), mathPath(locale)]) {
+    for (const file of [meetPath(locale), vitruvianPath(locale), anatomyPath(locale), labPath(locale), mathPath(locale)]) {
       const source = await text(file);
       assert.equal((source.match(/<title>.*?<\/title>/gs) ?? []).length, 1, file);
       assert.match(source, /<meta name="description" content="[^"]+">/, file);
@@ -138,7 +142,7 @@ test('metadata, indexing and locale tags stay complete', async () => {
     assert.doesNotMatch(meet, /noindex,nofollow/, locale);
   }
   for (const locale of locales) {
-    for (const file of [meetPath(locale), vitruvianPath(locale), labPath(locale), mathPath(locale)]) {
+    for (const file of [meetPath(locale), vitruvianPath(locale), anatomyPath(locale), labPath(locale), mathPath(locale)]) {
       assert.doesNotMatch(await text(file), /(?:lang|hreflang)="en"/, file);
     }
   }
@@ -414,4 +418,94 @@ test('every page links the Dog head tab icon', async () => {
     assert.equal(icons.length, 1, file);
     assert.match(icons[0][0], /href="(?:(?:\.\.\/)+|\/)(?:favicon|field\/tab)\.svg"/, file);
   }
+});
+
+test('The Anatomy of One Dog has ten complete, linked, script-optional editions', async () => {
+  const traits = ['eyes', 'ears', 'coat', 'points', 'mask', 'seal', 'kitten', 'ruff'];
+  const breeds = ['ragdoll', 'siamese', 'himalayan', 'fold', 'birman', 'balinese', 'foldlong'];
+  const policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'";
+  const address = locale => `https://catnamed.dog/${locale === 'en' ? '' : `${locale}/`}dog/anatomy/`;
+  const count = (source, pattern) => (source.match(pattern) ?? []).length;
+  const sitemap = await text('sitemap.xml');
+
+  for (const locale of editions) {
+    const file = anatomyPath(locale);
+    const source = await text(file);
+    const main = source.match(/<main id="content" class="wrap anatomy" tabindex="-1">.*<\/main>/s)?.[0];
+    assert.ok(main, `${file}: one main region`);
+
+    // Privacy contract: the strict policy, no inline script, nothing but local files.
+    assert.ok(source.includes(`<meta http-equiv="Content-Security-Policy" content="${policy}">`), `${file}: policy`);
+    assert.match(source, /<meta name="referrer" content="no-referrer">/, file);
+    assert.doesNotMatch(source, /<script(?![^>]*\bsrc="\/)/, `${file}: inline or remote script`);
+    assert.equal(count(source, /<script\b/g), 4, `${file}: scripts`);
+    assert.ok(source.includes('<script src="/dog/anatomy/anatomy.js" defer></script>'), file);
+    assert.doesNotMatch(main, /<(?:img|iframe|form|input|video|audio)\b/, `${file}: unexpected embedded element`);
+
+    // Addresses and editions.
+    assert.equal(source.match(/<html [^>]*>/)[0], (await text(vitruvianPath(locale))).match(/<html [^>]*>/)[0], `${file}: language and direction`);
+    assert.equal(/<html [^>]*dir="rtl"/.test(source), rtlLocales.has(locale), `${file}: direction`);
+    assert.ok(source.includes(`<link rel="canonical" href="${address(locale)}">`), `${file}: canonical`);
+    assert.ok(source.includes(`<meta property="og:url" content="${address(locale)}">`), `${file}: og:url`);
+    assert.equal(count(source, /<link rel="alternate" hreflang="/g), 11, `${file}: alternates`);
+    for (const other of editions) {
+      assert.match(source, new RegExp(`<link rel="alternate" hreflang="[^"]+" href="${address(other)}">`), `${file}: alternate ${other}`);
+      assert.match(source, new RegExp(`<a lang="[^"]+" dir="(?:ltr|rtl)" hreflang="[^"]+" href="${address(other)}"`), `${file}: picker ${other}`);
+    }
+    assert.ok(source.includes(`<link rel="alternate" hreflang="x-default" href="${address('en')}">`), `${file}: x-default`);
+    assert.ok(sitemap.includes(`<url><loc>${address(locale)}</loc></url>`), `${file}: sitemap`);
+    assert.equal(count(await text(meetPath(locale)), new RegExp(`href="/${locale === 'en' ? '' : `${locale}/`}dog/anatomy/"`, 'g')), 1, `${locale}: Meet Dog links here once`);
+
+    // Content: every card is in the page, so it reads without the script.
+    assert.equal(count(source, /<h1\b/g), 1, `${file}: one h1`);
+    assert.match(main, /<h1 id="title">[^<]*<em>[^<]+<\/em>[^<]*<\/h1>/, `${file}: h1`);
+    for (const trait of traits) {
+      assert.equal(count(main, new RegExp(`<article class="trait-card" id="trait-${trait}" data-trait-card="${trait}"`, 'g')), 1, `${file}: ${trait} card`);
+      assert.equal(count(main, new RegExp(`<button type="button" data-trait="${trait}" aria-label="[^"]+" aria-pressed="(?:true|false)">[^<]+</button>`, 'g')), 1, `${file}: ${trait} pin`);
+      assert.equal(count(main, new RegExp(`<g class="leader" data-leader="${trait}">`, 'g')), 1, `${file}: ${trait} leader`);
+    }
+    assert.equal(count(main, /<p class="proof"><strong>[^<]+<\/strong> [^<]+<\/p>/g), 8, `${file}: what each trait does not prove`);
+    assert.equal(count(main, /<p class="trait-sources"><a href="https:\/\/[^"]+">[^<]+<\/a>/g), 8, `${file}: trait sources`);
+    for (const breed of breeds) {
+      assert.equal(count(main, new RegExp(`<article class="breed-card" id="breed-${breed}" data-breed-card="${breed}"`, 'g')), 1, `${file}: ${breed} card`);
+      assert.equal(count(main, new RegExp(`<div class="breed-bust" data-portrait="${breed}" role="img" aria-label="[^"]{20,}">`, 'g')), 1, `${file}: ${breed} picture description`);
+    }
+    assert.equal(count(main, /<table class="trait-table">/g), 7, `${file}: breed tables`);
+    assert.equal(count(main, /<table class="trait-table all-table">/g), 1, `${file}: side-by-side table`);
+    assert.equal(count(main.match(/<table class="trait-table all-table">.*?<\/table>/s)[0], /<tr>/g), 9, `${file}: side-by-side rows`);
+    assert.doesNotMatch(main, /<t[dh][^>]*>\s*<\/t[dh]>/, `${file}: empty table cell`);
+    assert.equal(count(main, /<noscript><ul class="copy-plain">(?:<li>.*?<\/li>){3}<\/ul><\/noscript>/gs), 1, `${file}: copies without scripts`);
+    for (const reference of [
+      'https://vgl.vetmed.ucdavis.edu/test/colorpoint-restriction',
+      'https://vgl.vetmed.ucdavis.edu/test/scottish-fold',
+      'https://vgl.vetmed.ucdavis.edu/test/long-hair-cat',
+      'https://cfa.org/breed/birman/',
+      'https://cfa.org/breed/balinese/',
+      'https://cfa.org/breed/scottish-fold/',
+      'https://pubmed.ncbi.nlm.nih.gov/27063440/',
+      'https://scienceforanimalwelfare.org/species/cat/scottish-fold/osteochondrodysplasia/'
+    ]) {
+      assert.ok(main.includes(`href="${reference}"`), `${file}: ${reference}`);
+    }
+    // The dated facts survive translation, in whichever digits the edition writes.
+    const digitSets = ['0123456789', '٠١٢٣٤٥٦٧٨٩', '۰۱۲۳۴۵۶۷۸۹', '०१२३४५६७८९'];
+    for (const year of ['1919', '1957', '1961', '2016']) {
+      const spellings = digitSets.map(digits => [...year].map(digit => digits[Number(digit)]).join(''));
+      assert.ok(spellings.some(spelling => main.includes(spelling)), `${file}: ${year}`);
+    }
+  }
+
+  const english = (await text(anatomyPath('en'))).match(/<main\b.*<\/main>/s)[0];
+  assert.doesNotMatch(english, /[\u2013\u2014]/, 'English copy uses no dashes');
+  assert.match(english, /This note describes the breed\. It is not a report on Dog’s health\./);
+  assert.match(english, /appearance isn’t a DNA test/);
+
+  const script = await text('dog/anatomy/anatomy.js');
+  assert.doesNotMatch(script, /\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|cookie|clipboard|eval)\b/, 'anatomy.js stays local and stores nothing');
+  const styles = await text('dog/anatomy/anatomy.css');
+  assert.doesNotMatch(styles, /url\((?!\/dog\/vitruvian\/assets\/|assets\/)/, 'anatomy.css uses local pictures only');
+  for (const picture of ['dog/anatomy/assets/breed-studies-2.webp', 'dog/vitruvian/assets/dog-lookalikes-watercolor.webp', 'dog/vitruvian/assets/vitruvian-dog-watercolor.webp']) {
+    await assert.doesNotReject(() => readFile(path.join(root, picture)), picture);
+  }
+  assert.equal(sha256(await readFile(path.join(root, 'dog/anatomy/assets/breed-studies-2.webp'))), 'bceb69a1eb6014bd6177c74eadd067e6e8067f5dcae5cf73e05d7e3c5f3fa43a');
 });
