@@ -33,3 +33,20 @@ The webcam row in the first table is superseded by the row above. Reference mate
 ## 28 December 2026 · Webcam comparison alt text
 
 The alt text of the webcam comparison figure still described an earlier picture ("a presenter in dim light"). It now describes the published picture, whose first view shows the presenter filmed from below against a bright window. The change is one clause of that figure's alt text on the public-speaking page in all 20 editions, approved by Daniel on 28 December 2026. The clause in the 19 other languages is an AI-assisted adaptation of the English and has not had native-speaker review. No picture, caption, script, or other text changed.
+
+## 28 December 2026 · Salon photographic layers
+
+The Salon's mirror now draws its 36 hairstyles and 36 accessories from photographic layers over a photographic sample portrait, approved by Daniel on 28 December 2026. This supersedes the statement in the first section that the Salon's fitting tool is unchanged. The fitting is still manual: each piece is placed by hand with the page's own controls, and the page does not analyze, upload, or keep a visitor's photo. The 36 hair colors are applied to the hair layer in the browser, and the 36 makeup choices are still drawn by the page.
+
+All 73 pictures in /learning-media/salon/layers/ are AI-made: 36 hairstyles, 36 accessories, and one sample portrait. They were generated with Magnific (Google Nano Banana 3 model) on Daniel's existing plan, with no purchase, trial, or upgrade, from one fictional sample person. No real person was referenced. Each hairstyle and accessory was generated on that portrait, cut out against it as a transparent layer with a segmentation model as a cutting aid, and resized to 512 by 640 pixels as WebP. Shadows that an accessory cast on the sample person's skin were replaced with a faint neutral shadow. One hairstyle layer (wolf cut) had a faint stray line at the frame edge removed after approval; nothing else in it changed.
+
+The page says what the sample is. Where the photographic sample shows, its note reads "AI-made sample · no real person", its label for screen readers says the same, and the first sentence under the mirror says the illustration was made in advance with AI on a fictional model. Those three strings changed in all 20 editions. The 19 other languages are AI-assisted adaptations of the English and have not had native-speaker review. When the layers cannot load, the page draws its earlier shapes and keeps their earlier wording.
+
+The same release makes the Salon refuse a photo file that is cut short, with its existing "could not be decoded" message, where it previously accepted the file and showed it blank or partial.
+
+| Published set | Files | Check |
+| --- | --- | --- |
+| /learning-media/salon/layers/ (all WebP files) | 73 files, 1,454,342 bytes | `sha256sum *.webp \| sha256sum` in that folder gives 51796cf7bf9df9efad4dbde03a6a6a7cdc9808ab02fad112da393b4443ee7803 |
+| /learning-media/salon/layers/sample.webp | Sample portrait | SHA-256 88a1d931381ae812b8c57d2ed0ae21edd28c271a193fb871b1a178ea93dc39d5 |
+
+Generation records, the full-size layers, and the wording table are retained privately. No copyright-registration or ownership determination is made here. The earlier Salon scripts remain preserved in repository history.
