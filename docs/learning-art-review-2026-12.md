@@ -42,7 +42,7 @@ All 73 pictures in /learning-media/salon/layers/ are AI-made: 36 hairstyles, 36 
 
 The page says what the sample is. Where the photographic sample shows, its note reads "AI-made sample · no real person", its label for screen readers says the same, and the first sentence under the mirror says the illustration was made in advance with AI on a fictional model. Those three strings changed in all 20 editions. The 19 other languages are AI-assisted adaptations of the English and have not had native-speaker review. When the layers cannot load, the page draws its earlier shapes and keeps their earlier wording.
 
-The same release makes the Salon refuse a photo file that is cut short, with its existing "could not be decoded" message, where it previously accepted the file and showed it blank or partial.
+The same release makes the photo input ask the browser to decode the whole file before accepting it. In Chromium-based browsers a photo file that is cut short is now refused with the existing "could not be decoded" message, where it was previously accepted and shown blank or partial. Firefox and WebKit still accept most such files and show them partial, as before (measured on 28 December 2026 with synthetic files in Firefox 162 and a Linux build of WebKit). Whole PNG, JPEG, and WebP files are accepted in all three.
 
 | Published set | Files | Check |
 | --- | --- | --- |
