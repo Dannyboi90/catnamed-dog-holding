@@ -50,3 +50,5 @@ html .night-watch-page .cnd-header .cnd-nav .paw-menu>summary{
   max-height:min(55dvh,28rem);max-block-size:min(55dvh,28rem);
  }
 }
+/* The page stays light, so in dark mode the footer brings its own dark surface, like the header. */
+@media(prefers-color-scheme:dark){.night-watch-page .cnd-footer{background:var(--field-paper);padding-inline:1rem}}

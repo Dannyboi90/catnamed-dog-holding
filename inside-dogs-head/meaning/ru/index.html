@@ -65,8 +65,8 @@
 <section class="section" id="search">
 <header class="section-head"><p class="kicker">03 / Поиск</p><h2>Найдите заметку про подушку</h2><p>Дэниел ведёт заметки о Дог. Поиск по ключевым словам находит только заметки с теми же словами, что и в запросе. Семантический поиск превращает вопрос в эмбеддинг и находит заметки, которые лежат рядом на карте, даже если ни одно слово не совпадает. Именно этот шаг выбирает заметку при <a href="../../math/ru/#retrieval">поиске с дополнением (RAG)</a>.</p></header>
 <div class="controls"><label><span>Вопрос</span><select id="preset"><option>где она спит?</option><option>чего она боится?</option><option>что на ужин?</option><option>подушка</option></select></label><label><span>Или напишите свой</span><input type="search" id="query" autocomplete="off" placeholder="Например: за чем погоняться"></label></div>
-<div class="grid two"><article class="card"><h3>Совпадение слов</h3><ol class="results" id="keyword" role="status"></ol></article>
-<article class="card"><h3>Совпадение смысла</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<div class="grid two"><article class="card"><h3>Совпадение слов</h3><ol class="results" id="keyword" aria-live="polite"></ol></article>
+<article class="card"><h3>Совпадение смысла</h3><ol class="results" id="semantic" aria-live="polite"></ol></article></div>
 <p class="description">Десять выдуманных заметок с выдуманными векторами. Ваши собственные слова засчитываются, только если у Дог для них есть место: например, спать, есть, страшно, играть, ветеринар или подушка. Настоящая модель эмбеддингов справляется с любым текстом. Никакого живого ИИ.</p>
 <details class="closer"><summary>Подробнее</summary>
 <p>Настоящая поисковая система заранее, один раз, строит эмбеддинг каждого документа и сохраняет векторы. Во время вопроса она строит эмбеддинг только самого вопроса и ищет ближайшие сохранённые векторы. Проверять миллионы векторов по одному было бы медленно, поэтому векторные базы данных используют индексы приближённого поиска ближайших соседей, например <a href="https://arxiv.org/abs/1603.09320">HNSW</a>: немного точности в обмен на много скорости.</p>

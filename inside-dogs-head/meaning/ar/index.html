@@ -65,8 +65,8 @@
 <section class="section" id="search">
 <header class="section-head"><p class="kicker">٠٣ / البحث</p><h2>دوّر على الملاحظة اللي عن المخدة</h2><p>دانيال يكتب ملاحظات عن دوغ. البحث بالكلمات المفتاحية يلقى بس الملاحظات اللي فيها نفس كلماتك بالضبط. أما البحث الدلالي (بالمعنى) فيحوّل سؤالك لتضمين ويلقى الملاحظات اللي قاعدة قريب منه على الخريطة، حتى لو ما فيه ولا كلمة متطابقة. وهذي الخطوة اللي تختار الملاحظة في <a href="../../math/ar/#retrieval">الاسترجاع (RAG)</a>.</p></header>
 <div class="controls"><label><span>السؤال</span><select id="preset"><option>وين تنام؟</option><option>وش يخوفها؟</option><option>وش العشا؟</option><option>المخدة</option></select></label><label><span>أو اكتب سؤالك</span><input type="search" id="query" autocomplete="off" placeholder="مثلًا: شي تطارده"></label></div>
-<div class="grid two"><article class="card"><h3>تطابق الكلمات</h3><ol class="results" id="keyword" role="status"></ol></article>
-<article class="card"><h3>تطابق المعنى</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<div class="grid two"><article class="card"><h3>تطابق الكلمات</h3><ol class="results" id="keyword" aria-live="polite"></ol></article>
+<article class="card"><h3>تطابق المعنى</h3><ol class="results" id="semantic" aria-live="polite"></ol></article></div>
 <p class="description">عشر ملاحظات مخترعة بمتّجهات مخترعة. كلماتك تنحسب بس إذا لها مكان عند دوغ، مثل نوم، أكل، مخيف، لعب، بيطري، أو مخدة. نموذج التضمين الحقيقي يتعامل مع أي نص. هنا ما نرسل شي لنموذج ذكاء اصطناعي.</p>
 <details class="closer"><summary>قرّب أكثر</summary>
 <p>نظام البحث الحقيقي يضمّن كل مستند مرّة وحدة، من قبل، ويخزّن المتّجهات. ووقت السؤال يضمّن السؤال بس ويدوّر على أقرب المتّجهات المخزّنة. إنك تفحص ملايين المتّجهات واحد واحد بطيء، فقواعد بيانات المتّجهات تستخدم فهارس تقريبية لأقرب الجيران مثل <a href="https://arxiv.org/abs/1603.09320">HNSW</a>، تضحّي بشوية دقة مقابل سرعة كبيرة.</p>

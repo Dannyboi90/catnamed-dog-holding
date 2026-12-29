@@ -65,8 +65,8 @@
 <section class="section" id="search">
 <header class="section-head"><p class="kicker">03 / Serĉado</p><h2>Trovu la noton pri la kuseno</h2><p>Daniel tenas notojn pri Dog. Ŝlosilvorta serĉado trovas nur notojn, kiuj enhavas viajn precizajn vortojn. Semantika serĉado transformas vian demandon en enkorpigon kaj trovas notojn, kiuj sidas proksime sur la mapo, eĉ kiam neniu vorto kongruas. Ĝuste ĉi tiu paŝo elektas la noton en <a href="../../math/?reading=eo#retrieval">rehavigo (RAG)</a>.</p></header>
 <div class="controls"><label><span>Demando</span><select id="preset"><option>kie ŝi dormas?</option><option>kio timigas ŝin?</option><option>kio estas por vespermanĝo?</option><option>la kuseno</option></select></label><label><span>Aŭ tajpu vian propran</span><input type="search" id="query" autocomplete="off" placeholder="Ekzemple: io por ĉasi"></label></div>
-<div class="grid two"><article class="card"><h3>Ŝlosilvorta kongruo</h3><ol class="results" id="keyword" role="status"></ol></article>
-<article class="card"><h3>Signifa kongruo</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<div class="grid two"><article class="card"><h3>Ŝlosilvorta kongruo</h3><ol class="results" id="keyword" aria-live="polite"></ol></article>
+<article class="card"><h3>Signifa kongruo</h3><ol class="results" id="semantic" aria-live="polite"></ol></article></div>
 <p class="description">Dek elpensitaj notoj kun elpensitaj vektoroj. Viaj propraj vortoj kalkuliĝas nur se Dog havas lokon por ili, ekzemple dormi, manĝi, timiga, ludi, bestkuracisto aŭ kuseno. Vera enkorpiga modelo traktas ajnan tekston. Neniu viva AI.</p>
 <details class="closer"><summary>Rigardu pli detale</summary>
 <p>Vera serĉsistemo enkorpigas ĉiun dokumenton unufoje, anticipe, kaj konservas la vektorojn. Je la demanda momento ĝi enkorpigas nur la demandon kaj serĉas la plej proksimajn konservitajn vektorojn. Kontroli milionojn da vektoroj unu post la alia estus malrapide, do vektoraj datumbazoj uzas indeksojn por proksimuma plej-proksima-najbaro, kiel <a href="https://arxiv.org/abs/1603.09320">HNSW</a>, kiuj interŝanĝas iom da precizeco kontraŭ multe da rapideco.</p>

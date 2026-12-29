@@ -14,10 +14,12 @@ const editions = ['en', ...locales];
 const newerLocales = ['tr', 'de', 'fa', 'ko', 'ja', 'zh-hans', 'zh-hant', 'eo', 'la', 'tok'];
 const allEditions = [...editions, ...newerLocales];
 const rtlLocales = new Set(['ar', 'ur', 'fa']);
+// Browser runs leave copies of saved pages in the last two. They aren't part of the site.
+const skippedFolders = new Set(['.git', 'node_modules', 'test-results', 'playwright-report']);
 const sourceExtensions = new Set(['.css', '.html', '.js', '.mjs', '.cjs']);
 
 const protectedHashes = new Map([
-  ['paw/play.js', '8db5bac95b95ae0ac4e237dc8d7ac15f79b0299d8c0a03be9aa1822745cedd8d'],
+  ['paw/play.js', '944114123a56e319e6fb402ae012859982220978193ae6d0d7897d0e44fa39d1'],
   ['paw/play.css', '1f5908016bb8afd159e5657d2ec196db401d2687ed2e79cafe4c9b4ab345cfe2'],
   ['inside-dogs-head/data.js', '6c3d6209186ac04234b0c4f61d6ec26e50e36010e29b65f61f6170774f970071'],
   ['inside-dogs-head/math/math.js', '0d11e5cfae5880bea4a7234e5242c5cc2550608538c29e46bab44959e189213c']
@@ -65,7 +67,7 @@ async function allFiles(directory = root, prefix = '') {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
-    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    if (skippedFolders.has(entry.name)) continue;
     const relative = path.posix.join(prefix, entry.name);
     const absolute = path.join(directory, entry.name);
     if (entry.isDirectory()) files.push(...await allFiles(absolute, relative));

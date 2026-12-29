@@ -65,8 +65,8 @@
 <section class="section" id="search">
 <header class="section-head"><p class="kicker">03 / 搜尋</p><h2>找出關於坐墊的那則筆記</h2><p>Daniel 記了一些關於 Dog 的筆記。關鍵字搜尋只找得到跟你用字完全一樣的筆記。語意搜尋（semantic search）會把你的問題變成一個嵌入，找出在地圖上離它很近的筆記，就算一個字都對不上也沒關係。<a href="../../math/?reading=zh-Hant#retrieval">檢索（RAG）</a>裡挑筆記的，就是這一步。</p></header>
 <div class="controls"><label><span>問題</span><select id="preset"><option>她在哪裡睡覺？</option><option>什麼會嚇到她？</option><option>晚餐吃什麼？</option><option>坐墊</option></select></label><label><span>或自己輸入</span><input type="search" id="query" autocomplete="off" placeholder="例如：可以追著玩的東西"></label></div>
-<div class="grid two"><article class="card"><h3>關鍵字比對</h3><ol class="results" id="keyword" role="status"></ol></article>
-<article class="card"><h3>意義比對</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<div class="grid two"><article class="card"><h3>關鍵字比對</h3><ol class="results" id="keyword" aria-live="polite"></ol></article>
+<article class="card"><h3>意義比對</h3><ol class="results" id="semantic" aria-live="polite"></ol></article></div>
 <p class="description">十則編出來的筆記，配上編出來的向量。你自己打的字，只有在 Dog 替它們留了位置時才算數，例如睡、吃、可怕、玩、獸醫或坐墊。真正的嵌入模型能處理任何文字。沒有連線到任何 AI。</p>
 <details class="closer"><summary>再看仔細一點</summary>
 <p>真正的搜尋系統會事先把每份文件都嵌入一次，存下向量。提問時，它只嵌入問題，再去找最接近的已存向量。一個一個檢查幾百萬個向量會很慢，所以向量資料庫會用近似最近鄰索引，例如 <a href="https://arxiv.org/abs/1603.09320">HNSW</a>，犧牲一點準確度，換來大量的速度。</p>

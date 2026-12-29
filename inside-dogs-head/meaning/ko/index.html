@@ -65,8 +65,8 @@
 <section class="section" id="search">
 <header class="section-head"><p class="kicker">03 / 검색</p><h2>쿠션에 관한 메모를 찾아요</h2><p>Daniel은 Dog에 관한 메모를 적어 둬요. 키워드 검색은 여러분과 똑같은 단어가 들어 있는 메모만 찾아요. 의미 검색은 질문을 임베딩으로 바꾼 뒤, 겹치는 단어가 하나도 없어도 지도 위에서 가까이 있는 메모를 찾아요. <a href="../../math/?reading=ko#retrieval">검색 증강 생성(RAG)</a>에서 메모를 골라내는 게 바로 이 단계예요.</p></header>
 <div class="controls"><label><span>질문</span><select id="preset"><option>어디서 자요?</option><option>뭐가 무서워요?</option><option>저녁은 뭐예요?</option><option>쿠션</option></select></label><label><span>직접 입력해도 돼요</span><input type="search" id="query" autocomplete="off" placeholder="예: 쫓아다닐 거"></label></div>
-<div class="grid two"><article class="card"><h3>키워드 일치</h3><ol class="results" id="keyword" role="status"></ol></article>
-<article class="card"><h3>의미 일치</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<div class="grid two"><article class="card"><h3>키워드 일치</h3><ol class="results" id="keyword" aria-live="polite"></ol></article>
+<article class="card"><h3>의미 일치</h3><ol class="results" id="semantic" aria-live="polite"></ol></article></div>
 <p class="description">지어낸 메모 열 개와 지어낸 벡터예요. 여러분이 쓴 단어는 Dog의 지도에 자리가 있어야만 셈에 들어가요. 예를 들면 잠, 먹어요, 무서워, 놀아, 병원, 쿠션 같은 말이요. 실제 임베딩 모델은 어떤 텍스트든 다뤄요. 실시간 AI는 없어요.</p>
 <details class="closer"><summary>더 자세히</summary>
 <p>실제 검색 시스템은 모든 문서를 미리 한 번씩 임베딩해서 벡터를 저장해 둬요. 질문이 오면 질문만 임베딩하고 가장 가까운 저장된 벡터를 찾아요. 벡터 수백만 개를 하나씩 확인하면 느리니까, 벡터 데이터베이스는 <a href="https://arxiv.org/abs/1603.09320">HNSW</a> 같은 근사 최근접 이웃 색인을 써서 정확도를 조금 내주고 속도를 크게 얻어요.</p>

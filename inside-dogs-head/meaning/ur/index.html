@@ -65,8 +65,8 @@
 <section class="section" id="search">
 <header class="section-head"><p class="kicker">03 / تلاش</p><h2>تکیے والا نوٹ ڈھونڈیں</h2><p>دانیال ڈاگ کے بارے میں نوٹس رکھتا ہے۔ کلیدی لفظ والی تلاش صرف وہ نوٹس ڈھونڈتی ہے جن میں آپ کے بالکل وہی لفظ ہوں۔ معنوی تلاش (semantic search) آپ کے سوال کو ایمبیڈنگ میں بدلتی ہے اور وہ نوٹس ڈھونڈتی ہے جو نقشے پر قریب بیٹھے ہوں، چاہے کوئی لفظ نہ ملے۔ <a href="../../math/ur/#retrieval">بازیابی (RAG)</a> میں نوٹ چننے والا مرحلہ یہی ہے۔</p></header>
 <div class="controls"><label><span>سوال</span><select id="preset"><option>وہ کہاں سوتی ہے؟</option><option>اسے کس چیز سے ڈر لگتا ہے؟</option><option>کھانے میں کیا ہے؟</option><option>تکیہ</option></select></label><label><span>یا اپنا سوال لکھیں</span><input type="search" id="query" autocomplete="off" placeholder="مثلاً: پیچھا کرنے کو کچھ"></label></div>
-<div class="grid two"><article class="card"><h3>لفظی میل</h3><ol class="results" id="keyword" role="status"></ol></article>
-<article class="card"><h3>معنوی میل</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<div class="grid two"><article class="card"><h3>لفظی میل</h3><ol class="results" id="keyword" aria-live="polite"></ol></article>
+<article class="card"><h3>معنوی میل</h3><ol class="results" id="semantic" aria-live="polite"></ol></article></div>
 <p class="description">دس فرضی نوٹس، فرضی ویکٹروں کے ساتھ۔ آپ کے اپنے لفظ تبھی گنے جاتے ہیں جب ڈاگ کے نقشے پر ان کی کوئی جگہ ہو، جیسے سونا، کھانا، ڈر، کھیل، ڈاکٹر یا تکیہ۔ اصل ایمبیڈنگ ماڈل کوئی بھی متن سنبھال لیتا ہے۔ کوئی لائیو مصنوعی ذہانت نہیں۔</p>
 <details class="closer"><summary>قریب سے دیکھیں</summary>
 <p>اصل تلاش کا نظام ہر دستاویز کی ایمبیڈنگ ایک بار، پہلے سے بنا کر ویکٹر محفوظ کر لیتا ہے۔ سوال کے وقت وہ صرف سوال کی ایمبیڈنگ بناتا ہے اور قریب ترین محفوظ ویکٹر ڈھونڈتا ہے۔ لاکھوں ویکٹر ایک ایک کر کے جانچنا سست ہوگا، اس لیے ویکٹر ڈیٹابیس <a href="https://arxiv.org/abs/1603.09320">HNSW</a> جیسے تقریبی قریب ترین پڑوسی والے انڈیکس استعمال کرتے ہیں، جو ذرا سی درستی کے بدلے بہت سی رفتار لیتے ہیں۔</p>

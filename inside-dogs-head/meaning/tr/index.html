@@ -65,8 +65,8 @@
 <section class="section" id="search">
 <header class="section-head"><p class="kicker">03 / Arama</p><h2>Minderle ilgili notu bul</h2><p>Daniel Dog hakkında notlar tutuyor. Anahtar kelime araması yalnızca seninkiyle birebir aynı kelimeleri içeren notları bulur. Anlamsal arama sorunu bir gömmeye dönüştürür ve hiçbir kelime eşleşmese bile haritada yakınında duran notları bulur. <a href="../../math/?reading=tr#retrieval">Getirme (RAG)</a> adımında notu seçen de bu adım.</p></header>
 <div class="controls"><label><span>Soru</span><select id="preset"><option>nerede uyuyor?</option><option>onu ne korkutuyor?</option><option>akşam yemeğinde ne var?</option><option>minder</option></select></label><label><span>Ya da kendin yaz</span><input type="search" id="query" autocomplete="off" placeholder="Örneğin: kovalanacak bir şey"></label></div>
-<div class="grid two"><article class="card"><h3>Kelime eşleşmesi</h3><ol class="results" id="keyword" role="status"></ol></article>
-<article class="card"><h3>Anlam eşleşmesi</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<div class="grid two"><article class="card"><h3>Kelime eşleşmesi</h3><ol class="results" id="keyword" aria-live="polite"></ol></article>
+<article class="card"><h3>Anlam eşleşmesi</h3><ol class="results" id="semantic" aria-live="polite"></ol></article></div>
 <p class="description">Uydurma vektörlü on uydurma not. Senin kelimelerin ancak Dog’un haritasında yerleri varsa sayılır: uyku, yemek, korku, oyun, veteriner ya da minder gibi. Gerçek bir gömme modeli her metinle başa çıkar. Canlı yapay zekâ yok.</p>
 <details class="closer"><summary>Daha yakından bak</summary>
 <p>Gerçek bir arama sistemi her belgeyi önceden bir kez gömer ve vektörleri saklar. Soru geldiğinde yalnızca soruyu gömer ve saklanan vektörler arasında en yakınları arar. Milyonlarca vektörü tek tek kontrol etmek yavaş olurdu; bu yüzden vektör veritabanları <a href="https://arxiv.org/abs/1603.09320">HNSW</a> gibi yaklaşık en yakın komşu dizinleri kullanır; bunlar biraz doğruluktan feragat edip çok hız kazandırır.</p>
