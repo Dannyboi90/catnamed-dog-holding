@@ -103,12 +103,16 @@ for (const [name, spans, verdict] of [
   });
 }
 
-for (const [route, height] of [['/', 800], ['/dog/', 800], ['/ar/dog/', 800], ['/inside-dogs-head/hello/', 800]] as const) {
-  test(`${route} keeps the reader's place when the companions arrive`, async ({ page }) => {
+for (const [route, width, height] of [
+  ['/', 1280, 800], ['/dog/', 1280, 800], ['/ar/dog/', 1280, 800], ['/inside-dogs-head/hello/', 1280, 800],
+  // These pages have visually hidden status lines far below the first screen.
+  ['/dog/anatomy/', 390, 700], ['/ar/dog/anatomy/', 1280, 800], ['/inside-dogs-head/', 390, 700], ['/inside-dogs-head/basics/fa/', 390, 700], ['/inside-dogs-head/meaning/', 1280, 800]
+] as const) {
+  test(`${route} at ${width} keeps the reader's place when the companions arrive`, async ({ page }) => {
     // The companions' script is held back, so the visitor is already reading when it starts.
     let arrive = () => {};
     const held = new Promise<void>(resolve => { arrive = resolve; });
-    await page.setViewportSize({ width: 1280, height });
+    await page.setViewportSize({ width, height });
     await page.route('**/paw/play.js*', async request => { await held; await request.continue(); });
     await page.goto(route, { waitUntil: 'commit' });
     await page.waitForFunction(() => document.querySelector('main') && document.documentElement.scrollHeight > innerHeight + 350);
@@ -121,6 +125,9 @@ for (const [route, height] of [['/', 800], ['/dog/', 800], ['/ar/dog/', 800], ['
     await page.waitForFunction(() => document.querySelector('#paw-stage') && document.readyState === 'complete');
     // The header above can change height by a line. Losing the place would move the text by 300.
     expect(Math.abs(await place() - before)).toBeLessThanOrEqual(60);
+    // The page scrolls inside the companions' frame. If the window behind it can scroll too, half the screen goes blank.
+    expect(await page.evaluate(() => { scrollTo(0, 400); return { window: scrollY, sticksOut: document.documentElement.scrollHeight > innerHeight + 1 }; }))
+      .toEqual({ window: 0, sticksOut: false });
   });
 }
 

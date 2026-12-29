@@ -2,14 +2,14 @@
 
 ## Daniel and Dog companion
 
-The shared companion, language, style and greeting files come from [Dannyboi90/dogs-atelier](https://github.com/Dannyboi90/dogs-atelier/commit/06bc8bef02a9a6117a914da31eafa0d791b7b853). The three sites use identical copies of the files below, with one exception: `locale/editions.js`.
+The shared companion, language, style and greeting files come from [Dannyboi90/dogs-atelier](https://github.com/Dannyboi90/dogs-atelier/commit/79f5719faaf2d00a07f45c5e97dd9a256cb936db). The three sites use identical copies of the files below, with one exception: `locale/editions.js`.
 
 | Shared path | SHA-256 |
 | --- | --- |
 | paw/play.js | 8db5bac95b95ae0ac4e237dc8d7ac15f79b0299d8c0a03be9aa1822745cedd8d |
 | paw/play.css | 1f5908016bb8afd159e5657d2ec196db401d2687ed2e79cafe4c9b4ab345cfe2 |
 | locale/editions.js | c6ab39ea81ecde5a4b4930375db6c1bb4d58bc5b984ad139319e32c0e4d3e502 |
-| field/site.css | 381dd135aa97e81265b96fb9e500adbaf18de825c60e3617771bf7a0d3a7d78b |
+| field/site.css | f37cd0af075ebe6f473b03c70337f3a76e355aad86f01d4a790e3ecdde467565 |
 | field/hello.js | 53e7500ec99c3a21b5e2a35850dfbae3370c74f3b5f0eb960022aae287c18797 |
 
 The language files differ on purpose. The main site covers more pages, so it keeps its own versions. Dog's Room and the Atelier share one version of each.
