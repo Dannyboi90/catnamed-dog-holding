@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { expectNoHorizontalOverflow, routeFor } from './helpers';
+import AxeBuilder from '@axe-core/playwright';
+import { expectNoHorizontalOverflow, locales, newerLocales, routeFor } from './helpers';
 
 const traits = ['eyes', 'ears', 'coat', 'points', 'mask', 'seal', 'kitten', 'ruff'] as const;
 const breeds = ['ragdoll', 'siamese', 'himalayan', 'fold', 'birman', 'balinese', 'foldlong'] as const;
@@ -139,4 +140,47 @@ for (const locale of [null, 'ar', 'hi', 'ru'] as const) {
       await expectNoHorizontalOverflow(page);
     });
   }
+}
+
+// The ten editions added on 29 December 2026: no reflow, working controls, their own words, and an automated accessibility scan.
+for (const locale of newerLocales) {
+  test(`${locale} anatomy works at phone width and passes an accessibility scan`, async ({ page }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', error => pageErrors.push(error.message));
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await openAnatomy(page, locale);
+      await expectNoHorizontalOverflow(page);
+    }
+    await expect(page.locator('html')).toHaveAttribute('dir', locale === 'fa' ? 'rtl' : 'ltr');
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('The anatomy of one Dog.');
+    await page.locator('#trait-pins button[data-trait="mask"]').click();
+    await expect(page.locator('#trait-mask')).toBeVisible();
+    await page.locator('.breed-picker button[data-breed="balinese"]').click();
+    await expect(page.locator('#breed-balinese')).toBeVisible();
+    await expect(page.locator('[data-breed-card]:visible')).toHaveCount(1);
+    const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(scan.violations.map(violation => `${violation.id}: ${violation.nodes.length}`)).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
+}
+
+for (const locale of [null, ...locales, ...newerLocales]) {
+  test(`${locale ?? 'en'} anatomy lists every edition, and each entry leads to a page of that edition`, async ({ page }) => {
+    await openAnatomy(page, locale);
+    const links = page.locator('header .cnd-language-picker a');
+    const entries = () => links.evaluateAll(found => found.map(link => new URL((link as HTMLAnchorElement).href)).map(url => ({ path: url.pathname, reading: (url.searchParams.get('reading') ?? '').toLowerCase() })));
+    for (const other of [null, ...locales, ...newerLocales]) {
+      const own = routeFor(other, 'anatomy');
+      await expect.poll(async () => (await entries()).some(entry => (entry.path === own && !entry.reading) || (other !== null && entry.path.endsWith('/dog/anatomy/') && entry.reading === other)), `${other ?? 'en'} is listed`).toBe(true);
+    }
+  });
+}
+
+for (const locale of newerLocales) {
+  test(`a ${locale} reading link opens that edition's own Anatomy page`, async ({ page }) => {
+    await page.goto(`/dog/anatomy/?reading=${locale.replace('zh-han', 'zh-Han')}#breed-birman`);
+    await expect(page).toHaveURL(`/${locale}/dog/anatomy/#breed-birman`);
+    await expect(page.locator('#breed-birman')).toBeVisible();
+  });
 }

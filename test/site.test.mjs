@@ -9,7 +9,11 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const locales = ['ar', 'cs', 'es', 'fr', 'hi', 'it', 'pt', 'ru', 'ur'];
 const editions = ['en', ...locales];
-const rtlLocales = new Set(['ar', 'ur']);
+// The ten newer languages. Most of their pages are the English ones read through the language script;
+// the pages that ship as their own files (home, the notebook, The Anatomy of One Dog and others) are tested by name.
+const newerLocales = ['tr', 'de', 'fa', 'ko', 'ja', 'zh-hans', 'zh-hant', 'eo', 'la', 'tok'];
+const allEditions = [...editions, ...newerLocales];
+const rtlLocales = new Set(['ar', 'ur', 'fa']);
 const sourceExtensions = new Set(['.css', '.html', '.js', '.mjs', '.cjs']);
 
 const protectedHashes = new Map([
@@ -36,8 +40,13 @@ function meetPath(locale) {
   return locale === 'en' ? 'dog/index.html' : `${locale}/dog/index.html`;
 }
 
+// The old Vitruvian Dog address. Since 29 December 2026 it holds a forwarding page to The Measure of Dog.
 function vitruvianPath(locale) {
   return locale === 'en' ? 'dog/vitruvian/index.html' : `${locale}/dog/vitruvian/index.html`;
+}
+
+function notebookPath(locale) {
+  return locale === 'en' ? 'dog/vitruvian/measure/index.html' : `${locale}/dog/vitruvian/measure/index.html`;
 }
 
 function anatomyPath(locale) {
@@ -119,7 +128,8 @@ test('HTML assets resolve and Math has a local favicon', async () => {
       assert.match(source, /src="\/paw\/play\.js"><\/script><script defer src="\/paw\/play-a11y\.js">/, file);
     }
   }
-  assert.equal(companionRoutes, 93 + 20 + 140 + 10); // + The Anatomy of One Dog, ten editions
+  // 93 + 20 + 140, minus the ten Vitruvian pages that became forwarding pages, plus The Anatomy of One Dog in twenty editions.
+  assert.equal(companionRoutes, 93 + 20 + 140 - 10 + 20);
   for (const locale of editions) {
     const source = await text(mathPath(locale));
     assert.match(source, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/, locale);
@@ -128,7 +138,7 @@ test('HTML assets resolve and Math has a local favicon', async () => {
 
 test('metadata, indexing and locale tags stay complete', async () => {
   for (const locale of editions) {
-    for (const file of [meetPath(locale), vitruvianPath(locale), anatomyPath(locale), labPath(locale), mathPath(locale)]) {
+    for (const file of [meetPath(locale), anatomyPath(locale), labPath(locale), mathPath(locale)]) {
       const source = await text(file);
       assert.equal((source.match(/<title>.*?<\/title>/gs) ?? []).length, 1, file);
       assert.match(source, /<meta name="description" content="[^"]+">/, file);
@@ -140,6 +150,16 @@ test('metadata, indexing and locale tags stay complete', async () => {
     const meet = await text(meetPath(locale));
     assert.match(meet, /<meta name="robots" content="index,follow">/, locale);
     assert.doesNotMatch(meet, /noindex,nofollow/, locale);
+  }
+  for (const locale of newerLocales) {
+    const file = anatomyPath(locale);
+    const source = await text(file);
+    assert.equal((source.match(/<title>.*?<\/title>/gs) ?? []).length, 1, file);
+    assert.match(source, /<meta name="description" content="[^"]+">/, file);
+    assert.match(source, /<meta property="og:title" content="[^"]+">/, file);
+    assert.match(source, /<meta property="og:description" content="[^"]+">/, file);
+    assert.match(source, /<meta property="og:image" content="https:\/\/catnamed\.dog\/[^"]+">/, file);
+    assert.doesNotMatch(source, /noindex/, file);
   }
   for (const locale of locales) {
     for (const file of [meetPath(locale), vitruvianPath(locale), anatomyPath(locale), labPath(locale), mathPath(locale)]) {
@@ -174,14 +194,9 @@ test('locale-aware 404 routing preserves localized copies', async () => {
 });
 
 test('Main-site accessibility remediations remain present', async () => {
+  // The old Vitruvian page's own checks (its five control groups, the D01 margin note's name, the calipers input)
+  // left with the page on 29 December 2026. Its successors are covered by the notebook and Anatomy tests.
   for (const locale of editions) {
-    const vitruvian = await text(vitruvianPath(locale));
-    assert.equal((vitruvian.match(/role="group"/g) ?? []).length, 5, locale);
-    const margin = vitruvian.match(/id="margin"[^>]*aria-label="([^"]+)"/)?.[1];
-    assert.ok(margin, `${locale}: margin name`);
-    const visible = locale === 'ar' ? 'د٠١' : 'D01';
-    assert.ok(margin.startsWith(visible), `${locale}: label-in-name`);
-
     const meet = await text(meetPath(locale));
     const controls = (await text('dog/family-tree.js')).replaceAll('\r\n', '\n');
     const hash = createHash('sha256').update(controls).digest('base64');
@@ -198,8 +213,6 @@ test('Main-site accessibility remediations remain present', async () => {
   }
   assert.match(await text('dog/family-tree.js'), /target\.focus\(\{ preventScroll: true \}\);/);
   assert.match(await text('dog/family-tree.js'), /target\.scrollIntoView\(\{ block: 'nearest', behavior: 'auto' \}\);/);
-  const ur = await text(vitruvianPath('ur'));
-  assert.match(ur, /<input id="span" dir="ltr"/);
   const css = await text('dog/vitruvian/folio.css');
   assert.match(css, /border-inline-start/);
   assert.match(css, /text-align:start/);
@@ -209,18 +222,19 @@ test('Main-site accessibility remediations remain present', async () => {
 });
 
 test('localized behavior and mixed-direction names remain stable', async () => {
-  assert.match(await text('hi/dog/vitruvian/folio.js'), /const devanagari =/);
-  assert.match(await text('hi/dog/vitruvian/lookalikes.js'), /ragdoll:\{name:'रैगडॉल'/);
-  assert.match(await text('ur/dog/vitruvian/lookalikes.js'), /ragdoll:\{name:'ریگ ڈول'/);
-  assert.doesNotMatch(await text('hi/dog/vitruvian/lookalikes.js'), /ragdoll:\{name:'Ragdoll'/);
-  assert.doesNotMatch(await text('ur/dog/vitruvian/lookalikes.js'), /ragdoll:\{name:'Ragdoll'/);
+  // Breed names stay in each edition's own script. They moved from the old page's scripts into the Anatomy pages.
+  assert.match(await text(anatomyPath('hi')), /<button type="button" data-breed="ragdoll" aria-pressed="(?:true|false)">रैगडॉल<\/button>/);
+  assert.match(await text(anatomyPath('ur')), /<button type="button" data-breed="ragdoll" aria-pressed="(?:true|false)">ریگ ڈول<\/button>/);
+  assert.doesNotMatch(await text(anatomyPath('hi')), /data-breed="ragdoll"[^>]*>Ragdoll</);
+  assert.doesNotMatch(await text(anatomyPath('ur')), /data-breed="ragdoll"[^>]*>Ragdoll</);
+  assert.match(await text(anatomyPath('hi')), /१९६१/);
   for (const locale of ['ar', 'ur']) {
     assert.match(await text(mathPath(locale)), /<html lang="[^\"]+" dir="rtl">/);
     assert.match(await text(mathPath(locale)), /<div class="formula" dir="ltr">/);
   }
   assert.match(await text(labPath('fr')), /Quel courage/);
   assert.match(await text(labPath('it')), /<span lang="it-IT" dir="ltr">«Che coraggio\.»<\/span>/);
-  for (const file of [meetPath('it'), vitruvianPath('it'), labPath('it'), mathPath('it'), 'it/index.html', 'it/404.html']) {
+  for (const file of [meetPath('it'), anatomyPath('it'), labPath('it'), mathPath('it'), 'it/index.html', 'it/404.html']) {
     assert.doesNotMatch(await text(file), />Home<\/a>/);
   }
 });
@@ -252,9 +266,8 @@ test('protected and shared content hashes remain consistent', async () => {
     assert.equal(templateHash(source), mathTemplateHashes.get(locale), `${locale} Math template`);
   }
   const folio = await text('dog/vitruvian/folio.css');
-  assert.equal((await text(vitruvianPath('en'))).includes('folio.css'), true);
-  for (const locale of locales) {
-    const source = await text(vitruvianPath(locale));
+  for (const locale of allEditions) {
+    const source = await text(anatomyPath(locale));
     assert.match(source, /href="\/dog\/vitruvian\/folio\.css"/, locale);
   }
   assert.ok(folio.length > 10_000);
@@ -420,7 +433,7 @@ test('every page links the Dog head tab icon', async () => {
   }
 });
 
-test('The Anatomy of One Dog has ten complete, linked, script-optional editions', async () => {
+test('The Anatomy of One Dog has twenty complete, linked, script-optional editions', async () => {
   const traits = ['eyes', 'ears', 'coat', 'points', 'mask', 'seal', 'kitten', 'ruff'];
   const breeds = ['ragdoll', 'siamese', 'himalayan', 'fold', 'birman', 'balinese', 'foldlong'];
   const policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'";
@@ -428,9 +441,11 @@ test('The Anatomy of One Dog has ten complete, linked, script-optional editions'
   const count = (source, pattern) => (source.match(pattern) ?? []).length;
   const sitemap = await text('sitemap.xml');
 
-  for (const locale of editions) {
+  const headings = new Map();
+  for (const locale of allEditions) {
     const file = anatomyPath(locale);
     const source = await text(file);
+    const newer = newerLocales.includes(locale);
     const main = source.match(/<main id="content" class="wrap anatomy" tabindex="-1">.*<\/main>/s)?.[0];
     assert.ok(main, `${file}: one main region`);
 
@@ -443,22 +458,36 @@ test('The Anatomy of One Dog has ten complete, linked, script-optional editions'
     assert.doesNotMatch(main, /<(?:img|iframe|form|input|video|audio)\b/, `${file}: unexpected embedded element`);
 
     // Addresses and editions.
-    assert.equal(source.match(/<html [^>]*>/)[0], (await text(vitruvianPath(locale))).match(/<html [^>]*>/)[0], `${file}: language and direction`);
+    // The first ten editions keep the opening tag of the page they grew out of (its forwarding page still carries it);
+    // the newer ten carry their home page's tag, which also tells the language script that this is a static edition.
+    const sibling = newer ? `${locale}/index.html` : vitruvianPath(locale);
+    assert.equal(source.match(/<html [^>]*>/)[0], (await text(sibling)).match(/<html [^>]*>/)[0], `${file}: language and direction`);
+    if (newer) assert.match(source, new RegExp(`<html lang="[^"]+" dir="(?:ltr|rtl)" data-reading="[^"]+" data-edition-home>`), `${file}: static edition marks`);
     assert.equal(/<html [^>]*dir="rtl"/.test(source), rtlLocales.has(locale), `${file}: direction`);
     assert.ok(source.includes(`<link rel="canonical" href="${address(locale)}">`), `${file}: canonical`);
     assert.ok(source.includes(`<meta property="og:url" content="${address(locale)}">`), `${file}: og:url`);
-    assert.equal(count(source, /<link rel="alternate" hreflang="/g), 11, `${file}: alternates`);
-    for (const other of editions) {
+    assert.equal(count(source, /<link rel="alternate" hreflang="/g), 21, `${file}: alternates`);
+    const picker = source.match(/<details class="cnd-lang cnd-language-picker".*?<\/details>/s)?.[0];
+    assert.ok(picker, `${file}: language picker`);
+    for (const other of allEditions) {
       assert.match(source, new RegExp(`<link rel="alternate" hreflang="[^"]+" href="${address(other)}">`), `${file}: alternate ${other}`);
-      assert.match(source, new RegExp(`<a lang="[^"]+" dir="(?:ltr|rtl)" hreflang="[^"]+" href="${address(other)}"`), `${file}: picker ${other}`);
     }
+    // In the page itself the first ten editions list each other (the language script adds the newer ten);
+    // the English page and the newer ten list all twenty, so the list is complete before any script runs.
+    for (const other of locale === 'en' || newer ? allEditions : editions) {
+      assert.match(picker, new RegExp(`<a lang="[^"]+" dir="(?:ltr|rtl|auto)"(?: hreflang="[^"]+")? href="${address(other)}"`), `${file}: picker ${other}`);
+    }
+    assert.equal(count(picker, /<a /g), locale === 'en' || newer ? 20 : 10, `${file}: picker length`);
+    assert.equal(count(picker, /aria-current="page"/g), 1, `${file}: picker marks one language`);
+    assert.match(picker, new RegExp(`href="${address(locale)}" aria-current="page"`), `${file}: picker marks this edition`);
     assert.ok(source.includes(`<link rel="alternate" hreflang="x-default" href="${address('en')}">`), `${file}: x-default`);
     assert.ok(sitemap.includes(`<url><loc>${address(locale)}</loc></url>`), `${file}: sitemap`);
-    assert.equal(count(await text(meetPath(locale)), new RegExp(`href="/${locale === 'en' ? '' : `${locale}/`}dog/anatomy/"`, 'g')), 1, `${locale}: Meet Dog links here once`);
+    if (!newer) assert.equal(count(await text(meetPath(locale)), new RegExp(`href="/${locale === 'en' ? '' : `${locale}/`}dog/anatomy/"`, 'g')), 1, `${locale}: Meet Dog links here once`);
 
     // Content: every card is in the page, so it reads without the script.
     assert.equal(count(source, /<h1\b/g), 1, `${file}: one h1`);
     assert.match(main, /<h1 id="title">[^<]*<em>[^<]+<\/em>[^<]*<\/h1>/, `${file}: h1`);
+    headings.set(locale, main.match(/<h1 id="title">.*?<\/h1>/)[0]);
     for (const trait of traits) {
       assert.equal(count(main, new RegExp(`<article class="trait-card" id="trait-${trait}" data-trait-card="${trait}"`, 'g')), 1, `${file}: ${trait} card`);
       assert.equal(count(main, new RegExp(`<button type="button" data-trait="${trait}" aria-label="[^"]+" aria-pressed="(?:true|false)">[^<]+</button>`, 'g')), 1, `${file}: ${trait} pin`);
@@ -495,6 +524,19 @@ test('The Anatomy of One Dog has ten complete, linked, script-optional editions'
     }
   }
 
+  // No edition falls back to the English page: each has its own heading and its own opening text.
+  assert.equal(new Set(headings.values()).size, 20, 'no two editions share a heading');
+  const lede = source => source.match(/<h1 id="title">.*?<\/h1>\s*<p>(.*?)<\/p>/s)?.[1];
+  const englishLede = lede(await text(anatomyPath('en')));
+  assert.ok(englishLede, 'English opening text');
+  for (const locale of allEditions.slice(1)) {
+    const own = lede(await text(anatomyPath(locale)));
+    assert.ok(own && own !== englishLede, `${locale}: its own opening text`);
+  }
+  for (const locale of newerLocales) {
+    assert.doesNotMatch((await text(anatomyPath(locale))).match(/<main\b.*<\/main>/s)[0], /[\u2013\u2014]/, `${locale}: no dashes`);
+  }
+
   const english = (await text(anatomyPath('en'))).match(/<main\b.*<\/main>/s)[0];
   assert.doesNotMatch(english, /[\u2013\u2014]/, 'English copy uses no dashes');
   assert.match(english, /This note describes the breed\. It is not a report on Dog’s health\./);
@@ -508,4 +550,62 @@ test('The Anatomy of One Dog has ten complete, linked, script-optional editions'
     await assert.doesNotReject(() => readFile(path.join(root, picture)), picture);
   }
   assert.equal(sha256(await readFile(path.join(root, 'dog/anatomy/assets/breed-studies-2.webp'))), 'bceb69a1eb6014bd6177c74eadd067e6e8067f5dcae5cf73e05d7e3c5f3fa43a');
+});
+
+test('the old Vitruvian Dog address forwards to The Measure of Dog in ten editions', async () => {
+  const sitemap = await text('sitemap.xml');
+  const forward = await text('dog/vitruvian/forward.js');
+  const land = (page, search) => {
+    let replacement = null;
+    const next = page.match(/<a id="next" href="([^"]+)">/)[1];
+    vm.runInNewContext(forward, {
+      URL,
+      URLSearchParams,
+      document: { getElementById: id => (id === 'next' ? { href: new URL(next, 'https://catnamed.dog/').href } : null) },
+      location: { search, replace: value => { replacement = value; } }
+    });
+    return replacement;
+  };
+  for (const locale of editions) {
+    const file = vitruvianPath(locale);
+    const page = await text(file);
+    const prefix = locale === 'en' ? '' : `${locale}/`;
+    const notebook = `/${prefix}dog/vitruvian/measure/`;
+    assert.ok(page.includes(`<link rel="canonical" href="https://catnamed.dog${notebook}">`), `${file}: canonical is the notebook`);
+    assert.ok(page.includes(`<a id="next" href="${notebook}">`), `${file}: a plain link to the notebook`);
+    assert.ok(page.includes(`<noscript><meta http-equiv="refresh" content="0;url=${notebook}"></noscript>`), `${file}: forwards without scripts`);
+    assert.ok(page.includes('<script defer src="/dog/vitruvian/forward.js"></script>'), `${file}: forwarding script`);
+    assert.ok(page.includes('<meta name="robots" content="noindex,follow">'), `${file}: not indexed`);
+    assert.equal((page.match(/<script\b/g) ?? []).length, 1, `${file}: one script`);
+    assert.doesNotMatch(page, /<nav\b|paw\/play|folio/, `${file}: nothing of the old page remains`);
+    await text(notebookPath(locale));
+    assert.equal(land(page, ''), `https://catnamed.dog${notebook}`, `${file}: lands on its notebook`);
+    assert.ok(!sitemap.includes(`<loc>https://catnamed.dog/${prefix}dog/vitruvian/</loc>`), `${file}: left the sitemap`);
+    for (const script of ['folio.js', 'traits.js', 'lookalikes.js']) {
+      await assert.rejects(() => readFile(path.join(root, prefix, 'dog/vitruvian', script)), `${prefix}dog/vitruvian/${script} is gone`);
+    }
+  }
+  // Old links in the ten newer languages carried ?reading=; they land on that language's notebook.
+  const english = await text(vitruvianPath('en'));
+  for (const locale of newerLocales) {
+    const reading = locale.replace('zh-han', 'zh-Han');
+    await text(notebookPath(locale));
+    assert.equal(land(english, `?reading=${reading}`), `https://catnamed.dog/${locale}/dog/vitruvian/measure/`, `reading=${reading}`);
+  }
+  assert.equal(land(english, '?reading=pirate'), 'https://catnamed.dog/dog/vitruvian/measure/', 'a playful reading has no notebook of its own');
+  assert.equal(land(await text(vitruvianPath('ar')), '?reading=de'), 'https://catnamed.dog/ar/dog/vitruvian/measure/', 'an Arabic link stays Arabic');
+  assert.doesNotMatch(forward, /\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|cookie|eval)\b/, 'forward.js only forwards');
+
+  // The Meet Dog card reads in the ten newer languages: its three texts are in the reading table.
+  const readings = await text('locale/readings-v1.js');
+  const { src, dict } = JSON.parse(readings.slice(readings.indexOf('=') + 1).trim().replace(/;$/, ''));
+  for (const sentence of ['The anatomy of one Dog', 'Blue eyes, folded ears, and the breeds people mistake her for, one feature at a time.', 'Take a closer look']) {
+    const key = src.indexOf(sentence);
+    assert.ok(key >= 0, sentence);
+    assert.ok((await text(meetPath('en'))).includes(`>${sentence}<`), `Meet Dog shows: ${sentence}`);
+    for (const [id, values] of Object.entries(dict)) {
+      assert.equal(values.length, src.length, `${id}: table length`);
+      assert.ok(values[key] && values[key] !== sentence, `${id}: ${sentence}`);
+    }
+  }
 });

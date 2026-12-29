@@ -19,7 +19,7 @@ The site uses one English source route and nine localized route prefixes:
 
 ## Source of truth
 
-English defines behavior and factual scope. Each localized page is independently reviewable HTML rather than a runtime translation layer. Localized Vitruvian and Inside Dog's Head scripts preserve the same interaction logic while translating names, labels, and status messages.
+English defines behavior and factual scope. Each localized page is independently reviewable HTML rather than a runtime translation layer. Localized Inside Dog's Head scripts preserve the same interaction logic while translating names, labels, and status messages.
 
 Language alternatives and `hreflang` values must use the full locale tags. Do not change route directories or public URLs when editing copy.
 

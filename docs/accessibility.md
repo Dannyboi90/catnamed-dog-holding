@@ -7,11 +7,10 @@ The public site targets WCAG 2.2 Level AA. Semantic HTML is preferred over ARIA.
 ## Current implementation
 
 - Interactive actions use native buttons, links, `details`, range controls, and labeled selects.
-- The Vitruvian margin button includes its visible `D01` or Arabic `د٠١` stamp in its accessible name.
 - Named control collections expose `role="group"`.
 - Meet Dog moves focus to the selected heading and scrolls the heading into view at every viewport width.
 - Arabic and Urdu retain page-level right-to-left direction and isolate left-to-right formulas, ranges, and model names where needed.
-- The Russian Meet Dog and Vitruvian titles can shrink and wrap at 320 CSS pixels.
+- The Russian Meet Dog and Anatomy titles can shrink and wrap at 320 CSS pixels.
 - Motion and animation honor reduced-motion preferences.
 - Focus indicators are visible and remain part of the normal tab order.
 

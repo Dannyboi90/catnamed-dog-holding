@@ -1,7 +1,10 @@
 import { expect, type Page } from '@playwright/test';
 
 export const locales = ['ar', 'cs', 'es', 'fr', 'hi', 'it', 'pt', 'ru', 'ur'] as const;
-export const routeNames = ['home', 'story', '404', 'meet', 'vitruvian', 'anatomy', 'lab', 'math'] as const;
+// The ten languages whose home, notebook and Anatomy pages are their own files while other pages read through the language script.
+export const newerLocales = ['tr', 'de', 'fa', 'ko', 'ja', 'zh-hans', 'zh-hant', 'eo', 'la', 'tok'] as const;
+// The Vitruvian Dog left this list on 29 December 2026: its address forwards to The Measure of Dog (see forwarding.spec.ts).
+export const routeNames = ['home', 'story', '404', 'meet', 'anatomy', 'lab', 'math'] as const;
 
 export function routeFor(locale: string | null, route: typeof routeNames[number]) {
   const prefix = locale ? `/${locale}` : '';
@@ -14,8 +17,6 @@ export function routeFor(locale: string | null, route: typeof routeNames[number]
       return `${prefix}/404.html`;
     case 'meet':
       return `${prefix}/dog/`;
-    case 'vitruvian':
-      return `${prefix}/dog/vitruvian/`;
     case 'anatomy':
       return `${prefix}/dog/anatomy/`;
     case 'lab':

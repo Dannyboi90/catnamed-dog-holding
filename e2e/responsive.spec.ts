@@ -15,9 +15,9 @@ const viewports = [
 
 for (const locale of locales) {
   for (const viewport of viewports) {
-    test(`${locale} Vitruvian has no reflow at ${viewport.label}`, async ({ page }) => {
+    test(`${locale} Anatomy has no reflow at ${viewport.label}`, async ({ page }) => {
       await page.setViewportSize(viewport);
-      await page.goto(routeFor(locale, 'vitruvian'));
+      await page.goto(routeFor(locale, 'anatomy'));
       await expectNoHorizontalOverflow(page);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       if (locale === 'ru' && viewport.width === 320) {
