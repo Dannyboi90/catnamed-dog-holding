@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=['Úvod','Příklad a důležitost','Význam','Další krok'];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||'[Nevyplněno]')).join('\n\n'):'Tvá osnova se zobrazí zde.';status.textContent=parts.some(Boolean)?'Osnova sestavena na této stránce. Jednotlivé údaje lze dál upravovat.':'Zatím nebyl zadán text.';});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent='Tvá osnova se zobrazí zde.';status.textContent='Osnova a sebekontrola byly vymazány.';}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

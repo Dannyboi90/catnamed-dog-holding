@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=["Abertura","Exemplo e o que está em jogo","Significado","Próxima etapa"];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||"[Não preenchido]")).join('\n\n'):"Seu roteiro aparecerá aqui.";status.textContent=parts.some(Boolean)?"Roteiro montado nesta página. Os campos continuam editáveis.":"Nenhum texto inserido ainda.";});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent="Seu roteiro aparecerá aqui.";status.textContent="Roteiro e autoavaliação limpos.";}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

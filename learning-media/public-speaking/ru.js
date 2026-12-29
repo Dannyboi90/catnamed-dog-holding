@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=["Вступление","Пример и последствия","Смысл","Следующий шаг"];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||"[Не заполнено]")).join('\n\n'):"Здесь появится ваш план.";status.textContent=parts.some(Boolean)?"План собран на этой странице. Записи по-прежнему можно редактировать.":"Текст ещё не введён.";});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent="Здесь появится ваш план.";status.textContent="План и самопроверка очищены.";}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

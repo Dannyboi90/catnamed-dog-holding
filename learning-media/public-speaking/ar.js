@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=['الافتتاح','المثال وأهميته','المعنى','الخطوة التالية'];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||'[لم يُملأ]')).join('\n\n'):'سيظهر مخطط حديثك هنا.';status.textContent=parts.some(Boolean)?'جُمّع المخطط على هذه الصفحة. لا تزال المدخلات قابلة للتحرير.':'لم يُدخل نص بعد.';});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent='سيظهر مخطط حديثك هنا.';status.textContent='مُسح المخطط والمراجعة الذاتية.';}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=['آغاز','مثال اور اہمیت','مطلب','اگلا قدم'];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||'[خالی]')).join('\n\n'):'تمہارا خاکہ یہاں آئے گا۔';status.textContent=parts.some(Boolean)?'خاکہ اسی صفحے پر تیار ہوا۔ اندراجات بدلے جا سکتے ہیں۔':'ابھی کوئی متن داخل نہیں کیا گیا۔';});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent='تمہارا خاکہ یہاں آئے گا۔';status.textContent='خاکہ اور خود جانچ مٹا دی گئی۔';}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

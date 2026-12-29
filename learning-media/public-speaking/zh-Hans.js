@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=["开场","例子及其影响","含义","下一步"];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||"［未填写］")).join('\n\n'):"你的提纲将在这里显示。";status.textContent=parts.some(Boolean)?"提纲已在此页面生成。输入内容仍然可以编辑。":"尚未输入文字。";});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent="你的提纲将在这里显示。";status.textContent="提纲和自查项目已清除。";}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

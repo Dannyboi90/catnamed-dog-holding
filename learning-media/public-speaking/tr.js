@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=["Açılış","Örnek ve neyin söz konusu olduğu","Anlam","Sonraki adım"];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||"[Doldurulmadı]")).join('\n\n'):"Konuşma taslağınız burada görünecek.";status.textContent=parts.some(Boolean)?"Konuşma taslağı bu sayfada oluşturuldu. Alanlar düzenlenebilir durumda.":"Henüz metin girilmedi.";});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent="Konuşma taslağınız burada görünecek.";status.textContent="Konuşma taslağı ve öz kontrol temizlendi.";}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

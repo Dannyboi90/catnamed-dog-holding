@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=['آغاز','مثال و اهمیت','معنا','گام بعدی'];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||'[پر نشده]')).join('\n\n'):'طرح کلی‌ات اینجا ظاهر می‌شود.';status.textContent=parts.some(Boolean)?'طرح کلی در همین صفحه جمع شد. ورودی‌ها همچنان قابل ویرایش‌اند.':'هنوز متنی وارد نشده است.';});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent='طرح کلی‌ات اینجا ظاهر می‌شود.';status.textContent='طرح کلی و خودسنجی پاک شدند.';}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

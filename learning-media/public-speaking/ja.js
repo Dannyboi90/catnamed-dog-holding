@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=["導入","例と重要なこと","意味","次の行動"];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||"［未入力］")).join('\n\n'):"ここに原稿の骨組みが表示されます。";status.textContent=parts.some(Boolean)?"このページに原稿の骨組みを作成しました。入力内容は引き続き編集できます。":"まだテキストが入力されていません。";});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent="ここに原稿の骨組みが表示されます。";status.textContent="骨組みと自己確認を消去しました。";}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;
