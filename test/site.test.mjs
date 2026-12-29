@@ -17,7 +17,7 @@ const rtlLocales = new Set(['ar', 'ur', 'fa']);
 const sourceExtensions = new Set(['.css', '.html', '.js', '.mjs', '.cjs']);
 
 const protectedHashes = new Map([
-  ['paw/play.js', '7351f816d282aa014444b408d4b7eaaf9114882c01872a91c809544d478e4c28'],
+  ['paw/play.js', '8db5bac95b95ae0ac4e237dc8d7ac15f79b0299d8c0a03be9aa1822745cedd8d'],
   ['paw/play.css', '1f5908016bb8afd159e5657d2ec196db401d2687ed2e79cafe4c9b4ab345cfe2'],
   ['inside-dogs-head/data.js', '6c3d6209186ac04234b0c4f61d6ec26e50e36010e29b65f61f6170774f970071'],
   ['inside-dogs-head/math/math.js', '0d11e5cfae5880bea4a7234e5242c5cc2550608538c29e46bab44959e189213c']

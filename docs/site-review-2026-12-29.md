@@ -22,7 +22,7 @@ The review covered 515 pages, 1,059 addresses, and 2,107 controls, in Chromium, 
 
 Three more problems turned up while fixing these. All are fixed and tested.
 
-- **All three sites:** a page that was already scrolled jumped back to the top when Daniel and Dog, the pixel companions, arrived. The shared `paw/play.js` now carries the reader's place across.
+- **All three sites:** a page that was already scrolled jumped back to the top when Daniel and Dog, the pixel companions, arrived. Their strip could also cover the control a keyboard visitor was on. The shared `paw/play.js` now keeps both the reader's place and the focused control in view.
 - **Atelier:** a piece the visitor had moved jumped back after a language change on a slow connection.
 - **Atelier:** a photo chosen while the page was still starting was lost.
 

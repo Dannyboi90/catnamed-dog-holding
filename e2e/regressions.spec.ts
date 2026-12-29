@@ -103,18 +103,53 @@ for (const [name, spans, verdict] of [
   });
 }
 
-for (const route of ['/', '/dog/', '/ar/dog/', '/inside-dogs-head/hello/']) {
+for (const [route, height] of [['/', 800], ['/dog/', 800], ['/ar/dog/', 800], ['/inside-dogs-head/hello/', 800]] as const) {
   test(`${route} keeps the reader's place when the companions arrive`, async ({ page }) => {
+    // The companions' script is held back, so the visitor is already reading when it starts.
     let arrive = () => {};
     const held = new Promise<void>(resolve => { arrive = resolve; });
+    await page.setViewportSize({ width: 1280, height });
     await page.route('**/paw/play.js*', async request => { await held; await request.continue(); });
     await page.goto(route, { waitUntil: 'commit' });
-    await page.waitForFunction(() => document.body && document.documentElement.scrollHeight > innerHeight + 350);
+    await page.waitForFunction(() => document.querySelector('main') && document.documentElement.scrollHeight > innerHeight + 350);
+    await page.waitForTimeout(500);
+    const place = () => page.evaluate(() => document.querySelector('main')!.getBoundingClientRect().top);
     await page.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
     await page.waitForFunction(() => scrollY > 250);
+    const before = await place();
     arrive();
     await page.waitForFunction(() => document.querySelector('#paw-stage') && document.readyState === 'complete');
-    const place = await page.evaluate(() => Math.max(scrollY, document.body.scrollTop));
-    expect(Math.abs(place - 300)).toBeLessThanOrEqual(30);
+    // The header above can change height by a line. Losing the place would move the text by 300.
+    expect(Math.abs(await place() - before)).toBeLessThanOrEqual(60);
   });
 }
+
+test('a focused control stays in view when the companions take the bottom edge', async ({ page }) => {
+  let checked = 0;
+  for (const height of [700, 740, 780, 800, 840]) {
+    let arrive = () => {};
+    const held = new Promise<void>(resolve => { arrive = resolve; });
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    await page.route('**/paw/play.js*', async request => { await held; await request.continue(); });
+    await page.setViewportSize({ width: 1280, height });
+    await page.goto('/', { waitUntil: 'commit' });
+    await page.waitForFunction(() => document.querySelectorAll('main a').length > 8);
+    await page.waitForTimeout(500);
+    // Focus a control that sits, at least partly, in the strip the companions are about to take.
+    const found = await page.evaluate(() => {
+      const control = [...document.querySelectorAll<HTMLElement>('main a, main button, main summary')].find(element => {
+        const box = element.getBoundingClientRect();
+        return element.checkVisibility() && box.height > 10 && box.height < innerHeight / 2 && box.bottom > innerHeight - 84 && box.top < innerHeight - 10;
+      });
+      control?.focus({ preventScroll: true });
+      return Boolean(control);
+    });
+    arrive();
+    if (!found) continue;
+    checked += 1;
+    await page.waitForFunction(() => document.querySelector('#paw-stage') && document.readyState === 'complete');
+    expect(await page.evaluate(() => document.activeElement!.getBoundingClientRect().bottom
+      <= document.querySelector('#paw-stage')!.getBoundingClientRect().top + 1), `height ${height}`).toBe(true);
+  }
+  expect(checked).toBeGreaterThan(0);
+});
