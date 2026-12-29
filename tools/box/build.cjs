@@ -22,8 +22,8 @@ for(const locale of codes){
  const {document:d}=parseHTML(layout)
  const q=s=>d.querySelector(s),qs=s=>[...d.querySelectorAll(s)],t=(s,v)=>q(s).textContent=v,aria=(s,v)=>q(s).setAttribute('aria-label',v)
  q('#logo').outerHTML='<a dir="ltr" class="logo" id="logo" href="'+home(locale)+'" aria-label="'+escape(L[11])+' · catnamed.dog">catnamed.dog</a>'
- q('header .tools').insertAdjacentHTML('afterbegin','<select id="languages" aria-label="'+escape(L[10])+'">'+codes.map(c=>'<option dir="auto" lang="'+tags[c]+'" value="'+c+'"'+(c===locale?' selected':'')+'>'+autonyms[c]+'</option>').join('')+'</select>')
- aria('nav',L[0]);aria('#player',R[0]);aria('#musicPanel',R[0])
+ q('header .wrap').insertAdjacentHTML('beforeend','<select id="languages" aria-label="'+escape(L[10])+'">'+codes.map(c=>'<option dir="auto" lang="'+tags[c]+'" value="'+c+'"'+(c===locale?' selected':'')+'>'+autonyms[c]+'</option>').join('')+'</select>')
+ aria('#studioNav',L[0]);aria('#player',R[0]);aria('#musicPanel',R[0])
  q('#player').setAttribute('preload','none')
  t('#musicPanel h3',R[0]);t('#musicPanel .mini','The Box That Grew a Sail');t('#tunes legend',R[2])
  t('#quietTune b',R[13]);t('#volumeName',R[14]);aria('#songVolume',R[14])
@@ -67,7 +67,7 @@ for(const locale of codes){
  '<title>'+title+'</title><meta name="description" content="'+desc+'"><link rel="canonical" href="'+url+'">'+
  '<meta property="og:title" content="'+title+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+site+'/box/pictures/'+(n===1?'01':'25')+'.webp">'+
  codes.map(c=>'<link rel="alternate" hreflang="'+tags[c]+'" href="'+site+home(c)+slug+'">').join('')+
- '<link rel="alternate" hreflang="x-default" href="'+site+'/'+slug+'"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/box/box.css?v=studio-4">'+
+ '<link rel="alternate" hreflang="x-default" href="'+site+'/'+slug+'"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/box/box.css?v=studio-5">'+
  ['lang/'+locale,'plates','game'].map(s=>'<script defer src="/box/'+s+'.js?v=with-dog-studio-4"></script>').join('')+'</head>'+d.body.outerHTML+'</html>\n'
  write('.'+home(locale)+slug+'index.html',page)
  // Older bookmarks share this origin, including saved paintings, worlds and radio preferences.
