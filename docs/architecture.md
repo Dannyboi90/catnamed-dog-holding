@@ -8,7 +8,7 @@ The public content has five route families:
 
 1. Home.
 2. Meet Dog.
-3. The Vitruvian Dog.
+3. The Anatomy of One Dog, and The Measure of Dog with The Vitruvian Dog as its Plate 01.
 4. Inside Dog's Head.
 5. The Math of Mischief.
 
@@ -18,7 +18,7 @@ Each family is maintained in English and nine localized editions.
 
 The shared site chrome is stored in `site-chrome/`. Language direction, fonts, and language-picker treatment are stored in `locale/`.
 
-The Vitruvian folio CSS and artwork are shared from `dog/vitruvian/`. Its localized JavaScript copies contain localized prose and status announcements while retaining the same measurement and rendering behavior.
+The folio CSS and artwork are shared from `dog/vitruvian/`. The ten old Vitruvian Dog pages at that address forward to The Measure of Dog in the same language; `dog/vitruvian/forward.js` also honors old `?reading=` links.
 
 Inside Dog's Head shares `data.js`, `evidence.js`, `lab.js`, `desk.js`, `lab.css`, and the Math engine. Each localized UI file supplies localized labels and explanatory copy.
 
@@ -35,6 +35,8 @@ Pages set a restrictive Content Security Policy. Scripts and styles are same-ori
 All interactive demonstrations run in the browser with checked-in data. There is no model endpoint, analytics client, external storage adapter, cookie, or service worker. The companion persists only its paused, silent, and hidden interface preferences in browser-local storage.
 
 ## Navigation and metadata
+
+The menu is defined once, in `site-chrome/menu.json`, for all three sites. See `docs/menu.md`.
 
 Each public route has localized page metadata and Open Graph metadata. Language alternatives use their full locale tags, including `en-US`. Public pages request indexing; localized 404 pages request omission from search indexes.
 

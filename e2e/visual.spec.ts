@@ -29,10 +29,10 @@ test('home visual baseline', async ({ page }) => {
   });
 });
 
-test('Arabic Vitruvian visual baseline', async ({ page }) => {
-  await page.goto('/ar/dog/vitruvian/');
+test('Arabic Anatomy visual baseline', async ({ page }) => {
+  await page.goto('/ar/dog/anatomy/');
   await prepareVisual(page);
-  await expect(page).toHaveScreenshot('vitruvian-ar.png', {
+  await expect(page).toHaveScreenshot('anatomy-ar.png', {
     fullPage: true,
     animations: 'disabled',
     maxDiffPixelRatio: 0.01

@@ -16,7 +16,7 @@ External educational and source links navigate only after the visitor activates 
 
 ## Local interaction
 
-The Vitruvian experiment can render an image file in the visitor's browser and start a download. The image is not uploaded and is not retained after the page closes.
+The Measure of Dog can render an image file in the visitor's browser and start a download. The image is not uploaded and is not retained after the page closes.
 
 Inside Dog's Head memory demonstrations explain state and app controls with local interface elements only. They save nothing and send nothing outside the tab.
 

@@ -6,7 +6,8 @@ Cat Named Dog is a static, multilingual site for Dog, AI curiosities, and small 
 
 - [Cat Named Dog home page](https://catnamed.dog/)
 - [Meet Dog](https://catnamed.dog/dog/)
-- [The Vitruvian Dog](https://catnamed.dog/dog/vitruvian/)
+- [The Anatomy of One Dog](https://catnamed.dog/dog/anatomy/)
+- [The Measure of Dog](https://catnamed.dog/dog/vitruvian/measure/), which opens with The Vitruvian Dog as Plate 01
 - [Inside Dog's Head](https://catnamed.dog/inside-dogs-head/)
 - [The Math of Mischief](https://catnamed.dog/inside-dogs-head/math/)
 
@@ -50,10 +51,11 @@ Node.js 20 or newer is required for the test commands.
 
 ## Repository map
 
-- `index.html` and locale directories contain the landing pages and localized Meet Dog and Vitruvian pages.
+- `index.html` and locale directories contain the landing pages and the localized Meet Dog, Anatomy and Measure of Dog pages.
 - `inside-dogs-head/` contains the language lab, its localized editions, shared tokenizer data, and the Math of Mischief experiments.
 - `site-chrome/` and `locale/` contain shared styles, fonts, language assets, and the locale-aware 404 router.
-- `dog/vitruvian/` contains the shared folio stylesheet, artwork, and the English interactive scripts.
+- `dog/vitruvian/` contains the shared folio stylesheet and artwork, the notebook in `measure/`, and a page that forwards the old Vitruvian Dog address to it.
+- `site-chrome/menu.json` defines the one menu used by this site, Dog's Room and the Atelier. See `docs/menu.md`.
 - `test/` and `scripts/` contain source-level repository verification.
 - `e2e/` contains browser route, accessibility, interaction, responsive, and visual regression tests.
 - `docs/` contains architecture and operating guidance.

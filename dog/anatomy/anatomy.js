@@ -8,6 +8,14 @@
   const folio = document.getElementById('folio');
   if (!page || !folio) return;
 
+  // Ten languages read most of this site through a ?reading= address. This page has its own edition for each of them.
+  const ownEditions = ['tr', 'de', 'fa', 'ko', 'ja', 'zh-hans', 'zh-hant', 'eo', 'la', 'tok'];
+  const reading = (new URLSearchParams(location.search).get('reading') || '').toLowerCase();
+  if (ownEditions.includes(reading) && !location.pathname.startsWith(`/${reading}/`)) {
+    location.replace(`/${reading}/dog/anatomy/${location.hash}`);
+    return;
+  }
+
   const traitCards = [...page.querySelectorAll('[data-trait-card]')];
   const traitButtons = [...page.querySelectorAll('button[data-trait]')];
   const breedCards = [...page.querySelectorAll('[data-breed-card]')];

@@ -7,21 +7,6 @@ test('Meet Dog selection announces and focuses the story', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Charlie', exact: true })).toBeVisible();
 });
 
-test('Vitruvian note, range, comparison and reset controls work', async ({ page }) => {
-  await page.goto('/dog/vitruvian/');
-  await page.getByRole('button', { name: 'D01 — Read the note in the margin' }).click();
-  await expect(page.getByText(/Revision: Ask the subject nicely/)).toBeVisible();
-
-  await page.getByLabel(/Open the calipers/).fill('64');
-  await page.getByRole('button', { name: 'Record measurement' }).click();
-  await expect(page.getByRole('status').first()).toContainText(/units/);
-
-  await page.getByRole('button', { name: 'Siamese', exact: true }).click();
-  await expect(page.getByRole('heading', { name: /Same ink, sharper lines/ })).toBeVisible();
-  await page.getByRole('button', { name: 'Explore her traits' }).click();
-  await expect(page.getByRole('group', { name: 'Choose a trait' })).toBeVisible();
-});
-
 test('Math sampling, training and RAG controls update locally', async ({ page }) => {
   await page.goto('/inside-dogs-head/math/');
   await page.getByRole('button', { name: 'Draw one' }).click();
@@ -126,7 +111,8 @@ test('canonical companion controls remain accessible without unexpected dialogs'
   });
   expect(overlaps).toEqual([]);
 
-  await page.goto('/dog/vitruvian/', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: 'D01 — Read the note in the margin' }).click();
+  await page.goto('/dog/anatomy/');
+  await page.locator('#trait-pins button').nth(1).click();
+  await expect(page.locator('#trait-ears')).toBeVisible();
   expect(dialogs).toEqual([]);
 });

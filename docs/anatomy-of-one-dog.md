@@ -4,7 +4,7 @@ A closer look at Dog under Meet Dog: eight traits and seven look-alike breeds, e
 
 ## Routes
 
-`/dog/anatomy/` in the ten Meet Dog editions: English, Arabic, Spanish, French, Italian, Portuguese, Czech, Hindi, Urdu and Russian (`/<edition>/dog/anatomy/`). Each edition has a canonical address, reciprocal language links, a sitemap entry and one link card in the "Explore Dog's world" section of its Meet Dog page.
+`/dog/anatomy/` in all twenty editions (`/<edition>/dog/anatomy/`). Each edition has a canonical address, reciprocal language links, a sitemap entry and a place in the Meet Dog menu. The ten static Meet Dog pages also carry a link card. Turkish, German, Persian, Korean, Japanese, both Chinese scripts, Esperanto, Latin and Toki Pona joined on 29 December 2026; an address such as `/dog/anatomy/?reading=de` opens that edition's own page.
 
 ## Files
 
@@ -24,7 +24,7 @@ A closer look at Dog under Meet Dog: eight traits and seven look-alike breeds, e
 
 ## Editions and art
 
-The new strings in the nine non-English editions are AI-assisted adaptations checked against the English source. They have not had a native-speaker review.
+The strings in the nineteen non-English editions are AI-assisted adaptations checked against the English source. They have not had a native-speaker review.
 
 The three new breed studies are AI-assisted illustrations made to match the existing look-alikes sheet. They show one example cat each and are described in the page as illustrated examples, not photos.
 
@@ -34,6 +34,6 @@ The page keeps the Vitruvian policy: local files only, `connect-src 'none'`, no 
 
 ## Tests
 
-- `test/site.test.mjs`: "The Anatomy of One Dog has ten complete, linked, script-optional editions".
-- `e2e/anatomy.spec.ts`: pins and buttons, the cooler-areas toggle, the copies example, all seven breeds, links to one card, reading without scripts, reflow and pin placement at 320, 390 and 1440 pixels.
-- `e2e/helpers.ts` lists the route, so the loading and accessibility suites cover all ten editions.
+- `test/site.test.mjs`: "The Anatomy of One Dog has twenty complete, linked, script-optional editions".
+- `e2e/anatomy.spec.ts`: pins and buttons, the cooler-areas toggle, the copies example, all seven breeds, links to one card, reading without scripts, reflow and pin placement at 320, 390 and 1440 pixels, and the ten newer editions at phone width with an accessibility scan.
+- `e2e/helpers.ts` lists the route, so the loading and accessibility suites cover the first ten editions.
