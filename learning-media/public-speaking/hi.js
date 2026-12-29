@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=['शुरुआत','उदाहरण और महत्व','अर्थ','अगला कदम'];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||'[भरा नहीं गया]')).join('\n\n'):'तुम्हारी रूपरेखा यहाँ दिखाई देगी।';status.textContent=parts.some(Boolean)?'रूपरेखा इसी पृष्ठ पर तैयार हुई। प्रविष्टियाँ बदली जा सकती हैं।':'अभी कोई पाठ दर्ज नहीं किया गया।';});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent='तुम्हारी रूपरेखा यहाँ दिखाई देगी।';status.textContent='रूपरेखा और स्व-जाँच मिटा दी गईं.';}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

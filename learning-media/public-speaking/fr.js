@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=["Ouverture","Exemple et enjeux","Signification","Prochaine étape"];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||"[Non renseigné]")).join('\n\n'):"Votre plan apparaîtra ici.";status.textContent=parts.some(Boolean)?"Plan assemblé sur cette page. Les entrées restent modifiables.":"Aucun texte saisi pour le moment.";});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent="Votre plan apparaîtra ici.";status.textContent="Plan et vérification personnelle effacés.";}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

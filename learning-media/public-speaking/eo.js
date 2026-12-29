@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=["Komenco","Ekzemplo kaj kio estas en risko","Signifo","Sekva paŝo"];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||"[Ne plenigita]")).join('\n\n'):"Via skizo aperos ĉi tie.";status.textContent=parts.some(Boolean)?"Skizo kunmetita sur ĉi tiu paĝo. La enigaĵoj restas redakteblaj.":"Ankoraŭ neniu teksto enigita.";});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent="Via skizo aperos ĉi tie.";status.textContent="Skizo kaj memkontrolo forigitaj.";}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

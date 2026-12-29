@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=["open toki","sitelen ijo en ijo suli pi ken kama ike","kon","pali kama"];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||"[mi pana ala e nimi]")).join('\n\n'):"lipu nasin toki sina li kama lon ni.";status.textContent=parts.some(Boolean)?"lipu nasin toki li kama wan lon lipu ni. sina awen ken ante e nimi pi sina pana.":"mi pana ala e sitelen nimi lon tenpo ni.";});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent="lipu nasin toki sina li kama lon ni.";status.textContent="lipu nasin toki en lukin sona sina taso li weka.";}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

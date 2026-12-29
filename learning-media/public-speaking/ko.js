@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=['도입부','예시 및 중요성','의미','다음 단계'];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||'[입력되지 않음]')).join('\n\n'):'여기에 개요가 표시됩니다.';status.textContent=parts.some(Boolean)?'이 페이지에서 개요를 구성했습니다. 입력한 내용은 계속 편집할 수 있습니다.':'아직 입력한 텍스트가 없습니다.';});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent='여기에 개요가 표시됩니다.';status.textContent='개요와 자기 점검을 지웠습니다.';}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;

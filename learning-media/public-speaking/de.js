@@ -13,7 +13,7 @@ qa('[data-dsp-slide]').forEach(b=>b.addEventListener('click',()=>{pressed('[data
 const draft=qa('[data-dsp-script]'),outline=q('#dsp-outline'),status=q('#dsp-outline-status');
 q('[data-dsp-build]').addEventListener('click',()=>{const parts=draft.map(t=>t.value.trim()),labels=["Einstieg","Beispiel und Konsequenzen","Bedeutung","Nächster Schritt"];outline.textContent=parts.some(Boolean)?parts.map((v,i)=>labels[i]+': '+(v||"[Nicht ausgefüllt]")).join('\n\n'):"Dein Redegerüst erscheint hier.";status.textContent=parts.some(Boolean)?"Redegerüst auf dieser Seite erstellt. Die Einträge bleiben bearbeitbar.":"Noch kein Text eingegeben.";});
 function clear(){draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);outline.textContent="Dein Redegerüst erscheint hier.";status.textContent="Redegerüst und Selbstprüfung gelöscht.";}
-q('[data-dsp-clear]').addEventListener('click',clear);window.addEventListener('pagehide',clear);
+q('[data-dsp-clear]').addEventListener('click',clear);draft.forEach(t=>t.value='');qa('.dsp-check input').forEach(x=>x.checked=false);window.addEventListener('pagehide',clear);
 })();
 
 ;
