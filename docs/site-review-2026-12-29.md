@@ -20,7 +20,11 @@ The review covered 515 pages, 1,059 addresses, and 2,107 controls, in Chromium, 
 | Some Esperanto, German, Turkish, and Persian phrases read like word-for-word drafts | Readers of those editions | Corrected in the shared word table | Checked by hand |
 | Plate 01 lost the "official record" lines when the Vitruvian page retired | Measure of Dog readers | The four verdicts and the margin note are back, in all twenty notebooks | `test/site.test.mjs`, `e2e/regressions.spec.ts` |
 
-Two more problems turned up while fixing these, both in the Atelier. A piece the visitor had moved jumped back after a language change on a slow connection. A photo chosen while the page was still starting was lost. Both are fixed and tested.
+Three more problems turned up while fixing these. All are fixed and tested.
+
+- **All three sites:** a page that was already scrolled jumped back to the top when Daniel and Dog, the pixel companions, arrived. The shared `paw/play.js` now carries the reader's place across.
+- **Atelier:** a piece the visitor had moved jumped back after a language change on a slow connection.
+- **Atelier:** a photo chosen while the page was still starting was lost.
 
 ## Releases
 
@@ -29,10 +33,12 @@ Two more problems turned up while fixing these, both in the Atelier. A piece the
 | Main, first round | [#29](https://github.com/Dannyboi90/catnamed-dog-holding/pull/29) | Revert merge `3485ca2` |
 | Main, second round | This change | Revert its merge commit |
 | Atelier | [#16](https://github.com/Dannyboi90/dogs-atelier/pull/16) | Revert its merge commit |
-| Dog's Room | [#15](https://github.com/Dannyboi90/dogs-room/pull/15) | Revert merge `074c2d1` |
+| Dog's Room, shared word table | [#15](https://github.com/Dannyboi90/dogs-room/pull/15) | Revert merge `074c2d1` |
+| Dog's Room, reader's place | [#16](https://github.com/Dannyboi90/dogs-room/pull/16) | Revert its merge commit |
 
 ## Notes for the next editor
 
+- `paw/play.js` must stay identical on all three sites. To undo the reader's-place change, undo it on all three.
 - Studio pages are generated. Edit `tools/box/`, run `node tools/box/build.cjs`, then run `python3 tools/reorganize-navigation.py .` to add the shared menu. Both steps are needed.
 - `translations/index.html` holds a copy of the word table. After you change `locale/readings-v1.js`, update the copy too.
 - Each Measure notebook has one inline script with its SHA-256 in the page's security policy. Any change to the script needs a new fingerprint.

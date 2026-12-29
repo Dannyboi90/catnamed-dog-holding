@@ -6,7 +6,7 @@ The shared companion, language, style and greeting files come from [Dannyboi90/d
 
 | Shared path | SHA-256 |
 | --- | --- |
-| paw/play.js | b501a34e2989006f22231e5dcd68ea9edbe219b7b44d84f5386f668bf6e961bb |
+| paw/play.js | 7351f816d282aa014444b408d4b7eaaf9114882c01872a91c809544d478e4c28 |
 | paw/play.css | 1f5908016bb8afd159e5657d2ec196db401d2687ed2e79cafe4c9b4ab345cfe2 |
 | locale/editions.js | c6ab39ea81ecde5a4b4930375db6c1bb4d58bc5b984ad139319e32c0e4d3e502 |
 | field/site.css | 381dd135aa97e81265b96fb9e500adbaf18de825c60e3617771bf7a0d3a7d78b |
