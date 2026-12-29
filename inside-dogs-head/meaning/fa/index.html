@@ -65,8 +65,8 @@
 <section class="section" id="search">
 <header class="section-head"><p class="kicker">۰۳ / جست‌وجو</p><h2>یادداشتِ مربوط به کوسن را پیدا کنید</h2><p>دنیل دربارهٔ داگ یادداشت برمی‌دارد. جست‌وجوی کلیدواژه‌ای فقط یادداشت‌هایی را پیدا می‌کند که دقیقاً همان واژه‌های شما را دارند. جست‌وجوی معنایی پرسش شما را به یک تعبیه تبدیل می‌کند و یادداشت‌هایی را پیدا می‌کند که روی نقشه نزدیک آن نشسته‌اند، حتی وقتی هیچ واژه‌ای مشترک نیست. این همان مرحله‌ای است که در <a href="../../math/?reading=fa#retrieval">بازیابی (RAG)</a> یادداشت را انتخاب می‌کند.</p></header>
 <div class="controls"><label><span>پرسش</span><select id="preset"><option>کجا می‌خوابد؟</option><option>از چه می‌ترسد؟</option><option>شام چیست؟</option><option>کوسن</option></select></label><label><span>یا خودتان بنویسید</span><input type="search" id="query" autocomplete="off" placeholder="مثلاً: چیزی برای دنبال کردن"></label></div>
-<div class="grid two"><article class="card"><h3>تطبیق کلیدواژه</h3><ol class="results" id="keyword" role="status"></ol></article>
-<article class="card"><h3>تطبیق معنا</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<div class="grid two"><article class="card"><h3>تطبیق کلیدواژه</h3><ol class="results" id="keyword" aria-live="polite"></ol></article>
+<article class="card"><h3>تطبیق معنا</h3><ol class="results" id="semantic" aria-live="polite"></ol></article></div>
 <p class="description">ده یادداشت ساختگی با بردارهای ساختگی. واژه‌های خودتان فقط وقتی حساب می‌شوند که داگ جایی برایشان داشته باشد، مثل خواب، خوردن، ترس، بازی، دامپزشک یا کوسن. یک مدل تعبیهٔ واقعی هر متنی را می‌فهمد. بدون هوش مصنوعی زنده.</p>
 <details class="closer"><summary>دقیق‌تر ببینید</summary>
 <p>یک سامانهٔ جست‌وجوی واقعی هر سند را یک بار، از قبل، تعبیه می‌کند و بردارها را نگه می‌دارد. هنگام پرسش فقط پرسش را تعبیه می‌کند و دنبال نزدیک‌ترین بردارهای ذخیره‌شده می‌گردد. وارسی میلیون‌ها بردار یکی‌یکی کند است، پس پایگاه‌های داده برداری از نمایه‌های تقریبی نزدیک‌ترین همسایه مثل <a href="https://arxiv.org/abs/1603.09320">HNSW</a> استفاده می‌کنند که کمی دقت را با سرعت زیاد معاوضه می‌کنند.</p>

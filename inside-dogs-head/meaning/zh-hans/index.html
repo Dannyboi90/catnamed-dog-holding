@@ -65,8 +65,8 @@
 <section class="section" id="search">
 <header class="section-head"><p class="kicker">03 / 搜索</p><h2>找到关于垫子的那条笔记</h2><p>Daniel 记了不少关于 Dog 的笔记。关键词搜索只能找到和你用词完全一样的笔记。语义搜索会把你的问题变成一个嵌入，然后找出在地图上离它近的笔记，哪怕一个词都对不上。<a href="../../math/?reading=zh-Hans#retrieval">检索增强生成（RAG）</a>里挑笔记的，就是这一步。</p></header>
 <div class="controls"><label><span>问题</span><select id="preset"><option>她在哪儿睡觉？</option><option>什么会吓到她？</option><option>晚饭吃什么？</option><option>垫子</option></select></label><label><span>或者自己输入</span><input type="search" id="query" autocomplete="off" placeholder="比如：可以追着玩的东西"></label></div>
-<div class="grid two"><article class="card"><h3>关键词匹配</h3><ol class="results" id="keyword" role="status"></ol></article>
-<article class="card"><h3>语义匹配</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<div class="grid two"><article class="card"><h3>关键词匹配</h3><ol class="results" id="keyword" aria-live="polite"></ol></article>
+<article class="card"><h3>语义匹配</h3><ol class="results" id="semantic" aria-live="polite"></ol></article></div>
 <p class="description">十条虚构的笔记，配着虚构的向量。你自己输入的词，只有在 Dog 的地图上有位置才算数，比如睡觉、吃、吓、玩、兽医或垫子。真实的嵌入模型能处理任何文本。没有连接真正的 AI。</p>
 <details class="closer"><summary>细看</summary>
 <p>真实的搜索系统会提前把每篇文档都嵌入一次，存好向量。提问时只嵌入问题本身，再去找最近的已存向量。一个个比对几百万个向量太慢了，所以向量数据库会用 <a href="https://arxiv.org/abs/1603.09320">HNSW</a> 这类近似最近邻索引，牺牲一点准确度，换来大量速度。</p>

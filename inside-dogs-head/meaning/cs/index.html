@@ -65,8 +65,8 @@
 <section class="section" id="search">
 <header class="section-head"><p class="kicker">03 / Vyhledávání</p><h2>Najděte poznámku o polštáři</h2><p>Daniel si o Dog dělá poznámky. Vyhledávání podle klíčových slov najde jen poznámky, které sdílejí přesně vaše slova. Sémantické vyhledávání převede otázku na embedding a najde poznámky, které leží poblíž na mapě, i když se neshoduje ani jedno slovo. Právě tímhle krokem se vybírá poznámka při <a href="../../math/cs/#retrieval">vyhledávání (RAG)</a>.</p></header>
 <div class="controls"><label><span>Otázka</span><select id="preset"><option>kde spí?</option><option>čeho se bojí?</option><option>co je k večeři?</option><option>polštář</option></select></label><label><span>Nebo napište vlastní</span><input type="search" id="query" autocomplete="off" placeholder="Třeba: něco na honění"></label></div>
-<div class="grid two"><article class="card"><h3>Shoda slov</h3><ol class="results" id="keyword" role="status"></ol></article>
-<article class="card"><h3>Shoda významu</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<div class="grid two"><article class="card"><h3>Shoda slov</h3><ol class="results" id="keyword" aria-live="polite"></ol></article>
+<article class="card"><h3>Shoda významu</h3><ol class="results" id="semantic" aria-live="polite"></ol></article></div>
 <p class="description">Deset smyšlených poznámek se smyšlenými vektory. Vaše vlastní slova se počítají, jen pokud pro ně má Dog místo, třeba spát, jíst, strach, hrát, veterinář nebo polštář. Skutečný embeddingový model zvládne jakýkoli text. Žádná živá AI.</p>
 <details class="closer"><summary>Podívejte se blíž</summary>
 <p>Skutečný vyhledávací systém převede každý dokument na embedding jednou, předem, a vektory si uloží. V okamžiku otázky převede jen otázku a hledá nejbližší uložené vektory. Kontrolovat miliony vektorů jeden po druhém by bylo pomalé, a tak vektorové databáze používají indexy přibližných nejbližších sousedů, jako je <a href="https://arxiv.org/abs/1603.09320">HNSW</a>, které vymění trochu přesnosti za spoustu rychlosti.</p>

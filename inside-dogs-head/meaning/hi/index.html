@@ -65,8 +65,8 @@
 <section class="section" id="search">
 <header class="section-head"><p class="kicker">03 / खोज</p><h2>कुशन वाला नोट ढूँढिए</h2><p>डैनियल डॉग के बारे में नोट्स रखता है। कीवर्ड सर्च सिर्फ़ वही नोट्स ढूँढती है जिनमें आपके हूबहू शब्द हों। सिमैंटिक सर्च (semantic search) आपके सवाल को एम्बेडिंग में बदलती है और वे नोट्स ढूँढती है जो नक़्शे पर पास बैठे हों, भले ही कोई शब्द मेल न खाए। <a href="../../math/hi/#retrieval">रिट्रीवल (RAG)</a> में नोट चुनने वाला यही क़दम है।</p></header>
 <div class="controls"><label><span>सवाल</span><select id="preset"><option>वह कहाँ सोती है?</option><option>उसे किससे डर लगता है?</option><option>खाने में क्या है?</option><option>कुशन</option></select></label><label><span>या अपना लिखिए</span><input type="search" id="query" autocomplete="off" placeholder="जैसे: पीछा करने को कुछ"></label></div>
-<div class="grid two"><article class="card"><h3>कीवर्ड मिलान</h3><ol class="results" id="keyword" role="status"></ol></article>
-<article class="card"><h3>अर्थ का मिलान</h3><ol class="results" id="semantic" role="status"></ol></article></div>
+<div class="grid two"><article class="card"><h3>कीवर्ड मिलान</h3><ol class="results" id="keyword" aria-live="polite"></ol></article>
+<article class="card"><h3>अर्थ का मिलान</h3><ol class="results" id="semantic" aria-live="polite"></ol></article></div>
 <p class="description">दस गढ़े हुए नोट्स, गढ़े हुए वेक्टरों के साथ। आपके अपने शब्द तभी गिने जाते हैं जब डॉग के नक़्शे पर उनकी जगह हो, जैसे सोना, खाना, डर, खेल, डॉक्टर या कुशन। असली एम्बेडिंग मॉडल कोई भी पाठ सँभाल लेता है। कोई लाइव एआई नहीं।</p>
 <details class="closer"><summary>क़रीब से देखें</summary>
 <p>असली सर्च सिस्टम हर दस्तावेज़ को पहले से, एक बार एम्बेड करके उसके वेक्टर रख लेता है। सवाल के वक़्त वह सिर्फ़ सवाल को एम्बेड करता है और सबसे पास के रखे हुए वेक्टर ढूँढता है। लाखों वेक्टर एक-एक करके जाँचना धीमा होगा, इसलिए वेक्टर डेटाबेस <a href="https://arxiv.org/abs/1603.09320">HNSW</a> जैसे अनुमानित नज़दीकी-पड़ोसी इंडेक्स इस्तेमाल करते हैं, जो थोड़ी सटीकता के बदले बहुत रफ़्तार देते हैं।</p>

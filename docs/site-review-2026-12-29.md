@@ -23,10 +23,28 @@ The review covered 515 pages, 1,059 addresses, and 2,107 controls, in Chromium, 
 Five more problems turned up while fixing these. All are fixed and tested.
 
 - **All three sites:** a page that was already scrolled jumped back to the top when Daniel and Dog, the pixel companions, arrived. Their strip could also cover the control a keyboard visitor was on. The shared `paw/play.js` now keeps both the reader's place and the focused control in view.
-- **All three sites, shared styles:** if you scrolled before the companions arrived, much of the screen could go blank. It affected the Atelier on phones, and Anatomy of Dog and Inside Dog's Head (70 pages) at every width. Hidden status lines stuck out below the page and left the window behind it scrolled. The first version of the reader's-place fix made the Atelier worse for a little over an hour, because its check only used a desktop-width window. A look at the live site at phone size caught it. The shared `field/site.css` now anchors everything to the page's own scroll area.
+- **All three sites, shared styles:** if you scrolled before the companions arrived, much of the screen could go blank. It affected the Atelier on phones, and Anatomy of Dog and Inside Dog's Head (70 pages) at every width. Hidden status lines stuck out below the page and left the window behind it scrolled. The first version of the reader's-place fix made the Atelier worse for about an hour and a half, because its check only used a desktop-width window. A look at the live site at phone size caught it. The shared `field/site.css` now anchors everything to the page's own scroll area.
 - **Atelier:** on phones, the ring that shows keyboard users where they are erasing sat about 97 pixels from the spot.
 - **Atelier:** a piece the visitor had moved jumped back after a language change on a slow connection.
 - **Atelier:** a photo chosen while the page was still starting was lost.
+
+## Open items closed on 30 December
+
+The day after, every item this review and the older reports had left open was checked again. A scan of all pages in dark mode, which the first round had not done, found the most serious fault of the two days.
+
+| Finding | Who noticed it | Fix | Guarded by |
+| --- | --- | --- | --- |
+| Most Atelier buttons and menus showed near-white text on white in dark mode (1.04 to 1) | Every dark-mode visitor to the Atelier | Dark surfaces for controls in dark mode | Atelier `tests/browser.mjs`, now scanning every page in both modes |
+| The translation desk's title was unreadable in light mode, and its text in dark mode | Anyone comparing translations | Explicit colors | `e2e/open-items.spec.ts` |
+| Night Watch's footer, one Language Lab link, and the companions page's caption were unreadable in dark mode | Dark-mode visitors | Explicit colors | `e2e/open-items.spec.ts` |
+| Two result lists on "A map of everything" weren't announced as lists | Screen reader visitors | They announce changes without losing their list meaning | `e2e/open-items.spec.ts` |
+| Photos that were cut short were accepted: by the Salon in Firefox and WebKit, and by the Atelier in every browser | Visitors with a damaged file | The file's own structure is checked to its end. Extra data after the picture is still fine | `e2e/open-items.spec.ts`, Atelier `tests/photo-safety.test.js` |
+| Salon lessons still called the photographic layers drawings | Salon readers | Neutral wording in 19 editions. Toki Pona's word already covers both | Checked by hand |
+| The Measure of Dog counted "1 tips" and "1 meters" | Readers of eight editions | Singular forms | `e2e/open-items.spec.ts` |
+| The "pet Dog" pop-up could cover a focused control on narrow screens | Keyboard visitors | It gives way when they move on | Atelier `tests/browser.mjs` |
+| The static checks counted files left behind by a local browser run | Editors | Those folders are skipped | `test/site.test.mjs` |
+
+One Atelier check, "keyboard focus remains visible and unobscured", failed once on 29 December and has not failed since. About 89,000 further steps on the hosted runner, on the version that failed and the one after it, found nothing. The check now reports what covered the control if it ever fails again.
 
 ## Releases
 
@@ -34,13 +52,16 @@ Five more problems turned up while fixing these. All are fixed and tested.
 | --- | --- | --- |
 | Main, first round | [#29](https://github.com/Dannyboi90/catnamed-dog-holding/pull/29) | Revert merge `3485ca2` |
 | Main, second round | [#30](https://github.com/Dannyboi90/catnamed-dog-holding/pull/30) | Revert merge `63d9488` |
-| Main, blank half | This change | Revert its merge commit |
+| Main, blank half | [#31](https://github.com/Dannyboi90/catnamed-dog-holding/pull/31) | Revert merge `23a1fa9` |
+| Main, open items | This change | Revert its merge commit |
 | Atelier, loading | [#16](https://github.com/Dannyboi90/dogs-atelier/pull/16) | Revert merge `38b2c7b` |
 | Atelier, words before wardrobe | [#17](https://github.com/Dannyboi90/dogs-atelier/pull/17) | Revert merge `63927de` |
-| Atelier, blank half | [#18](https://github.com/Dannyboi90/dogs-atelier/pull/18) | Revert its merge commit |
+| Atelier, blank half | [#18](https://github.com/Dannyboi90/dogs-atelier/pull/18) | Revert merge `2ca3941` |
+| Atelier, open items | [#20](https://github.com/Dannyboi90/dogs-atelier/pull/20) | Revert its merge commit |
 | Dog's Room, shared word table | [#15](https://github.com/Dannyboi90/dogs-room/pull/15) | Revert merge `074c2d1` |
 | Dog's Room, reader's place | [#16](https://github.com/Dannyboi90/dogs-room/pull/16) | Revert merge `a5d4cf4` |
-| Dog's Room, blank half | [#17](https://github.com/Dannyboi90/dogs-room/pull/17) | Revert its merge commit |
+| Dog's Room, blank half | [#17](https://github.com/Dannyboi90/dogs-room/pull/17) | Revert merge `b74bcaf` |
+| Dog's Room, open items | [#18](https://github.com/Dannyboi90/dogs-room/pull/18) | Revert its merge commit |
 
 ## Notes for the next editor
 
