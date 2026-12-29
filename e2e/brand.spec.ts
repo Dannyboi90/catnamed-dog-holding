@@ -3,8 +3,9 @@ import { expectNoHorizontalOverflow } from './helpers';
 
 const editions = ['', 'ar/', 'es/', 'fr/', 'it/', 'pt/', 'cs/', 'hi/', 'ur/', 'ru/', 'tr/', 'zh-hans/', 'zh-hant/', 'ja/', 'ko/', 'de/', 'fa/', 'la/', 'eo/', 'tok/'];
 const pages = [
-  { route: 'paint-with-dog/', logo: '#logo', asset: '/field/dark.svg' },
-  { route: 'build-with-dog/', logo: '#logo', asset: '/field/dark.svg' },
+  // The studio header is ivory like every other page, so it uses the light wordmark too.
+  { route: 'paint-with-dog/', logo: '#logo', asset: '/field/light.svg' },
+  { route: 'build-with-dog/', logo: '#logo', asset: '/field/light.svg' },
   { route: 'salon/', logo: '.learning-brand', asset: '/field/light.svg' },
   // The learning-room brand layer gives all four rooms an ivory header, so each uses the light wordmark.
   { route: 'philosophers/', logo: '.learning-brand', asset: '/field/light.svg' },

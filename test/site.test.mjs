@@ -17,7 +17,7 @@ const rtlLocales = new Set(['ar', 'ur', 'fa']);
 const sourceExtensions = new Set(['.css', '.html', '.js', '.mjs', '.cjs']);
 
 const protectedHashes = new Map([
-  ['paw/play.js', 'b501a34e2989006f22231e5dcd68ea9edbe219b7b44d84f5386f668bf6e961bb'],
+  ['paw/play.js', '8db5bac95b95ae0ac4e237dc8d7ac15f79b0299d8c0a03be9aa1822745cedd8d'],
   ['paw/play.css', '1f5908016bb8afd159e5657d2ec196db401d2687ed2e79cafe4c9b4ab345cfe2'],
   ['inside-dogs-head/data.js', '6c3d6209186ac04234b0c4f61d6ec26e50e36010e29b65f61f6170774f970071'],
   ['inside-dogs-head/math/math.js', '0d11e5cfae5880bea4a7234e5242c5cc2550608538c29e46bab44959e189213c']
@@ -404,7 +404,8 @@ test('no logo, footer or embedded wordmark carries the old star', async () => {
 
 test('Paint, Build and the learning rooms use the shared wordmark files', async () => {
   const box = await text('box/box.css');
-  assert.match(box, /header #logo\{[^}]*url\("\/field\/dark\.svg"\)/);
+  // The studio header is ivory like every other page since 29 December 2026, so it takes the light wordmark.
+  assert.match(box, /header #logo\{[^}]*url\("\/field\/light\.svg"\)/);
   const learning = await text('learning-media/chrome.css');
   assert.match(learning, /\.learning-brand\{[^}]*url\("\/field\/dark\.svg"\)/);
   assert.match(learning, /\.learning-brand--light\{[^}]*url\("\/field\/light\.svg"\)/);
@@ -608,4 +609,59 @@ test('the old Vitruvian Dog address forwards to The Measure of Dog in ten editio
       assert.ok(values[key] && values[key] !== sentence, `${id}: ${sentence}`);
     }
   }
+});
+
+test('Paint and Build use the one shared header and menu, with their own switch and music inside the page', async () => {
+  const files = (await allFiles()).filter(file => /(?:paint|build)-with-dog\/index\.html$/.test(file));
+  assert.equal(files.length, 40);
+  for (const file of files) {
+    const source = await text(file);
+    const headers = source.match(/<header[\s\S]*?<\/header>/g);
+    assert.equal(headers.length, 1, file);
+    assert.equal((headers[0].match(/<nav\b/g) || []).length, 1, file);
+    assert.match(headers[0], /class="cnd-nav cnd-structured-nav"/, file);
+    assert.match(headers[0], /<select id="languages"/, file);
+    assert.doesNotMatch(headers[0], /id="(?:homeNav|paintNav|worldNav|music)"/, file);
+    assert.doesNotMatch(source, /cnd-special-nav/, file);
+    assert.match(source, /<\/header>\s*<div id="studioBar">[\s\S]*?id="homeNav"[\s\S]*?id="paintNav"[\s\S]*?id="worldNav"[\s\S]*?id="music"/, file);
+  }
+});
+
+test('Every home page names all twenty editions to search engines', async () => {
+  for (const edition of allEditions) {
+    const file = edition === 'en' ? 'index.html' : `${edition}/index.html`;
+    const tags = (await text(file)).match(/<link rel="alternate" hreflang="[^"]+"/g) || [];
+    assert.equal(new Set(tags).size, 21, file);
+  }
+});
+
+test('Perseus source links use the capitalization its server accepts', async () => {
+  for (const file of (await allFiles()).filter(name => /\.(?:html|js)$/.test(name))) {
+    assert.doesNotMatch(await text(file), /perseus[^"'\s]*(?::|%3A)GreekLit/, file);
+  }
+});
+
+test('Philosophers note boxes say plainly what happens to a note, in every edition', async () => {
+  const wordings = new Set();
+  for (const edition of allEditions) {
+    const file = edition === 'en' ? 'philosophers/index.html' : `${edition}/philosophers/index.html`;
+    const boxes = [...(await text(file)).matchAll(/placeholder="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(boxes.length, 10, file);
+    assert.equal(new Set(boxes).size, 1, file);
+    assert.doesNotMatch(boxes[0], /preview|Vorschau|prévisualisation|prévia|предварительн|önizleme|पूर्वावलोकन|プレビュー|미리보기|预览|antaŭrigardo/i, file);
+    wordings.add(boxes[0]);
+  }
+  assert.equal(wordings.size, 20);
+});
+
+test('Plate 01 keeps the official record and the margin note in all twenty notebooks', async () => {
+  const seen = new Set();
+  for (const edition of allEditions) {
+    const file = `${edition === 'en' ? '' : `${edition}/`}dog/vitruvian/measure/index.html`;
+    const record = JSON.parse((await text(file)).match(/^const record=(\[\[.*\]\]);$/m)[1]);
+    assert.equal(record.length, 5, file);
+    assert.ok(record.every(pair => pair.length === 2 && pair.every(line => line.trim())), file);
+    seen.add(JSON.stringify(record));
+  }
+  assert.equal(seen.size, 20);
 });
