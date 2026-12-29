@@ -20,9 +20,11 @@ The review covered 515 pages, 1,059 addresses, and 2,107 controls, in Chromium, 
 | Some Esperanto, German, Turkish, and Persian phrases read like word-for-word drafts | Readers of those editions | Corrected in the shared word table | Checked by hand |
 | Plate 01 lost the "official record" lines when the Vitruvian page retired | Measure of Dog readers | The four verdicts and the margin note are back, in all twenty notebooks | `test/site.test.mjs`, `e2e/regressions.spec.ts` |
 
-Three more problems turned up while fixing these. All are fixed and tested.
+Five more problems turned up while fixing these. All are fixed and tested.
 
 - **All three sites:** a page that was already scrolled jumped back to the top when Daniel and Dog, the pixel companions, arrived. Their strip could also cover the control a keyboard visitor was on. The shared `paw/play.js` now keeps both the reader's place and the focused control in view.
+- **All three sites, shared styles:** if you scrolled before the companions arrived, much of the screen could go blank. It affected the Atelier on phones, and Anatomy of Dog and Inside Dog's Head (70 pages) at every width. Hidden status lines stuck out below the page and left the window behind it scrolled. The first version of the reader's-place fix made the Atelier worse for a little over an hour, because its check only used a desktop-width window. A look at the live site at phone size caught it. The shared `field/site.css` now anchors everything to the page's own scroll area.
+- **Atelier:** on phones, the ring that shows keyboard users where they are erasing sat about 97 pixels from the spot.
 - **Atelier:** a piece the visitor had moved jumped back after a language change on a slow connection.
 - **Atelier:** a photo chosen while the page was still starting was lost.
 
@@ -31,14 +33,18 @@ Three more problems turned up while fixing these. All are fixed and tested.
 | Site | Pull request | To undo |
 | --- | --- | --- |
 | Main, first round | [#29](https://github.com/Dannyboi90/catnamed-dog-holding/pull/29) | Revert merge `3485ca2` |
-| Main, second round | This change | Revert its merge commit |
-| Atelier | [#16](https://github.com/Dannyboi90/dogs-atelier/pull/16) | Revert its merge commit |
+| Main, second round | [#30](https://github.com/Dannyboi90/catnamed-dog-holding/pull/30) | Revert merge `63d9488` |
+| Main, blank half | This change | Revert its merge commit |
+| Atelier, loading | [#16](https://github.com/Dannyboi90/dogs-atelier/pull/16) | Revert merge `38b2c7b` |
+| Atelier, words before wardrobe | [#17](https://github.com/Dannyboi90/dogs-atelier/pull/17) | Revert merge `63927de` |
+| Atelier, blank half | [#18](https://github.com/Dannyboi90/dogs-atelier/pull/18) | Revert its merge commit |
 | Dog's Room, shared word table | [#15](https://github.com/Dannyboi90/dogs-room/pull/15) | Revert merge `074c2d1` |
-| Dog's Room, reader's place | [#16](https://github.com/Dannyboi90/dogs-room/pull/16) | Revert its merge commit |
+| Dog's Room, reader's place | [#16](https://github.com/Dannyboi90/dogs-room/pull/16) | Revert merge `a5d4cf4` |
+| Dog's Room, blank half | [#17](https://github.com/Dannyboi90/dogs-room/pull/17) | Revert its merge commit |
 
 ## Notes for the next editor
 
-- `paw/play.js` must stay identical on all three sites. To undo the reader's-place change, undo it on all three.
+- `paw/play.js` and `field/site.css` must stay identical on all three sites. To undo a change to either, undo it on all three.
 - Studio pages are generated. Edit `tools/box/`, run `node tools/box/build.cjs`, then run `python3 tools/reorganize-navigation.py .` to add the shared menu. Both steps are needed.
 - `translations/index.html` holds a copy of the word table. After you change `locale/readings-v1.js`, update the copy too.
 - Each Measure notebook has one inline script with its SHA-256 in the page's security policy. Any change to the script needs a new fingerprint.
