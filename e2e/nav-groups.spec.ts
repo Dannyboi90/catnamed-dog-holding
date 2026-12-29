@@ -4,13 +4,13 @@ for(const locale of editions) {
  test(locale+' navigation grouping and mobile reachability', async ({page})=>{
   await page.setViewportSize({width:390,height:844});await page.goto(locale==='en'?'/':'/'+locale+'/');
   const nav=page.locator('header .cnd-structured-nav').first();
-  for(const [group,count] of [['meet',2],['play',5],['learn',3]] as const){
+  for(const [group,count] of [['meet',2],['play',6],['learn',3]] as const){
    const menu=nav.locator('[data-cnd-group="'+group+'"]');await expect(menu.locator('a')).toHaveCount(count);
    await expect(menu.locator('div')).toBeHidden();await menu.locator('summary').click();await expect(menu.locator('div')).toBeVisible();
    const b=await menu.locator('div').boundingBox();expect(b).not.toBeNull();expect(b!.x).toBeGreaterThanOrEqual(0);expect(b!.x+b!.width).toBeLessThanOrEqual(391);
    await page.keyboard.press('Escape');await expect(menu.locator('div')).toBeHidden();
   }
-  const footer=page.locator('.cnd-footer-nav').first();await expect(footer.locator('[data-cnd-group=play] a')).toHaveCount(5);
+  const footer=page.locator('.cnd-footer-nav').first();await expect(footer.locator('[data-cnd-group=play] a')).toHaveCount(6);
   const menuButton=page.locator('#paw-menu');await menuButton.click();const lab=page.locator('#paw-lab-link');await expect(lab).toBeVisible();await expect(lab).toHaveAttribute('href',/language-lab/);await lab.click({trial:true});await menuButton.click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  });
@@ -59,7 +59,7 @@ for(const locale of editions){
   await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content',/script-src 'none'/);
   await expect(page.locator('script')).toHaveCount(0);
   const d=page.locator('header .cnd-structured-nav [data-cnd-group=play]');
-  await expect(d.locator('a')).toHaveCount(5);await d.locator('summary').focus();await page.keyboard.press('Enter');await expect(d.locator('div')).toBeVisible();await page.keyboard.press('Enter');await expect(d.locator('div')).toBeHidden();
+  await expect(d.locator('a')).toHaveCount(6);await d.locator('summary').focus();await page.keyboard.press('Enter');await expect(d.locator('div')).toBeVisible();await page.keyboard.press('Enter');await expect(d.locator('div')).toBeHidden();
   await expect(page.locator('.cnd-lab-fallback')).toHaveAttribute('href',new RegExp('lang='+code+'&sample='+code));
   await expect(page.locator('video')).toHaveAttribute('controls','');
   expect(await page.evaluate(()=>(window as any).navCsp)).toEqual([]);
