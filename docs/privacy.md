@@ -20,6 +20,8 @@ The Measure of Dog can render an image file in the visitor's browser and start a
 
 Dog's Salon can use a chosen photo or a selfie. The camera is requested only when the visitor presses Take a selfie, for picture only and never for sound. It is switched off when the picture is used, when the camera window is closed, when the tab is hidden, and when the visitor leaves, including when permission arrives after the window was closed. The picture is drawn in the page, is not uploaded or stored, and is cleared by Clear photo or by leaving. There is no face detection: the oval in the camera window is a fixed drawing.
 
+On phones and tablets that support it, the Salon's Share button hands the finished picture to the device's own share sheet, which also offers to save it. It opens only when the visitor presses the button. The page sends nothing itself, and what happens next is up to the app the visitor picks. The small prints beside the save formats are drawn in the page and wiped with the photo.
+
 Private notes in the philosophers and public speaking rooms, and the Salon postcard title, stay on the page. The room empties them when it starts and when the visitor leaves, because some browsers put typed text back after the Back button.
 
 Inside Dog's Head memory demonstrations explain state and app controls with local interface elements only. They save nothing and send nothing outside the tab.

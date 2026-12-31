@@ -59,3 +59,11 @@ The Salon's hairstyle and accessory buttons show small portraits. They are the p
 | --- | --- |
 | /learning-media/salon/thumbs-hair.webp | daf3bc4e42d6379839ed6a60cd37c4bdcfc6b4c2f74dd9321b5639b6c60b9119 |
 | /learning-media/salon/thumbs-accessories.webp | 33c79460d2234623b4553fd637572146be28d8d487d39fef773cfcd5a34d5b33 |
+
+## 1 January 2027 · Salon makeup
+
+The 36 makeup choices were drawn for an earlier, wider sample face, so lip colors covered only the upper lip and the contour fell beside the face. They are redrawn from measurements of the published sample portrait. The names, the count, and the color controls are unchanged. The makeup buttons now show small portraits: the Salon's own makeup drawing on the published sample portrait, cropped and joined into one sheet by script. Nothing was generated and no credits were used.
+
+| Published sheet | SHA-256 |
+| --- | --- |
+| /learning-media/salon/thumbs-makeup.webp | a4ee2925bbdac87c110b0b0552e1defa5575da455c081242ecfc98029f7257f3 |
