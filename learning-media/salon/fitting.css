@@ -1,0 +1,118 @@
+/* Dog's Salon · fitting controls and selfie camera. Loads after the edition's own stylesheet; colors come from learning-brand.css. */
+html{scroll-padding-top:calc(var(--fit-stage,0px) + var(--fit-tabs,0px) + 12px)}
+.fit-tabs button{scroll-margin-block-start:calc(-12px - var(--fit-tabs,0px))}
+.fit-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.salon-room{--fit-tall:clamp(200px,calc(100svh - 400px),440px)}
+
+/* The mirror */
+.salon-room .mirror{position:sticky;top:.75rem;align-self:start}
+.fit-stage .portraits{justify-content:center;grid-template-columns:repeat(2,minmax(0,calc(var(--fit-tall)*.82)))}
+.fit-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-block:.75rem .25rem}
+.fit-bar button,.fit-touch{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-block-size:44px;padding:.45rem .8rem;font-size:.88rem;line-height:1.2}
+.fit-bar svg{flex:none}
+.fit-bar button[aria-disabled=true]{opacity:.62;cursor:default;border-style:dashed}
+.fit-bar #fit-original{display:none}
+.fit-touch{position:relative;display:none;border:1px solid var(--learn-edge);border-radius:.65rem;background:var(--learn-surface);cursor:pointer}
+.fit-touch input{position:absolute;inset:0;inline-size:100%;block-size:100%;margin:0;opacity:0;cursor:pointer}
+.fit-touch:has(input:checked){background:var(--dog-sapphire);color:var(--dog-ivory);border-color:var(--dog-sapphire)}
+.fit-touch:has(input:focus-visible){outline:3px solid var(--dog-sapphire);outline-offset:3px}
+@media(any-pointer:coarse){.fit-touch{display:inline-flex}}
+.fit-settings{margin-block-start:.5rem}
+.fit-settings summary{min-block-size:44px;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-weight:600;font-size:.92rem}
+.fit-settings summary::before{content:"";border:.34rem solid transparent;border-inline-start-color:currentColor;border-inline-end-width:0;transition:rotate .15s}
+.fit-settings[open] summary::before{rotate:90deg}
+.fit-settings .row:has(#edit-target),.fit-settings label[for=compare-mode],#compare-mode{display:none}
+#preview-pan{position:relative}
+.fit-grip{position:absolute;inline-size:44px;block-size:44px;margin:-22px 0 0 -22px;cursor:nwse-resize;touch-action:none;display:grid;place-items:center}
+.fit-grip::before{content:"";inline-size:22px;block-size:22px;border-radius:50%;background:var(--dog-starlight);border:3px solid #fff;box-shadow:0 0 0 2px var(--dog-fig),0 2px 8px #24142e88}
+.fit-ring{position:absolute;border-radius:50%;translate:-50% -50%;border:2px solid #fff;outline:1.5px solid var(--dog-fig);pointer-events:none}
+
+/* One tool at a time */
+.fit-tabs{display:flex;flex-wrap:wrap;gap:.35rem;overflow-x:auto;scrollbar-width:none;position:sticky;top:var(--fit-stage,0px);z-index:3;margin-inline:-18px;padding:.5rem 18px;background:var(--learn-surface);border-block-end:1px solid var(--learn-rule)}
+.fit-tabs::-webkit-scrollbar{display:none}
+.fit-tabs button{flex:0 0 auto;border-radius:99px;padding:.5rem .85rem;font-size:.92rem;font-weight:600;white-space:nowrap}
+.fit-tabs button:focus-visible{outline-offset:1px}
+.fit-tabs button[aria-selected=true]{background:var(--dog-sapphire);color:var(--dog-ivory);border-color:var(--dog-sapphire)}
+.salon-room .status{min-block-size:1.5em;margin-block:.6rem .4rem;color:var(--learn-ink)}
+.fit-selfie{display:flex;align-items:center;justify-content:center;gap:.6rem;inline-size:100%;min-block-size:56px;font-weight:700;font-size:1.05rem;margin-block:.25rem 1.1rem}
+.fit-panel>label[for=photo]{display:block;font-weight:600;margin-block-end:.4rem}
+#photo{inline-size:100%}
+#fit-panel-save #download{inline-size:100%;min-block-size:52px;font-weight:700;margin-block:.6rem 1rem}
+.controls>.row:has(#reset){border-block-start:1px solid var(--learn-rule);padding-block-start:.9rem;margin-block-start:1rem}
+
+/* Sliders */
+.salon-room .field{grid-template-columns:minmax(0,1fr) auto;gap:.15rem .5rem;margin-block:.7rem}
+.salon-room .field output{grid-row:1;grid-column:2;min-inline-size:3.2em}
+.salon-room .field .fit-slide{grid-column:1/-1;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:.6rem}
+.fit-slide button{padding:0;inline-size:44px;font-size:1.3rem;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fit-slide input{grid-row:1;grid-column:2;min-block-size:44px}
+.fit-recenter{margin-block:.3rem .5rem;font-size:.9rem}
+
+/* Pickers */
+.fit-pick{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.4rem .8rem}
+.fit-pick label{position:relative;cursor:pointer}
+.fit-pick input{position:absolute;inset:0;inline-size:100%;block-size:100%;margin:0;opacity:0;cursor:pointer}
+.fit-pick.chips label{display:inline-flex;align-items:center;min-block-size:44px;padding:.35rem .85rem;border:1px solid var(--learn-edge);border-radius:99px;font-size:.88rem;background:var(--learn-surface)}
+.fit-pick.chips label:has(input:checked){background:var(--dog-dusk);border-color:var(--dog-dusk);color:var(--dog-ivory)}
+.fit-pick label:has(input:focus-visible){outline:3px solid var(--dog-sapphire);outline-offset:3px}
+.fit-pick.swatches{display:block}
+.fit-group{font-size:.85rem;font-weight:600;margin:.6rem 0 .4rem}
+.fit-row{display:grid;grid-template-columns:repeat(auto-fill,44px);gap:.45rem}
+.fit-pick.swatches label{inline-size:44px;block-size:44px;border-radius:50%;background:var(--swatch);border:1px solid #24142e80;box-shadow:inset 0 0 0 2px #ffffff40}
+.fit-pick.swatches label:has(input:checked){box-shadow:0 0 0 3px var(--learn-surface),0 0 0 6px var(--dog-sapphire)}
+.fit-name{font-weight:600;font-size:.95rem;margin-inline-start:.3rem}
+
+/* Little portraits */
+.fit-thumb{display:block;inline-size:100%;aspect-ratio:132/146;border-radius:.5rem;background:var(--learn-wash) 0 0/600% 600% no-repeat}
+.fit-thumb.hair{background-image:url("/learning-media/salon/thumbs-hair.webp")}
+.fit-thumb.accessories{background-image:url("/learning-media/salon/thumbs-accessories.webp")}
+.salon-room .styles,.salon-room .fit-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.5rem}
+.salon-room .styles{max-block-size:min(56svh,470px);padding:6px;overflow:auto;overscroll-behavior:contain}
+.salon-room .styles button{display:flex;flex-direction:column;gap:.35rem;padding:.35rem .35rem .5rem;font-size:.8rem;line-height:1.2;text-align:center;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:9 4 3}
+.salon-room .styles button[aria-pressed=true]{box-shadow:0 0 0 2px var(--learn-surface),0 0 0 5px var(--dog-sapphire)}
+.salon-room .fit-cards .effect-option{position:relative;flex-direction:column;align-items:stretch;gap:.35rem;padding:.35rem .35rem .5rem;font-size:.8rem;line-height:1.2;text-align:center;border:1px solid var(--learn-edge);border-radius:.65rem;background:var(--learn-surface);cursor:pointer}
+.salon-room .fit-cards .effect-option input{position:absolute;inset-block-start:.6rem;inset-inline-start:.6rem;inline-size:22px;block-size:22px;margin:0}
+.salon-room .fit-cards .effect-option:has(input:checked){border-color:var(--dog-sapphire);box-shadow:inset 0 0 0 2px var(--dog-sapphire)}
+.salon-room .effects{grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr));padding-block-end:.6rem}
+
+/* The selfie chair */
+.selfie-room{inline-size:min(26rem,calc(100vw - 1.25rem));max-block-size:calc(100dvh - 1rem);overflow:auto;border:0;border-radius:1.1rem;padding:1rem 1.1rem;background:var(--learn-surface);color:var(--learn-ink);font-family:var(--dog-copy);font-size:1rem}
+.selfie-room::backdrop{background:#24142ed9}
+.selfie-room h2{margin:0 0 .2rem;font-size:1.4rem}
+.selfie-room h2:focus{outline:none}
+.selfie-room p{margin:.2rem 0 .6rem;font-size:.95rem;line-height:1.45}
+.selfie-view{position:relative;margin-inline:auto;aspect-ratio:360/440;inline-size:min(100%,calc((100dvh - 23rem)*.82));min-inline-size:11rem;border-radius:.9rem;overflow:hidden;background:var(--dog-fig)}
+.selfie-view :is(video,canvas,.selfie-guide){position:absolute;inset:0;inline-size:100%;block-size:100%;border:0;border-radius:0;background:none}
+.selfie-view :is(video,canvas){object-fit:cover}
+.selfie-view video.mirrored{transform:scaleX(-1)}
+.selfie-view canvas:not([hidden])+.selfie-guide{display:none}
+.selfie-count{position:absolute;inset:auto 0 6%;text-align:center;font:700 5rem/1 var(--dog-title);color:#fff;text-shadow:0 2px 14px #24142e}
+.selfie-room .status{min-block-size:1.5em;margin-block:.6rem .4rem}
+.selfie-room .row button{flex:1 1 auto}
+.selfie-room .effect-option{min-block-size:44px;align-items:center;font-size:.95rem}
+.selfie-room input[type=checkbox]{inline-size:20px;block-size:20px}
+
+/* Phones: the mirror stays in sight while you choose */
+@media(max-width:720px){
+  .salon-room .workspace{display:flex;flex-direction:column;gap:.75rem}
+  .salon-room .mirror{display:contents}
+  .salon-room .mirror>h2{margin-block-end:-.25rem}
+  .salon-room{--fit-tall:clamp(170px,38svh,400px)}
+  .fit-stage{position:sticky;top:0;z-index:4;display:flex;justify-content:center;gap:.6rem;margin-inline:-14px;padding:.5rem 14px;background:var(--learn-page);border-block-end:1px solid var(--learn-rule)}
+  .fit-stage .portraits{display:block;flex:none;inline-size:min(calc(var(--fit-tall)*.82),calc(100% - 7rem))}
+  .fit-stage .portraits figure:first-child,.fit-stage figcaption{display:none}
+  .fit-stage canvas{border-width:3px}
+  .fit-bar{flex:0 1 7.5rem;min-inline-size:0;flex-direction:column;flex-wrap:nowrap;justify-content:center;margin:0;gap:.35rem}
+  .fit-bar :is(button,.fit-touch){flex:0 1 auto;flex-direction:row;justify-content:flex-start;text-align:start;gap:.35rem;padding:.25rem .4rem;font-size:.72rem;line-height:1.15;inline-size:100%;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:9 4 3}
+  .fit-bar button#fit-original{display:inline-flex}
+  .fit-bar svg{inline-size:18px;block-size:18px}
+  /* the remark and the small print read after the tools; nothing in them takes focus */
+  .salon-room .mirror>:is(.quote,.note){order:1}
+  .fit-tabs{margin-inline:-12px;padding-inline:12px;flex-wrap:nowrap}
+  .fit-pick.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding:4px 12px}
+  .fit-pick.chips label{flex:none}
+  .salon-room .styles{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:96px;max-block-size:none;overflow:auto hidden;margin-inline:-12px;padding-inline:12px;scroll-padding-inline:12px}
+}
+@media(max-width:720px) and (max-height:480px){.fit-stage{position:static}}
+@media(prefers-reduced-motion:reduce){.fit-settings summary::before{transition:none}}
+@media(forced-colors:active){.fit-pick label:has(input:checked),.salon-room .styles button[aria-pressed=true],.fit-tabs button[aria-selected=true]{outline:3px solid Highlight}.fit-pick.swatches label,.fit-thumb{forced-color-adjust:none}}

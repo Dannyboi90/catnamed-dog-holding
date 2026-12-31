@@ -50,3 +50,12 @@ The same release makes the photo input ask the browser to decode the whole file 
 | /learning-media/salon/layers/sample.webp | Sample portrait | SHA-256 88a1d931381ae812b8c57d2ed0ae21edd28c271a193fb871b1a178ea93dc39d5 |
 
 Generation records, the full-size layers, and the wording table are retained privately. No copyright-registration or ownership determination is made here. The earlier Salon scripts remain preserved in repository history.
+
+## 31 December 2026 · Salon thumbnail sheets
+
+The Salon's hairstyle and accessory buttons show small portraits. They are the published layers placed on the published sample portrait, scaled down and joined into two sheets by script. Nothing new was generated and no credits were used.
+
+| Published sheet | SHA-256 |
+| --- | --- |
+| /learning-media/salon/thumbs-hair.webp | daf3bc4e42d6379839ed6a60cd37c4bdcfc6b4c2f74dd9321b5639b6c60b9119 |
+| /learning-media/salon/thumbs-accessories.webp | 33c79460d2234623b4553fd637572146be28d8d487d39fef773cfcd5a34d5b33 |
