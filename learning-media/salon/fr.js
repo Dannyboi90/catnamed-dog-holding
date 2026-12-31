@@ -101,44 +101,49 @@ else if(k==='catnose'){path(c,'M-13 51Q0 44 13 51Q9 60 0 65Q-9 60-13 51Z','#bd83
 }
 c.restore()}
 function glow(c,x,y,r,clr,alpha){c.save();c.globalAlpha*=alpha;const grd=c.createRadialGradient(x,y,0,x,y,r);grd.addColorStop(0,clr);grd.addColorStop(1,clr+'00');c.fillStyle=grd;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();c.restore()}
-function makeup(c){c.save();c.translate(180+(+$('mx').value),145+(+$('my').value));const s=+$('msize').value/100;c.scale(s,s);c.globalAlpha=+$('mopacity').value/100;const lip=$('cheek-color').value,eye=$('eye-color').value;
-for(const k of selected('make-check')){if(k==='blush'){glow(c,-46,51,30,lip,.65);glow(c,46,51,30,lip,.65)}
-else if(k==='lip'){path(c,'M-21 77Q-10 67 0 73Q9 67 21 77Q0 88-21 77Z',lip);path(c,'M-19 77Q0 80 19 77',null,shade(lip,-40),.9)}
-else if(k==='liner'){path(c,'M-50 24Q-35 13-20 24M20 24Q35 13 50 24L57 19',null,'#30262b',2.6)}
-else if(k==='shadow'){glow(c,-35,16,21,eye,.75);glow(c,35,16,21,eye,.75)}
-else if(k==='shimmer'){glow(c,-47,45,14,'#e9d1a8',.8);glow(c,47,45,14,'#e9d1a8',.8);glow(c,0,53,10,'#f1dabe',.65)}
-else if(k==='fantasy'){star(c,51,42,11,eye);star(c,65,58,7,lip);star(c,-51,42,11,eye);star(c,-65,58,7,lip)}
-else if(k==='highblush'){glow(c,-56,35,25,lip,.78);glow(c,56,35,25,lip,.78)}
-else if(k==='sunblush'){glow(c,-43,45,35,lip,.55);glow(c,43,45,35,lip,.55);glow(c,0,51,21,lip,.45)}
-else if(k==='freckles'){for(let j=0;j<4;j++)for(let i=0;i<9;i++){let x=-49+i*12+(j%2)*3,y=40+j*5+Math.sin(i*4+j)*4;oval(c,x,y,1.2+(i%3)*.28,1.2+(i%2)*.2,shade(lip,-44))}}
-else if(k==='contour'){glow(c,-68,62,30,shade(lip,-36),.55);glow(c,68,62,30,shade(lip,-36),.55)}
-else if(k==='nosehighlight'){glow(c,0,28,11,'#f0d9b8',.65);glow(c,0,52,8,'#f0d9b8',.8)}
-else if(k==='cheekhighlight'){glow(c,-57,36,23,'#f2dcb6',.66);glow(c,57,36,23,'#f2dcb6',.66)}
-else if(k==='matte'){path(c,'M-26 77Q-15 64 0 72Q15 64 26 77Q0 91-26 77Z',shade(lip,-30));}
-else if(k==='gloss'){path(c,'M-21 77Q-10 67 0 73Q9 67 21 77Q0 88-21 77Z',lip);path(c,'M-12 81Q-1 85 9 80',null,'#f7dddc',2.1)}
-else if(k==='ombre'){path(c,'M-25 76Q-11 65 0 72Q11 65 25 76Q0 89-25 76Z',shade(lip,-15));glow(c,0,77,15,shade(lip,45),.8)}
-else if(k==='lipoutline'){path(c,'M-24 77Q-11 65 0 72Q11 65 24 77Q0 90-24 77Z',null,shade(lip,-36),2.1)}
-else if(k==='cupid'){path(c,'M-12 70Q-6 68 0 73Q6 68 12 70',null,shade(lip,45),3)}
-else if(k==='wing'){path(c,'M-58 12L-49 23Q-35 11-20 24M20 24Q35 11 49 23L58 12',null,'#28252d',4)}
-else if(k==='doublewing'){path(c,'M-60 9L-49 22Q-35 12-20 24M-61 30L-49 26M20 24Q35 12 49 22L60 9M49 26L61 30',null,'#393340',2.8)}
-else if(k==='lowerliner'){path(c,'M-49 29Q-35 38-21 29M21 29Q35 38 49 29',null,'#372b37',2.2)}
-else if(k==='colorliner'){path(c,'M-56 16L-49 24Q-35 11-20 24M20 24Q35 11 49 24L56 16',null,eye,4)}
-else if(k==='graphicliner'){path(c,'M-56 12Q-35-3-17 13M17 13Q35-3 56 12',null,eye,3)}
-else if(k==='cutcrease'){path(c,'M-52 16Q-35 3-19 15M19 15Q35 3 52 16',null,shade(eye,-28),3);glow(c,-36,19,15,shade(eye,40),.7);glow(c,36,19,15,shade(eye,40),.7)}
-else if(k==='smoky'){glow(c,-47,16,25,shade(eye,-40),.8);glow(c,47,16,25,shade(eye,-40),.8);glow(c,-32,18,17,eye,.75);glow(c,32,18,17,eye,.75)}
-else if(k==='duotone'){for(let sign of [-1,1]){glow(c,sign*18,17,14,lip,.84);glow(c,sign*47,13,19,eye,.8)}}
-else if(k==='innerglow'){glow(c,-18,25,10,'#f6e6b8',.9);glow(c,18,25,10,'#f6e6b8',.9)}
-else if(k==='lowershadow'){glow(c,-35,33,18,eye,.6);glow(c,35,33,18,eye,.6)}
-else if(k==='lashes'){for(let s of [-1,1])for(let i=0;i<6;i++){let x=s*(22+5*i),y=19+Math.abs(i-2)*1.5;path(c,'M'+x+' '+y+'Q'+(x+s*5)+' '+(y-5)+' '+(x+s*8)+' '+(y-8),null,'#2c2230',1.8)}}
-else if(k==='brow'){path(c,'M-58 9Q-37-4-17 9M17 9Q37-4 58 9',null,shade(eye,-40),3.1)}
-else if(k==='metallic'){path(c,'M-56 8L-35 3L-21 9M21 9L35 3L56 8',null,'#edc981',4);oval(c,0,53,2.8,7,'#f1d28d')}
-else if(k==='gems'){for(let sign of [-1,1])for(let i=0;i<3;i++){let x=sign*(48+i*8),y=35+i*7;star(c,x,y,4.5,i%2?lip:'#e7dbb5')}}
-else if(k==='heartcheek'){for(let sign of [-1,1]){c.save();c.translate(sign*52,50);path(c,'M0 8Q-17-4-9-11Q-3-14 0-6Q3-14 9-11Q17-4 0 8Z',lip);c.restore()}}
-else if(k==='mooncheek'){c.beginPath();c.arc(54,48,13,0,Math.PI*2);c.arc(59,43,10,0,Math.PI*2,true);c.fillStyle='#e9c15d';c.fill()}
-else if(k==='dotliner'){for(let sign of [-1,1])for(let i=0;i<5;i++)oval(c,sign*(24+i*7),9+Math.sin(i)*5,2.3,2.3,eye)}
-else if(k==='rainboweye'){const cc=['#df676b','#e1aa59','#cfd46a','#62b1a2','#6779c6','#b07abe'];for(let sign of [-1,1])for(let i=0;i<6;i++)glow(c,sign*(19+i*6.5),12+Math.sin(i)*4,8,cc[i],.9)}
-else if(k==='festival'){for(let sign of [-1,1]){path(c,'M'+(sign*44)+' 38L'+(sign*67)+' 49M'+(sign*40)+' 46L'+(sign*63)+' 57',null,eye,3.5);path(c,'M'+(sign*36)+' 54L'+(sign*59)+' 65',null,lip,3.5)}}
-}
+// Measured on the sample portrait, which the mirror draws 2% flatter than its file. The selfie oval follows the same face, so makeup lands on both.
+const LIPS='M-26 88Q-15 84-7 82Q-3 81 0 83.5Q3 81 7 82Q15 84 26 88Q16 101 0 101Q-16 101-26 88Z',MOUTH='M-25 88.5Q-10 90.5 0 90Q10 90.5 25 88.5',LASH='M15.5 28.5Q20 22 30 20.5Q39 20.5 44 26',EYE=LASH+'Q38 32 30 32Q21 32 15.5 28.5Z';
+function makeup(c){c.save();c.translate(180+(+$('mx').value),145+(+$('my').value));const s=+$('msize').value/100;c.scale(s,s);c.translate(0,-3.7);c.scale(1,.978);c.globalAlpha=+$('mopacity').value/100;const lip=$('cheek-color').value,eye=$('eye-color').value,dark='#2b2329';
+const both=draw=>{for(const side of [-1,1]){c.save();c.scale(side,1);draw();c.restore()}},lids=draw=>both(()=>{c.clip(new Path2D('M-9-60H80V120H-9Z'+EYE),'evenodd');draw()}),arch=t=>(1-t)*(1-t)*18+2*t*(1-t)*6+t*t*16;
+const looks={
+blush(){both(()=>glow(c,36,58,22,lip,.75))},
+highblush(){both(()=>glow(c,45,45,18,lip,.85))},
+sunblush(){both(()=>glow(c,35,54,25,lip,.6));glow(c,0,54,16,lip,.5)},
+shimmer(){both(()=>glow(c,43,46,14,'#f6e0ba',.85));glow(c,0,56,8,'#f9e7cb',.7)},
+freckles(){for(let i=0;i<46;i++){const dot=n=>{const v=Math.sin(n)*43758.5;return v-Math.floor(v)},x=-45+dot(i*12.99+1)*90,y=43+dot(i*78.23+2)*20-Math.abs(x)*.06;if(Math.abs(x)<17&&y>52)continue;oval(c,x,y,.65+i%3*.22,.6+i%2*.2,'#5d3526')}},
+contour(){both(()=>{glow(c,43,74,15,'#4a2a1c',.55);glow(c,48,63,9,'#4a2a1c',.35)})},
+nosehighlight(){for(const [y,r] of [[34,6],[43,6],[56,7]])glow(c,0,y,r,'#fdeccd',.8)},
+cheekhighlight(){both(()=>{glow(c,47,42,13,'#fbe8c6',.85);glow(c,38,47,9,'#fbe8c6',.5)})},
+lip(){path(c,LIPS,lip);path(c,MOUTH,null,shade(lip,-75),1)},
+matte(){path(c,LIPS,shade(lip,-34),shade(lip,-34),1.6);path(c,MOUTH,null,shade(lip,-100),1.1)},
+gloss(){path(c,LIPS,lip);path(c,MOUTH,null,shade(lip,-75),1);path(c,'M-10 94.5Q0 97.5 10 94.5',null,'#ffeeea',2.3);path(c,'M-9 85Q-6 83.5-3.5 84.5',null,'#ffeeea',1.2)},
+ombre(){path(c,LIPS,shade(lip,-46));c.save();c.clip(new Path2D(LIPS));glow(c,0,91,17,shade(lip,62),.95);c.restore();path(c,MOUTH,null,shade(lip,-90),1)},
+lipoutline(){path(c,LIPS,null,shade(lip,-62),1.9)},
+cupid(){path(c,'M-10 81Q-5.5 78 0 81.5Q5.5 78 10 81',null,'#fbe3d2',2.2)},
+liner(){both(()=>path(c,LASH+'L49 22.5',null,dark,2.2))},
+wing(){both(()=>path(c,LASH+'L58 13.5Q50 19 42 20Q36 17.5 29 18Q20 20 15.5 28.5Z',dark))},
+doublewing(){both(()=>path(c,LASH+'L54 16M41 31Q47 30.5 54 24.5',null,dark,2.2))},
+lowerliner(){both(()=>path(c,'M18 31Q31 36.5 44.5 27',null,dark,1.9))},
+colorliner(){both(()=>path(c,LASH+'L52 19',null,eye,3.2))},
+graphicliner(){both(()=>path(c,'M17 18Q30 6 53 15',null,eye,2.4))},
+shadow(){lids(()=>{glow(c,30,17,15,eye,.9);glow(c,38,18,11,eye,.6)})},
+cutcrease(){lids(()=>glow(c,30,20,11,shade(eye,75),.9));both(()=>path(c,'M17 23Q29 10.5 47 21',null,shade(eye,-34),2.3))},
+smoky(){lids(()=>{glow(c,34,20,17,shade(eye,-62),.9);glow(c,28,16,12,eye,.7);glow(c,33,32,8,shade(eye,-62),.5)})},
+duotone(){lids(()=>{glow(c,20,19,11,lip,.95);glow(c,40,17,14,eye,.9)})},
+innerglow(){both(()=>glow(c,14,28,6.5,'#fff3d2',1))},
+lowershadow(){lids(()=>glow(c,31,33,9.5,eye,.8))},
+lashes(){both(()=>{for(const [x,y,dx,dy] of [[22,22.6,-1,-5],[26,21.2,0,-6],[30,20.5,1.5,-6.5],[34,20.6,3.5,-6.5],[38,21.6,5.5,-6],[41.5,23.6,7,-4.5],[44,26,7.5,-2.5]])path(c,'M'+x+' '+y+'Q'+(x+dx*.3)+' '+(y+dy*.7)+' '+(x+dx)+' '+(y+dy),null,dark,1.3)})},
+brow(){both(()=>path(c,'M14 13Q24 4 40 3.5Q47 6 52 12Q44 8.5 39 9Q26 10 15 14.5Z',shade(eye,-46)))},
+fantasy(){both(()=>{star(c,47,40,7.5,eye);star(c,54,50,4.6,lip);star(c,39,47,3.8,'#f6dfa6')})},
+metallic(){both(()=>path(c,'M17 22Q29 11 46 20.5',null,'#f0cd83',2.8));oval(c,0,56,2.2,5,'#f5d998')},
+gems(){both(()=>{star(c,36,39,3.6,'#fbf0cf');star(c,44,37.5,3.6,lip);star(c,51,32.5,3.6,'#fbf0cf')})},
+heartcheek(){both(()=>{c.translate(38,59);path(c,'M0 8Q-17-4-9-11Q-3-14 0-6Q3-14 9-11Q17-4 0 8Z',lip)})},
+mooncheek(){c.save();c.clip(new Path2D('M20 36H64V76H20ZM53 52A8.5 8.5 0 1 0 36 52A8.5 8.5 0 1 0 53 52Z'),'evenodd');oval(c,40,56,10.5,10.5,'#efc961');c.restore()},
+dotliner(){both(()=>{for(let i=0;i<5;i++)oval(c,18+i*8,arch(i/4),1.8,1.8,eye)})},
+rainboweye(){const cc=['#df676b','#e8a94f','#d8d568','#55b59f','#5f77d6','#b36fc4'];lids(()=>{for(let i=0;i<6;i++)glow(c,17+i*6,arch(i/5)+3,7.5,cc[i],1)})},
+festival(){both(()=>{path(c,'M26 47L50 53M23 59L46 65',null,eye,2.8);path(c,'M24.5 53L48 59',null,lip,2.8)})}
+};
+for(const k of selected('make-check'))looks[k]?.();
 c.restore()}
 function point(e){const r=prev.canvas.getBoundingClientRect(),b=prev.canvas.clientWidth?prev.canvas.offsetWidth-prev.canvas.clientWidth:0;return {x:Math.max(0,Math.min(W-1,(e.clientX-r.left-b/2)/Math.max(1,r.width-b)*W)),y:Math.max(0,Math.min(H-1,(e.clientY-r.top-b/2)/Math.max(1,r.height-b)*H))}}
 function snapshot(){undo.push(paint.getImageData(0,0,W,H));if(undo.length>12)undo.shift();redo.length=0}
@@ -189,7 +194,10 @@ t.fillStyle=colors[1];t.fillRect(62,57,396,492);const img=document.createElement
 const caption=$('postcard-title').value.trim()||({'70s':"Portrait de studio des années 70",'80s':"Portrait à grille laser des années 80",'90s':"Portrait d'album scolaire des années 90",reveal:"La grande révélation"}[kind]);t.fillStyle=colors[1];t.font='bold 22px Georgia';t.textAlign='center';t.fillText(lineFit(t,caption,310),width/2,577);t.font='15px system-ui';t.fillText("Salon de Dog · Scellé d'une empreinte",width/2,608);t.font='11px system-ui';t.fillText("Relooking illustré · catnamed.dog",width/2,632);
 if(dogPhotographer.complete && dogPhotographer.naturalWidth){const dw=88,dh=dw*dogPhotographer.naturalHeight/dogPhotographer.naturalWidth;t.drawImage(dogPhotographer,19,555+(91-dh)/2,dw,dh)}
 t.save();t.translate(455,605);oval(t,0,9,14,10,colors[2]);for(let i=0;i<4;i++)oval(t,-15+i*10,-7-Math.sin(i*Math.PI/3)*5,4,6,colors[2]);t.restore()}
-$('download').addEventListener('click',async()=>{if($('postcard-frame').value!=='plain'&&dogPhotographer.decode){try{await dogPhotographer.decode()}catch(e){/* Paw seal remains available. */}}const c=document.createElement('canvas');c.width=W*Q;c.height=(H+35)*Q;const t=c.getContext('2d'),kind=$('postcard-frame').value;if(kind==='plain'){t.scale(Q,Q);if($('compare-mode').value==='original')base(t);else composite(t);t.fillStyle='#fbf5e8';t.fillRect(0,H,W,35);t.fillStyle='#28251f';t.font='12px system-ui';t.textAlign='center';t.fillText("Maquette de coiffure illustrée · catnamed.dog",W/2,H+21)}else postcard(c,t,kind);c.toBlob(blob=>{if(!blob){$('status').textContent="Téléchargement indisponible dans ce navigateur.";return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=kind==='plain'?'dogs-salon-preview.png':'dogs-salon-postcard-'+kind+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);$('status').textContent="Téléchargement local demandé."},'image/png')});
+// The finished picture. fitting.js asks for it too, for the small prints and for sharing.
+async function picture(kind){if(kind!=='plain'&&dogPhotographer.decode){try{await dogPhotographer.decode()}catch(e){/* Paw seal remains available. */}}const c=document.createElement('canvas');c.width=W*Q;c.height=(H+35)*Q;const t=c.getContext('2d');if(kind==='plain'){t.scale(Q,Q);if($('compare-mode').value==='original')base(t);else composite(t);t.fillStyle='#fbf5e8';t.fillRect(0,H,W,35);t.fillStyle='#28251f';t.font='12px system-ui';t.textAlign='center';t.fillText("Maquette de coiffure illustrée · catnamed.dog",W/2,H+21)}else postcard(c,t,kind);return c}
+document.addEventListener('salon:picture',e=>{e.detail.picture=picture(e.detail.kind)});
+$('download').addEventListener('click',async()=>{const kind=$('postcard-frame').value,c=await picture(kind);c.toBlob(blob=>{if(!blob){$('status').textContent="Téléchargement indisponible dans ce navigateur.";return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=kind==='plain'?'dogs-salon-preview.png':'dogs-salon-postcard-'+kind+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);$('status').textContent="Téléchargement local demandé."},'image/png')});
 $('compare-mode').addEventListener('change',render);for(const id of ['show-hair','show-accessories','show-makeup','show-brush'])$(id).addEventListener('change',render);$('mirror-zoom').addEventListener('input',()=>{prev.canvas.style.width=$('mirror-zoom').value+'%';$('mirror-zoomv').value=$('mirror-zoom').value+'%'});
 $('postcard-title').value='';window.addEventListener('pagehide',clear);window.addEventListener('pageshow',e=>{if(e.persisted)clear()});setStyle(active);
 })();
