@@ -395,8 +395,10 @@ test('all 36 makeup choices land on the face, and lip colors cover both lips', a
       box.checked = false;
       let left = 720, right = 0, top = 880, bottom = 0, changed = 0;
       for (let y = 0; y < 880; y++) for (let x = 0; x < 720; x++) { const i = (y * 720 + x) * 4; if (Math.abs(now[i] - bare[i]) + Math.abs(now[i + 1] - bare[i + 1]) + Math.abs(now[i + 2] - bare[i + 2]) > 24) { changed++; left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y); } }
-      const lower = ((226 * 2 + 10) * 720 + 360) * 4;
-      return { name: box.value, changed, left: left / 2, right: right / 2, top: top / 2, bottom: bottom / 2, lowerLip: Math.abs(now[lower + 1] - bare[lower + 1]) + Math.abs(now[lower] - bare[lower]) + Math.abs(now[lower + 2] - bare[lower + 2]) > 24 };
+      // How much of the lower lip is painted: a band inside it, 30 units wide and 7 tall.
+      let painted = 0, band = 0;
+      for (let y = 452; y <= 466; y++) for (let x = 330; x <= 390; x++) { const i = (y * 720 + x) * 4; band++; if (Math.abs(now[i] - bare[i]) + Math.abs(now[i + 1] - bare[i + 1]) + Math.abs(now[i + 2] - bare[i + 2]) > 24) painted++; }
+      return { name: box.value, changed, left: left / 2, right: right / 2, top: top / 2, bottom: bottom / 2, lowerLip: painted / band };
     });
   });
   expect(results).toHaveLength(36);
@@ -405,7 +407,7 @@ test('all 36 makeup choices land on the face, and lip colors cover both lips', a
     // The sample face runs from about 118 to 242 across and from its brows, near 142, to its chin, near 252.
     expect([look.left >= 118, look.right <= 242, look.top >= 140, look.bottom <= 250], `${look.name} ${JSON.stringify(look)}`).toEqual([true, true, true, true]);
   }
-  for (const name of ['lip', 'matte', 'gloss', 'ombre']) expect(results.find(look => look.name === name)!.lowerLip, name).toBe(true);
+  for (const name of ['lip', 'matte', 'gloss', 'ombre']) expect(results.find(look => look.name === name)!.lowerLip, name).toBeGreaterThan(.6);
 });
 
 test('each frame shows the finished picture, and the small prints are wiped with the photo', async ({ page }) => {
