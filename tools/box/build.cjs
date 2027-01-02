@@ -68,7 +68,7 @@ for(const locale of codes){
  '<meta property="og:title" content="'+title+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+site+'/box/pictures/'+(n===1?'01':'25')+'.webp">'+
  codes.map(c=>'<link rel="alternate" hreflang="'+tags[c]+'" href="'+site+home(c)+slug+'">').join('')+
  '<link rel="alternate" hreflang="x-default" href="'+site+'/'+slug+'"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/box/box.css?v=studio-5">'+
- ['lang/'+locale,'plates','game'].map(s=>'<script defer src="/box/'+s+'.js?v=with-dog-studio-4"></script>').join('')+'</head>'+d.body.outerHTML+'</html>\n'
+ ['lang/'+locale,'plates','game'].map(s=>'<script defer src="/box/'+s+'.js?v=dog-flight-1"></script>').join('')+'</head>'+d.body.outerHTML+'</html>\n'
  write('.'+home(locale)+slug+'index.html',page)
  // Older bookmarks share this origin, including saved paintings, worlds and radio preferences.
  const legacy = n===1?'paintbox/':'pocket-worlds/'

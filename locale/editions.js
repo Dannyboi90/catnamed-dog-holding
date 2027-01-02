@@ -67,12 +67,18 @@ const copy=(words[locale]||words.en).split('|');
 const split=id=>['egy','non','tlh','sjn','hvy','aure','wak'].includes(id)?5:['meow','emoji','pirate','morse','binary','lol','bard'].includes(id)?4:2;
 const find=id=>entries.find(e=>e[0]===id);
 const labLink=(l,id)=>labURL+'?lang='+encodeURIComponent(l)+(id?'&sample='+encodeURIComponent(id):'');
-const boxNav={"zh-hans":["玩一玩","和 Dog 一起画画","和 Dog 一起搭建"],"zh-hant":["玩一玩","和 Dog 一起畫畫","和 Dog 一起搭建"],"ja":["遊ぶ","ドッグとお絵かき","ドッグと世界づくり"],"ko":["놀기","도그와 그림 그리기","도그와 세계 만들기"],"de":["Spielen","Male mit Dog","Baue mit Dog"],"tr":["Oyunlar","Dog ile boya","Dog ile inşa et"],"fa":["بازی","با داگ رنگ کن","با داگ بساز"],"la":["Ludi","Pinge cum fele Dog","Aedifica cum fele Dog"],"eo":["Ludoj","Pentru kun Dog","Konstruu kun Dog"],"tok":["musi","o kule lon poka pi soweli To","o pali lon poka pi soweli To"]};
+const boxNav={"zh-hans":["玩一玩","和 Dog 一起画画","Dog眼中的世界"],"zh-hant":["玩一玩","和 Dog 一起畫畫","Dog眼中的世界"],"ja":["遊ぶ","ドッグとお絵かき","ドッグの目に映る世界"],"ko":["놀기","도그와 그림 그리기","도그의 눈으로 본 세상"],"de":["Spielen","Male mit Dog","Die Welt aus Dogs Sicht"],"tr":["Oyunlar","Dog ile boya","Dog’un Gözünden Dünya"],"fa":["بازی","با داگ رنگ کن","دنیا از نگاه داگ"],"la":["Ludi","Pinge cum fele Dog","Mundus oculis felis Dog"],"eo":["Ludoj","Pentru kun Dog","La mondo laŭ Dog"],"tok":["musi","o kule lon poka pi soweli To","ma lon lukin pi soweli To"]};
 // Field Notes 00-08 ship all twenty translations as static pages, including both Chinese scripts.
 const noteRoute=/^\/inside-dogs-head\/(hello|numbers|basics|meaning|manners|agents|pictures)\/(?:[a-z-]+\/)?$/;
 const fieldNote=noteRoute.test(location.pathname)&&!!document.querySelector('nav[data-series]');
 const visit=(base,id)=>{
  const x=new URL(base,location.href);
+ // Building with Dog is a static 20-route series; the hash contains only the subject and lesson.
+ if(x.origin===site&&/^\/(?:[a-z-]+\/)?building-with-dog\/$/.test(x.pathname)&&['en','ar','cs','de','eo','es','fa','fr','hi','it','ja','ko','la','pt','ru','tok','tr','ur','zh-hans','zh-hant'].includes(id.toLowerCase())){
+  x.pathname='/'+(id==='en'?'':id.toLowerCase()+'/')+'building-with-dog/';
+  x.searchParams.delete('reading');return x.href;
+ }
+
  // Night Watch ships complete static pages for all twenty editions; never apply the legacy reading overlay.
  const nightWatch=x.origin===site&&/^\/(?:[a-z-]+\/)?night-watch\/$/.test(x.pathname);
  if(nightWatch&&['en','ar','cs','de','eo','es','fa','fr','hi','it','ja','ko','la','pt','ru','tok','tr','ur','zh-hans','zh-hant'].includes(id.toLowerCase())){
