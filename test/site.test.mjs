@@ -131,7 +131,7 @@ test('HTML assets resolve and Math has a local favicon', async () => {
     }
   }
   // 93 + 20 + 140, minus the ten Vitruvian pages that became forwarding pages, plus The Anatomy of One Dog in twenty editions.
-  assert.equal(companionRoutes, 93 + 20 + 140 - 10 + 20);
+  assert.equal(companionRoutes, 93 + 20 + 140 - 10 + 20 + 20); // plus Building with Dog in twenty languages
   for (const locale of editions) {
     const source = await text(mathPath(locale));
     assert.match(source, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/, locale);

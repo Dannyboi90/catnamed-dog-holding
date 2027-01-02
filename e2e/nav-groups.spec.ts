@@ -4,7 +4,7 @@ for(const locale of editions) {
  test(locale+' navigation grouping and mobile reachability', async ({page})=>{
   await page.setViewportSize({width:390,height:844});await page.goto(locale==='en'?'/':'/'+locale+'/');
   const nav=page.locator('header .cnd-structured-nav').first();
-  for(const [group,count] of [['meet',3],['play',6],['learn',3]] as const){
+  for(const [group,count] of [['meet',3],['play',6],['learn',4]] as const){
    const menu=nav.locator('[data-cnd-group="'+group+'"]');await expect(menu.locator('a')).toHaveCount(count);
    await expect(menu.locator('div')).toBeHidden();await menu.locator('summary').click();await expect(menu.locator('div')).toBeVisible();
    const b=await menu.locator('div').boundingBox();expect(b).not.toBeNull();expect(b!.x).toBeGreaterThanOrEqual(0);expect(b!.x+b!.width).toBeLessThanOrEqual(391);
@@ -14,6 +14,7 @@ for(const locale of editions) {
   const prefix=locale==='en'?'':'/'+locale,opens=async(link:import('@playwright/test').Locator)=>new URL((await link.getAttribute('href'))!).pathname;
   expect(await opens(nav.locator('[data-cnd-group=meet] a').nth(2))).toBe(prefix+'/dog/anatomy/');
   expect(await opens(nav.locator('a.cnd-link[href*="/dog/vitruvian/"]'))).toBe(prefix+'/dog/vitruvian/measure/');
+  expect(await opens(nav.locator('[data-cnd-group=learn] a').nth(3))).toBe(prefix+'/building-with-dog/');
   const footer=page.locator('.cnd-footer-nav').first();await expect(footer.locator('[data-cnd-group=play] a')).toHaveCount(6);await expect(footer.locator('[data-cnd-group=meet] a')).toHaveCount(3);
   const menuButton=page.locator('#paw-menu');await menuButton.click();const lab=page.locator('#paw-lab-link');await expect(lab).toBeVisible();await expect(lab).toHaveAttribute('href',/language-lab/);await lab.click({trial:true});await menuButton.click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();

@@ -32,6 +32,10 @@ test('the studio switch, music, menu and language all work from the page', async
   await expect(page.locator('#paint')).toBeVisible();
   await page.locator('#worldNav').click();
   await expect(page).toHaveURL(/\/build-with-dog\/$/);
+  const flight = page.locator('#flight-log');
+  await expect(flight).toBeVisible();
+  await flight.locator('button').last().click();
+  await expect(flight).toBeHidden();
   await expect(page.locator('#world')).toBeVisible();
   await page.locator('#music').click();
   await expect(page.locator('#musicPanel')).toBeVisible();
